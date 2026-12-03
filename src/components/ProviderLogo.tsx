@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { asset } from '../config/site';
+import { LOGO_MASSE } from '../data/logoMasse';
 import type { ProviderEntry } from '../types/market';
 
 interface ProviderLogoProps {
@@ -33,9 +34,11 @@ export function ProviderLogo({ entry, onSelect }: ProviderLogoProps) {
         <img
           src={asset(entry.logo as string)}
           alt={`Logo von ${entry.label}`}
+          width={LOGO_MASSE[entry.logo as string]?.[0]}
+          height={LOGO_MASSE[entry.logo as string]?.[1]}
           loading="lazy"
           onError={() => setImageFailed(true)}
-          className="max-h-14 max-w-full object-contain"
+          className="h-auto max-h-14 w-auto max-w-full object-contain"
         />
       ) : (
         <span

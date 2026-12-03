@@ -26,6 +26,8 @@ import { categories } from './categories.ts';
 export interface ArtikelAbschnitt {
   h2: string;
   absaetze: string[];
+  /** Weiterführende Links unter dem Abschnitt, z. B. amtliche Kalender. */
+  verweise?: { text: string; url: string }[];
 }
 
 export interface ArtikelAbgrenzung {
@@ -1663,6 +1665,32 @@ export const artikel: Artikel[] = [
           'Ob eine Fortbildung anerkannt ist, steht in der Regel beim Angebot – manchmal mit dem ' +
             'Zusatz „beantragt“. Wer Stunden nachweisen muss, sollte vor der Buchung prüfen, ob ' +
             'die Anerkennung schon erteilt ist und ob sie im eigenen Land gilt.',
+        ],
+      },
+      {
+        h2: 'Wo die Kammern Termine veröffentlichen',
+        absaetze: [
+          'Neben den Plattformen oben führen die Kammern eigene Kalender. Dort stehen auch ' +
+            'Präsenzveranstaltungen und Angebote, die auf keiner Plattform gelistet sind.',
+        ],
+        // Adressen geprüft am 03.12.2026 (HTTP 200).
+        verweise: [
+          {
+            text: 'Deutschland: Online-Seminare der Akademie für tierärztliche Fortbildung (ATF)',
+            url: 'https://www.bundestieraerztekammer.de/atf/fortbildung/index.php?typ=elearningtemp',
+          },
+          {
+            text: 'Deutschland: Fortbildungen für TFA bei der ATF',
+            url: 'https://www.bundestieraerztekammer.de/atf/fortbildung/tfa/index.php',
+          },
+          {
+            text: 'Österreich: Veranstaltungskalender der Österreichischen Tierärztekammer',
+            url: 'https://www.tieraerztekammer.at/oeffentlicher-bereich/fortbildung/veranstaltungskalender',
+          },
+          {
+            text: 'Schweiz: Veranstaltungskalender der GST',
+            url: 'https://www.gstsvs.ch/de/veranstaltungskalender',
+          },
         ],
       },
       {

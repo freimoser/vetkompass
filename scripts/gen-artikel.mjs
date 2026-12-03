@@ -134,14 +134,74 @@ function merkmalVon(p, id) {
   SEO-Audit 25.11.2026: liest sich wie eine leere Tabelle). Ist in einer
   Tabelle für keinen Anbieter ein Markt geprüft, entfällt die Spalte ganz.
 */
+/*
+  Vergleichsspalten je Lösungsfeld (SEO-Audit 03.12.2026: Suchende vergleichen
+  Eigenschaften). Die Werte stammen ausschließlich aus Beschreibung und
+  belegtem Merkmal des Anbieters – nichts geraten. Fehlt die Angabe, steht
+  ein Strich. Keine Bewertung: Die Spalten beschreiben, sie ordnen nicht.
+*/
+const quelltext = (p) =>
+  [p.description, p.merkmal ?? '', ...Object.values(p.variants ?? {}).map((v) => v.description ?? '')]
+    .join(' ')
+    .toLowerCase();
+function betrieb(p) {
+  const t = quelltext(p);
+  const cloud = /cloud|browser|web-anwendung|webbasiert/.test(t);
+  const lokal = /windows|installation vor ort|einzelplatz|netzbetrieb|eigenem server|client\/server|praxisrechner/.test(t);
+  return cloud && lokal ? 'Cloud oder lokal' : cloud ? 'Cloud' : lokal ? 'lokal installiert' : '–';
+}
+function datenort(p) {
+  const t = quelltext(p);
+  if (/(server|hosting|gehostet)[^.;]{0,30}(deutschland|deutschen)|deutschen servern/.test(t)) return 'Deutschland';
+  if (/server in der eu\b|eu-server/.test(t)) return 'EU';
+  return '–';
+}
+function anerkennung(p) {
+  const t = quelltext(p);
+  const teile = [];
+  if (/\batf\b|akademie für tierärztliche fortbildung/.test(t)) teile.push('ATF');
+  if (/ag-tfa|ag tfa/.test(t)) teile.push('AG TFA');
+  if (/\bötk\b|österreichische tierärztekammer/.test(t)) teile.push('ÖTK');
+  if (/\bgst\b/.test(t)) teile.push('GST');
+  return teile.join(', ') || '–';
+}
+function format(p) {
+  const t = quelltext(p);
+  const teile = [];
+  if (/\blive\b/.test(t)) teile.push('live');
+  if (/abruf|aufzeichnung|on demand/.test(t)) teile.push('auf Abruf');
+  if (/e-learning/.test(t)) teile.push('E-Learning');
+  return teile.join(', ') || '–';
+}
+const VERGLEICH = {
+  4: [{ titel: 'Daten verarbeitet in', wert: datenort }],
+  6: [{ titel: 'Betrieb', wert: betrieb }],
+  14: [
+    { titel: 'Anerkennung', wert: anerkennung },
+    { titel: 'Format', wert: format },
+  ],
+};
+
+/*
+  Märkte: Ein Strich heißt „nicht geprüft“ – nie einen Markt behaupten, der
+  nicht belegt ist. Früher stand „nicht geprüft“ in fast jeder Zeile (98-mal,
+  SEO-Audit 25.11.2026: liest sich wie eine leere Tabelle). Ist in einer
+  Tabelle für keinen Anbieter ein Markt geprüft, entfällt die Spalte ganz.
+*/
 function zeile(p, id, mitMaerkten) {
+  // Name wie im Feld (z. B. „Petleo.ai“ unter den KI-Assistenten) – sonst
+  // hießen derselbe Eintrag in zwei Tabellen eines Artikels unterschiedlich.
+  const anzeige = p.variants?.[id]?.label ?? p.name;
   const name = p.website
-    ? `<a href="${esc(p.website)}" rel="${REL_ANBIETER}">${esc(p.name)}</a>`
-    : esc(p.name);
+    ? `<a href="${esc(p.website)}" rel="${REL_ANBIETER}">${esc(anzeige)}</a>`
+    : esc(anzeige);
   const markt = p.countries.length ? p.countries.map((c) => LAND[c]).join(', ') : '–';
+  const extra = (VERGLEICH[id] ?? [])
+    .map((sp) => `\n          <td class="nowrap"><span class="nur-mobil">${esc(sp.titel)}: </span>${esc(sp.wert(p))}</td>`)
+    .join('');
   return `        <tr>
           <th scope="row">${name}</th>
-          <td>${esc(beschreibung(p, id))}${merkmalVon(p, id) ? `<br><span class="merkmal">${esc(merkmalVon(p, id))}</span>` : ''}</td>${
+          <td>${esc(beschreibung(p, id))}${merkmalVon(p, id) ? `<br><span class="merkmal">${esc(merkmalVon(p, id))}</span>` : ''}</td>${extra}${
             mitMaerkten ? `\n          <td class="nowrap"><span class="nur-mobil">Märkte: </span>${esc(markt)}</td>` : ''
           }
         </tr>`;
@@ -149,18 +209,18 @@ function zeile(p, id, mitMaerkten) {
 
 function tabelle(liste, id) {
   const mitMaerkten = liste.some((p) => p.countries.length);
+  const spalten = VERGLEICH[id] ?? [];
+  const hinweise = [];
+  if (spalten.length) hinweise.push(`${spalten.map((sp) => sp.titel).join(' und ')}: nach Angaben auf der Seite des Anbieters; – heißt, dort nicht angegeben.`);
+  if (mitMaerkten && liste.some((p) => !p.countries.length)) hinweise.push('Märkte: – heißt noch nicht geprüft. Eingetragen ist nur, was auf der Seite des Anbieters steht.');
   return `      <table>
         <thead>
-          <tr><th scope="col">Anbieter</th><th scope="col">Kurzbeschreibung</th>${mitMaerkten ? '<th scope="col">Märkte</th>' : ''}</tr>
+          <tr><th scope="col">Anbieter</th><th scope="col">Kurzbeschreibung</th>${spalten.map((sp) => `<th scope="col">${esc(sp.titel)}</th>`).join('')}${mitMaerkten ? '<th scope="col">Märkte</th>' : ''}</tr>
         </thead>
         <tbody>
 ${liste.map((p) => zeile(p, id, mitMaerkten)).join('\n')}
         </tbody>
-      </table>${
-        mitMaerkten && liste.some((p) => !p.countries.length)
-          ? '\n      <p class="muted">Märkte: – heißt noch nicht geprüft. Eingetragen ist nur, was auf der Seite des Anbieters steht.</p>'
-          : ''
-      }`;
+      </table>${hinweise.length ? `\n      <p class="muted">${hinweise.map(esc).join(' ')}</p>` : ''}`;
 }
 
 /**
@@ -375,6 +435,9 @@ const STIL = `      :root {
       .begriff h3 span { font-weight: 400; }
       .muted { color: var(--muted); font-size: 0.9375rem; }
       .merkmal { color: var(--muted); font-size: 0.875rem; }
+      .feldbild { margin: 2rem 0 2.5rem; }
+      .feldbild img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.75rem; }
+      .feldbild figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); }
       .meta { color: var(--muted); font-size: 0.875rem; margin: 0 0 2rem; }
       .pruefliste li { margin-bottom: 0.6rem; }
       .verweise { list-style: none; padding: 0; }
@@ -521,6 +584,24 @@ function zahlenAbschnitt(kategorie) {
 ${verweise.map((v) => `          <li>${esc(v.satz)} <a href="${esc(v.url)}">${esc(v.titel)}</a></li>`).join('\n')}
         </ul>
       </section>
+`;
+}
+
+/*
+  Abbildung je Lösungsfeld (SEO-Audit 03.12.2026: keine Bilder in den
+  Artikeln). Das Bild ist dasselbe, das gen-grafik.mjs als Vorschau erzeugt –
+  aus den Daten, also nie veraltet. Die Bildunterschrift nennt Zahl, Stand und
+  Sortierung, damit sie auch ohne Bild als Aussage taugt.
+*/
+function feldAbbildung(kategorieId) {
+  const kat = kategorieVon(kategorieId);
+  const n = anbieterVon(kategorieId).length;
+  return `
+      <figure class="feldbild">
+        <img src="og/kategorie/${kat.slug}.png" width="1200" height="630" loading="lazy"
+          alt="Logos der ${n} Anbieter im Lösungsfeld ${esc(kat.title)}">
+        <figcaption>Alle ${n} Anbieter im Lösungsfeld „${esc(kat.title)}“ – alphabetisch, ohne Rangfolge. Stand: ${esc(EDITION)}. Quelle: Marktübersicht „Die digitale Tierarztpraxis“.</figcaption>
+      </figure>
 `;
 }
 
@@ -885,7 +966,7 @@ function hauptartikel() {
         </p>
       </div>
       <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(HAUPTARTIKEL.pfad)}</p>
-
+${feldAbbildung(HAUPTARTIKEL.kategorie)}
       <h2 id="anbieter">Praxissoftware für Tierarztpraxen: die Anbieter</h2>
       <p>
         ${esc(kategorie6.description)} Sortiert ist rein alphabetisch. Die Reihenfolge sagt nichts
@@ -1113,7 +1194,7 @@ ${a.lead.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
       </div>
       <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(seiteInfo.pfad)} ·
         Kategorie ${a.kategorie} der <a href="./#kategorie-${esc(kat.slug)}">Marktübersicht</a></p>
-
+${feldAbbildung(a.kategorie)}
 ${begriffsBlock(a.begriffe, seiteInfo.datei)}
 
 ${
@@ -1144,7 +1225,11 @@ ${a.vergleich.zeilen
 ${a.abschnitte
   .map(
     (s) => `      <h2>${esc(s.h2)}</h2>
-${s.absaetze.map((p) => `      <p>${esc(p)}</p>`).join('\n')}`,
+${s.absaetze.map((p) => `      <p>${esc(p)}</p>`).join('\n')}${
+      s.verweise?.length
+        ? `\n      <ul>\n${s.verweise.map((v) => `        <li><a href="${esc(v.url)}" rel="noopener external">${esc(v.text)}</a></li>`).join('\n')}\n      </ul>`
+        : ''
+    }`,
   )
   .join('\n\n')}
 
@@ -1788,6 +1873,7 @@ function volltext() {
     for (const ab of a.abschnitte) {
       teile.push(`### ${ab.h2}`, '');
       for (const p of ab.absaetze) teile.push(md(p), '');
+      if (ab.verweise?.length) teile.push(ab.verweise.map((v) => `- [${v.text}](${v.url})`).join('\n'), '');
     }
     teile.push('### Worauf Praxen bei der Auswahl achten', '', a.worauf.map((w) => `- ${md(w)}`).join('\n'), '');
     teile.push('### Anbieter', '', anbieterZeilen(anbieterVon(a.kategorie), a.kategorie), '');

@@ -116,8 +116,6 @@ ${INDEXIERBAR.map(
   (s) => `  <url>
     <loc>${base}${s.pfad === '/' ? '/' : s.pfad}</loc>
     <lastmod>${heute}</lastmod>
-    <changefreq>${s.aenderung}</changefreq>
-    <priority>${s.prioritaet}</priority>
   </url>`,
 ).join('\n')}
 </urlset>
