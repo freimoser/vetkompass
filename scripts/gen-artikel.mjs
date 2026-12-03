@@ -118,6 +118,15 @@ const anbieterVon = (id) => providers.filter((p) => p.categories.includes(id)).s
 /** Eine Anbieterzeile. Der Name ist immer Text – ein Logo ist kein Name. */
 /** Kurzbeschreibung in einer Kategorie – wie `descriptionFor` in src/lib/market.ts. */
 const beschreibung = (p, id) => p.variants?.[id]?.description ?? p.description;
+/** Wie merkmalFor in src/lib/market.ts – gleiche Regel für Tabelle und Karte. */
+function merkmalVon(p, id) {
+  if (!p.merkmal || p.variants?.[id]?.description) return null;
+  const woerter = (t) => t.toLowerCase().match(/[a-zäöüß]{5,}/g) ?? [];
+  const besch = new Set(woerter(p.description));
+  const eigene = woerter(p.merkmal);
+  const doppelt = eigene.filter((w) => besch.has(w)).length;
+  return eigene.length && doppelt / eigene.length >= 0.5 ? null : p.merkmal;
+}
 
 /*
   Märkte: Ein Strich heißt „nicht geprüft“ – nie einen Markt behaupten, der
@@ -132,7 +141,7 @@ function zeile(p, id, mitMaerkten) {
   const markt = p.countries.length ? p.countries.map((c) => LAND[c]).join(', ') : '–';
   return `        <tr>
           <th scope="row">${name}</th>
-          <td>${esc(beschreibung(p, id))}${p.merkmal ? `<br><span class="merkmal">${esc(p.merkmal)}</span>` : ''}</td>${
+          <td>${esc(beschreibung(p, id))}${merkmalVon(p, id) ? `<br><span class="merkmal">${esc(merkmalVon(p, id))}</span>` : ''}</td>${
             mitMaerkten ? `\n          <td class="nowrap"><span class="nur-mobil">Märkte: </span>${esc(markt)}</td>` : ''
           }
         </tr>`;
@@ -267,7 +276,7 @@ function offenlegung(kategorieId) {
         <h2 id="offenlegung-titel">Offenlegung</h2>
         <p>
           ${esc(AUTOR)} arbeitet für die Petleo GmbH und ist als Late Co-Founder an ihr
-          beteiligt. Darüber hinaus ist er in der FleXchange-Medical GmbH aktiv.${
+          beteiligt. Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv.${
             petleoDrin
               ? ' <strong>Petleo ist in genau dieser Kategorie vertreten.</strong> Eine im strengen Sinne neutrale Darstellung kann dieser Artikel deshalb nicht sein – das sollte man beim Lesen wissen.'
               : ''
@@ -1372,7 +1381,7 @@ function ueberSeite() {
       <h2>Beteiligungen</h2>
       <p>
         ${esc(AUTOR)} arbeitet für die Petleo GmbH und ist als Late Co-Founder an ihr beteiligt.
-        Darüber hinaus ist er in der FleXchange-Medical GmbH aktiv. Petleo steht in mehreren
+        Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv. Petleo steht in mehreren
         Lösungsfeldern der Übersicht; jeder Artikel sagt, ob das für seine Kategorie gilt.
       </p>
 
@@ -1406,6 +1415,9 @@ ${angebote}
         ...(hatDomain ? { '@id': `${absolut(UEBER.pfad)}#seite` } : {}),
         name: titleTag,
         inLanguage: 'de',
+        ...(hatDomain ? { url: absolut(UEBER.pfad), isPartOf: { '@id': `${siteUrl}/#website` } } : {}),
+        dateCreated: register[UEBER.pfad]?.veroeffentlicht ?? STAND_ISO,
+        dateModified: register[UEBER.pfad]?.geaendert ?? STAND_ISO,
         mainEntity: PERSON,
       },
     ],
@@ -1712,7 +1724,7 @@ for (const s of ALLE_ARTIKEL) {
 const md = (t) => String(t).replace(/\s+/g, ' ').trim();
 const anbieterZeilen = (liste, id) =>
   liste
-    .map((p) => `- ${p.name}: ${md(beschreibung(p, id))}${p.merkmal ? ` ${md(p.merkmal)}` : ''}${p.countries.length ? ` (Märkte: ${p.countries.map((c) => LAND[c]).join(', ')})` : ''}`)
+    .map((p) => `- ${p.name}: ${md(beschreibung(p, id))}${merkmalVon(p, id) ? ` ${md(merkmalVon(p, id))}` : ''}${p.countries.length ? ` (Märkte: ${p.countries.map((c) => LAND[c]).join(', ')})` : ''}`)
     .join('\n');
 
 function volltext() {

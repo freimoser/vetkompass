@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { ExternalLink, Info, X } from 'lucide-react';
 import { asset, countryLabels, countryOrder, mailtoLink, siteConfig } from '../config/site';
 import { categoriesById } from '../data/categories';
-import { descriptionFor, labelFor } from '../lib/market';
+import { descriptionFor, labelFor, merkmalFor } from '../lib/market';
 import { useBodyScrollLock } from '../lib/hooks';
 import type { ProviderEntry } from '../types/market';
 
@@ -152,7 +152,9 @@ export function ProviderModal({ entry, onClose }: ProviderModalProps) {
         ) : null}
 
         <p className="mt-3 text-sm leading-relaxed text-ink-700">{descriptionFor(provider, entry.categoryId)}</p>
-        {provider.merkmal ? <p className="mt-2 text-sm leading-relaxed text-ink-500">{provider.merkmal}</p> : null}
+        {merkmalFor(provider, entry.categoryId) ? (
+          <p className="mt-2 text-sm leading-relaxed text-ink-500">{merkmalFor(provider, entry.categoryId)}</p>
+        ) : null}
 
         {/* Wirtschaftliche Verbindung offenlegen – Text kommt aus den Daten. */}
         {provider.disclosureNote ? (

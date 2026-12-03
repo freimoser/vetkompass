@@ -15,6 +15,7 @@ import { providers } from '../src/data/providers.ts';
 import { categories } from '../src/data/categories.ts';
 import { artikel, HAUPTARTIKEL } from '../src/data/articles.ts';
 import { MEILENSTEINE, FASSUNGEN, AUS_HINWEISEN, BETEILIGUNG } from '../src/data/historie.ts';
+import { ZAHLEN_BRUECKE } from '../src/data/zahlenBruecke.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fehler = [];
@@ -118,6 +119,15 @@ for (const [beitrag, liste] of Object.entries(AUS_HINWEISEN)) {
 }
 for (const b of BETEILIGUNG) {
   if (b.mitAnbieterhinweis > b.personen) fehler.push(`Beteiligung ${b.beitrag}: mehr Hinweisgeber als Personen.`);
+}
+
+// Brücke zu Tiermedizin in Zahlen: jeder Artikel höchstens einmal je Feld.
+// Anlass 03.12.2026: Zwei Sitzungen haben dieselben Artikel eingetragen, die
+// Zahl stand auf der Seite doppelt.
+for (const [feld, verweise] of Object.entries(ZAHLEN_BRUECKE)) {
+  if (!katIds.has(Number(feld))) fehler.push(`Zahlen-Brücke: Feld ${feld} gibt es nicht.`);
+  const urls = verweise.map((v) => v.url);
+  for (const u of urls.filter((u, i) => urls.indexOf(u) !== i)) fehler.push(`Zahlen-Brücke Feld ${feld}: ${u} doppelt.`);
 }
 
 // Absolute Aussagen im Fließtext

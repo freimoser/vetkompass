@@ -396,6 +396,8 @@ export const providers: Provider[] = [
       'Terminbuchung',
       'Intake',
       'KI',
+      // KI-Dokumentation belegt: vet.petleo.net/ai-documentation (geprüft 25.11.2026).
+      'Dokumentation',
       'Videosprechstunde',
       'Tierhalter-App',
       'Newsletter',

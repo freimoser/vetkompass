@@ -38,6 +38,24 @@ export function descriptionFor(provider: Provider, categoryId: CategoryId): stri
   return provider.variants?.[categoryId]?.description ?? provider.description;
 }
 
+/**
+ * Merkmal eines Anbieters in einer Kategorie – oder null.
+ *
+ * Nicht angezeigt, wenn die Kategorie eine eigene Beschreibung des Anbieters
+ * hat (das Merkmal beschreibt dann oft ein anderes Produkt, z. B. die
+ * Tierhalter-App unter den KI-Assistenten) oder wenn es überwiegend wiederholt,
+ * was in der Beschreibung steht (SEO-Audit 03.12.2026). Gleiche Regel in
+ * scripts/gen-artikel.mjs.
+ */
+export function merkmalFor(provider: Provider, categoryId: CategoryId): string | null {
+  if (!provider.merkmal || provider.variants?.[categoryId]?.description) return null;
+  const woerter = (t: string) => t.toLowerCase().match(/[a-zäöüß]{5,}/g) ?? [];
+  const beschreibung = new Set(woerter(provider.description));
+  const eigene = woerter(provider.merkmal);
+  const doppelt = eigene.filter((w) => beschreibung.has(w)).length;
+  return eigene.length && doppelt / eigene.length >= 0.5 ? null : provider.merkmal;
+}
+
 /** Anzeigename eines Anbieters in einer konkreten Kategorie. */
 export function labelFor(provider: Provider, categoryId: CategoryId): string {
   return provider.variants?.[categoryId]?.label ?? provider.name;
