@@ -1,5 +1,5 @@
 import { ShieldCheck } from 'lucide-react';
-import { anchors, siteConfig } from '../config/site';
+import { anchors, resolveLink, siteConfig } from '../config/site';
 
 /**
  * Offenlegung der wirtschaftlichen Verbindungen des Herausgebers.
@@ -54,7 +54,15 @@ export function TransparencySection() {
             >
               hier entlang
             </a>
-            . Korrekturen sind ausdrücklich erwünscht, gerade an dieser Stelle.
+            . Korrekturen sind ausdrücklich erwünscht, gerade an dieser Stelle. Wie Einträge
+            entstehen und geprüft werden, steht auf der Seite{' '}
+            <a
+              href={resolveLink('methodik.html')}
+              className="underline underline-offset-2 hover:text-ink-700"
+            >
+              So entstehen die Einträge
+            </a>
+            .
           </p>
         </div>
       </div>

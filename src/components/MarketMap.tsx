@@ -1,25 +1,32 @@
 import { CategoryCard } from './CategoryCard';
-import { groupsForColumn, type CategoryGroup } from '../lib/market';
+import { PHASEN } from '../data/categories';
+import { groupsForPhase, type CategoryGroup } from '../lib/market';
 import type { ProviderEntry } from '../types/market';
 
 interface MarketMapProps {
   groups: CategoryGroup[];
   onSelect: (entry: ProviderEntry) => void;
   /**
-   * Räumliche Struktur der Original-Grafik verwenden.
+   * Aufbau entlang des Tierarztbesuchs verwenden.
    * Sinnvoll nur, wenn alle Kategorien sichtbar sind – gefiltert wirkt das
    * Raster sonst löchrig, weil einzelne Karten in ihrer Spalte allein stehen.
    */
   spatial: boolean;
 }
 
+const ABLAUF = PHASEN.filter((p) => p.id !== 'praxis' && p.id !== 'fundament');
+const PRAXIS = PHASEN.find((p) => p.id === 'praxis')!;
+const FUNDAMENT = PHASEN.find((p) => p.id === 'fundament')!;
+const SPALTEN = [...ABLAUF, PRAXIS];
+
 export function MarketMap({ groups, onSelect, spatial }: MarketMapProps) {
-  const renderCard = (group: CategoryGroup, className = '') => (
+  const renderCard = (group: CategoryGroup, className = '', logoCols?: number) => (
     <CategoryCard
       key={group.category.id}
       group={group}
       onSelect={onSelect}
       className={className}
+      logoCols={logoCols}
     />
   );
 
@@ -32,33 +39,67 @@ export function MarketMap({ groups, onSelect, spatial }: MarketMapProps) {
     );
   }
 
-  const left = groupsForColumn(groups, 'left');
-  const center = groupsForColumn(groups, 'center');
-  const right = groupsForColumn(groups, 'right');
-
   /*
-    Ab 1280px entsteht die Struktur der Grafik: breiter Block links
-    (Kategorien 1–5), hohe Praxissoftware-Spalte in der Mitte, gestapelte
-    Kategorien rechts. Darunter laufen alle Karten in einer Spalte.
+    Ab 1280px: oben die Prozessleiste des Tierarztbesuchs über vier Spalten,
+    daneben „Praxis & Team“, das jeden Schritt begleitet. Unten die
+    Praxissoftware über die volle Breite – das Fundament, auf dem alles
+    aufsetzt (Aufbau nach dem Vorbild der Digitale Praxis Solution Map).
 
-    Die Karten existieren nur einmal im DOM: Die Spaltencontainer sind
-    unterhalb des Breakpoints `display: contents`, sodass ihre Karten direkt
-    Kinder des äußeren Rasters werden.
+    Darunter laufen alle Karten in einer Spalte, in der Reihenfolge des
+    Ablaufs. Die Karten existieren nur einmal im DOM: Die Spaltencontainer sind
+    unterhalb des Breakpoints `display: contents`.
   */
   return (
-    <div className="grid gap-4 xl:grid-cols-12 xl:items-start xl:gap-5">
-      <div className="contents xl:col-span-5 xl:grid xl:grid-cols-2 xl:content-start xl:gap-5">
-        {left.map((group) =>
-          renderCard(group, group.category.placement.width === 'full' ? 'xl:col-span-2' : ''),
-        )}
+    <div>
+      <ol
+        aria-label="Ablauf eines Tierarztbesuchs"
+        className="mb-4 hidden list-none grid-cols-[repeat(5,minmax(0,1fr))] gap-5 p-0 xl:grid"
+      >
+        {SPALTEN.map((phase, i) => {
+          const begleitend = phase.id === 'praxis';
+          return (
+            <li
+              key={phase.id}
+              className={`relative flex min-h-14 flex-col justify-center rounded-xl px-4 py-2 ${
+                begleitend
+                  ? 'border border-dashed border-brand-300 bg-white text-ink-700'
+                  : 'bg-brand-600 text-white'
+              }`}
+            >
+              <span className="text-[0.72rem] font-bold uppercase tracking-[0.1em]">
+                {begleitend ? phase.titel : `${i + 1} · ${phase.titel}`}
+              </span>
+              <span
+                className={`text-[0.72rem] leading-snug ${begleitend ? 'text-ink-500' : 'text-white/85'}`}
+              >
+                {phase.beschreibung}
+              </span>
+              {!begleitend && i < ABLAUF.length - 1 ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-[0.95rem] top-1/2 z-10 -translate-y-1/2 text-lg font-bold text-brand-600"
+                >
+                  ›
+                </span>
+              ) : null}
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="grid gap-4 xl:grid-cols-[repeat(5,minmax(0,1fr))] xl:items-start xl:gap-5">
+        {SPALTEN.map((phase) => (
+          <div key={phase.id} className="contents xl:grid xl:min-w-0 xl:content-start xl:gap-5">
+            {groupsForPhase(groups, phase).map((group) => renderCard(group, 'min-w-0 karte-schmal', 2))}
+          </div>
+        ))}
       </div>
 
-      <div className="contents xl:col-span-3 xl:grid xl:content-start xl:gap-5">
-        {center.map((group) => renderCard(group))}
-      </div>
-
-      <div className="contents xl:col-span-4 xl:grid xl:content-start xl:gap-5">
-        {right.map((group) => renderCard(group))}
+      <div className="mt-4 xl:mt-5">
+        <p className="mb-2 hidden text-[0.72rem] font-bold uppercase tracking-[0.1em] text-ink-700 xl:block">
+          {FUNDAMENT.titel} · {FUNDAMENT.beschreibung}
+        </p>
+        {groupsForPhase(groups, FUNDAMENT).map((group) => renderCard(group, '', 8))}
       </div>
     </div>
   );

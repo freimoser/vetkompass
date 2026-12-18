@@ -1170,7 +1170,7 @@ export const artikel: Artikel[] = [
       '{Anzahl} Portale, die meisten nur für Deutschland. Österreich hat eigene Portale, in ' +
         'der Schweiz ist die Suche des Berufsverbands GST das einzige eigene Verzeichnis. Dazu ' +
         'kommt für Deutschland die Suche des bpt. TASSO nimmt Praxen aus allen drei Ländern in ' +
-        'seine Tierarztsuche auf.',
+        'seine Tierarztsuche auf, Petleo zeigt online buchbare Praxen in fünf Ländern.',
       'Für eine Praxis heißt das: Sie steht in mehreren dieser Portale, ob sie will oder nicht. ' +
         'Die Einträge stammen meist aus öffentlichen Quellen und wurden oft nie von der Praxis ' +
         'geprüft – und genau dort liegt die Arbeit.',

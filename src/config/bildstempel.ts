@@ -65,3 +65,6 @@ export const BILDFORMATE = [
     stempel: BILDSTEMPEL as Stempellage,
   },
 ] as const;
+
+/** Klickbare PDF-Fassung (scripts/gen-pdf.mjs): jedes Logo verlinkt auf die Website des Anbieters. */
+export const PDF_DATEI = 'downloads/digitale-tierarztpraxis-marktuebersicht.pdf';

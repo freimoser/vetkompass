@@ -27,7 +27,13 @@ export function KategorieErklaerung({ kategorie }: { kategorie: Category }) {
       {definition ? <p className="mt-2">{definition}</p> : null}
       <p className="mt-2">
         <strong className="font-semibold text-ink-900">Wer aufgenommen wird: </strong>
-        {kategorie.aufnahme ?? AUFNAHME_STANDARD}
+        {kategorie.aufnahme ?? AUFNAHME_STANDARD}{' '}
+        <a
+          href={resolveLink('methodik.html#kriterien')}
+          className="whitespace-nowrap text-ink-500 underline underline-offset-2 hover:text-ink-700"
+        >
+          Alle Kriterien
+        </a>
       </p>
       {slug ? (
         <a

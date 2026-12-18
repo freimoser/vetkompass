@@ -385,12 +385,12 @@ export const providers: Provider[] = [
     merkmal: 'App mit Online-Terminbuchung, Gesundheitsdaten, Kalender und Karte mit Praxen und gemeldeten Giftködern.',
     merkmalQuelle: 'https://pet.petleo.net (geprüft 25.11.2026)',
     // Ein Datensatz, viele Kategorien – bewusst keine Kopien je Kategorie.
-    categories: [1, 2, 3, 4, 5, 6, 8, 9],
+    categories: [1, 2, 3, 4, 5, 6, 8, 9, 10],
     subgroups: ['pims-addons'],
     disclosureNote:
       'Offenlegung: Der Herausgeber dieser Übersicht ist an diesem Anbieter beteiligt und für ihn tätig. Eine Sonderplatzierung entsteht daraus nicht – die Sortierung ist in allen Kategorien rein alphabetisch.',
     description:
-      'Digitale Plattform für Tierarztpraxen mit Bausteinen für Sichtbarkeit, Online-Terminvereinbarung, digitale Patientenaufnahme, KI-Unterstützung, Videosprechstunde und Tierhalter-App.',
+      'Digitale Plattform für Tierarztpraxen mit Bausteinen für Sichtbarkeit, Tierarztsuche, Online-Terminvereinbarung, digitale Patientenaufnahme, KI-Unterstützung, Videosprechstunde und Tierhalter-App.',
     tags: [
       'Sichtbarkeit',
       'Terminbuchung',
@@ -401,6 +401,7 @@ export const providers: Provider[] = [
       'Videosprechstunde',
       'Tierhalter-App',
       'Newsletter',
+      'Tierarztsuche',
     ],
     // Produktmarken, unter denen der Anbieter in einzelnen Kategorien auftritt.
     // Je Kategorie beschrieben wird nur der Baustein, um den es dort geht –
@@ -425,6 +426,12 @@ export const providers: Provider[] = [
       },
       8: { description: 'Videosprechstunde für die eigenen Patienten einer Praxis als Baustein der Petleo-Plattform.' },
       9: { description: 'Tierhalter-App als Baustein der Petleo-Plattform – der direkte Kanal zwischen Praxis und Tierhalter.' },
+      // Geprüft 18.12.2026 auf https://www.petleo.net/de/: Suche nach Ort, Tierart und Leistung;
+      // „415 Praxen online buchbar · 330 Städte · 5 Länder“.
+      10: {
+        description:
+          'Tierarztsuche auf petleo.net nach Ort, Tierart und Leistung mit direkter Online-Buchung – laut Website 415 buchbare Praxen in 330 Städten und fünf Ländern (geprüft 18.12.2026).',
+      },
     },
   },
   {

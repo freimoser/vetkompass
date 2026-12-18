@@ -26,14 +26,16 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { providers } from '../src/data/providers.ts';
-import { categories } from '../src/data/categories.ts';
+import { AUFNAHME_STANDARD, PHASEN, categories } from '../src/data/categories.ts';
 import { HAUPTARTIKEL_DEFINITION } from '../src/data/articles.ts';
 import { ZAHLEN_BRUECKE } from '../src/data/zahlenBruecke.ts';
-import { ALLE_ARTIKEL, ARTIKEL_NACH_KATEGORIE, ENTWICKLUNG, HAUPTARTIKEL, RATGEBER_SEITEN, UEBER, meilensteinAnker } from './seiten.mjs';
+import { ALLE_ARTIKEL, ARTIKEL_NACH_KATEGORIE, ENTWICKLUNG, HAUPTARTIKEL, METHODIK, RATGEBER_SEITEN, UEBER, meilensteinAnker } from './seiten.mjs';
 import { AUS_HINWEISEN, BETEILIGUNG, FASSUNGEN, MEILENSTEINE } from '../src/data/historie.ts';
 import { zahlwort } from '../src/lib/zahlwort.ts';
 import { HERAUSGEBER, MARKE, SCHWESTER, VERBUND } from '../src/config/verbund.ts';
 import { EDITION } from '../src/config/edition.ts';
+import { TRANSPARENZ } from '../src/config/transparenz.ts';
+import { LEGAL } from '../src/config/legal.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'public');
@@ -663,6 +665,7 @@ function seite({ pfad, titleTag, description, schema, koerper, krume, kategorie 
           alternateName: 'Die digitale Tierarztpraxis',
           inLanguage: 'de',
           publisher: { '@id': `${siteUrl}/#herausgeber` },
+          publishingPrinciples: absolut(METHODIK.pfad),
         },
         PERSON,
       ]
@@ -745,6 +748,7 @@ ${koerper}
         <p>
           <a href="./">Marktübersicht</a> ·
           <a href="./#transparenz">Transparenz</a> ·
+          <a href="${METHODIK.datei}">Methodik</a> ·
           <a href="entwicklung.html">Entwicklung</a> ·
           <a href="impressum.html#kontakt">Kontakt</a> ·
           <a href="impressum.html">Impressum</a> ·
@@ -1474,7 +1478,9 @@ function ueberSeite() {
       <p>
         Jeder Anbieter wird auf seiner eigenen Website geprüft und dort eingeordnet, wo die
         Funktion beschrieben ist. Die Sortierung ist alphabetisch, es gibt keine Rangfolge,
-        keine Bewertung und keine bezahlten Platzierungen; die Aufnahme ist kostenfrei. Wie die
+        keine Bewertung und keine bezahlten Platzierungen; die Aufnahme ist kostenfrei. Alle Regeln
+        und die Kriterien je Lösungsfeld stehen auf der Seite
+        <a href="${METHODIK.datei}">${esc(METHODIK.kurzTitel)}</a>. Wie die
         Übersicht seit der ersten Fassung gewachsen ist, steht auf der Seite
         <a href="${ENTWICKLUNG.datei}">${esc(ENTWICKLUNG.kurzTitel)}</a>.
       </p>
@@ -1504,6 +1510,256 @@ ${angebote}
         dateCreated: register[UEBER.pfad]?.veroeffentlicht ?? STAND_ISO,
         dateModified: register[UEBER.pfad]?.geaendert ?? STAND_ISO,
         mainEntity: PERSON,
+      },
+    ],
+    koerper,
+  });
+}
+
+/*
+  Methodik: wie die Einträge entstehen. Seit 18.12.2026. Nichts Neues, nur
+  zusammengeführt, was vorher verstreut stand: Grundsätze (Startseite,
+  Transparenz), Aufnahmeregeln (Entwicklungsseite), Kriterien je Feld und
+  Schritte des Tierarztbesuchs (categories.ts), Offenlegung (transparenz.ts).
+  Kriterien, Schritte und Zahlen kommen aus den Daten – die Seite kann der
+  Karte deshalb nicht widersprechen. Ziel von `publishingPrinciples` im Schema.
+*/
+const METHODIK_FRAGEN = () => {
+  const k1 = kategorieVon(1);
+  const k10 = kategorieVon(10);
+  return [
+    {
+      frage: 'Wie kommt ein Anbieter in die Übersicht?',
+      antwort:
+        'Über einen Hinweis per E-Mail oder in den Kommentaren zu den LinkedIn-Beiträgen, mit ' +
+        'Website und passendem Lösungsfeld. Der Hinweis wird auf der Website des Anbieters geprüft; ' +
+        'eingeordnet wird nach dem, was dort beschrieben ist. Die Aufnahme ist kostenfrei, ' +
+        'innerhalb des Feldes steht der Anbieter alphabetisch.',
+    },
+    {
+      frage: 'Kann man eine Platzierung kaufen?',
+      antwort:
+        'Nein. Es gibt keine bezahlten Platzierungen, keine Rangfolge und keine Bewertung. Die ' +
+        'Sortierung ist in allen Feldern alphabetisch, und die Aufnahme folgt für alle Anbieter ' +
+        'denselben Kriterien.',
+    },
+    {
+      frage: `Was ist der Unterschied zwischen ${k1.shortTitle} und ${k10.title}?`,
+      antwort:
+        `In „${k1.title}“ stehen Plattformen mit eigener Reichweite bei Tierhaltern, über die eine ` +
+        'Praxis Menschen erreicht, die sie noch nicht kennt. Mindestgröße ist eine Tierhalter-App ' +
+        `mit mindestens 100.000 Downloads bei Google Play. In „${k10.title}“ stehen Portale, in ` +
+        'denen Tierhalter gezielt eine Praxis suchen, nach Ort, Tierart oder Leistung; eine ' +
+        'Mindestgröße gibt es dort nicht. Eine Plattform, die beides erfüllt, steht in beiden Feldern.',
+    },
+    {
+      frage: 'Warum steht ein Anbieter in mehreren Lösungsfeldern?',
+      antwort:
+        'Weil er auf seiner Website mehrere Funktionen beschreibt, die zu verschiedenen Feldern ' +
+        'passen. Eine Funktion, die dort nicht beschrieben ist, führt zu keiner zusätzlichen ' +
+        'Einordnung.',
+    },
+  ];
+};
+
+function methodikSeite() {
+  const titleTag = 'Methodik: So entstehen die Einträge – Tiermedizin in digital';
+  const description =
+    'Nach welchen Regeln die Marktübersicht digitaler Lösungen für Tierarztpraxen Anbieter ' +
+    'aufnimmt, einordnet und prüft, mit Kriterien je Lösungsfeld.';
+  const fragen = METHODIK_FRAGEN();
+  const ausHinweisen = Object.values(AUS_HINWEISEN).reduce((a, ids) => a + ids.length, 0);
+  const anzahl = (id) => anbieterVon(id).length;
+  const artikelLink = (id) => {
+    const kat = kategorieVon(id);
+    const s = ARTIKEL_NACH_KATEGORIE.get(id);
+    return s ? `<a href="${esc(s.datei)}">${esc(kat.title)}</a>` : esc(kat.title);
+  };
+  const feldVerweis = (id) => `${artikelLink(id)} (Feld ${id})`;
+  const feldKurz = (id) => {
+    const s = ARTIKEL_NACH_KATEGORIE.get(id);
+    return s ? `<a href="${esc(s.datei)}">Feld ${id}</a>` : `Feld ${id}`;
+  };
+  const petleoFelder = providers.find((p) => p.id === 'petleo')?.categories ?? [];
+
+  const schritte = PHASEN.map(
+    (ph) => `      <div class="frage">
+        <h3>${esc(ph.titel)}</h3>
+        <p>${esc(ph.beschreibung)}</p>
+        <ul class="artikelliste">
+${ph.felder.map((id) => `          <li><span class="nr">${id}</span> ${artikelLink(id)} <span class="muted">· ${anzahl(id)} Anbieter</span></li>`).join('\n')}
+        </ul>
+      </div>`,
+  ).join('\n');
+
+  const kriterien = [...categories]
+    .sort((a, b) => a.id - b.id)
+    .map(
+      (k) => `      <div class="frage" id="feld-${k.id}">
+        <h3>${k.id}. ${artikelLink(k.id)} <span class="muted">· ${anzahl(k.id)} Anbieter</span></h3>
+        <p>${esc(k.description)}</p>
+        <p>${k.aufnahme ? `<strong>Eigene Kriterien:</strong> ${esc(k.aufnahme)}` : '<span class="muted">Es gilt die Grundregel.</span>'}</p>
+      </div>`,
+    )
+    .join('\n');
+
+  const mailto = (betreff, zeilen) =>
+    `mailto:${LEGAL.email}?${new URLSearchParams({ subject: betreff, body: zeilen.join('\n') })
+      .toString()
+      .replace(/\+/g, '%20')}`;
+  const kontakt = LEGAL.email
+    ? `
+      <h2 id="kontakt">Anbieter vorschlagen, korrigieren, entfernen</h2>
+      <p>
+        Hinweise gehen per E-Mail an den Herausgeber. Die Vorlagen enthalten die Angaben, die für
+        die Prüfung gebraucht werden.
+      </p>
+      <ul class="verweise">
+        <li><a href="${esc(mailto('Anbieter vorschlagen', ['Anbieter:', 'Website:', 'Passende Kategorie(n):', 'Länder (DE/AT/CH):', 'Kurzbeschreibung:', '']))}">Anbieter vorschlagen</a>: mit Website und passendem Lösungsfeld.</li>
+        <li><a href="${esc(mailto('Korrektur melden', ['Anbieter:', 'Was stimmt nicht?', 'Korrekte Angabe:', '']))}">Korrektur melden</a>: falsche Zuordnung, veraltete Beschreibung, fehlendes Land.</li>
+        <li><a href="${esc(mailto('Logo entfernen lassen', ['Unternehmen:', 'Ich bin berechtigt, für dieses Unternehmen zu handeln.', 'Bitte entfernen: Logo / gesamter Eintrag', '']))}">Logo oder Eintrag entfernen lassen</a>: Rechteinhaber, die eine Darstellung ihres Logos oder Unternehmens nicht wünschen, melden sich; der Eintrag wird dann kurzfristig entfernt.</li>
+      </ul>`
+    : '';
+
+  const koerper = `
+      <h1>So entstehen die Einträge</h1>
+
+      <div class="lead">
+        <p class="definition">
+          Die Marktübersicht „Die digitale Tierarztpraxis“ ordnet ${providers.length} Anbieter digitaler
+          Lösungen für Tierarztpraxen in ${zahlwort(categories.length)} Lösungsfelder ein. Diese Seite
+          beschreibt, nach welchen Regeln Anbieter aufgenommen, eingeordnet und geprüft werden.
+        </p>
+        <p>Die Regeln gelten für alle Anbieter gleich, auch für den, an dem der Herausgeber beteiligt ist.</p>
+      </div>
+      <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(METHODIK.pfad)}</p>
+
+      <h2 id="grundsaetze">Grundsätze</h2>
+      <ul class="pruefliste">
+        <li><strong>Alphabetisch, ohne Rangfolge.</strong> In jedem Lösungsfeld stehen die Anbieter in alphabetischer Reihenfolge. Es gibt keine Rangfolge und keine Bewertung.</li>
+        <li><strong>Keine Preise.</strong> Preise und Vertragskonditionen nennt die Übersicht nicht; dafür sind die Anbieter zuständig.</li>
+        <li><strong>Kostenfrei und nicht käuflich.</strong> Die Aufnahme kostet nichts, bezahlte Platzierungen gibt es nicht.</li>
+        <li><strong>Nur, was der Anbieter selbst belegt.</strong> Beschreibungen und Merkmale stützen sich auf die Website des Anbieters. Zu jedem Merkmal ist die Seite vermerkt, die es belegt, mit dem Tag der Prüfung.</li>
+        <li><strong>Länder nur mit Beleg.</strong> Deutschland, Österreich oder die Schweiz stehen erst dann bei einem Anbieter, wenn das Angebot dort ausdrücklich belegt ist. Ein Strich heißt „nicht geprüft“, nicht „nicht verfügbar“.</li>
+        <li><strong>Mehrfachnennung nach Funktion.</strong> Wer mehrere Felder abdeckt, steht in jedem davon, sofern die Website die Funktion beschreibt.</li>
+        <li><strong>Kein Anspruch auf Vollständigkeit.</strong> Fehlt ein Anbieter, ist das meist eine Lücke in der Recherche und keine Aussage über das Produkt.</li>
+      </ul>
+
+      <h2 id="aufbau">Aufbau der Karte</h2>
+      <p>
+        Die Karte folgt dem Weg eines Tierhalters durch den Tierarztbesuch. Jedes Lösungsfeld steht
+        bei dem Schritt, in dem die Lösung wirkt. „Praxis &amp; Team“ begleitet alle Schritte, die
+        Praxissoftware ist das Fundament darunter.
+      </p>
+${schritte}
+
+      <h2 id="kriterien">Aufnahmekriterien je Lösungsfeld</h2>
+      <p>
+        Grundregel für alle Felder: ${esc(AUFNAHME_STANDARD)} ${categories.filter((k) => k.aufnahme).length} Felder haben darüber hinaus
+        eigene Kriterien; sie stehen beim jeweiligen Feld. Darunter steht jeweils, was in das Feld
+        gehört.
+      </p>
+${kriterien}
+
+      <h2 id="abgrenzungen">Abgrenzungen zwischen ähnlichen Feldern</h2>
+      <div class="frage">
+        <h3>Sichtbarkeit, Suchmaschinen, Praxismarketing</h3>
+        <p>
+          ${feldVerweis(1)} sammelt Plattformen mit eigener Reichweite bei Tierhaltern. Mindestgröße ist
+          eine Tierhalter-App mit mindestens 100.000 Downloads bei Google Play, eine Zahl, die jeder im
+          Store nachprüfen kann. ${feldVerweis(10)} sammelt Verzeichnisse mit eigener Suche, kommerziell
+          oder von Kammer und Verband, ohne Mindestgröße. Wer beides erfüllt, steht in beiden Feldern.
+          ${feldVerweis(13)} sammelt Dienstleistung: Agenturen und Beratungen mit einem ausdrücklichen
+          Angebot für Tierarztpraxen. Steuer-, Rechts- und Finanzberatung, die nicht Marketing oder
+          Praxisentwicklung betrifft, gehört nicht dazu.
+        </p>
+      </div>
+      <div class="frage">
+        <h3>Informieren oder lernen</h3>
+        <p>
+          In ${feldVerweis(5)} wird informiert: Medien und Newsletter für die Branche. In
+          ${feldVerweis(14)} wird gelernt, mit Kurs, Nachweis und anerkannten Stunden.
+        </p>
+      </div>
+      <div class="frage">
+        <h3>Wer bietet das Video an?</h3>
+        <p>
+          In ${feldVerweis(7)} erreicht der Tierhalter direkt einen Online-Tierarzt, unabhängig von
+          seiner Praxis. In ${feldVerweis(8)} bietet eine bestehende Praxis ihren eigenen Kunden
+          Video- oder Telemedizin-Termine an.
+        </p>
+      </div>
+      <div class="frage">
+        <h3>Nachschlagen statt dokumentieren</h3>
+        <p>
+          ${feldVerweis(11)} sammelt Nachschlagewerke für eine konkrete Frage am Patienten, meist zu
+          Arzneimitteln. Das ist etwas anderes als Dokumentieren (${feldKurz(4)}) oder Informieren
+          (${feldKurz(5)}).
+        </p>
+      </div>
+
+      <h2 id="pruefung">Prüfung und Aktualisierung</h2>
+      <p>
+        Jeder Hinweis wird auf der Website des Anbieters geprüft. Eingeordnet wird nach dem, was dort
+        beschrieben ist, nicht nach dem Hinweis. Merkmale, die in den Tabellen der Artikel stehen,
+        sind mit der belegenden Seite und dem Prüfdatum hinterlegt.
+      </p>
+      <p>
+        Hinweise kommen per E-Mail und aus den Kommentaren zu den LinkedIn-Beiträgen. ${ausHinweisen}
+        Anbieter kamen bisher so in die Übersicht. Jede veröffentlichte Fassung, jede Erweiterung und
+        jede Korrektur steht mit Datum auf der Seite
+        <a href="${ENTWICKLUNG.datei}">${esc(ENTWICKLUNG.kurzTitel)}</a>.
+      </p>
+      <p>
+        Der Stand der Übersicht ist ${esc(EDITION)}. Jede Seite nennt außerdem den Tag, an dem sich ihr
+        Text zuletzt geändert hat.
+      </p>
+
+      <h2 id="offenlegung">Offenlegung</h2>
+      <p>${esc(TRANSPARENZ.affiliation)}</p>
+      <p>
+        ${esc(TRANSPARENZ.limitation)}${
+          petleoFelder.length
+            ? ` Petleo steht derzeit in ${zahlwort(petleoFelder.length)} Feldern: ${petleoFelder
+                .slice()
+                .sort((a, b) => a - b)
+                .map((id) => esc(kategorieVon(id).title))
+                .join(', ')}.`
+            : ''
+        }
+      </p>
+      <p>
+        ${esc(TRANSPARENZ.safeguards)} Daraus folgt keine Sonderplatzierung: Petleo steht wie jeder
+        Anbieter alphabetisch zwischen den anderen und erhält genau einen Verweis je Feld.
+      </p>
+${kontakt}
+
+      <h2 id="fragen">Häufige Fragen</h2>
+${fragen
+  .map(
+    (f) => `      <div class="frage">
+        <h3>${esc(f.frage)}</h3>
+        <p>${esc(f.antwort)}</p>
+      </div>`,
+  )
+  .join('\n')}
+
+${weiterlesen(METHODIK.pfad)}`;
+
+  return seite({
+    pfad: METHODIK.pfad,
+    titleTag,
+    description,
+    krume: METHODIK.kurzTitel,
+    schema: [
+      artikelSchema(METHODIK.pfad, 'So entstehen die Einträge', description),
+      {
+        '@type': 'FAQPage',
+        mainEntity: fragen.map((f) => ({
+          '@type': 'Question',
+          name: f.frage,
+          acceptedAnswer: { '@type': 'Answer', text: f.antwort },
+        })),
       },
     ],
     koerper,
@@ -1622,6 +1878,7 @@ ${chronik}
       </ul>
       <p>
         Hinweise nimmt die <a href="./#anbieter-vorschlagen">Marktübersicht</a> jederzeit entgegen.
+        Die Kriterien je Lösungsfeld stehen auf der Seite <a href="${METHODIK.datei}">${esc(METHODIK.kurzTitel)}</a>.
       </p>
 
       <h2 id="beteiligung">Beteiligung</h2>
@@ -1772,6 +2029,11 @@ writeFileSync(join(OUT, UEBER.datei), ueber, 'utf8');
 gesamt += woerter(ueber);
 zeilen.push(`  ${UEBER.datei.padEnd(36)} ${woerter(ueber)} Wörter`);
 
+const methodik = methodikSeite();
+writeFileSync(join(OUT, METHODIK.datei), methodik, 'utf8');
+gesamt += woerter(methodik);
+zeilen.push(`  ${METHODIK.datei.padEnd(36)} ${woerter(methodik)} Wörter`);
+
 const entwicklung = entwicklungsSeite();
 writeFileSync(join(OUT, ENTWICKLUNG.datei), entwicklung, 'utf8');
 gesamt += woerter(entwicklung);
@@ -1900,6 +2162,20 @@ function volltext() {
     teile.push('### Was dieser Ratgeber nicht leistet', '', md(g.grenzen), '');
     teile.push('### Quellen', '', g.quellen.map((q) => `- ${q.titel}: ${q.url} (abgerufen ${datumDe(q.abgerufen)})`).join('\n'), '');
   }
+  teile.push('---', '', '## Methodik: So entstehen die Einträge', '', `Quelle: ${absolut(METHODIK.pfad)}`, '');
+  teile.push(
+    'Alphabetisch, ohne Rangfolge, ohne Bewertung, ohne Preise. Die Aufnahme ist kostenfrei und nicht ' +
+      'käuflich. Beschreibungen und Merkmale stützen sich auf die Website des Anbieters, mit Prüfdatum; ' +
+      'Länder stehen nur mit ausdrücklichem Beleg. Kein Anspruch auf Vollständigkeit.',
+    '',
+    '### Aufnahmekriterien je Lösungsfeld',
+    '',
+  );
+  for (const k of [...categories].sort((a, b) => a.id - b.id)) {
+    teile.push(`- ${k.id}. ${k.title}: ${md(k.aufnahme ?? AUFNAHME_STANDARD)}`);
+  }
+  teile.push('', '### Häufige Fragen', '');
+  for (const f of METHODIK_FRAGEN()) teile.push(`**${f.frage}** ${md(f.antwort)}`, '');
   return teile.join('\n') + '\n';
 }
 

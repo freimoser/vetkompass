@@ -1,20 +1,17 @@
-import type { Category, CategoryId } from '../types/market';
+import type { Category, CategoryId, Phase } from '../types/market';
 
 /**
  * Die Kategorien der Marktübersicht.
  *
- * `placement` bildet die räumliche Struktur der Original-Grafik ab:
- *  - left:   Kategorien 1–5 und 10 (breiter Block links, zweispaltig)
- *  - center: Kategorie 6 (hohe Spalte in der Mitte), darunter 13
- *            (25.11.2026: links angehängt war der linke Block 900 px länger)
- *  - right:  Kategorien 7–9, 11, 12 und 14 (gestapelt rechts). 11 und 12 stehen
- *            rechts, weil der linke Block sonst über 1000 px länger war als
- *            die beiden anderen Spalten (gemessen am 14.10.2026 bei 1440 px).
+ * Seit 18.12.2026 ordnet `phase` jedes Feld einem Schritt des Tierarztbesuchs
+ * zu (Vorbild: Michael Schobers Digitale Praxis Solution Map, Patient Journey).
+ * Vorher gab es drei Spalten links/Mitte/rechts, die nur nach Platz verteilt
+ * waren und sich niemandem erklärten. Die Reihenfolge der Spalten und der
+ * Felder darin steht in PHASEN; die Praxissoftware ist das Fundament unter
+ * allen Schritten.
  *
- * Die Reihenfolge in diesem Array ist die Darstellungsreihenfolge. Kategorie 10
- * steht deshalb am Ende und füllt im linken Block die Zeile neben Kategorie 5.
- *
- * Auf Tablet und Mobile wird `placement` ignoriert und alles gestapelt.
+ * Die Reihenfolge im Array `categories` bleibt die der Nummern (Filter-Chips,
+ * gefilterte Ansicht). Auf Tablet und Mobile wird alles gestapelt.
  */
 /** Gilt für jede Kategorie ohne eigene Aufnahmekriterien. */
 export const AUFNAHME_STANDARD =
@@ -37,9 +34,7 @@ export const categories: Category[] = [
       'Tierhalter mit mindestens 100.000 Downloads bei Google Play – eine Zahl, die jeder im Store ' +
       'nachprüfen kann. Lösungen, mit denen eine Praxis über eigene Kanäle sichtbar wird, etwa ' +
       'Terminbuchung, Messenger oder praxiseigene App, stehen in dem Feld, das ihre Funktion beschreibt.',
-    // Halbe Breite, seit die Verzeichnisse in Kategorie 10 stehen: Zwei Anbieter
-    // füllen keine volle Zeile. So paaren sich im linken Block 1|2, 3|4, 5|10.
-    placement: { column: 'left', width: 'half' },
+    phase: 'vor',
     logoColumns: 2,
   },
   {
@@ -48,7 +43,7 @@ export const categories: Category[] = [
     title: 'Online-Terminvereinbarung',
     shortTitle: 'Terminvereinbarung',
     description: 'Lösungen zur digitalen Buchung und Verwaltung von Tierarztterminen.',
-    placement: { column: 'left', width: 'half' },
+    phase: 'vor',
     logoColumns: 2,
   },
   {
@@ -58,7 +53,7 @@ export const categories: Category[] = [
     shortTitle: 'Intake',
     description:
       'Digitale Patientenaufnahme, Anamnesebögen, Registrierungsprozesse und Self-Check-in vor oder beim Praxisbesuch.',
-    placement: { column: 'left', width: 'half' },
+    phase: 'ankunft',
     logoColumns: 2,
   },
   {
@@ -68,7 +63,7 @@ export const categories: Category[] = [
     shortTitle: 'KI-Assistenten',
     description:
       'KI-basierte Lösungen für Dokumentation, Sprachaufzeichnung, Zusammenfassungen, Telefonassistenz und Unterstützung im Praxisalltag.',
-    placement: { column: 'left', width: 'half' },
+    phase: 'behandlung',
     logoColumns: 2,
   },
   {
@@ -78,7 +73,7 @@ export const categories: Category[] = [
     shortTitle: 'Newsletter',
     description:
       'Digitale Medien, Newsletter und Informationsangebote für die deutschsprachige Veterinärbranche.',
-    placement: { column: 'left', width: 'half' },
+    phase: 'praxis',
     logoColumns: 2,
   },
   {
@@ -88,7 +83,7 @@ export const categories: Category[] = [
     shortTitle: 'PIMS',
     description:
       'Zentrale Praxismanagementsysteme für Patientenakte, Termine, Abrechnung, Dokumentation und Praxisorganisation.',
-    placement: { column: 'center', width: 'full' },
+    phase: 'fundament',
     logoColumns: 2,
     subgroups: [
       {
@@ -106,7 +101,7 @@ export const categories: Category[] = [
     shortTitle: 'Online-Videosprechstunde',
     description:
       'Anbieter, bei denen Tierhalter direkt einen digitalen Tierarzt bzw. eine veterinärmedizinische Online-Beratung erreichen können.',
-    placement: { column: 'right', width: 'full' },
+    phase: 'ankunft',
     logoColumns: 3,
   },
   {
@@ -116,7 +111,7 @@ export const categories: Category[] = [
     shortTitle: 'Praxiseigene Videosprechstunde',
     description:
       'Lösungen, mit denen eine bestehende Tierarztpraxis ihren eigenen Kunden digitale Video- oder Telemedizin-Termine anbieten kann.',
-    placement: { column: 'right', width: 'full' },
+    phase: 'ankunft',
     logoColumns: 3,
   },
   {
@@ -126,7 +121,7 @@ export const categories: Category[] = [
     shortTitle: 'Tierhalter-App',
     description:
       'Digitale Schnittstellen zwischen Tierarztpraxis und Tierhalter für Kommunikation, Termine, Dokumente und weitere Services.',
-    placement: { column: 'right', width: 'full' },
+    phase: 'nachsorge',
     logoColumns: 3,
   },
   {
@@ -143,7 +138,14 @@ export const categories: Category[] = [
     shortTitle: 'Suchmaschinen',
     description:
       'Portale und Verzeichnisse, über die Tierhalter gezielt nach einer Tierarztpraxis oder Tierklinik suchen – kommerziell betrieben oder von Berufsverbänden.',
-    placement: { column: 'left', width: 'half' },
+    // Kriterien seit 18.12.2026, Abgrenzung zu Feld 1 auf Wunsch des Herausgebers.
+    aufnahme:
+      'Hier stehen Portale, in denen Tierhalter gezielt eine Praxis suchen: nach Ort, Tierart oder ' +
+      'Leistung. Aufgenommen wird jedes Verzeichnis mit eigener Suche, das Tierarztpraxen oder ' +
+      'Tierkliniken im DACH-Raum listet – kommerziell betrieben oder von einer Kammer oder einem ' +
+      'Verband. Eine Mindestgröße gibt es nicht. Plattformen, die darüber hinaus mit großer ' +
+      'Tierhalter-App neue Patienten vermitteln, stehen zusätzlich in Feld 1.',
+    phase: 'vor',
     logoColumns: 2,
   },
   {
@@ -159,7 +161,7 @@ export const categories: Category[] = [
     shortTitle: 'Wissen & Arzneimittel',
     description:
       'Nachschlagewerke, Arzneimittelinformation und Entscheidungshilfen für Tierärztinnen und Tierärzte im Behandlungsalltag.',
-    placement: { column: 'right', width: 'full' },
+    phase: 'behandlung',
     logoColumns: 3,
   },
   {
@@ -175,7 +177,7 @@ export const categories: Category[] = [
     shortTitle: 'Heimtierregister',
     description:
       'Register, in denen gechippte Tiere mit ihrem Halter verknüpft sind – damit ein Fundtier über die Chipnummer nach Hause findet.',
-    placement: { column: 'right', width: 'full' },
+    phase: 'nachsorge',
     logoColumns: 3,
   },
   {
@@ -196,7 +198,7 @@ export const categories: Category[] = [
       'ausdrücklich für Tierarztpraxen oder Tierkliniken ausweisen. Allgemeine Agenturen, die ' +
       'Tierarztpraxen nur als eine Branche unter vielen nennen, stehen nicht hier – ebenso wenig ' +
       'Steuer-, Rechts- und Finanzberatung, die nicht Marketing oder Praxisentwicklung betrifft.',
-    placement: { column: 'center', width: 'full' },
+    phase: 'praxis',
     logoColumns: 2,
   },
   {
@@ -211,9 +213,58 @@ export const categories: Category[] = [
     shortTitle: 'Fortbildung',
     description:
       'Plattformen für Webinare, E-Learning und Online-Seminare, über die Tierärztinnen, Tierärzte und TFA sich fortbilden.',
-    placement: { column: 'right', width: 'full' },
+    phase: 'praxis',
     logoColumns: 3,
     
+  },
+];
+
+/**
+ * Die Schritte entlang des Tierarztbesuchs – Spalten der Karte von links nach
+ * rechts. Die ersten vier bilden die Prozessleiste; „Praxis & Team“ begleitet
+ * den Ablauf, die Praxissoftware trägt ihn.
+ *
+ * Zuordnung nach dem Moment, in dem die Lösung wirkt: Ein Tierhalter sucht
+ * eine Praxis (1, 10) und bucht (2); er kommt an oder wird per Video gesehen
+ * (3, 7, 8); das Tier wird behandelt und dokumentiert (4, 11); danach bleiben
+ * App und Registereintrag (9, 12).
+ */
+export const PHASEN: Phase[] = [
+  {
+    id: 'vor',
+    titel: 'Vor dem Besuch',
+    beschreibung: 'Tierhalter finden eine Praxis und buchen einen Termin.',
+    felder: [1, 10, 2],
+  },
+  {
+    id: 'ankunft',
+    titel: 'Ankunft | Telemedizin',
+    beschreibung: 'Aufnahme in der Praxis oder Beratung per Video.',
+    felder: [3, 8, 7],
+  },
+  {
+    id: 'behandlung',
+    titel: 'Behandlung',
+    beschreibung: 'Dokumentieren, nachschlagen, entscheiden.',
+    felder: [4, 11],
+  },
+  {
+    id: 'nachsorge',
+    titel: 'Nachsorge | Bindung',
+    beschreibung: 'Der Kontakt nach dem Termin: App, Portal, Register.',
+    felder: [9, 12],
+  },
+  {
+    id: 'praxis',
+    titel: 'Praxis & Team',
+    beschreibung: 'Begleitet jeden Schritt: informieren, fortbilden, vermarkten.',
+    felder: [5, 14, 13],
+  },
+  {
+    id: 'fundament',
+    titel: 'Fundament',
+    beschreibung: 'Die Praxissoftware, auf der alle Schritte aufsetzen.',
+    felder: [6],
   },
 ];
 

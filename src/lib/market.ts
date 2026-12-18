@@ -2,6 +2,7 @@ import type {
   Category,
   CategoryId,
   MarketFilters,
+  Phase,
   Provider,
   ProviderEntry,
 } from '../types/market';
@@ -166,10 +167,9 @@ export function countUniqueProviders(groups: CategoryGroup[]): number {
   return ids.size;
 }
 
-/** Gruppen einer Layout-Spalte, für das Desktop-Raster. */
-export function groupsForColumn(
-  groups: CategoryGroup[],
-  column: Category['placement']['column'],
-): CategoryGroup[] {
-  return groups.filter((group) => group.category.placement.column === column);
+/** Gruppen eines Schritts im Tierarztbesuch, in der Reihenfolge aus PHASEN. */
+export function groupsForPhase(groups: CategoryGroup[], phase: Phase): CategoryGroup[] {
+  return phase.felder
+    .map((id) => groups.find((group) => group.category.id === id))
+    .filter((group): group is CategoryGroup => Boolean(group));
 }

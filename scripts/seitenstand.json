@@ -1,97 +1,102 @@
 {
   "/": {
-    "hash": "097f9bde9085a809",
+    "hash": "35e92125d4b7e788",
     "veroeffentlicht": "2026-09-20",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/branchen-newsletter.html": {
-    "hash": "8f5fc8b8198892d3",
+    "hash": "b951d1e46fba0881",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/digitale-sichtbarkeit.html": {
-    "hash": "a4f4c782941ad0dc",
+    "hash": "5794d2293e981dc8",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/entwicklung.html": {
-    "hash": "c0181631e03905d2",
+    "hash": "fbb3bf8d76e658ba",
     "veroeffentlicht": "2026-10-14",
-    "geaendert": "2026-11-28"
+    "geaendert": "2026-12-18"
   },
   "/got-praxissoftware.html": {
-    "hash": "73555288f72db00f",
+    "hash": "da398cd3515a8d5b",
     "veroeffentlicht": "2026-11-05",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/heimtierregister.html": {
-    "hash": "730a39228f75db69",
+    "hash": "c1f399be26d9f507",
     "veroeffentlicht": "2026-10-14",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/intake-self-checkin.html": {
-    "hash": "ba4c06897ec83233",
+    "hash": "284a432bf927b47c",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/ki-dokumentation.html": {
-    "hash": "b13a296f3444c500",
+    "hash": "9066381329b66c73",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/klinisches-wissen.html": {
-    "hash": "62b45e352b98d29f",
+    "hash": "51c3d70f4e4c34b5",
     "veroeffentlicht": "2026-10-14",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
+  },
+  "/methodik.html": {
+    "hash": "89d02db08fed3b28",
+    "veroeffentlicht": "2026-12-18",
+    "geaendert": "2026-12-18"
   },
   "/online-fortbildung.html": {
-    "hash": "9eb234751ff52b4e",
+    "hash": "98370ecd3fd0bc61",
     "veroeffentlicht": "2026-11-25",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/online-terminvereinbarung.html": {
-    "hash": "a32b5747674e5ba8",
+    "hash": "c2f27fa2828d37d7",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/online-videosprechstunde.html": {
-    "hash": "77de3604139586e5",
+    "hash": "b1aa6f5c9585ac7b",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/praxiseigene-videosprechstunde.html": {
-    "hash": "1362eec8d2a6b749",
+    "hash": "efb8fc4bdd68cb72",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/praxismarketing.html": {
-    "hash": "0c90afa85deb2902",
+    "hash": "2e9c6a0ddd40a65a",
     "veroeffentlicht": "2026-11-25",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/praxissoftware-wechseln-datenuebernahme.html": {
-    "hash": "c7cca723899cc96e",
+    "hash": "c5a97da297ba4520",
     "veroeffentlicht": "2026-11-28",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/tieraerzte-suchmaschinen.html": {
-    "hash": "e380c1951ab7b13b",
+    "hash": "fe5f675337044ca9",
     "veroeffentlicht": "2026-09-27",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/tierarzt-software.html": {
-    "hash": "aeba505c4facdea2",
+    "hash": "8a642299bf9a62f6",
     "veroeffentlicht": "2026-09-23",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/tierhalter-app.html": {
-    "hash": "26b453969617ef7f",
+    "hash": "2696f9f39cde695b",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   },
   "/ueber.html": {
-    "hash": "d4fdd4dcd23c60fc",
+    "hash": "ba2c9c52f3610db5",
     "veroeffentlicht": "2026-11-25",
-    "geaendert": "2026-12-03"
+    "geaendert": "2026-12-18"
   }
 }

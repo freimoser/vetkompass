@@ -10,6 +10,8 @@ interface CategoryCardProps {
   onSelect: (entry: ProviderEntry) => void;
   /** Zusätzliche Rasterklassen aus dem Desktop-Layout (z. B. Spaltenbreite). */
   className?: string;
+  /** Logo-Spalten im Desktop-Raster; überschreibt den Wert der Kategorie. */
+  logoCols?: number;
 }
 
 /**
@@ -19,7 +21,7 @@ interface CategoryCardProps {
  * Mobile/Tablet: das Logo-Raster ist über die Überschrift einklappbar, damit
  * die Seite auf dem Smartphone navigierbar bleibt.
  */
-export function CategoryCard({ group, onSelect, className = '' }: CategoryCardProps) {
+export function CategoryCard({ group, onSelect, className = '', logoCols }: CategoryCardProps) {
   const { category, entries, subgroups, count } = group;
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const [collapsed, setCollapsed] = useState(false);
@@ -36,7 +38,7 @@ export function CategoryCard({ group, onSelect, className = '' }: CategoryCardPr
       id={`kategorie-${category.slug}`}
       aria-labelledby={headingId}
       className={`map-card flex h-full flex-col p-4 sm:p-5 ${className}`}
-      style={{ '--logo-cols': category.logoColumns } as CSSProperties}
+      style={{ '--logo-cols': logoCols ?? category.logoColumns } as CSSProperties}
     >
       <header className="flex items-start gap-3">
         <span
@@ -86,6 +88,13 @@ export function CategoryCard({ group, onSelect, className = '' }: CategoryCardPr
 
           <p className="mt-1.5 text-xs leading-relaxed text-ink-500">{category.description}</p>
         </div>
+        {/* Anzahl der Lösungen im Feld – auf dem Handy steht sie im Aufklapp-Knopf. */}
+        {isDesktop ? (
+          <span className="shrink-0 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700 tabular-nums">
+            {count}
+            <span className="sr-only"> Anbieter</span>
+          </span>
+        ) : null}
       </header>
 
       <div id={contentId} hidden={!open} className="mt-4 flex flex-1 flex-col">

@@ -39,6 +39,19 @@ export function startFragen(): Frage[] {
       antwort: `${felder.slice(0, -1).join(', ')} sowie ${felder.at(-1)}. Zu jedem Feld gibt es einen eigenen Artikel mit Anbieterliste und Prüffragen.`,
     },
     {
+      /*
+        Orientierung, keine Aussage über „die meisten Praxen“ – dafür gibt es
+        keine Erhebung. Feldnummern wie auf der Karte.
+      */
+      frage: 'Womit sollte eine Tierarztpraxis bei der Digitalisierung anfangen?',
+      antwort:
+        'Mit dem Schritt, der im eigenen Praxisalltag am meisten Zeit kostet. Ist es das Telefon, ' +
+        'kommen eine Online-Terminvereinbarung (Feld 2) oder eine KI-Telefonassistenz (Feld 4) in ' +
+        'Frage; ist es die Dokumentation, die KI-Dokumentationsassistenten in Feld 4. Entscheidend ' +
+        'ist die Anbindung an die vorhandene Praxissoftware (Feld 6): Vor dem Kauf lohnt die Frage, ' +
+        'ob es eine Schnittstelle zur eigenen Software gibt.',
+    },
+    {
       frage: 'Ist die Marktübersicht unabhängig?',
       antwort: `Nein, und das steht ausdrücklich so da. ${transparency.affiliation} ${transparency.limitation} ${transparency.safeguards}`,
     },

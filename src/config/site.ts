@@ -1,6 +1,7 @@
 import type { Country } from '../types/market';
 import { LEGAL } from './legal';
 import { EDITION } from './edition';
+import { TRANSPARENZ } from './transparenz';
 
 export { LEGAL } from './legal';
 export type { LegalConfig } from './legal';
@@ -59,22 +60,8 @@ export const siteConfig = {
     role: 'Experte für digitale Tiermedizin',
   },
 
-  /*
-    Offenlegung wirtschaftlicher Verbindungen.
-
-    Bewusst ehrlich formuliert: Der Herausgeber ist an einem der gelisteten
-    Anbieter beteiligt. Statt Neutralität zu behaupten, benennt die Seite die
-    Einschränkung – das ist belastbarer und für Leserinnen und Leser fairer.
-  */
-  transparency: {
-    heading: 'Zur Transparenz',
-    affiliation:
-      'Thomas Freimoser arbeitet für die Petleo GmbH und ist als Late Co-Founder an ihr beteiligt. Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv.',
-    limitation:
-      'Petleo ist in mehreren Kategorien dieser Übersicht vertreten. Eine im strengen Sinne neutrale Marktübersicht kann sie deshalb nicht sein – das sollte man beim Lesen wissen.',
-    safeguards:
-      'Was dennoch gilt: Die Sortierung ist in allen Kategorien rein alphabetisch. Es gibt keine Rangfolge, keine Bewertung und keine bezahlten Platzierungen. Die Aufnahme folgt für alle Anbieter denselben Kriterien und ist kostenfrei.',
-  },
+  /** Offenlegung – Wortlaut in src/config/transparenz.ts (auch von den Build-Skripten gelesen). */
+  transparency: TRANSPARENZ,
 
   /*
     Rechtliche Hinweise zur Nennung fremder Marken und Logos.

@@ -12,15 +12,6 @@ export type Country = 'DE' | 'AT' | 'CH';
 export type CategoryId = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14;
 
 /**
- * Spalte im Desktop-Layout. Bildet die räumliche Struktur der Original-Grafik
- * ab, ohne dass die Komponenten einzelne Kategorien hardcodieren müssen.
- */
-export type LayoutColumn = 'left' | 'center' | 'right';
-
-/** Breite einer Kategorie innerhalb ihrer Spalte. */
-export type LayoutWidth = 'full' | 'half';
-
-/**
  * Untergruppe innerhalb einer Kategorie – z. B. "PIMS – Add-ons für digitale
  * Services" innerhalb der Kategorie Praxissoftware.
  */
@@ -28,6 +19,19 @@ export interface Subgroup {
   id: string;
   title: string;
   description?: string;
+}
+
+/** Schritte entlang des Tierarztbesuchs, dazu „Praxis & Team“ und das Fundament. */
+export type PhaseId = 'vor' | 'ankunft' | 'behandlung' | 'nachsorge' | 'praxis' | 'fundament';
+
+export interface Phase {
+  id: PhaseId;
+  /** Kurzer Name für die Prozessleiste, z. B. „Vor dem Besuch“. */
+  titel: string;
+  /** Was in diesem Schritt passiert – ein Satz. */
+  beschreibung: string;
+  /** Feld-IDs in Darstellungsreihenfolge. */
+  felder: CategoryId[];
 }
 
 export interface Category {
@@ -46,11 +50,11 @@ export interface Category {
    * Ansicht und im Kategorie-Artikel. Ohne Angabe gilt AUFNAHME_STANDARD.
    */
   aufnahme?: string;
-  /** Position im Desktop-Raster. */
-  placement: {
-    column: LayoutColumn;
-    width: LayoutWidth;
-  };
+  /**
+   * Schritt im Ablauf eines Tierarztbesuchs (Spalte in Karte und Grafik).
+   * Reihenfolge innerhalb eines Schritts: Reihenfolge in `PHASEN[].felder`.
+   */
+  phase: PhaseId;
   /** Anzahl Logo-Spalten im Desktop-Raster dieser Kategorie. */
   logoColumns: number;
   /** Optionale Untergruppen, z. B. Add-ons. */

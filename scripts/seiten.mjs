@@ -110,7 +110,19 @@ export const UEBER = {
   kurzTitel: 'Über den Herausgeber',
   prioritaet: '0.5',
 };
-export const ZUSATZSEITEN = [ENTWICKLUNG, ...RATGEBER_SEITEN, UEBER];
+/**
+ * Wie die Einträge entstehen: Grundsätze, Aufnahmekriterien je Feld, Prüfung,
+ * Offenlegung. Vorher verstreut über Startseite, Entwicklung und Über-Seite;
+ * seit 18.12.2026 an einer Adresse, auf die das Schema (publishingPrinciples)
+ * verweisen kann.
+ */
+export const METHODIK = {
+  datei: 'methodik.html',
+  pfad: '/methodik.html',
+  kurzTitel: 'So entstehen die Einträge',
+  prioritaet: '0.6',
+};
+export const ZUSATZSEITEN = [ENTWICKLUNG, METHODIK, ...RATGEBER_SEITEN, UEBER];
 
 /**
  * Anker eines Meilensteins auf der Entwicklungsseite. Der Atom-Feed

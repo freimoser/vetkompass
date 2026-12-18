@@ -1,11 +1,11 @@
 import { useState, type MouseEvent } from 'react';
-import { Download, Stethoscope } from 'lucide-react';
+import { Download, FileText, Stethoscope } from 'lucide-react';
 import { anchors, asset, resolveLink, siteConfig } from '../config/site';
 import { providers } from '../data/providers';
 import { categories } from '../data/categories';
 import { zahlwort } from '../lib/zahlwort';
 import { bildMitStempel, dateinameMitDatum } from '../lib/bildstempel';
-import { BILDFORMATE } from '../config/bildstempel';
+import { BILDFORMATE, PDF_DATEI } from '../config/bildstempel';
 
 /**
  * Kopfbereich der Seite. Bewusst kein Marketing-Hero – die Marktübersicht
@@ -123,12 +123,12 @@ export function Header() {
         </a>
         <div
           role="group"
-          aria-label="Marktübersicht als Bild herunterladen"
+          aria-label="Marktübersicht herunterladen, als Bild oder klickbares PDF"
           className="flex flex-wrap items-center gap-2 text-sm text-ink-700"
         >
           <span className="inline-flex items-center gap-2 font-medium">
             <Download aria-hidden="true" className="h-4 w-4" />
-            {erstelltGerade ? 'Bild wird erstellt …' : 'Als Bild herunterladen:'}
+            {erstelltGerade ? 'Bild wird erstellt …' : 'Herunterladen:'}
           </span>
           {BILDFORMATE.map((f) => (
             <a
@@ -144,6 +144,17 @@ export function Header() {
               {f.label}
             </a>
           ))}
+          {/* Klickbare Fassung: jedes Logo führt zur Website des Anbieters (scripts/gen-pdf.mjs). */}
+          <a
+            href={asset(PDF_DATEI)}
+            download={PDF_DATEI.split('/').pop()}
+            title="Klickbares PDF – ein Klick auf ein Logo öffnet die Website des Anbieters"
+            className="inline-flex items-center gap-1.5 rounded-full border border-brand-600 bg-brand-600 px-3 py-1.5 font-medium text-white
+                       hover:bg-brand-700"
+          >
+            <FileText aria-hidden="true" className="h-4 w-4" />
+            Klickbares PDF
+          </a>
         </div>
       </div>
     </header>

@@ -1,4 +1,4 @@
-import { anchors, siteConfig } from '../config/site';
+import { anchors, resolveLink, siteConfig } from '../config/site';
 import { categories } from '../data/categories';
 import { providers } from '../data/providers';
 
@@ -27,7 +27,13 @@ export function AboutSection() {
           </p>
           <p className="text-ink-500">
             Die Darstellung innerhalb einer Kategorie erfolgt alphabetisch. Es gibt keine
-            Rangfolge, keine Bewertung und keine bezahlten Platzierungen.
+            Rangfolge, keine Bewertung und keine bezahlten Platzierungen.{' '}
+            <a
+              href={resolveLink('methodik.html')}
+              className="underline underline-offset-2 hover:text-ink-700"
+            >
+              So entstehen die Einträge
+            </a>
           </p>
 
           <p className="text-ink-500">

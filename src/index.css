@@ -67,6 +67,25 @@
   }
 
   /*
+    Karten in den fünf schmalen Spalten des Tierarztbesuchs: Titel in normaler
+    Schreibung statt gesperrter Versalien. In Versalien sprengten
+    „NEUKUNDENGEWINNUNG“ und „KI-DOKUMENTATIONS-“ die Spalte, mit
+    Silbentrennung entstand „KI-DOKUMENTATI-ONS-“.
+  */
+  @media (min-width: 1280px) {
+    /* !important, weil die Tailwind-Klassen am Titel im Utility-Layer stehen und sonst gewinnen. */
+    .karte-schmal h3 {
+      text-transform: none !important;
+      letter-spacing: 0 !important;
+      font-size: 0.92rem !important;
+      line-height: 1.3 !important;
+    }
+    .karte-schmal header > span:first-child {
+      font-size: 2rem !important;
+    }
+  }
+
+  /*
     Logo-Raster einer Kategorie.
     Die Spaltenzahl im Desktop-Layout kommt aus den Kategoriedaten
     (`--logo-cols`), nicht aus einer hardcodierten Klasse je Kategorie.

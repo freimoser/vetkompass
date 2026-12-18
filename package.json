@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "gen": "node scripts/gen-logomasse.mjs && node scripts/gen-legal.mjs && node scripts/gen-grafik.mjs && node scripts/gen-artikel.mjs && node scripts/gen-seo.mjs",
+    "gen": "node scripts/gen-logomasse.mjs && node scripts/gen-legal.mjs && node scripts/gen-grafik.mjs && node scripts/gen-pdf.mjs && node scripts/gen-artikel.mjs && node scripts/gen-seo.mjs",
     "dev": "npm run gen && vite",
     "build": "npm run gen && tsc -b && vite build && node scripts/prerender.mjs && node scripts/seitenstand.mjs && node scripts/html-bereinigen.mjs",
     "preview": "vite preview",
@@ -27,7 +27,9 @@
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "oxlint": "^1.81.0",
+    "pdfkit": "0.21.0",
     "sharp": "^0.35.5",
+    "svg-to-pdfkit": "0.1.8",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.2",
     "vite": "^8.3.0"

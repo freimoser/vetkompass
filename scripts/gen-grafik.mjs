@@ -24,7 +24,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { providers } from '../src/data/providers.ts';
-import { categories } from '../src/data/categories.ts';
+import { categories, PHASEN } from '../src/data/categories.ts';
 import { MARKE } from '../src/config/verbund.ts';
 import { EDITION } from '../src/config/edition.ts';
 import { BILDFORMATE, BILDSTEMPEL } from '../src/config/bildstempel.ts';
@@ -45,16 +45,6 @@ const PAD = 56;
 const KOPF = 168;
 const FUSS = 78;
 
-/*
-  Drei Spalten wie in der Karte auf dem Bildschirm. Die linke ist zweispaltig
-  unterteilt, deshalb ist sie die breiteste.
-*/
-const SPALTEN = {
-  left: { x: PAD, w: 620, sub: 2 },
-  center: { x: PAD + 620 + 40, w: 440, sub: 1 },
-  right: { x: PAD + 620 + 40 + 440 + 40, w: 668, sub: 1 },
-};
-const SUB_GAP = 24;
 const KARTEN_GAP = 24;
 const KARTEN_PAD = 18;
 const KACHEL_GAP = 10;
@@ -243,6 +233,8 @@ const BAND_KOPF_B = 400;
 const BAND_KACHEL_MIN_B = 150;
 const UNTERGRUPPE_KOPF = 30;
 const GRUPPEN_ABSTAND = 16;
+/** Platz rechts im Kartenkopf für die Anzahl der Lösungen. */
+const ZAHL_B = 34;
 
 const alphabetisch = (a, b) => a.name.localeCompare(b.name, 'de', { sensitivity: 'base' });
 const labelFor = (p, id) => p.variants?.[id]?.label ?? p.name;
@@ -258,6 +250,7 @@ const logoFor = (p, id) => p.variants?.[id]?.logo ?? p.logo;
  */
 function gruppenVon(kategorie) {
   const eintrag = (p) => ({
+    link: p.website,
     label: labelFor(p, kategorie.id),
     uri: datenUri(logoFor(p, kategorie.id)),
     verh: seitenverh.get(logoFor(p, kategorie.id)),
@@ -279,7 +272,7 @@ function gruppenVon(kategorie) {
 /** Titel- und Beschreibungszeilen samt ihrer Y-Positionen. */
 function kopfVon(kategorie, innenBreite) {
   // Zweistellige Nummern (ab Kategorie 10) brauchen mehr Platz vor dem Titel.
-  const titelZeilen = umbruch(kategorie.title.toUpperCase(), innenBreite - titelEinzug(kategorie.id), 12, 0.72);
+  const titelZeilen = umbruch(kategorie.title.toUpperCase(), innenBreite - titelEinzug(kategorie.id) - ZAHL_B, 12, 0.72);
   /*
     Vier Zeilen, und wenn es dann immer noch nicht reicht, ein Auslassungs-
     zeichen. Ein Satz, der mitten im Wort endet, sieht aus wie ein Fehler –
@@ -313,122 +306,89 @@ const reihenVon = (gruppen, spalten) =>
 
 /* ---- 1. Messen ------------------------------------------------------ */
 
-function messeKarte(kategorie, breite, kachelH = KACHEL_H_BASIS) {
+function messeKarte(kategorie, breite, kachelH = KACHEL_H_BASIS, spalten = kategorie.logoColumns ?? 2) {
   const innen = breite - 2 * KARTEN_PAD;
-  const spalten = kategorie.logoColumns ?? 2;
   const gruppen = gruppenVon(kategorie);
   const kopf = kopfVon(kategorie, innen);
   const hoehe = kopf.hoehe + rasterHoehe(gruppen, spalten, kachelH) + KARTEN_PAD;
   return { art: 'karte', kategorie, breite, spalten, gruppen, kopf, kachelH, hoehe };
 }
 
-function messeBand(kategorie) {
-  const breite = W - 2 * PAD;
+function messeBand(kategorie, breite = W - 2 * PAD, kachelMinB = BAND_KACHEL_MIN_B) {
   const gruppen = gruppenVon(kategorie);
   const kopf = kopfVon(kategorie, BAND_KOPF_B - 2 * KARTEN_PAD);
 
   // So viele Kacheln nebeneinander, wie bei Mindestbreite passen.
   const logoBreite = breite - BAND_KOPF_B - KARTEN_PAD;
   const meiste = Math.max(...gruppen.map((g) => g.eintraege.length));
-  const spalten = Math.max(1, Math.min(meiste, Math.floor(logoBreite / BAND_KACHEL_MIN_B)));
+  const spalten = Math.max(1, Math.min(meiste, Math.floor(logoBreite / kachelMinB)));
 
   const raster = rasterHoehe(gruppen, spalten, BAND_KACHEL_H);
   const hoehe = Math.max(kopf.hoehe, raster + KARTEN_PAD) + KARTEN_PAD;
   return { art: 'band', kategorie, breite, spalten, gruppen, kopf, kachelH: BAND_KACHEL_H, hoehe, logoBreite };
 }
 
-/* ---- 2. Packen ------------------------------------------------------ */
+/* ---- 2. Aufbau entlang des Tierarztbesuchs (seit 18.12.2026) -------- */
 
-const LINKS_B = (SPALTEN.left.w - SUB_GAP) / 2;
-const BAHNEN = [
-  { name: 'links-1', spalte: 'left', x: SPALTEN.left.x, breite: LINKS_B },
-  { name: 'links-2', spalte: 'left', x: SPALTEN.left.x + LINKS_B + SUB_GAP, breite: LINKS_B },
-  { name: 'mitte', spalte: 'center', x: SPALTEN.center.x, breite: SPALTEN.center.w },
-  { name: 'rechts', spalte: 'right', x: SPALTEN.right.x, breite: SPALTEN.right.w },
-];
+/*
+  Fünf Spalten: die vier Schritte des Besuchs und „Praxis & Team“, darüber
+  die Prozessleiste. Darunter die Praxissoftware als Band über die volle
+  Breite – das Fundament, auf dem alles aufsetzt. Vorbild ist der Aufbau der
+  Digitale Praxis Solution Map (Patient Journey).
 
-const bahnHoehe = (karten) =>
-  karten.reduce((h, k, i) => h + k.hoehe + (i > 0 ? KARTEN_GAP : 0), 0);
+  Die Spalten werden auf eine gemeinsame Unterkante gebracht: Kürzere Spalten
+  bekommen höhere Kacheln (größere Logos), gedeckelt; der Rest streckt die
+  letzte Karte. Dieselbe Funktion baut das Originalbild und die Formate –
+  nur Breite und Logo-Spalten unterscheiden sich.
+*/
+const SPALTEN_GAP = 24;
+const LEISTE_H = 58;
+const FUNDAMENT_KOPF = 30;
+const SPALTEN_PHASEN = PHASEN.filter((p) => p.id !== 'fundament');
+const ABLAUF_ANZAHL = SPALTEN_PHASEN.filter((p) => p.id !== 'praxis').length;
+const FUNDAMENT_PHASE = PHASEN.find((p) => p.id === 'fundament');
+const katNach = new Map(categories.map((k) => [k.id, k]));
 
-function packe(ausgenommen) {
-  const bahnen = BAHNEN.map((b) => ({ ...b, karten: [] }));
-  for (const kategorie of categories) {
-    if (ausgenommen.has(kategorie.id)) continue;
-    const kandidaten = bahnen.filter((b) => b.spalte === kategorie.placement.column);
-    /*
-      Links zwei Bahnen, reihum belegt – 1|2, 3|4, 5 – genau wie das Raster
-      der Website. Die erste Fassung legte jede Karte in die gerade kürzere
-      Bahn. Das balanciert minimal besser, stellte aber Kategorie 2 in die
-      linke obere Ecke und 1 daneben. Den Ausgleich übernimmt ohnehin
-      Schritt 4, die Reihenfolge nicht.
-    */
-    const bisher = kandidaten.reduce((n, b) => n + b.karten.length, 0);
-    const ziel = kandidaten[bisher % kandidaten.length];
-    ziel.karten.push(messeKarte(kategorie, ziel.breite));
-  }
-  for (const b of bahnen) b.hoehe = bahnHoehe(b.karten);
-  return bahnen;
+function baueReise(breite, logoSpalten, kachelMinB = BAND_KACHEL_MIN_B) {
+  const n = SPALTEN_PHASEN.length;
+  const cw = (breite - (n - 1) * SPALTEN_GAP) / n;
+  const spalten = SPALTEN_PHASEN.map((phase, i) => {
+    const karten = phase.felder.map((id) => messeKarte(katNach.get(id), cw, KACHEL_H_BASIS, logoSpalten));
+    return { phase, x: i * (cw + SPALTEN_GAP), karten, hoehe: bahnHoehe(karten) };
+  });
+  const fundament = FUNDAMENT_PHASE.felder.map((id) => messeBand(katNach.get(id), breite, kachelMinB));
+  return { breite, cw, logoSpalten, spalten, fundament };
 }
 
-const blockHoehe = (bahnen) => Math.max(...bahnen.map((b) => b.hoehe));
-const baenderHoehe = (baender) => baender.reduce((h, b) => h + b.hoehe + KARTEN_GAP, 0);
+const bahnHoehe = (karten) => karten.reduce((h, k, i) => h + (k.gestreckt ?? k.hoehe) + (i > 0 ? KARTEN_GAP : 0), 0);
 
-/* ---- 3. Bänder ------------------------------------------------------ */
-
-function waehleBaender() {
-  const ausgenommen = new Set();
-  const baender = [];
-  let bahnen = packe(ausgenommen);
-
-  for (let versuch = 0; versuch < 3; versuch++) {
-    const sortiert = [...bahnen].sort((a, b) => b.hoehe - a.hoehe);
-    const laengste = sortiert[0];
-    const zweite = sortiert[1];
-
-    // Ausgeglichen genug: Die längste Bahn überragt die zweite um weniger als 12 %.
-    if (laengste.hoehe <= zweite.hoehe * 1.12 || laengste.karten.length < 2) break;
-
-    const kandidat = laengste.karten[laengste.karten.length - 1].kategorie;
-    const band = messeBand(kandidat);
-    const neuAusgenommen = new Set([...ausgenommen, kandidat.id]);
-    const neueBahnen = packe(neuAusgenommen);
-
-    const vorher = blockHoehe(bahnen) + baenderHoehe(baender);
-    const nachher = blockHoehe(neueBahnen) + baenderHoehe([...baender, band]);
-    if (nachher >= vorher) break;
-
-    ausgenommen.add(kandidat.id);
-    baender.push(band);
-    bahnen = neueBahnen;
-  }
-  // Bänder in Kategoriereihenfolge, nicht in der Reihenfolge, in der sie fielen.
-  baender.sort((a, b) => a.kategorie.id - b.kategorie.id);
-  return { bahnen, baender };
-}
-
-/* ---- 4. Angleichen -------------------------------------------------- */
-
-function gleicheAn(bahnen) {
-  const ziel = blockHoehe(bahnen);
-  for (const bahn of bahnen) {
-    const fehlt = ziel - bahn.hoehe;
-    if (fehlt <= 0) continue;
-
-    const reihen = bahn.karten.reduce((n, k) => n + reihenVon(k.gruppen, k.spalten), 0);
-    const proReihe = Math.min(fehlt / reihen, KACHEL_H_MAX - KACHEL_H_BASIS);
-
-    bahn.karten = bahn.karten.map((k) => messeKarte(k.kategorie, k.breite, KACHEL_H_BASIS + proReihe));
-    bahn.hoehe = bahnHoehe(bahn.karten);
-
-    // Was die Deckelung übrig lässt, streckt die letzte Karte bis zur Linie.
-    const rest = ziel - bahn.hoehe;
+/** Bringt alle Spalten auf `ziel` (mindestens die längste Spalte). */
+function gleicheAn(reise, ziel = 0, maxH = KACHEL_H_MAX) {
+  const zielH = Math.max(ziel, ...reise.spalten.map((s) => s.hoehe));
+  for (const sp of reise.spalten) {
+    const fehlt = zielH - sp.hoehe;
+    if (fehlt <= 0.5) continue;
+    const reihen = sp.karten.reduce((n, k) => n + reihenVon(k.gruppen, k.spalten), 0);
+    const proReihe = Math.min(fehlt / reihen, maxH - KACHEL_H_BASIS);
+    sp.karten = sp.karten.map((k) => messeKarte(k.kategorie, k.breite, KACHEL_H_BASIS + proReihe, k.spalten));
+    sp.hoehe = bahnHoehe(sp.karten);
+    const rest = zielH - sp.hoehe;
     if (rest > 0.5) {
-      const letzte = bahn.karten[bahn.karten.length - 1];
+      const letzte = sp.karten[sp.karten.length - 1];
       letzte.gestreckt = letzte.hoehe + rest;
-      bahn.hoehe = ziel;
+      sp.hoehe = zielH;
     }
   }
-  return ziel;
+  reise.spaltenH = zielH;
+  reise.hoehe =
+    LEISTE_H + KARTEN_GAP + zielH + KARTEN_GAP + FUNDAMENT_KOPF +
+    reise.fundament.reduce((h, b, i) => h + b.hoehe + (i > 0 ? KARTEN_GAP : 0), 0);
+  return reise;
+}
+
+/** Höhe der Reise ohne Angleichen – zum Vergleichen von Varianten. */
+function reiseHoehe(reise) {
+  return gleicheAn({ ...reise, spalten: reise.spalten.map((s) => ({ ...s, karten: [...s.karten] })) }).hoehe;
 }
 
 /* ================================================================== */
@@ -441,8 +401,13 @@ function titelEinzug(id) {
 }
 
 function zeichneKopf(k, x, y) {
+  const anzahl = k.gruppen.reduce((n, g) => n + g.eintraege.length, 0);
+  // Rechts oben die Anzahl der Lösungen im Feld (Legende in der Fußzeile).
+  const zahlX = x + (k.art === 'band' ? BAND_KOPF_B : k.breite) - KARTEN_PAD;
   const teile = [
     `<text x="${x + KARTEN_PAD}" y="${y + KARTEN_PAD + 27}" font-size="32" font-weight="700" fill="${FARBE.brandHell}">${k.kategorie.id}</text>`,
+    `<rect x="${zahlX - 30}" y="${y + KARTEN_PAD}" width="30" height="20" rx="10" fill="${FARBE.linie}"/>`,
+    `<text x="${zahlX - 15}" y="${y + KARTEN_PAD + 14.5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${FARBE.brand}">${anzahl}</text>`,
   ];
   k.kopf.titelZeilen.forEach((zeile, i) =>
     teile.push(
@@ -455,6 +420,18 @@ function zeichneKopf(k, x, y) {
     ),
   );
   return teile;
+}
+
+/*
+  Jede Kachel verlinkt auf die Website des Anbieters – im SVG und im daraus
+  erzeugten PDF klickbar (Wunsch 18.12.2026, nach dem Vorbild der klickbaren
+  PDF-Fassung der Digitale Praxis Solution Map). Die unsichtbare Fläche macht
+  die ganze Kachel zur Klickfläche, nicht nur die Pixel des Logos.
+*/
+function verlinkt(e, inhalt, kx, ky, kb, kh) {
+  if (!e.link) return inhalt;
+  const ziel = esc(e.link);
+  return `<a href="${ziel}" xlink:href="${ziel}" target="_blank"><title>${esc(e.label)}</title><rect x="${kx.toFixed(1)}" y="${ky.toFixed(1)}" width="${kb.toFixed(1)}" height="${kh.toFixed(1)}" fill="#ffffff" fill-opacity="0"/>${inhalt}</a>`;
 }
 
 function zeichneRaster(gruppen, x, y, breite, spalten, kachelH) {
@@ -499,7 +476,11 @@ function zeichneRaster(gruppen, x, y, breite, spalten, kachelH) {
           h /= zuGross;
         }
         teile.push(
-          `<image x="${(kx + luft + (boxB - w) / 2).toFixed(1)}" y="${(ky + luft + (boxH - h) / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="xMidYMid meet" href="${e.uri}"/>`,
+          verlinkt(
+            e,
+            `<image x="${(kx + luft + (boxB - w) / 2).toFixed(1)}" y="${(ky + luft + (boxH - h) / 2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="xMidYMid meet" href="${e.uri}"/>`,
+            kx, ky, kachelB, kachelH,
+          ),
         );
       } else {
         /*
@@ -526,9 +507,16 @@ function zeichneRaster(gruppen, x, y, breite, spalten, kachelH) {
         zeilen = zeilen.slice(0, 3);
         const zeilenH = groesse * 1.15;
         const start = ky + kachelH / 2 - ((zeilen.length - 1) * zeilenH) / 2 + groesse * 0.35;
-        zeilen.forEach((zeile, z) =>
-          teile.push(
-            `<text x="${kx + kachelB / 2}" y="${(start + z * zeilenH).toFixed(1)}" text-anchor="middle" font-size="${groesse.toFixed(1)}" font-weight="700" letter-spacing="-0.2" fill="${FARBE.soft}">${esc(zeile)}</text>`,
+        teile.push(
+          verlinkt(
+            e,
+            zeilen
+              .map(
+                (zeile, z) =>
+                  `<text x="${kx + kachelB / 2}" y="${(start + z * zeilenH).toFixed(1)}" text-anchor="middle" font-size="${groesse.toFixed(1)}" font-weight="700" letter-spacing="-0.2" fill="${FARBE.soft}">${esc(zeile)}</text>`,
+              )
+              .join(''),
+            kx, ky, kachelB, kachelH,
           ),
         );
       }
@@ -560,34 +548,60 @@ function zeichneBand(b, x, y) {
   ].join('\n  ');
 }
 
+/** Prozessleiste, fünf Spalten und das Fundament – ab (x, y). */
+function zeichneReise(r, x, y) {
+  const teile = [];
+  // Prozessleiste: vier Pfeile über den Schritten, „Praxis & Team“ gestrichelt.
+  r.spalten.forEach((sp, i) => {
+    const px = x + sp.x;
+    const begleitend = sp.phase.id === 'praxis';
+    const spitze = 16;
+    if (begleitend) {
+      teile.push(
+        `<rect x="${px}" y="${y}" width="${r.cw}" height="${LEISTE_H}" rx="12" fill="#ffffff" stroke="${FARBE.brandHell}" stroke-width="1.5" stroke-dasharray="6 5"/>`,
+        `<text x="${px + 18}" y="${y + 25}" font-size="13" font-weight="700" letter-spacing="1.2" fill="${FARBE.ink}">${esc(sp.phase.titel.toUpperCase())}</text>`,
+        `<text x="${px + 18}" y="${y + 44}" font-size="11" fill="${FARBE.muted}">begleitet jeden Schritt</text>`,
+      );
+      return;
+    }
+    const rechts = px + r.cw + (i < ABLAUF_ANZAHL - 1 ? spitze : 0);
+    const links = px;
+    const kerbe = i > 0 ? spitze : 0;
+    const m = y + LEISTE_H / 2;
+    teile.push(
+      `<path d="M${links} ${y} L${rechts - spitze} ${y} L${rechts} ${m} L${rechts - spitze} ${y + LEISTE_H} L${links} ${y + LEISTE_H} L${links + kerbe} ${m} Z" fill="${FARBE.brand}"/>`,
+      `<text x="${px + 18 + kerbe}" y="${y + 25}" font-size="13" font-weight="700" letter-spacing="1.2" fill="#ffffff">${i + 1} · ${esc(sp.phase.titel.toUpperCase())}</text>`,
+      `<text x="${px + 18 + kerbe}" y="${y + 44}" font-size="11" fill="#dceffa">${esc(sp.phase.beschreibung)}</text>`,
+    );
+  });
+  const kartenY = y + LEISTE_H + KARTEN_GAP;
+  for (const sp of r.spalten) {
+    let ky = kartenY;
+    for (const k of sp.karten) {
+      teile.push(zeichneKarte(k, x + sp.x, ky));
+      ky += (k.gestreckt ?? k.hoehe) + KARTEN_GAP;
+    }
+  }
+  let fy = kartenY + r.spaltenH + KARTEN_GAP;
+  teile.push(
+    `<text x="${x}" y="${fy + 19}" font-size="13" font-weight="700" letter-spacing="1.2" fill="${FARBE.ink}">${esc(FUNDAMENT_PHASE.titel.toUpperCase())}</text>`,
+    `<text x="${x + 118}" y="${fy + 19}" font-size="13" fill="${FARBE.muted}">${esc(FUNDAMENT_PHASE.beschreibung)}</text>`,
+  );
+  fy += FUNDAMENT_KOPF;
+  for (const b of r.fundament) {
+    teile.push(zeichneBand(b, x, fy));
+    fy += b.hoehe + KARTEN_GAP;
+  }
+  return teile.join('\n  ');
+}
+
 /* ================================================================== */
 /* Seite setzen                                                       */
 /* ================================================================== */
 
-const { bahnen, baender } = waehleBaender();
-const inhaltsHoehe = gleicheAn(bahnen);
-
-const kartenSvg = bahnen
-  .flatMap((bahn) => {
-    let y = KOPF;
-    return bahn.karten.map((k) => {
-      const teil = zeichneKarte(k, bahn.x, y);
-      y += (k.gestreckt ?? k.hoehe) + KARTEN_GAP;
-      return teil;
-    });
-  })
-  .join('\n  ');
-
-let bandY = KOPF + inhaltsHoehe + KARTEN_GAP;
-const baenderSvg = baender
-  .map((b) => {
-    const teil = zeichneBand(b, PAD, bandY);
-    bandY += b.hoehe + KARTEN_GAP;
-    return teil;
-  })
-  .join('\n  ');
-
-const H = Math.round(bandY - KARTEN_GAP + FUSS);
+const reise = gleicheAn(baueReise(W - 2 * PAD, 2));
+const reiseSvg = zeichneReise(reise, PAD, KOPF);
+const H = Math.round(KOPF + reise.hoehe + FUSS);
 
 const heute = new Date();
 const datumDe = heute.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -630,21 +644,18 @@ ${kopfRechts
 
   <line x1="${PAD}" y1="${KOPF - 22}" x2="${W - PAD}" y2="${KOPF - 22}" stroke="${FARBE.linie}" stroke-width="2"/>
 
-  ${kartenSvg}
-
-  ${baenderSvg}
+  ${reiseSvg}
 
   <line x1="${PAD}" y1="${H - FUSS + 16}" x2="${W - PAD}" y2="${H - FUSS + 16}" stroke="${FARBE.linie}" stroke-width="2"/>
   <text x="${PAD}" y="${H - FUSS + 42}" font-size="12" fill="${FARBE.muted}">Alle Marken-, Produkt- und Unternehmensnamen sowie Logos sind Eigentum der jeweiligen Rechteinhaber. Nennung ausschließlich zu Informationszwecken; eine geschäftliche Verbindung entsteht daraus nicht.</text>
   <text x="${W - PAD}" y="${H - FUSS + 52}" text-anchor="end" font-size="20" font-weight="700" fill="${FARBE.brand}">tiermedizin-in-digital.org</text>
-  <text x="${PAD}" y="${H - FUSS + 60}" font-size="12" fill="${FARBE.muted}">Sortierung innerhalb jeder Kategorie rein alphabetisch. Der Herausgeber ist an einem der genannten Anbieter beteiligt – Offenlegung im Abschnitt „Zur Transparenz“ der Website.</text>
+  <text x="${PAD}" y="${H - FUSS + 60}" font-size="12" fill="${FARBE.muted}">Zahl oben rechts = Anzahl Lösungen je Feld. Sortierung je Feld alphabetisch, ohne Gewähr auf Vollständigkeit. Der Herausgeber ist an einem der genannten Anbieter beteiligt (Offenlegung auf der Website).</text>
 </svg>
 `;
 
 /** Für die Ausgabe: was die Engine entschieden hat. */
 const entscheidung = {
-  baender: baender.map((b) => b.kategorie.id),
-  kachelHoehen: bahnen.map((b) => `${b.name} ${Math.round(b.karten[0]?.kachelH ?? 0)}px`),
+  kachelHoehen: reise.spalten.map((s) => `${s.phase.id} ${Math.round(s.karten[0]?.kachelH ?? 0)}px`),
 };
 
 /* ================================================================== */
@@ -748,7 +759,7 @@ try {
     const n = providers.filter((p) => p.categories.includes(kat.id)).length;
     const titelY = 160;
     const nachTitel = titelY + (titel.length - 1) * tg * 1.25;
-    const katSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W * 2}" height="${OG_H * 2}" viewBox="0 0 ${OG_W} ${OG_H}" font-family="${SCHRIFT}">
+    const katSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${OG_W * 2}" height="${OG_H * 2}" viewBox="0 0 ${OG_W} ${OG_H}" font-family="${SCHRIFT}">
   <rect width="${OG_W}" height="${OG_H}" fill="${FARBE.hintergrund}"/>
   <rect x="0" y="0" width="10" height="${OG_H}" fill="${FARBE.brand}"/>
   <text x="52" y="92" font-size="17" font-weight="700" letter-spacing="2.5" fill="${FARBE.brand}">${esc(MARKE.toUpperCase())} · FELD ${kat.id}</text>
@@ -777,33 +788,42 @@ ${titel.map((z, i) => `  <text x="52" y="${(titelY + i * tg * 1.25).toFixed(1)}"
   */
   const URL_TEXT = 'tiermedizin-in-digital.org';
   const jahr = EDITION.split(' ')[1];
-  const SP_GAP = 20;
-  function verteile(spalten, breite) {
-    const cw = (breite - (spalten - 1) * SP_GAP) / spalten;
-    const bahnen = Array.from({ length: spalten }, (_, i) => ({ x: i * (cw + SP_GAP), karten: [], hoehe: 0 }));
-    for (const kat of categories) {
-      const ziel = bahnen.reduce((m, b) => (b.hoehe < m.hoehe ? b : m), bahnen[0]);
-      const k = messeKarte(kat, cw);
-      ziel.karten.push(k);
-      ziel.hoehe += (ziel.karten.length > 1 ? SP_GAP : 0) + k.hoehe;
-    }
-    return { cw, bahnen, hoehe: Math.max(...bahnen.map((b) => b.hoehe)) };
-  }
-  function fuelle(v, ziel) {
-    for (const bahn of v.bahnen) {
-      const fehlt = ziel - bahn.hoehe;
-      if (fehlt <= 0) continue;
-      const reihen = bahn.karten.reduce((n, k) => n + reihenVon(k.gruppen, k.spalten), 0);
-      const proReihe = Math.min(fehlt / reihen, KACHEL_H_MAX - KACHEL_H_BASIS);
-      bahn.karten = bahn.karten.map((k) => messeKarte(k.kategorie, k.breite, KACHEL_H_BASIS + proReihe));
-      bahn.hoehe = bahn.karten.reduce((h, k, i) => h + k.hoehe + (i > 0 ? SP_GAP : 0), 0);
-      const rest = ziel - bahn.hoehe;
-      if (rest > 0.5) {
-        const letzte = bahn.karten[bahn.karten.length - 1];
-        letzte.gestreckt = letzte.hoehe + rest;
-        bahn.hoehe = ziel;
+  /*
+    Seit 18.12.2026 zeigen auch die Formate den Aufbau entlang des
+    Tierarztbesuchs. Gesucht wird die Variante (logische Breite × Logo-Spalten
+    je Karte), bei der die Logos im fertigen Bild am größten werden; danach
+    wachsen die Kacheln, bis die Fläche gefüllt ist.
+  */
+  function besteReise(innenB, flaecheH) {
+    /*
+      Jede Variante wird fertig gebaut (Spalten gefüllt) und dann gemessen:
+      Wie groß erscheint ein Logo im Bild? Ein Logo füllt höchstens rund das
+      2,6-Fache seiner Kachelhöhe in der Breite (Flächenausgleich beim
+      Zeichnen) – breitere Kacheln machen es nicht größer. Die erste Fassung
+      maß die Kachelbreite und wählte darum die breiteste Variante mit den
+      kleinsten Logos.
+    */
+    let beste = null;
+    for (const faktor of [1, 1.1, 1.2, 1.35, 1.5, 1.7]) {
+      const lw = innenB * faktor;
+      for (const ls of [2, 3, 4]) {
+        const roh = baueReise(lw, ls, BAND_KACHEL_MIN_B);
+        if (roh.cw < 300) continue;
+        const h0 = reiseHoehe(roh);
+        const skala0 = Math.min(innenB / lw, flaecheH / h0);
+        const extra = h0 - Math.max(...roh.spalten.map((s) => s.hoehe));
+        const r = gleicheAn(baueReise(lw, ls, BAND_KACHEL_MIN_B), flaecheH / skala0 - extra, 124);
+        const skala = Math.min(innenB / lw, flaecheH / r.hoehe);
+        const kachelB = (r.cw - 2 * KARTEN_PAD - (ls - 1) * KACHEL_GAP) / ls;
+        const kh = r.spalten.flatMap((s) => s.karten.map((k) => k.kachelH));
+        const kachelH = Math.min(...kh);
+        const logo = Math.min(kachelB * 0.76, kachelH * 0.76 * 1.6) * skala;
+        const fuellung = (r.hoehe * skala) / flaecheH;
+        const wert = logo * Math.min(1, fuellung + 0.05);
+        if (!beste || wert > beste.wert) beste = { r, lw, ls, skala, wert };
       }
     }
+    return beste;
   }
   const FORMAT_KOPF = {
     '16x9': { pad: 64, kopf: 208, fuss: 52, titel: 54, unter: 25, url: 40, marke: 18, klein: 17, fussText: 13 },
@@ -814,39 +834,12 @@ ${titel.map((z, i) => `  <text x="52" y="${(titelY + i * tg * 1.25).toFixed(1)}"
     if (!m) continue;
     const innenB = f.w - 2 * m.pad;
     const flaecheH = f.h - m.kopf - m.fuss;
-    /*
-      Spaltenzahl: so viele, dass keine Spalte schmaler als 310 wird (sonst
-      laufen Titel wie „NEUKUNDENGEWINNUNG“ über den Rand), und davon die,
-      deren Höhe am besten zur Fläche passt – dann bleibt am wenigsten leer.
-      Danach werden die Spalten auf gleiche Höhe gebracht und das Ganze
-      eingepasst.
-    */
-    let beste = null;
-    for (let n = 2; n <= 8; n++) {
-      const v = verteile(n, innenB);
-      if (v.cw < 310) break;
-      fuelle(v, v.hoehe);
-      const passung = Math.min(v.hoehe / flaecheH, flaecheH / v.hoehe);
-      if (!beste || passung > beste.passung) beste = { n, v, passung };
-    }
-    const { v } = beste;
-    // Etwas Luft darf durch höhere Kacheln gefüllt werden, viel nicht.
-    if (v.hoehe < flaecheH && v.hoehe > flaecheH * 0.8) fuelle(v, flaecheH);
-    const skala = Math.min(1, flaecheH / v.hoehe);
-    const yMitte = skala < 1 ? 0 : Math.max(0, (flaecheH - v.hoehe) / 2);
-    const inhaltB = innenB * skala;
+    const { r, skala, lw, ls } = besteReise(innenB, flaecheH);
+    const inhaltB = lw * skala;
+    const inhaltH = r.hoehe * skala;
     const x0 = m.pad + (innenB - inhaltB) / 2;
-    const y0 = m.kopf + yMitte;
-    const kartenF = v.bahnen
-      .flatMap((bahn) => {
-        let y = 0;
-        return bahn.karten.map((k) => {
-          const teil = zeichneKarte(k, bahn.x, y);
-          y += (k.gestreckt ?? k.hoehe) + SP_GAP;
-          return teil;
-        });
-      })
-      .join('\n  ');
+    const y0 = m.kopf + Math.max(0, (flaecheH - inhaltH) / 2);
+    const kartenF = zeichneReise(r, 0, 0);
     const st = f.stempel;
     const formatSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${f.px}" height="${Math.round((f.px * f.h) / f.w)}" viewBox="0 0 ${f.w} ${f.h}" font-family="${SCHRIFT}">
   <rect width="${f.w}" height="${f.h}" fill="${FARBE.hintergrund}"/>
@@ -857,16 +850,16 @@ ${titel.map((z, i) => `  <text x="52" y="${(titelY + i * tg * 1.25).toFixed(1)}"
   <text x="${f.w - m.pad}" y="${50 + m.url}" text-anchor="end" font-size="${m.url}" font-weight="700" fill="${FARBE.brand}">${URL_TEXT}</text>
   <text x="${f.w - m.pad}" y="${50 + m.url + m.klein + 12}" text-anchor="end" font-size="${m.klein}" fill="${FARBE.muted}">Stand ${EDITION} · Bild vom ${datumDe}</text>
   <line x1="${m.pad}" y1="${m.kopf - 16}" x2="${f.w - m.pad}" y2="${m.kopf - 16}" stroke="${FARBE.linie}" stroke-width="2"/>
-  <g transform="translate(${x0.toFixed(1)} ${y0}) scale(${skala.toFixed(4)})">
+  <g transform="translate(${x0.toFixed(1)} ${y0.toFixed(1)}) scale(${skala.toFixed(4)})">
   ${kartenF}
   </g>
-  <text x="${m.pad}" y="${f.h - m.fuss + 30}" font-size="${m.fussText}" fill="${FARBE.muted}">Marken und Logos sind Eigentum der jeweiligen Rechteinhaber; Nennung nur zur Information. Sortierung je Kategorie alphabetisch. Der Herausgeber ist an einem der genannten Anbieter beteiligt (Offenlegung auf der Website).</text>
+  <text x="${m.pad}" y="${f.h - m.fuss + 30}" font-size="${m.fussText}" fill="${FARBE.muted}">Zahl = Anzahl Lösungen je Feld · alphabetisch, ohne Gewähr auf Vollständigkeit · Marken und Logos gehören den Rechteinhabern · Herausgeber an einem Anbieter beteiligt (Offenlegung auf der Website)</text>
 </svg>`;
     if (st.oben < 50 + m.url + m.klein + 20 || st.oben + st.hoehe > m.kopf - 20 || st.breite !== f.w) {
       throw new Error(`Stempellage für ${f.id} passt nicht zum Kopf (src/config/bildstempel.ts).`);
     }
     await sharp(Buffer.from(formatSvg)).png({ compressionLevel: 9 }).toFile(join(PUBLIC, f.datei));
-    entscheidung[`format${f.id}`] = `${beste.n} Spalten, Skala ${skala.toFixed(2)}, Passung ${beste.passung.toFixed(2)}`;
+    entscheidung[`format${f.id}`] = `Breite ${Math.round(lw)}, ${ls} Logos je Reihe, Skala ${skala.toFixed(2)}, Füllung ${((inhaltH / flaecheH) * 100).toFixed(0)} %`;
   }
 
   png = true;
@@ -888,7 +881,6 @@ ${titel.map((z, i) => `  <text x="52" y="${(titelY + i * tg * 1.25).toFixed(1)}"
 
 console.log(
   `Marktübersicht erzeugt: ${W}×${H} (PNG ${W * 2}×${H * 2}), ${anzahl} Anbieter in ${kategorienAnzahl} Kategorien, Stand ${datumDe}.\n` +
-    `  Bänder: ${entscheidung.baender.length ? entscheidung.baender.map((id) => `Kategorie ${id}`).join(', ') : 'keine'}\n` +
     `  Kachelhöhen: ${entscheidung.kachelHoehen.join(' · ')}\n` +
     `  Formate: 16:9 ${entscheidung.format16x9 ?? '–'} · 1:1 ${entscheidung.format1x1 ?? '–'}\n` +
     (umgewandelt.length ? `  Für den Rasterer in PNG gewandelt: ${umgewandelt.join(', ')}\n` : '') +

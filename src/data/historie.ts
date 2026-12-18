@@ -203,6 +203,18 @@ export const MEILENSTEINE: Meilenstein[] = [
       'TÄHAV und DSGVO dazu sagen. DogPack und petsXL in Feld 1, das jetzt eine öffentlich ' +
       'nachprüfbare Mindestgröße hat. Für fast alle Anbieter ein belegtes Merkmal.',
   },
+  {
+    datum: '2026-12-18',
+    anbieter: 91,
+    kategorien: 14,
+    titel: 'Aufbau nach dem Tierarztbesuch, klickbares PDF',
+    text:
+      'Die Karte ordnet die Felder jetzt nach den Schritten eines Tierarztbesuchs: vor dem ' +
+      'Besuch, Ankunft und Telemedizin, Behandlung, Nachsorge – dazu Praxis & Team und die ' +
+      'Praxissoftware als Fundament. Neu als klickbares PDF, in dem jedes Logo zur Website des ' +
+      'Anbieters führt, und mit einer Seite zur Methodik. Petleo steht zusätzlich bei den ' +
+      'Tierärzte-Suchmaschinen.',
+  },
 ];
 
 /**

@@ -161,6 +161,7 @@ ${body}
       <footer>
         <p class="muted">
           <a href="./">Marktübersicht</a> ·
+          <a href="methodik.html">Methodik</a> ·
           <a href="impressum.html">Impressum</a> ·
           <a href="datenschutz.html">Datenschutz</a> ·
           <a href="haftungsausschluss.html">Haftungsausschluss</a>
