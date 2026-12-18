@@ -205,7 +205,7 @@ export const MEILENSTEINE: Meilenstein[] = [
   },
   {
     datum: '2026-12-18',
-    anbieter: 91,
+    anbieter: 90,
     kategorien: 14,
     titel: 'Aufbau nach dem Tierarztbesuch, klickbares PDF',
     text:
@@ -214,7 +214,7 @@ export const MEILENSTEINE: Meilenstein[] = [
       'Praxis und die Praxissoftware als Fundament. Die Feldnummern folgen jetzt der ' +
       'Leserichtung. Neu als klickbares PDF, in dem jedes Logo zur Website des ' +
       'Anbieters führt, und mit einer Seite zur Methodik. Petleo steht zusätzlich bei den ' +
-      'Tierärzte-Suchmaschinen.',
+      'Tierärzte-Suchmaschinen. DogPack und petsXL stehen nicht mehr im Feld Sichtbarkeit.',
   },
 ];
 

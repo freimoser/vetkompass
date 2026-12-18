@@ -234,7 +234,7 @@ export const PHASEN: Phase[] = [
     id: 'vor',
     titel: 'Vor dem Besuch',
     beschreibung: 'Tierhalter finden eine Praxis und buchen einen Termin.',
-    felder: [1, 10, 2],
+    felder: [10, 2, 1],
   },
   {
     id: 'beim',

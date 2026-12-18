@@ -157,24 +157,6 @@ export const providers: Provider[] = [
     tags: ['Telemedizin', 'Videosprechstunde', 'Tierhalter'],
   },
   {
-    // Kategorie 1, aufgenommen 28.11.2026: Google Play „1.000.000+“
-    // (com.dogpack, geprüft 28.11.2026); Rubrik Tierärzte mit deutschen Praxen
-    // (dogpackapp.com/de/services/veterinarians). Länder laut Play-Beschreibung:
-    // „hundefreundliche Orte in Deutschland, Österreich und der Schweiz“.
-    // Kein Logo in lesbarer Fassung (nur weiße Wortmarke) – Name als Text.
-    id: 'dogpack',
-    aufgenommen: '2026-11-28',
-    name: 'DogPack',
-    website: 'https://www.dogpackapp.com/de',
-    countries: ['DE', 'AT', 'CH'],
-    categories: [1],
-    description:
-      'Hunde-Community-App mit Karte für Hundewiesen, hundefreundliche Orte und Dienstleister wie Tierärzte, über die Praxen für Hundehalter sichtbar werden können.',
-    merkmal: 'Rubrik „Tierärzte“ mit Praxiseinträgen; Dienstleister können sich laut Anbieter kostenlos eintragen.',
-    merkmalQuelle: 'https://www.dogpackapp.com/de/services/veterinarians (geprüft 28.11.2026)',
-    tags: ['Community', 'Hunde', 'Sichtbarkeit'],
-  },
-  {
     id: 'dogorama',
     name: 'DOGORAMA',
     logo: 'logos/dogorama.png',
@@ -472,15 +454,11 @@ export const providers: Provider[] = [
     countries: [],
     merkmal: 'QR-Check-in in der Praxis, digitale Patientenaufnahme und Online-Bezahlung von Rechnungen.',
     merkmalQuelle: 'https://www.petsxl.com (geprüft 25.11.2026)',
-    // Kategorie 1 seit 28.11.2026: Google Play „100.000+“ (com.vetz.petsxl.app,
-    // geprüft 28.11.2026) und Standortfinder, über den Tierhalter Praxen finden –
-    // gleiche Maßstäbe wie bei Petleo.
-    categories: [1, 2, 3, 9],
+    // Kategorie 1 (Sichtbarkeit) vom 28.11. bis 18.12.2026; am 18.12.2026 auf
+    // Entscheidung des Herausgebers herausgenommen, ebenso DogPack.
+    categories: [2, 3, 9],
     description:
       'Digitale Services für Tierarztpraxen mit Online-Terminvereinbarung, digitaler Patientenaufnahme und Tierhalter-Portal.',
-    variants: {
-      1: { description: 'Tierhalter-App mit Standortfinder, über den Tierhalter petsXL-Tierarztpraxen finden und sich mit ihnen verknüpfen können.' },
-    },
     tags: ['Terminbuchung', 'Intake', 'Tierhalter-App'],
   },
   {

@@ -1,7 +1,7 @@
 # Post: Update Dezember 2026 – Aufbau nach dem Tierarztbesuch, klickbares PDF
 
 Stand der Zahlen: 18.12.2026, geprüft gegen die Daten der Website
-(91 Anbieter, 14 Lösungsfelder).
+(90 Anbieter, 14 Lösungsfelder).
 
 Bild: Marktübersicht im Format 1:1 (Website → „Herunterladen: 1:1“, Datei
 public/downloads/digitale-tierarztpraxis-marktuebersicht-1x1.png). 1:1 statt
@@ -20,7 +20,7 @@ Vorbild war wieder die Digitale Praxis Solution Map von Michael Schober, die ges
 
 Neu ist auch eine Seite, auf der steht, nach welchen Kriterien ein Anbieter in welches Feld kommt.
 
-91 Anbieter in 14 Feldern, alphabetisch, ohne Rangfolge und ohne Bewertung.
+90 Anbieter in 14 Feldern, alphabetisch, ohne Rangfolge und ohne Bewertung.
 
 Offenlegung: Ich bin an Petleo beteiligt.
 
