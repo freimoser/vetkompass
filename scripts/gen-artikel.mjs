@@ -1648,10 +1648,9 @@ ${ph.felder.map((id) => `          <li><span class="nr">${feldNr(id)}</span> ${a
       <h2 id="aufbau">Aufbau der Karte</h2>
       <p>
         Die Karte folgt dem Weg eines Tierhalters durch den Tierarztbesuch. Jedes Lösungsfeld steht
-        bei dem Schritt, in dem die Lösung wirkt. „Praxis &amp; Team“ begleitet alle Schritte.
-        „Neben der Praxis“ sammelt Angebote, die Tierhalter ohne ihre Praxis nutzen: Online-Tierärzte
-        und Heimtierregister. Die Praxissoftware ist das Fundament darunter. Die Nummern der Felder
-        folgen dieser Leserichtung.
+        bei dem Schritt, in dem die Lösung wirkt. „Praxis &amp; Team“ begleitet alle Schritte, die
+        Praxissoftware ist das Fundament darunter. Die Nummern der Felder folgen dieser
+        Leserichtung.
       </p>
 ${schritte}
 

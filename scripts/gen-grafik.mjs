@@ -362,10 +362,11 @@ function baueReise(breite, logoSpalten, kachelMinB = BAND_KACHEL_MIN_B) {
     return { phase, x: i * (cw + SPALTEN_GAP), karten, hoehe: bahnHoehe(karten) };
   });
   const fundament = FUNDAMENT_PHASE.felder.map((id) => messeBand(katNach.get(id), breite, kachelMinB));
-  // „Neben der Praxis“: Bänder nebeneinander, gleich hoch.
-  const nb = (breite - (NEBEN_PHASE.felder.length - 1) * SPALTEN_GAP) / NEBEN_PHASE.felder.length;
-  const neben = NEBEN_PHASE.felder.map((id) => messeBand(katNach.get(id), nb, kachelMinB, 300));
-  const nebenH = Math.max(...neben.map((b) => b.hoehe));
+  // „Neben der Praxis“ (optional): Bänder nebeneinander, gleich hoch.
+  const nf = NEBEN_PHASE?.felder ?? [];
+  const nb = (breite - (nf.length - 1) * SPALTEN_GAP) / Math.max(1, nf.length);
+  const neben = nf.map((id) => messeBand(katNach.get(id), nb, kachelMinB, 300));
+  const nebenH = neben.length ? Math.max(...neben.map((b) => b.hoehe)) : 0;
   neben.forEach((b, i) => { b.hoehe = nebenH; b.x = i * (nb + SPALTEN_GAP); });
   return { breite, cw, logoSpalten, spalten, fundament, neben, nebenH };
 }
@@ -391,7 +392,7 @@ function gleicheAn(reise, ziel = 0, maxH = KACHEL_H_MAX) {
   }
   reise.spaltenH = zielH;
   reise.hoehe =
-    LEISTE_H + KARTEN_GAP + zielH + KARTEN_GAP + FUNDAMENT_KOPF + reise.nebenH + KARTEN_GAP + FUNDAMENT_KOPF +
+    LEISTE_H + KARTEN_GAP + zielH + KARTEN_GAP + (reise.neben.length ? FUNDAMENT_KOPF + reise.nebenH + KARTEN_GAP : 0) + FUNDAMENT_KOPF +
     reise.fundament.reduce((h, b, i) => h + b.hoehe + (i > 0 ? KARTEN_GAP : 0), 0);
   return reise;
 }
@@ -593,13 +594,15 @@ function zeichneReise(r, x, y) {
     }
   }
   let fy = kartenY + r.spaltenH + KARTEN_GAP;
-  teile.push(
-    `<text x="${x}" y="${fy + 19}" font-size="13" font-weight="700" letter-spacing="1.2" fill="${FARBE.ink}">${esc(NEBEN_PHASE.titel.toUpperCase())}</text>`,
-    `<text x="${x + 200}" y="${fy + 19}" font-size="13" fill="${FARBE.muted}">${esc(NEBEN_PHASE.beschreibung)}</text>`,
-  );
-  fy += FUNDAMENT_KOPF;
-  for (const b of r.neben) teile.push(zeichneBand(b, x + b.x, fy));
-  fy += r.nebenH + KARTEN_GAP;
+  if (r.neben.length) {
+    teile.push(
+      `<text x="${x}" y="${fy + 19}" font-size="13" font-weight="700" letter-spacing="1.2" fill="${FARBE.ink}">${esc(NEBEN_PHASE.titel.toUpperCase())}</text>`,
+      `<text x="${x + 200}" y="${fy + 19}" font-size="13" fill="${FARBE.muted}">${esc(NEBEN_PHASE.beschreibung)}</text>`,
+    );
+    fy += FUNDAMENT_KOPF;
+    for (const b of r.neben) teile.push(zeichneBand(b, x + b.x, fy));
+    fy += r.nebenH + KARTEN_GAP;
+  }
   teile.push(
     `<text x="${x}" y="${fy + 19}" font-size="13" font-weight="700" letter-spacing="1.2" fill="${FARBE.ink}">${esc(FUNDAMENT_PHASE.titel.toUpperCase())}</text>`,
     `<text x="${x + 118}" y="${fy + 19}" font-size="13" fill="${FARBE.muted}">${esc(FUNDAMENT_PHASE.beschreibung)}</text>`,

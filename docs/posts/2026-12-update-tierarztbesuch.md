@@ -15,7 +15,7 @@ Die Marktübersicht „Die digitale Tierarztpraxis“ folgt jetzt dem Tierarztbe
 
 Vorbild war wieder die Digitale Praxis Solution Map von Michael Schober, die gestern ihr Dezember-Update bekommen hat. Zwei Ideen habe ich für die Tiermedizin übernommen:
 
-→ Die Felder stehen in der Reihenfolge des Besuchs: vor, beim und nach dem Besuch. Online-Tierärzte und Heimtierregister stehen daneben, weil Tierhalter sie ohne ihre Praxis nutzen. Die Praxissoftware ist das Fundament.
+→ Die Felder stehen in der Reihenfolge des Besuchs: vor dem Besuch, Ankunft und Telemedizin, Behandlung, Nachsorge. Die Praxissoftware ist das Fundament darunter.
 → Es gibt die Übersicht als klickbares PDF. Ein Klick auf ein Logo öffnet die Website des Anbieters.
 
 Neu ist auch eine Seite, auf der steht, nach welchen Kriterien ein Anbieter in welches Feld kommt.

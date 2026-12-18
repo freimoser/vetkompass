@@ -53,7 +53,7 @@ export const categories: Category[] = [
     shortTitle: 'Intake',
     description:
       'Digitale Patientenaufnahme, Anamnesebögen, Registrierungsprozesse und Self-Check-in vor oder beim Praxisbesuch.',
-    phase: 'beim',
+    phase: 'ankunft',
     logoColumns: 2,
   },
   {
@@ -63,7 +63,7 @@ export const categories: Category[] = [
     shortTitle: 'KI-Assistenten',
     description:
       'KI-basierte Lösungen für Dokumentation, Sprachaufzeichnung, Zusammenfassungen, Telefonassistenz und Unterstützung im Praxisalltag.',
-    phase: 'beim',
+    phase: 'behandlung',
     logoColumns: 2,
   },
   {
@@ -101,7 +101,7 @@ export const categories: Category[] = [
     shortTitle: 'Online-Videosprechstunde',
     description:
       'Anbieter, bei denen Tierhalter direkt einen digitalen Tierarzt bzw. eine veterinärmedizinische Online-Beratung erreichen können.',
-    phase: 'neben',
+    phase: 'ankunft',
     logoColumns: 3,
   },
   {
@@ -111,7 +111,7 @@ export const categories: Category[] = [
     shortTitle: 'Praxiseigene Videosprechstunde',
     description:
       'Lösungen, mit denen eine bestehende Tierarztpraxis ihren eigenen Kunden digitale Video- oder Telemedizin-Termine anbieten kann.',
-    phase: 'nach',
+    phase: 'ankunft',
     logoColumns: 3,
   },
   {
@@ -121,7 +121,7 @@ export const categories: Category[] = [
     shortTitle: 'Tierhalter-App',
     description:
       'Digitale Schnittstellen zwischen Tierarztpraxis und Tierhalter für Kommunikation, Termine, Dokumente und weitere Services.',
-    phase: 'nach',
+    phase: 'nachsorge',
     logoColumns: 3,
   },
   {
@@ -161,7 +161,7 @@ export const categories: Category[] = [
     shortTitle: 'Wissen & Arzneimittel',
     description:
       'Nachschlagewerke, Arzneimittelinformation und Entscheidungshilfen für Tierärztinnen und Tierärzte im Behandlungsalltag.',
-    phase: 'beim',
+    phase: 'behandlung',
     logoColumns: 3,
   },
   {
@@ -177,7 +177,7 @@ export const categories: Category[] = [
     shortTitle: 'Heimtierregister',
     description:
       'Register, in denen gechippte Tiere mit ihrem Halter verknüpft sind – damit ein Fundtier über die Chipnummer nach Hause findet.',
-    phase: 'neben',
+    phase: 'nachsorge',
     logoColumns: 3,
   },
   {
@@ -237,35 +237,28 @@ export const PHASEN: Phase[] = [
     felder: [10, 2, 1],
   },
   {
-    id: 'beim',
-    titel: 'Beim Besuch',
-    beschreibung: 'Aufnahme, Dokumentation, Nachschlagen.',
-    felder: [3, 4, 11],
+    id: 'ankunft',
+    titel: 'Ankunft | Telemedizin',
+    beschreibung: 'Aufnahme in der Praxis oder Beratung per Video.',
+    felder: [3, 8, 7],
   },
   {
-    // Die praxiseigene Videosprechstunde (8) stand zuerst unter „Ankunft |
-    // Telemedizin“. Bei der Praxis, die schon Kunde ist, dient sie meist der
-    // Kontrolle nach dem Termin – und die Spalte „Nachsorge“ stand sonst mit
-    // einem einzigen Feld fast leer.
-    id: 'nach',
-    titel: 'Nach dem Besuch',
-    beschreibung: 'Kontrolle per Video, App und Portal.',
-    felder: [8, 9],
+    id: 'behandlung',
+    titel: 'Behandlung',
+    beschreibung: 'Dokumentieren, nachschlagen, entscheiden.',
+    felder: [4, 11],
+  },
+  {
+    id: 'nachsorge',
+    titel: 'Nachsorge | Bindung',
+    beschreibung: 'Der Kontakt nach dem Termin: App, Portal, Register.',
+    felder: [9, 12],
   },
   {
     id: 'praxis',
     titel: 'Praxis & Team',
     beschreibung: 'Begleitet jeden Schritt: informieren, fortbilden, vermarkten.',
     felder: [5, 14, 13],
-  },
-  {
-    // Seit 18.12.2026: Online-Videosprechstunde (7) stand zuerst unter „Ankunft“,
-    // ersetzt aber den Besuch statt ihn zu begleiten; Heimtierregister (12)
-    // stand unter „Nachsorge“, begleitet aber das ganze Tierleben.
-    id: 'neben',
-    titel: 'Neben der Praxis',
-    beschreibung: 'Angebote, die Tierhalter ohne ihre Praxis nutzen.',
-    felder: [7, 12],
   },
   {
     id: 'fundament',
@@ -277,9 +270,9 @@ export const PHASEN: Phase[] = [
 
 /**
  * Angezeigte Nummer eines Lösungsfelds: die Position in Leserichtung der
- * Karte (Spalten von links nach rechts, dann „Neben der Praxis“, zuletzt das
- * Fundament). Die `id` bleibt intern und in Adressen stabil – seit dem Aufbau
- * nach dem Tierarztbesuch (18.12.2026) wären sonst die Nummern auf der Karte
+ * Karte (Spalten von links nach rechts, zuletzt das Fundament). Die `id`
+ * bleibt intern und in Adressen stabil – seit dem Aufbau nach dem
+ * Tierarztbesuch (18.12.2026) wären sonst die Nummern auf der Karte
  * gesprungen (1, 10, 2, 3, 8 …).
  */
 const REIHENFOLGE: CategoryId[] = PHASEN.flatMap((p) => p.felder);

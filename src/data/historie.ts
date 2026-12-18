@@ -209,9 +209,9 @@ export const MEILENSTEINE: Meilenstein[] = [
     kategorien: 14,
     titel: 'Aufbau nach dem Tierarztbesuch, klickbares PDF',
     text:
-      'Die Karte ordnet die Felder jetzt nach den Schritten eines Tierarztbesuchs: vor, beim ' +
-      'und nach dem Besuch – dazu Praxis & Team, Angebote neben der ' +
-      'Praxis und die Praxissoftware als Fundament. Die Feldnummern folgen jetzt der ' +
+      'Die Karte ordnet die Felder jetzt nach den Schritten eines Tierarztbesuchs: vor dem ' +
+      'Besuch, Ankunft und Telemedizin, Behandlung, Nachsorge – dazu Praxis & Team und die ' +
+      'Praxissoftware als Fundament. Die Feldnummern folgen jetzt der ' +
       'Leserichtung. Neu als klickbares PDF, in dem jedes Logo zur Website des ' +
       'Anbieters führt, und mit einer Seite zur Methodik. Petleo steht zusätzlich bei den ' +
       'Tierärzte-Suchmaschinen. DogPack und petsXL stehen nicht mehr im Feld Sichtbarkeit.',

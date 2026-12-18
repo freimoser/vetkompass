@@ -22,7 +22,8 @@ export interface Subgroup {
 }
 
 /** Schritte entlang des Tierarztbesuchs, dazu „Praxis & Team“ und das Fundament. */
-export type PhaseId = 'vor' | 'beim' | 'nach' | 'praxis' | 'neben' | 'fundament';
+/** 'neben': optionale Reihe „Neben der Praxis“ über dem Fundament – derzeit nicht belegt (18.12.2026). */
+export type PhaseId = 'vor' | 'ankunft' | 'behandlung' | 'nachsorge' | 'praxis' | 'neben' | 'fundament';
 
 export interface Phase {
   id: PhaseId;
