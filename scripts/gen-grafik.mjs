@@ -234,7 +234,7 @@ const BAND_KACHEL_MIN_B = 150;
 const UNTERGRUPPE_KOPF = 30;
 const GRUPPEN_ABSTAND = 16;
 /** Platz rechts im Kartenkopf für die Anzahl der Lösungen. */
-const ZAHL_B = 34;
+const ZAHL_B = 38;
 
 const alphabetisch = (a, b) => a.name.localeCompare(b.name, 'de', { sensitivity: 'base' });
 const labelFor = (p, id) => p.variants?.[id]?.label ?? p.name;
@@ -272,7 +272,9 @@ function gruppenVon(kategorie) {
 /** Titel- und Beschreibungszeilen samt ihrer Y-Positionen. */
 function kopfVon(kategorie, innenBreite) {
   // Zweistellige Nummern (ab Kategorie 10) brauchen mehr Platz vor dem Titel.
-  const titelZeilen = umbruch(kategorie.title.toUpperCase(), innenBreite - titelEinzug(kategorie.id) - ZAHL_B, 12, 0.72);
+  // 0,82 statt 0,72: gemessen an DejaVu Sans Bold mit Sperrung auf dem Build-Server
+  // (18.12.2026) – mit 0,72 lief „TIERÄRZTE-SUCHMASCHINEN“ in die Anzahl hinein.
+  const titelZeilen = umbruch(kategorie.title.toUpperCase(), innenBreite - titelEinzug(kategorie.id) - ZAHL_B, 12, 0.82);
   /*
     Vier Zeilen, und wenn es dann immer noch nicht reicht, ein Auslassungs-
     zeichen. Ein Satz, der mitten im Wort endet, sieht aus wie ein Fehler –
