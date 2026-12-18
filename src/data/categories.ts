@@ -144,7 +144,7 @@ export const categories: Category[] = [
       'Leistung. Aufgenommen wird jedes Verzeichnis mit eigener Suche, das Tierarztpraxen oder ' +
       'Tierkliniken im DACH-Raum listet – kommerziell betrieben oder von einer Kammer oder einem ' +
       'Verband. Eine Mindestgröße gibt es nicht. Plattformen, die darüber hinaus mit großer ' +
-      'Tierhalter-App neue Patienten vermitteln, stehen zusätzlich in Feld 1.',
+      'Tierhalter-App neue Patienten vermitteln, stehen zusätzlich im Feld Digitale Sichtbarkeit.',
     phase: 'vor',
     logoColumns: 2,
   },

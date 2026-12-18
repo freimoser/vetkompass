@@ -6,7 +6,7 @@
   "scripts": {
     "gen": "node scripts/gen-logomasse.mjs && node scripts/gen-legal.mjs && node scripts/gen-grafik.mjs && node scripts/gen-pdf.mjs && node scripts/gen-artikel.mjs && node scripts/gen-seo.mjs",
     "dev": "npm run gen && vite",
-    "build": "npm run gen && tsc -b && vite build && node scripts/prerender.mjs && node scripts/seitenstand.mjs && node scripts/html-bereinigen.mjs",
+    "build": "npm run gen && tsc -b && vite build && node scripts/prerender.mjs && node scripts/seitenstand.mjs && node scripts/html-bereinigen.mjs && node scripts/saubere-urls.mjs",
     "preview": "vite preview",
     "lint": "oxlint",
     "icons": "node scripts/gen-icons.mjs",

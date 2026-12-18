@@ -38,17 +38,16 @@ function htmlSeiten(dir = DIST, gesammelt = []) {
       htmlSeiten(pfad, gesammelt);
     } else if (eintrag.endsWith('.html')) {
       /*
-        Nur `index.html` wird zum Verzeichnis aufgelöst. Die Endung bleibt
-        sonst stehen, damit die Route dieselbe Zeichenkette ist wie im
-        Canonical und in der Sitemap – `/seite` und `/seite.html` sind für
-        Google zwei Adressen, und genau das soll hier auffallen.
+        `index.html` wird zum Verzeichnis aufgelöst, sonst fällt die Endung weg
+        (seit 18.12.2026, scripts/saubere-urls.mjs): Die Route ist dieselbe
+        Zeichenkette wie im Canonical und in der Sitemap – `/seite` und
+        `/seite.html` sind für Google zwei Adressen, und genau das soll hier
+        auffallen. `datei` ist die alte Form, unter der das Register
+        (seitenstand.json) die Seite führt.
       */
-      const route =
-        '/' +
-        relative(DIST, pfad)
-          .replace(/\/index\.html$/, '')
-          .replace(/^index\.html$/, '');
-      gesammelt.push({ pfad, route: route.replace(/\/{2,}/g, '/') });
+      const datei = ('/' + relative(DIST, pfad).replace(/\/index\.html$/, '').replace(/^index\.html$/, '')).replace(/\/{2,}/g, '/');
+      const route = datei.replace(/\.html$/, '');
+      gesammelt.push({ pfad, route, datei });
     }
   }
   return gesammelt;
@@ -396,7 +395,7 @@ if (!stand) {
   for (const seite of seiten) {
     const html = lies(seite.pfad);
     if (/<meta\s+name="robots"\s+content="[^"]*noindex/.test(html)) continue;
-    const eintrag = stand[seite.route];
+    const eintrag = stand[seite.datei] ?? stand[seite.route];
     if (!eintrag) {
       blocker.push(`${seite.route} fehlt in scripts/seitenstand.json.`);
       continue;
@@ -455,11 +454,27 @@ for (const s of seiten) {
 */
 for (const s of seiten) {
   const html = lies(s.pfad);
-  for (const ziel of ['impressum.html', 'datenschutz.html']) {
-    if (!new RegExp(`href="[^"]*${ziel.replace('.', '\\.')}"`).test(html)) {
+  for (const ziel of ['impressum', 'datenschutz']) {
+    if (!new RegExp(`href="[^"]*${ziel}(?:\\.html)?(?:#[^"]*)?"`).test(html)) {
       blocker.push(`${s.route}: kein Link auf ${ziel}.`);
     }
   }
+}
+
+/*
+  Adressen ohne „.html“ (seit 18.12.2026): Kein Canonical und kein Link auf
+  eine eigene Seite darf die Endung tragen – sonst stehen zwei Schreibweisen
+  derselben Seite im Netz. Prüft die Ausgabe von scripts/saubere-urls.mjs.
+*/
+{
+  const namen = seiten.map((s) => s.datei.slice(1).replace(/\.html$/, '')).filter((n) => n && n !== '404');
+  const alt = new RegExp(`(?:href="|<loc>|${'https://tiermedizin-in-digital.org/'.replace(/[./]/g, '\\$&')})/?(${namen.join('|')})\\.html\\b`);
+  for (const s of seiten) {
+    const t = alt.exec(lies(s.pfad));
+    if (t) blocker.push(`${s.route}: Verweis mit „.html“ (${t[1]}.html) – Adressen ohne Endung verwenden.`);
+  }
+  const sm = join(DIST, 'sitemap.xml');
+  if (existsSync(sm) && alt.test(lies(sm))) blocker.push('sitemap.xml enthält Adressen mit „.html“.');
 }
 
 /* -- 4i. Keine Entwickler-Kommentare im ausgelieferten HTML ----------- */

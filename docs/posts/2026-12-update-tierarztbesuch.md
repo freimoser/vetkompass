@@ -9,16 +9,16 @@ public/downloads/digitale-tierarztpraxis-marktuebersicht-1x1.png). 1:1 statt
 
 Uhrzeit: siehe Antwort im Chat (Zielgruppe in DACH, also Mitteleuropäische Zeit).
 
-## Post (≈ 900 Zeichen)
+## Post (≈ 857 Zeichen)
 
 Die Marktübersicht „Die digitale Tierarztpraxis“ folgt jetzt dem Tierarztbesuch.
 
-Vorbild war wieder die Digitale Praxis Solution Map von Michael Schober, die gestern ihr Dezember-Update bekommen hat. Zwei Ideen habe ich für die Tiermedizin übernommen:
+Vorbild war wieder die Digitale Praxis Solution Map von Michael Schober. Zwei Ideen habe ich für die Tiermedizin übernommen:
 
-→ Die Felder stehen in der Reihenfolge des Besuchs: vor dem Besuch, Ankunft und Telemedizin, Behandlung, Nachsorge. Die Praxissoftware ist das Fundament darunter.
-→ Es gibt die Übersicht als klickbares PDF. Ein Klick auf ein Logo öffnet die Website des Anbieters.
+→ Die Felder stehen in der Reihenfolge des Besuchs: vor dem Besuch, Ankunft und Telemedizin, Behandlung, Nachsorge. Die Praxissoftware ist das Fundament.
+→ Die Übersicht gibt es als klickbares PDF. Ein Klick auf ein Logo öffnet die Website des Anbieters.
 
-Neu ist auch eine Seite, auf der steht, nach welchen Kriterien ein Anbieter in welches Feld kommt.
+Dahinter steht die Website tiermedizin-in-digital.org: Suche und Filter nach Lösungsfeld, zu jedem Feld ein Artikel mit Vergleichstabelle und eine Seite, nach welchen Kriterien ein Anbieter aufgenommen wird.
 
 90 Anbieter in 14 Feldern, alphabetisch, ohne Rangfolge und ohne Bewertung.
 
@@ -32,7 +32,7 @@ Wer fehlt noch? 👇
 
 Klickbares PDF: https://tiermedizin-in-digital.org/downloads/digitale-tierarztpraxis-marktuebersicht.pdf
 Die Übersicht mit Filtern und Artikeln je Feld: https://tiermedizin-in-digital.org
-So kommen Anbieter in die Übersicht: https://tiermedizin-in-digital.org/methodik.html
+So kommen Anbieter in die Übersicht: https://tiermedizin-in-digital.org/methodik
 
 ## Hinweise vor dem Posten
 

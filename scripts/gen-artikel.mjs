@@ -474,6 +474,48 @@ const STIL = `      :root {
       }
       .offenlegung h2 { margin: 0 0 0.75rem; border: 0; padding: 0; font-size: 1rem; }
       .offenlegung p:last-of-type { margin-bottom: 0; }
+      /* Methodik-Seite */
+      .m-sprung { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+      .m-sprung a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 0.8rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8125rem; font-weight: 600; text-decoration: none; background: #fbfdff; }
+      .m-sprung a:hover { background: #f0f8fd; }
+      .m-raster { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin: 0 0 1.5rem; }
+      .m-raster.m-eins { grid-template-columns: 1fr; }
+      @media (min-width: 40rem) { .m-raster.m-zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      .m-karte { border: 1px solid var(--line-soft); border-radius: 0.75rem; padding: 0.9rem 1rem; background: #fff; }
+      .m-karte h3 { font-size: 0.95rem; margin: 0 0 0.35rem; color: var(--ink); }
+      .m-karte p { margin: 0; font-size: 0.9rem; line-height: 1.55; }
+      .m-karte .nr, .m-felder .nr { display: inline-block; min-width: 1.4rem; font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; }
+      .m-schritte { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+      .m-schritt { margin: 0; border-radius: 0.75rem; border: 1px solid var(--line); background: #fbfdff; overflow: hidden; }
+      .m-schritt-titel { margin: 0; padding: 0.55rem 0.9rem; background: var(--brand); color: #fff; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+      .m-begleitend .m-schritt-titel { background: #fff; color: var(--ink); border-bottom: 1px dashed var(--line); }
+      .m-breit { grid-column: 1 / -1; }
+      .m-breit .m-schritt-titel { background: var(--ink-soft); }
+      .m-schritt-text { margin: 0; padding: 0.55rem 0.9rem 0; font-size: 0.8125rem; color: var(--muted); }
+      .m-felder { list-style: none; padding: 0.4rem 0.9rem 0.7rem; margin: 0; }
+      .m-felder li { margin: 0 0 0.3rem; font-size: 0.875rem; line-height: 1.4; }
+      .m-felder .muted { font-size: 0.75rem; }
+      .m-regel { border-left: 4px solid var(--brand); background: #f0f8fd; border-radius: 0 0.75rem 0.75rem 0; padding: 0.9rem 1.1rem; margin: 0 0 1.25rem; }
+      .m-regel p { margin: 0; }
+      .m-regel-titel { font-weight: 700; color: var(--ink); margin-bottom: 0.3rem !important; }
+      .m-tabelle { overflow-x: auto; margin: 0 0 1.5rem; }
+      .m-tabelle th, .m-tabelle td { padding: 0.5rem 0.6rem; }
+      .m-tabelle tbody th { white-space: normal; font-weight: 500; }
+      .m-nr { font-weight: 700; color: var(--brand); font-variant-numeric: tabular-nums; width: 2.5rem; }
+      .m-zahl { font-variant-numeric: tabular-nums; width: 5rem; }
+      .m-ablauf { list-style: none; counter-reset: schritt; padding: 0; margin: 0 0 1rem; display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+      .m-ablauf li { counter-increment: schritt; margin: 0; border: 1px solid var(--line-soft); border-radius: 0.75rem; padding: 0.9rem 1rem; font-size: 0.9rem; }
+      .m-ablauf li::before { content: counter(schritt); display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; font-size: 0.8125rem; margin-bottom: 0.5rem; }
+      .m-ablauf strong { display: block; color: var(--ink); }
+      .m-ablauf span { display: block; color: var(--ink-soft); line-height: 1.5; }
+      .m-aktion { display: block; border: 1px solid var(--line); border-radius: 0.75rem; padding: 0.9rem 1rem; text-decoration: none; background: #fbfdff; }
+      .m-aktion:hover { background: #f0f8fd; }
+      .m-aktion strong { display: block; color: var(--brand); }
+      .m-aktion span { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+      .m-frage { border-bottom: 1px solid var(--line-soft); padding: 0.75rem 0; }
+      .m-frage summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 24px; }
+      .m-frage p { margin: 0.6rem 0 0.25rem; }
+      #offenlegung { margin-top: 3rem; }
       .kennzahlen {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
@@ -1582,24 +1624,40 @@ function methodikSeite() {
   };
   const petleoFelder = providers.find((p) => p.id === 'petleo')?.categories ?? [];
 
+  const mitKriterien = [...categories]
+    .filter((k) => k.aufnahme)
+    .sort((a, b) => feldNr(a.id) - feldNr(b.id));
+
+  // Aufbau als kleine Karte: je Schritt eine Kachel mit seinen Feldern.
   const schritte = PHASEN.map(
-    (ph) => `      <div class="frage">
-        <h3>${esc(ph.titel)}</h3>
-        <p>${esc(ph.beschreibung)}</p>
-        <ul class="artikelliste">
-${ph.felder.map((id) => `          <li><span class="nr">${feldNr(id)}</span> ${artikelLink(id)} <span class="muted">· ${anzahl(id)} Anbieter</span></li>`).join('\n')}
-        </ul>
-      </div>`,
+    (ph) => `        <li class="m-schritt${ph.id === 'fundament' ? ' m-breit' : ''}${ph.id === 'praxis' ? ' m-begleitend' : ''}">
+          <p class="m-schritt-titel">${esc(ph.titel)}</p>
+          <p class="m-schritt-text">${esc(ph.beschreibung)}</p>
+          <ol class="m-felder">
+${ph.felder.map((id) => `            <li><span class="nr">${feldNr(id)}</span> ${artikelLink(id)} <span class="muted">${anzahl(id)}</span></li>`).join('\n')}
+          </ol>
+        </li>`,
   ).join('\n');
 
-  const kriterien = [...categories]
+  // Alle Felder in einer Tabelle; eigene Kriterien stehen ausführlich darüber.
+  const tabelleZeilen = [...categories]
     .sort((a, b) => feldNr(a.id) - feldNr(b.id))
     .map(
-      (k) => `      <div class="frage" id="feld-${k.id}">
-        <h3>${feldNr(k.id)}. ${artikelLink(k.id)} <span class="muted">· ${anzahl(k.id)} Anbieter</span></h3>
-        <p>${esc(k.description)}</p>
-        <p>${k.aufnahme ? `<strong>Eigene Kriterien:</strong> ${esc(k.aufnahme)}` : '<span class="muted">Es gilt die Grundregel.</span>'}</p>
-      </div>`,
+      (k) => `          <tr id="feld-${k.id}">
+            <td class="m-nr">${feldNr(k.id)}</td>
+            <th scope="row">${artikelLink(k.id)}</th>
+            <td class="m-zahl">${anzahl(k.id)}</td>
+            <td>${k.aufnahme ? `<a href="#kriterien-${k.id}">eigene Kriterien</a>` : '<span class="muted">Grundregel</span>'}</td>
+          </tr>`,
+    )
+    .join('\n');
+
+  const eigeneKriterien = mitKriterien
+    .map(
+      (k) => `        <div class="m-karte" id="kriterien-${k.id}">
+          <h3><span class="nr">${feldNr(k.id)}</span> ${artikelLink(k.id)}</h3>
+          <p>${esc(k.aufnahme)}</p>
+        </div>`,
     )
     .join('\n');
 
@@ -1610,16 +1668,37 @@ ${ph.felder.map((id) => `          <li><span class="nr">${feldNr(id)}</span> ${a
   const kontakt = LEGAL.email
     ? `
       <h2 id="kontakt">Anbieter vorschlagen, korrigieren, entfernen</h2>
-      <p>
-        Hinweise gehen per E-Mail an den Herausgeber. Die Vorlagen enthalten die Angaben, die für
-        die Prüfung gebraucht werden.
-      </p>
-      <ul class="verweise">
-        <li><a href="${esc(mailto('Anbieter vorschlagen', ['Anbieter:', 'Website:', 'Passende Lösungsfelder:', 'Länder (DE/AT/CH):', 'Kurzbeschreibung:', '']))}">Anbieter vorschlagen</a>: mit Website und passendem Lösungsfeld.</li>
-        <li><a href="${esc(mailto('Korrektur melden', ['Anbieter:', 'Was stimmt nicht?', 'Korrekte Angabe:', '']))}">Korrektur melden</a>: falsche Zuordnung, veraltete Beschreibung, fehlendes Land.</li>
-        <li><a href="${esc(mailto('Logo entfernen lassen', ['Unternehmen:', 'Ich bin berechtigt, für dieses Unternehmen zu handeln.', 'Bitte entfernen: Logo / gesamter Eintrag', '']))}">Logo oder Eintrag entfernen lassen</a>: Rechteinhaber, die eine Darstellung ihres Logos oder Unternehmens nicht wünschen, melden sich; der Eintrag wird dann kurzfristig entfernt.</li>
-      </ul>`
+      <p>Hinweise gehen per E-Mail an den Herausgeber. Die Vorlagen enthalten, was für die Prüfung gebraucht wird.</p>
+      <div class="m-raster">
+        <a class="m-aktion" href="${esc(mailto('Anbieter vorschlagen', ['Anbieter:', 'Website:', 'Passende Lösungsfelder:', 'Länder (DE/AT/CH):', 'Kurzbeschreibung:', '']))}"><strong>Anbieter vorschlagen</strong><span>mit Website und passendem Lösungsfeld</span></a>
+        <a class="m-aktion" href="${esc(mailto('Korrektur melden', ['Anbieter:', 'Was stimmt nicht?', 'Korrekte Angabe:', '']))}"><strong>Korrektur melden</strong><span>falsche Zuordnung, veraltete Beschreibung, fehlendes Land</span></a>
+        <a class="m-aktion" href="${esc(mailto('Logo entfernen lassen', ['Unternehmen:', 'Ich bin berechtigt, für dieses Unternehmen zu handeln.', 'Bitte entfernen: Logo / gesamter Eintrag', '']))}"><strong>Logo oder Eintrag entfernen</strong><span>für Rechteinhaber; wird kurzfristig umgesetzt</span></a>
+      </div>`
     : '';
+
+  const grundsaetze = [
+    ['Alphabetisch, ohne Rangfolge', 'In jedem Lösungsfeld stehen die Anbieter alphabetisch. Es gibt keine Rangfolge und keine Bewertung.'],
+    ['Kostenfrei, nicht käuflich', 'Die Aufnahme kostet nichts, bezahlte Platzierungen gibt es nicht. Preise nennt die Übersicht nicht.'],
+    ['Nur, was der Anbieter belegt', 'Beschreibungen stützen sich auf die Website des Anbieters. Zu jedem Merkmal ist die Seite mit Prüfdatum vermerkt.'],
+    ['Länder nur mit Beleg', 'DE, AT oder CH stehen erst, wenn das Angebot dort belegt ist. Ein Strich heißt „nicht geprüft“, nicht „nicht verfügbar“.'],
+    ['Mehrfachnennung nach Funktion', 'Wer mehrere Felder abdeckt, steht in jedem davon, sofern die Website die Funktion beschreibt.'],
+    ['Kein Anspruch auf Vollständigkeit', 'Fehlt ein Anbieter, ist das meist eine Lücke in der Recherche und keine Aussage über das Produkt.'],
+  ]
+    .map(([t, x]) => `        <div class="m-karte"><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`)
+    .join('\n');
+
+  const abgrenzungen = [
+    ['Sichtbarkeit, Suchmaschinen, Marketing',
+      `${feldVerweis(1)}: Plattformen mit eigener Reichweite bei Tierhaltern, ab 100.000 Downloads. ${feldVerweis(10)}: Verzeichnisse mit eigener Suche, ohne Mindestgröße. ${feldVerweis(13)}: Agenturen und Beratungen für Praxen.`],
+    ['Informieren oder lernen',
+      `In ${feldVerweis(5)} wird informiert: Medien und Newsletter. In ${feldVerweis(14)} wird gelernt, mit Kurs, Nachweis und anerkannten Stunden.`],
+    ['Wer bietet das Video an?',
+      `In ${feldVerweis(7)} erreicht der Tierhalter direkt einen Online-Tierarzt, ohne seine Praxis. In ${feldVerweis(8)} bietet die eigene Praxis Video-Termine an.`],
+    ['Nachschlagen statt dokumentieren',
+      `${feldVerweis(11)}: Nachschlagewerke für eine konkrete Frage am Patienten. Das ist etwas anderes als Dokumentieren (${feldKurz(4)}) oder Informieren (${feldKurz(5)}).`],
+  ]
+    .map(([t, x]) => `        <div class="m-karte"><h3>${esc(t)}</h3><p>${x}</p></div>`)
+    .join('\n');
 
   const koerper = `
       <h1>So entstehen die Einträge</h1>
@@ -1627,121 +1706,97 @@ ${ph.felder.map((id) => `          <li><span class="nr">${feldNr(id)}</span> ${a
       <div class="lead">
         <p class="definition">
           Die Marktübersicht „Die digitale Tierarztpraxis“ ordnet ${providers.length} Anbieter digitaler
-          Lösungen für Tierarztpraxen in ${zahlwort(categories.length)} Lösungsfelder ein. Diese Seite
-          beschreibt, nach welchen Regeln Anbieter aufgenommen, eingeordnet und geprüft werden.
+          Lösungen für Tierarztpraxen in ${zahlwort(categories.length)} Lösungsfelder ein. Hier steht,
+          nach welchen Regeln Anbieter aufgenommen, eingeordnet und geprüft werden.
         </p>
         <p>Die Regeln gelten für alle Anbieter gleich, auch für den, an dem der Herausgeber beteiligt ist.</p>
       </div>
       <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(METHODIK.pfad)}</p>
 
-      <h2 id="grundsaetze">Grundsätze</h2>
-      <ul class="pruefliste">
-        <li><strong>Alphabetisch, ohne Rangfolge.</strong> In jedem Lösungsfeld stehen die Anbieter in alphabetischer Reihenfolge. Es gibt keine Rangfolge und keine Bewertung.</li>
-        <li><strong>Keine Preise.</strong> Preise und Vertragskonditionen nennt die Übersicht nicht; dafür sind die Anbieter zuständig.</li>
-        <li><strong>Kostenfrei und nicht käuflich.</strong> Die Aufnahme kostet nichts, bezahlte Platzierungen gibt es nicht.</li>
-        <li><strong>Nur, was der Anbieter selbst belegt.</strong> Beschreibungen und Merkmale stützen sich auf die Website des Anbieters. Zu jedem Merkmal ist die Seite vermerkt, die es belegt, mit dem Tag der Prüfung.</li>
-        <li><strong>Länder nur mit Beleg.</strong> Deutschland, Österreich oder die Schweiz stehen erst dann bei einem Anbieter, wenn das Angebot dort ausdrücklich belegt ist. Ein Strich heißt „nicht geprüft“, nicht „nicht verfügbar“.</li>
-        <li><strong>Mehrfachnennung nach Funktion.</strong> Wer mehrere Felder abdeckt, steht in jedem davon, sofern die Website die Funktion beschreibt.</li>
-        <li><strong>Kein Anspruch auf Vollständigkeit.</strong> Fehlt ein Anbieter, ist das meist eine Lücke in der Recherche und keine Aussage über das Produkt.</li>
+      <ul class="kennzahlen">
+        <li><strong>${providers.length}</strong><span>Anbieter</span></li>
+        <li><strong>${categories.length}</strong><span>Lösungsfelder</span></li>
+        <li><strong>0 €</strong><span>für die Aufnahme</span></li>
+        <li><strong>A–Z</strong><span>Sortierung, ohne Rangfolge</span></li>
       </ul>
+
+      <nav class="m-sprung" aria-label="Auf dieser Seite">
+        <a href="#grundsaetze">Grundsätze</a><a href="#aufbau">Aufbau</a><a href="#kriterien">Kriterien</a><a href="#abgrenzungen">Abgrenzungen</a><a href="#pruefung">Prüfung</a><a href="#offenlegung">Offenlegung</a>${LEGAL.email ? '<a href="#kontakt">Kontakt</a>' : ''}<a href="#fragen">Fragen</a>
+      </nav>
+
+      <h2 id="grundsaetze">Grundsätze</h2>
+      <div class="m-raster">
+${grundsaetze}
+      </div>
 
       <h2 id="aufbau">Aufbau der Karte</h2>
       <p>
-        Die Karte folgt dem Weg eines Tierhalters durch den Tierarztbesuch. Jedes Lösungsfeld steht
-        bei dem Schritt, in dem die Lösung wirkt. „Praxis &amp; Team“ begleitet alle Schritte, die
-        Praxissoftware ist das Fundament darunter. Die Nummern der Felder folgen dieser
-        Leserichtung.
+        Die Karte folgt dem Weg eines Tierhalters durch den Tierarztbesuch. Jedes Feld steht bei dem
+        Schritt, in dem die Lösung wirkt; die Nummern folgen dieser Leserichtung.
       </p>
+      <ol class="m-schritte">
 ${schritte}
+      </ol>
 
-      <h2 id="kriterien">Aufnahmekriterien je Lösungsfeld</h2>
-      <p>
-        Grundregel für alle Felder: ${esc(AUFNAHME_STANDARD)} ${categories.filter((k) => k.aufnahme).length} Felder haben darüber hinaus
-        eigene Kriterien; sie stehen beim jeweiligen Feld. Darunter steht jeweils, was in das Feld
-        gehört.
-      </p>
-${kriterien}
+      <h2 id="kriterien">Aufnahmekriterien</h2>
+      <div class="m-regel">
+        <p class="m-regel-titel">Grundregel für alle Felder</p>
+        <p>${esc(AUFNAHME_STANDARD)}</p>
+      </div>
+      <p>${zahlwort(mitKriterien.length)[0].toUpperCase() + zahlwort(mitKriterien.length).slice(1)} Felder haben eigene Kriterien:</p>
+      <div class="m-raster m-eins">
+${eigeneKriterien}
+      </div>
+      <div class="m-tabelle">
+        <table>
+          <thead><tr><th scope="col">Nr.</th><th scope="col">Lösungsfeld</th><th scope="col">Anbieter</th><th scope="col">Aufnahme</th></tr></thead>
+          <tbody>
+${tabelleZeilen}
+          </tbody>
+        </table>
+      </div>
 
       <h2 id="abgrenzungen">Abgrenzungen zwischen ähnlichen Feldern</h2>
-      <div class="frage">
-        <h3>Sichtbarkeit, Suchmaschinen, Praxismarketing</h3>
-        <p>
-          ${feldVerweis(1)} sammelt Plattformen mit eigener Reichweite bei Tierhaltern. Mindestgröße ist
-          eine Tierhalter-App mit mindestens 100.000 Downloads bei Google Play, eine Zahl, die jeder im
-          Store nachprüfen kann. ${feldVerweis(10)} sammelt Verzeichnisse mit eigener Suche, kommerziell
-          oder von Kammer und Verband, ohne Mindestgröße. Wer beides erfüllt, steht in beiden Feldern.
-          ${feldVerweis(13)} sammelt Dienstleistung: Agenturen und Beratungen mit einem ausdrücklichen
-          Angebot für Tierarztpraxen. Steuer-, Rechts- und Finanzberatung, die nicht Marketing oder
-          Praxisentwicklung betrifft, gehört nicht dazu.
-        </p>
-      </div>
-      <div class="frage">
-        <h3>Informieren oder lernen</h3>
-        <p>
-          In ${feldVerweis(5)} wird informiert: Medien und Newsletter für die Branche. In
-          ${feldVerweis(14)} wird gelernt, mit Kurs, Nachweis und anerkannten Stunden.
-        </p>
-      </div>
-      <div class="frage">
-        <h3>Wer bietet das Video an?</h3>
-        <p>
-          In ${feldVerweis(7)} erreicht der Tierhalter direkt einen Online-Tierarzt, unabhängig von
-          seiner Praxis. In ${feldVerweis(8)} bietet eine bestehende Praxis ihren eigenen Kunden
-          Video- oder Telemedizin-Termine an.
-        </p>
-      </div>
-      <div class="frage">
-        <h3>Nachschlagen statt dokumentieren</h3>
-        <p>
-          ${feldVerweis(11)} sammelt Nachschlagewerke für eine konkrete Frage am Patienten, meist zu
-          Arzneimitteln. Das ist etwas anderes als Dokumentieren (${feldKurz(4)}) oder Informieren
-          (${feldKurz(5)}).
-        </p>
+      <div class="m-raster m-zwei">
+${abgrenzungen}
       </div>
 
       <h2 id="pruefung">Prüfung und Aktualisierung</h2>
-      <p>
-        Jeder Hinweis wird auf der Website des Anbieters geprüft. Eingeordnet wird nach dem, was dort
-        beschrieben ist, nicht nach dem Hinweis. Merkmale, die in den Tabellen der Artikel stehen,
-        sind mit der belegenden Seite und dem Prüfdatum hinterlegt.
-      </p>
-      <p>
-        Hinweise kommen per E-Mail und aus den Kommentaren zu den LinkedIn-Beiträgen. ${ausHinweisen}
-        Anbieter kamen bisher so in die Übersicht. Jede veröffentlichte Fassung, jede Erweiterung und
-        jede Korrektur steht mit Datum auf der Seite
-        <a href="${ENTWICKLUNG.datei}">${esc(ENTWICKLUNG.kurzTitel)}</a>.
-      </p>
-      <p>
-        Der Stand der Übersicht ist ${esc(EDITION)}. Jede Seite nennt außerdem den Tag, an dem sich ihr
-        Text zuletzt geändert hat.
-      </p>
+      <ol class="m-ablauf">
+        <li><strong>Hinweis</strong><span>per E-Mail oder aus den Kommentaren zu den LinkedIn-Beiträgen – ${ausHinweisen} Anbieter kamen bisher so dazu.</span></li>
+        <li><strong>Prüfung</strong><span>auf der Website des Anbieters. Eingeordnet wird nach dem, was dort beschrieben ist, nicht nach dem Hinweis.</span></li>
+        <li><strong>Veröffentlichung</strong><span>mit Datum auf der Seite <a href="${ENTWICKLUNG.datei}">${esc(ENTWICKLUNG.kurzTitel)}</a>. Merkmale tragen die belegende Seite und das Prüfdatum.</span></li>
+      </ol>
+      <p class="muted">Stand der Übersicht: ${esc(EDITION)}. Jede Seite nennt den Tag, an dem sich ihr Text zuletzt geändert hat.</p>
 
-      <h2 id="offenlegung">Offenlegung</h2>
-      <p>${esc(TRANSPARENZ.affiliation)}</p>
-      <p>
-        ${esc(TRANSPARENZ.limitation)}${
-          petleoFelder.length
-            ? ` Petleo steht derzeit in ${zahlwort(petleoFelder.length)} Feldern: ${petleoFelder
-                .slice()
-                .sort((a, b) => a - b)
-                .map((id) => esc(kategorieVon(id).title))
-                .join(', ')}.`
-            : ''
-        }
-      </p>
-      <p>
-        ${esc(TRANSPARENZ.safeguards)} Daraus folgt keine Sonderplatzierung: Petleo steht wie jeder
-        Anbieter alphabetisch zwischen den anderen und erhält genau einen Verweis je Feld.
-      </p>
+      <div class="offenlegung" id="offenlegung">
+        <h2>Offenlegung</h2>
+        <p>${esc(TRANSPARENZ.affiliation)}</p>
+        <p>
+          ${esc(TRANSPARENZ.limitation)}${
+            petleoFelder.length
+              ? ` Petleo steht derzeit in ${zahlwort(petleoFelder.length)} Feldern: ${petleoFelder
+                  .slice()
+                  .sort((a, b) => feldNr(a) - feldNr(b))
+                  .map((id) => esc(kategorieVon(id).title))
+                  .join(', ')}.`
+              : ''
+          }
+        </p>
+        <p>
+          ${esc(TRANSPARENZ.safeguards)} Daraus folgt keine Sonderplatzierung: Petleo steht wie jeder
+          Anbieter alphabetisch zwischen den anderen und erhält genau einen Verweis je Feld.
+        </p>
+      </div>
 ${kontakt}
 
       <h2 id="fragen">Häufige Fragen</h2>
 ${fragen
   .map(
-    (f) => `      <div class="frage">
-        <h3>${esc(f.frage)}</h3>
+    (f) => `      <details class="m-frage">
+        <summary>${esc(f.frage)}</summary>
         <p>${esc(f.antwort)}</p>
-      </div>`,
+      </details>`,
   )
   .join('\n')}
 
