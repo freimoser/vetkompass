@@ -39,7 +39,7 @@ export default function App() {
     groups.length === 0
       ? 'Keine Treffer'
       : `${providerCount} Anbieter in ${groups.length} ${
-          groups.length === 1 ? 'Kategorie' : 'Kategorien'
+          groups.length === 1 ? 'Lösungsfeld' : 'Lösungsfeldern'
         }`;
 
   return (

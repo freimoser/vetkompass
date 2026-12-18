@@ -1,6 +1,6 @@
 import { RotateCcw } from 'lucide-react';
 import { SearchBar } from './SearchBar';
-import { categories } from '../data/categories';
+import { categories, feldNr } from '../data/categories';
 import type { CategoryId, MarketFilters } from '../types/market';
 
 interface FilterBarProps {
@@ -65,7 +65,7 @@ export function FilterBar({ filters, onChange, resultSummary }: FilterBarProps) 
         */}
         <div
           role="group"
-          aria-label="Nach Kategorie filtern"
+          aria-label="Nach Lösungsfeld filtern"
           className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible
                      md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
                      [mask-image:linear-gradient(to_right,black_88%,transparent)] md:[mask-image:none]"
@@ -89,7 +89,7 @@ export function FilterBar({ filters, onChange, resultSummary }: FilterBarProps) 
                 className={`chip shrink-0 ${active ? 'chip-active' : 'chip-idle'}`}
               >
                 <span aria-hidden="true" className="font-bold opacity-80">
-                  {category.id}
+                  {feldNr(category.id)}
                 </span>
                 {category.shortTitle}
               </button>

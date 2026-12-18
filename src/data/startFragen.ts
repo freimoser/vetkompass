@@ -1,5 +1,5 @@
 import { siteConfig } from '../config/site';
-import { categories } from './categories';
+import { categories, feldNr } from './categories';
 import { providers } from './providers';
 import { zahlwort } from '../lib/zahlwort';
 
@@ -46,9 +46,9 @@ export function startFragen(): Frage[] {
       frage: 'Womit sollte eine Tierarztpraxis bei der Digitalisierung anfangen?',
       antwort:
         'Mit dem Schritt, der im eigenen Praxisalltag am meisten Zeit kostet. Ist es das Telefon, ' +
-        'kommen eine Online-Terminvereinbarung (Feld 2) oder eine KI-Telefonassistenz (Feld 4) in ' +
-        'Frage; ist es die Dokumentation, die KI-Dokumentationsassistenten in Feld 4. Entscheidend ' +
-        'ist die Anbindung an die vorhandene Praxissoftware (Feld 6): Vor dem Kauf lohnt die Frage, ' +
+        `kommen eine Online-Terminvereinbarung (Feld ${feldNr(2)}) oder eine KI-Telefonassistenz (Feld ${feldNr(4)}) in ` +
+        `Frage; ist es die Dokumentation, die KI-Dokumentationsassistenten in Feld ${feldNr(4)}. Entscheidend ` +
+        `ist die Anbindung an die vorhandene Praxissoftware (Feld ${feldNr(6)}): Vor dem Kauf lohnt die Frage, ` +
         'ob es eine Schnittstelle zur eigenen Software gibt.',
     },
     {

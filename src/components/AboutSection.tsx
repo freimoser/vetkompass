@@ -20,13 +20,13 @@ export function AboutSection() {
           <p>
             Die Übersicht konzentriert sich auf Lösungen, die für Tierarztpraxen und Tierhalter im
             DACH-Markt relevant sind. Einige Anbieter decken mehrere Bereiche ab und können daher
-            mehreren Kategorien zugeordnet sein.
+            mehreren Lösungsfeldern zugeordnet sein.
           </p>
           <p className="font-semibold text-ink-900">
             Die Übersicht erhebt keinen Anspruch auf Vollständigkeit.
           </p>
           <p className="text-ink-500">
-            Die Darstellung innerhalb einer Kategorie erfolgt alphabetisch. Es gibt keine
+            Die Darstellung innerhalb eines Lösungsfelds erfolgt alphabetisch. Es gibt keine
             Rangfolge, keine Bewertung und keine bezahlten Platzierungen.{' '}
             <a
               href={resolveLink('methodik.html')}
@@ -51,7 +51,7 @@ export function AboutSection() {
         <dl className="grid grid-cols-2 gap-x-10 gap-y-6 self-start text-sm lg:grid-cols-1">
           <div>
             <dt className="text-xs font-bold uppercase tracking-[0.08em] text-ink-500">
-              Kategorien
+              Lösungsfelder
             </dt>
             <dd className="mt-1 text-2xl font-bold tabular-nums text-brand-600">
               {categories.length}

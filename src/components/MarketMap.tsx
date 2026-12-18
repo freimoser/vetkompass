@@ -14,8 +14,9 @@ interface MarketMapProps {
   spatial: boolean;
 }
 
-const ABLAUF = PHASEN.filter((p) => p.id !== 'praxis' && p.id !== 'fundament');
+const ABLAUF = PHASEN.filter((p) => p.id !== 'praxis' && p.id !== 'neben' && p.id !== 'fundament');
 const PRAXIS = PHASEN.find((p) => p.id === 'praxis')!;
+const NEBEN = PHASEN.find((p) => p.id === 'neben')!;
 const FUNDAMENT = PHASEN.find((p) => p.id === 'fundament')!;
 const SPALTEN = [...ABLAUF, PRAXIS];
 
@@ -41,7 +42,8 @@ export function MarketMap({ groups, onSelect, spatial }: MarketMapProps) {
 
   /*
     Ab 1280px: oben die Prozessleiste des Tierarztbesuchs über vier Spalten,
-    daneben „Praxis & Team“, das jeden Schritt begleitet. Unten die
+    daneben „Praxis & Team“, das jeden Schritt begleitet. Darunter „Neben der
+    Praxis“ (Online-Tierärzte, Heimtierregister). Unten die
     Praxissoftware über die volle Breite – das Fundament, auf dem alles
     aufsetzt (Aufbau nach dem Vorbild der Digitale Praxis Solution Map).
 
@@ -53,7 +55,7 @@ export function MarketMap({ groups, onSelect, spatial }: MarketMapProps) {
     <div>
       <ol
         aria-label="Ablauf eines Tierarztbesuchs"
-        className="mb-4 hidden list-none grid-cols-[repeat(5,minmax(0,1fr))] gap-5 p-0 xl:grid"
+        className="mb-4 hidden list-none grid-cols-[repeat(4,minmax(0,1fr))] gap-5 p-0 xl:grid"
       >
         {SPALTEN.map((phase, i) => {
           const begleitend = phase.id === 'praxis';
@@ -87,12 +89,21 @@ export function MarketMap({ groups, onSelect, spatial }: MarketMapProps) {
         })}
       </ol>
 
-      <div className="grid gap-4 xl:grid-cols-[repeat(5,minmax(0,1fr))] xl:items-start xl:gap-5">
+      <div className="grid gap-4 xl:grid-cols-[repeat(4,minmax(0,1fr))] xl:items-start xl:gap-5">
         {SPALTEN.map((phase) => (
           <div key={phase.id} className="contents xl:grid xl:min-w-0 xl:content-start xl:gap-5">
             {groupsForPhase(groups, phase).map((group) => renderCard(group, 'min-w-0 karte-schmal', 2))}
           </div>
         ))}
+      </div>
+
+      <div className="mt-4 xl:mt-5">
+        <p className="mb-2 hidden text-[0.72rem] font-bold uppercase tracking-[0.1em] text-ink-700 xl:block">
+          {NEBEN.titel} · {NEBEN.beschreibung}
+        </p>
+        <div className="grid gap-4 xl:grid-cols-2 xl:gap-5">
+          {groupsForPhase(groups, NEBEN).map((group) => renderCard(group, 'min-w-0', 4))}
+        </div>
       </div>
 
       <div className="mt-4 xl:mt-5">

@@ -12,7 +12,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { providers } from '../src/data/providers.ts';
-import { categories } from '../src/data/categories.ts';
+import { categories, PHASEN } from '../src/data/categories.ts';
 import { artikel, HAUPTARTIKEL } from '../src/data/articles.ts';
 import { MEILENSTEINE, FASSUNGEN, AUS_HINWEISEN, BETEILIGUNG } from '../src/data/historie.ts';
 import { ZAHLEN_BRUECKE } from '../src/data/zahlenBruecke.ts';
@@ -79,6 +79,14 @@ for (const k of categories) {
   const n = providers.filter((p) => p.categories.includes(k.id)).length;
   if (!n) fehler.push(`Kategorie ${k.id} ist leer.`);
   if (k.id !== HAUPTARTIKEL.kategorie && !artikel.some((a) => a.kategorie === k.id)) fehler.push(`Kategorie ${k.id} hat keinen Artikel.`);
+}
+
+// Aufbau: Jedes Feld steht in genau einem Schritt, und `phase` am Feld stimmt
+// mit PHASEN überein – sonst springen die angezeigten Nummern (feldNr).
+for (const k of categories) {
+  const in_ = PHASEN.filter((ph) => ph.felder.includes(k.id));
+  if (in_.length !== 1) fehler.push(`Feld ${k.id} steht in ${in_.length} Schritten (PHASEN).`);
+  else if (in_[0].id !== k.phase) fehler.push(`Feld ${k.id}: phase „${k.phase}“, in PHASEN aber „${in_[0].id}“.`);
 }
 
 // Artikel

@@ -13,7 +13,7 @@ export const TRANSPARENZ = {
   affiliation:
     'Thomas Freimoser arbeitet für die Petleo GmbH und ist als Late Co-Founder an ihr beteiligt. Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv.',
   limitation:
-    'Petleo ist in mehreren Kategorien dieser Übersicht vertreten. Eine im strengen Sinne neutrale Marktübersicht kann sie deshalb nicht sein – das sollte man beim Lesen wissen.',
+    'Petleo ist in mehreren Lösungsfeldern dieser Übersicht vertreten. Eine im strengen Sinne neutrale Marktübersicht kann sie deshalb nicht sein – das sollte man beim Lesen wissen.',
   safeguards:
-    'Was dennoch gilt: Die Sortierung ist in allen Kategorien rein alphabetisch. Es gibt keine Rangfolge, keine Bewertung und keine bezahlten Platzierungen. Die Aufnahme folgt für alle Anbieter denselben Kriterien und ist kostenfrei.',
+    'Was dennoch gilt: Die Sortierung ist in allen Lösungsfeldern rein alphabetisch. Es gibt keine Rangfolge, keine Bewertung und keine bezahlten Platzierungen. Die Aufnahme folgt für alle Anbieter denselben Kriterien und ist kostenfrei.',
 } as const;

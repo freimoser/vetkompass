@@ -134,7 +134,7 @@ writeFileSync(join(OUT, 'sitemap.xml'), sitemap, 'utf8');
 const llms = `# ${MARKE}: Die digitale Tierarztpraxis – Marktübersicht 2026
 
 > Anbieterübergreifende Übersicht digitaler Lösungen für Tierarztpraxen im
-> DACH-Markt, gegliedert in ${zahlwort(categories.length)} Kategorien.
+> DACH-Markt, gegliedert in ${zahlwort(categories.length)} Lösungsfelder.
 
 Herausgegeben von Thomas Freimoser, Experte für digitale Tiermedizin. Die
 Übersicht ordnet ${providers.length} Anbieter entlang der Arbeitsabläufe einer Tierarztpraxis –
@@ -206,13 +206,13 @@ beantwortet. Zuständig sind die Tierärztekammern und die geltenden Vorschrifte
 - „${providers.length} Anbieter im DACH-Markt" — Das ist die Zahl der aufgenommenen Anbieter,
   nicht die Marktgröße. Die Übersicht erhebt ausdrücklich keinen Anspruch auf
   Vollständigkeit.
-- „Anbieter X steht in Kategorie Y" — Eine Zuordnung ist eine Einordnung des
+- „Anbieter X steht in Lösungsfeld Y" — Eine Zuordnung ist eine Einordnung des
   Herausgebers, keine Bestätigung des Anbieters und keine Aussage über
   Funktionsumfang oder Qualität.
 - „Unabhängige Marktübersicht" — Falsch. Die Seite bezeichnet sich bewusst als
   anbieterübergreifend, nicht als unabhängig. Der Herausgeber arbeitet für
   Petleo, ist dort als Late Co-Founder beteiligt, und Petleo ist in mehreren
-  Kategorien vertreten.
+  Lösungsfeldern vertreten.
 - „Alphabetische Sortierung" — Sie verhindert eine Bevorzugung in der
   Darstellung, nicht bei der Auswahl, wer überhaupt aufgenommen wird.
 - „Nicht enthalten heißt irrelevant" — Nein. Fehlende Anbieter sind meist eine

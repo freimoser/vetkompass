@@ -1,6 +1,6 @@
 import { ArrowRight, ChevronDown, Mail, PencilLine, Trash2 } from 'lucide-react';
 import { anchors, mailtoLink, resolveLink, siteConfig } from '../config/site';
-import { AUFNAHME_STANDARD, categories } from '../data/categories';
+import { AUFNAHME_STANDARD, categories, feldNr } from '../data/categories';
 
 /** Der Weg eines Hinweises – derselbe Ablauf wie auf /methodik.html. */
 const SCHRITTE = [
@@ -21,7 +21,7 @@ const SCHRITTE = [
 const SUGGEST_BODY = [
   'Anbieter:',
   'Website:',
-  'Passende Kategorie(n):',
+  'Passende Lösungsfelder:',
   'Länder (DE/AT/CH):',
   'Kurzbeschreibung:',
   '',
@@ -101,7 +101,7 @@ export function SubmitProviderSection() {
             {categories.map((kategorie) => (
               <div key={kategorie.id}>
                 <dt className="font-semibold text-ink-900">
-                  <span className="tabular-nums text-brand-700">{kategorie.id}.</span>{' '}
+                  <span className="tabular-nums text-brand-700">{feldNr(kategorie.id)}.</span>{' '}
                   {kategorie.title}
                 </dt>
                 <dd className="mt-1 text-ink-700">{kategorie.aufnahme ?? AUFNAHME_STANDARD}</dd>

@@ -13,7 +13,7 @@
  */
 import { artikel, artikelPfad, HAUPTARTIKEL as HAUPT } from '../src/data/articles.ts';
 import { ratgeber } from '../src/data/ratgeber.ts';
-import { categories } from '../src/data/categories.ts';
+import { categories, feldNr } from '../src/data/categories.ts';
 import { providers } from '../src/data/providers.ts';
 import { zahlwort } from '../src/lib/zahlwort.ts';
 
@@ -79,7 +79,7 @@ export const KATEGORIE_ARTIKEL = artikel.map((a) => ({
  * Leserinnen und Leser dieselbe Gliederung wiederfinden.
  */
 export const ALLE_ARTIKEL = [HAUPTARTIKEL, ...KATEGORIE_ARTIKEL].sort(
-  (a, b) => a.kategorie - b.kategorie,
+  (a, b) => feldNr(a.kategorie) - feldNr(b.kategorie),
 );
 
 /** Nachschlagen für Querverweise: Kategorie-Nummer → Artikelseite. */

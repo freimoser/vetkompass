@@ -56,7 +56,7 @@ export const FASSUNGEN: Fassung[] = [
     bildBreite: 3840,
     bildHoehe: 2518,
     text:
-      'Zehn Anbieter aus den Kommentaren zur ersten Fassung, eine neue Kategorie für ' +
+      'Zehn Anbieter aus den Kommentaren zur ersten Fassung, ein neues Lösungsfeld für ' +
       'Tierärzte-Suchmaschinen und erstmals aus den Daten erzeugt statt von Hand gezeichnet.',
     linkedin: {
       url: 'https://lnkd.in/p/gcbxriDV',
@@ -88,7 +88,7 @@ export const MEILENSTEINE: Meilenstein[] = [
     anbieter: 35,
     kategorien: 9,
     titel: 'Die Grafik wird zur Website',
-    text: 'Aus dem Bild wird eine durchsuchbare Übersicht mit Filter nach Kategorie und einer Detailansicht je Anbieter.',
+    text: 'Aus dem Bild wird eine durchsuchbare Übersicht mit Filter nach Lösungsfeld und einer Detailansicht je Anbieter.',
   },
   {
     datum: '2026-09-20',
@@ -115,7 +115,7 @@ export const MEILENSTEINE: Meilenstein[] = [
     datum: '2026-09-27',
     anbieter: 51,
     kategorien: 10,
-    titel: 'Kategorie 10: Tierärzte-Suchmaschinen',
+    titel: 'Neues Lösungsfeld: Tierärzte-Suchmaschinen',
     text: 'Die Portale, über die Tierhalter eine Praxis finden – getrennt von der Sichtbarkeit, die eine Praxis selbst gestaltet. Dazu zwölf fehlende Logos.',
   },
   {
@@ -156,7 +156,7 @@ export const MEILENSTEINE: Meilenstein[] = [
     kategorien: 12,
     titel: 'Neun Anbieter, darunter KI-Telefonassistenz',
     text:
-      'Vier Anbieter, die Anrufe in der Praxis per KI annehmen, in Kategorie 4. Gefunden über eine ' +
+      'Vier Anbieter, die Anrufe in der Praxis per KI annehmen, im Feld KI-Dokumentation. Gefunden über eine ' +
       'Stichprobe in ChatGPT, die zeigte, welche Anbieter Antwortmaschinen nennen und hier fehlten. ' +
       'Jeder ist auf der eigenen Website geprüft. Dazu die Praxissoftware Lupa, die einer der ' +
       'neuen Anbieter als Schnittstelle nennt, sowie Petflare, VET4.0, Pfotendoctor und go4vet ' +
@@ -197,10 +197,10 @@ export const MEILENSTEINE: Meilenstein[] = [
     datum: '2026-11-28',
     anbieter: 91,
     kategorien: 14,
-    titel: 'Zweiter Ratgeber, Feld 1 erweitert',
+    titel: 'Zweiter Ratgeber, Sichtbarkeit erweitert',
     text:
       'Ratgeber zum Wechsel der Praxissoftware: welche Daten mitmüssen und was AO, GoBD, ' +
-      'TÄHAV und DSGVO dazu sagen. DogPack und petsXL in Feld 1, das jetzt eine öffentlich ' +
+      'TÄHAV und DSGVO dazu sagen. DogPack und petsXL im Feld Sichtbarkeit, das jetzt eine öffentlich ' +
       'nachprüfbare Mindestgröße hat. Für fast alle Anbieter ein belegtes Merkmal.',
   },
   {
@@ -209,9 +209,10 @@ export const MEILENSTEINE: Meilenstein[] = [
     kategorien: 14,
     titel: 'Aufbau nach dem Tierarztbesuch, klickbares PDF',
     text:
-      'Die Karte ordnet die Felder jetzt nach den Schritten eines Tierarztbesuchs: vor dem ' +
-      'Besuch, Ankunft und Telemedizin, Behandlung, Nachsorge – dazu Praxis & Team und die ' +
-      'Praxissoftware als Fundament. Neu als klickbares PDF, in dem jedes Logo zur Website des ' +
+      'Die Karte ordnet die Felder jetzt nach den Schritten eines Tierarztbesuchs: vor, beim ' +
+      'und nach dem Besuch – dazu Praxis & Team, Angebote neben der ' +
+      'Praxis und die Praxissoftware als Fundament. Die Feldnummern folgen jetzt der ' +
+      'Leserichtung. Neu als klickbares PDF, in dem jedes Logo zur Website des ' +
       'Anbieters führt, und mit einer Seite zur Methodik. Petleo steht zusätzlich bei den ' +
       'Tierärzte-Suchmaschinen.',
   },

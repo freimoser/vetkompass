@@ -26,7 +26,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { providers } from '../src/data/providers.ts';
-import { AUFNAHME_STANDARD, PHASEN, categories } from '../src/data/categories.ts';
+import { AUFNAHME_STANDARD, PHASEN, categories, feldNr } from '../src/data/categories.ts';
 import { HAUPTARTIKEL_DEFINITION } from '../src/data/articles.ts';
 import { ZAHLEN_BRUECKE } from '../src/data/zahlenBruecke.ts';
 import { ALLE_ARTIKEL, ARTIKEL_NACH_KATEGORIE, ENTWICKLUNG, HAUPTARTIKEL, METHODIK, RATGEBER_SEITEN, UEBER, meilensteinAnker } from './seiten.mjs';
@@ -247,7 +247,7 @@ function abgrenzungsBlock(eintraege) {
     .filter(Boolean)
     .join('\n');
 
-  return `      <h2 id="abgrenzung">Wo die Kategorie aufhört</h2>
+  return `      <h2 id="abgrenzung">Wo das Lösungsfeld aufhört</h2>
       <p>
         Die Übersicht trennt ${zahlwort(categories.length)} Lösungsfelder. Die Grenzen dazwischen sind der
         eigentliche Inhalt – hier verlaufen sie:
@@ -285,7 +285,7 @@ function weiterlesen(aktuellerPfad) {
   const punkte = ALLE_ARTIKEL.map((s) => {
     const aktiv = s.pfad === aktuellerPfad;
     const kat = kategorieVon(s.kategorie);
-    const nr = `<span class="nr">${s.kategorie}</span>`;
+    const nr = `<span class="nr">${feldNr(s.kategorie)}</span>`;
     return aktiv
       ? `        <li class="aktiv">${nr} ${esc(kat?.title ?? s.kurzTitel)} <span class="muted">— Sie sind hier</span></li>`
       : `        <li>${nr} <a href="${esc(s.datei)}">${esc(kat?.title ?? s.kurzTitel)}</a></li>`;
@@ -340,7 +340,7 @@ function offenlegung(kategorieId) {
           ${esc(AUTOR)} arbeitet für die Petleo GmbH und ist als Late Co-Founder an ihr
           beteiligt. Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv.${
             petleoDrin
-              ? ' <strong>Petleo ist in genau dieser Kategorie vertreten.</strong> Eine im strengen Sinne neutrale Darstellung kann dieser Artikel deshalb nicht sein – das sollte man beim Lesen wissen.'
+              ? ' <strong>Petleo ist in genau diesem Lösungsfeld vertreten.</strong> Eine im strengen Sinne neutrale Darstellung kann dieser Artikel deshalb nicht sein – das sollte man beim Lesen wissen.'
               : ''
           }
         </p>
@@ -348,7 +348,7 @@ function offenlegung(kategorieId) {
           Was dennoch gilt: Die Sortierung ist rein alphabetisch, es gibt keine Rangfolge,
           keine Bewertung und keine bezahlten Platzierungen. Die Aufnahme folgt für alle
           Anbieter denselben Kriterien und ist kostenfrei. Jeder Anbieter erhält genau einen
-          Verweis je Kategorie, in der er steht – auch der hier genannte.
+          Verweis je Lösungsfeld, in dem er steht – auch der hier genannte.
         </p>
         <ul>
 ${angebote}
@@ -858,7 +858,7 @@ const BEGRIFFE = [
       'eigenen Patienten per Video, unter ihrem Namen. Eine offene Videosprechstunde ist eine ' +
       'Plattform mit eigenem Tierärzteteam, an die sich Tierhalter direkt wenden, ohne ihre ' +
       'Praxis. Aus Sicht der Praxis ist das eine ein Angebot, das andere ein Wettbewerber – ' +
-      'deshalb führt diese Übersicht beide als getrennte Kategorien.',
+      'deshalb führt diese Übersicht beide als getrennte Lösungsfelder.',
   },
   {
     id: 'intake',
@@ -1017,7 +1017,7 @@ ${tabelle(addOns, 6)}
       <h2 id="begriffe">Begriffe der digitalen Tierarztpraxis</h2>
       <p>
         Die Begriffe, die in Gesprächen mit Anbietern regelmäßig fallen, kurz erklärt und
-        voneinander abgegrenzt. Sie entsprechen den Kategorien der
+        voneinander abgegrenzt. Sie entsprechen den Lösungsfeldern der
         <a href="./#marktuebersicht">Marktübersicht</a>.
       </p>
 ${BEGRIFFE.map(
@@ -1197,7 +1197,7 @@ function kategorieArtikel(seiteInfo) {
 ${a.lead.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
       </div>
       <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(seiteInfo.pfad)} ·
-        Kategorie ${a.kategorie} der <a href="./#kategorie-${esc(kat.slug)}">Marktübersicht</a></p>
+        Lösungsfeld ${feldNr(a.kategorie)} der <a href="./#kategorie-${esc(kat.slug)}">Marktübersicht</a></p>
 ${feldAbbildung(a.kategorie)}
 ${begriffsBlock(a.begriffe, seiteInfo.datei)}
 
@@ -1471,7 +1471,7 @@ function ueberSeite() {
       <p>
         ${esc(AUTOR)} arbeitet für die Petleo GmbH und ist als Late Co-Founder an ihr beteiligt.
         Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv. Petleo steht in mehreren
-        Lösungsfeldern der Übersicht; jeder Artikel sagt, ob das für seine Kategorie gilt.
+        Lösungsfeldern der Übersicht; jeder Artikel sagt, ob das für sein Lösungsfeld gilt.
       </p>
 
       <h2>Wie die Übersicht entsteht</h2>
@@ -1575,10 +1575,10 @@ function methodikSeite() {
     const s = ARTIKEL_NACH_KATEGORIE.get(id);
     return s ? `<a href="${esc(s.datei)}">${esc(kat.title)}</a>` : esc(kat.title);
   };
-  const feldVerweis = (id) => `${artikelLink(id)} (Feld ${id})`;
+  const feldVerweis = (id) => `${artikelLink(id)} (Feld ${feldNr(id)})`;
   const feldKurz = (id) => {
     const s = ARTIKEL_NACH_KATEGORIE.get(id);
-    return s ? `<a href="${esc(s.datei)}">Feld ${id}</a>` : `Feld ${id}`;
+    return s ? `<a href="${esc(s.datei)}">Feld ${feldNr(id)}</a>` : `Feld ${feldNr(id)}`;
   };
   const petleoFelder = providers.find((p) => p.id === 'petleo')?.categories ?? [];
 
@@ -1587,16 +1587,16 @@ function methodikSeite() {
         <h3>${esc(ph.titel)}</h3>
         <p>${esc(ph.beschreibung)}</p>
         <ul class="artikelliste">
-${ph.felder.map((id) => `          <li><span class="nr">${id}</span> ${artikelLink(id)} <span class="muted">· ${anzahl(id)} Anbieter</span></li>`).join('\n')}
+${ph.felder.map((id) => `          <li><span class="nr">${feldNr(id)}</span> ${artikelLink(id)} <span class="muted">· ${anzahl(id)} Anbieter</span></li>`).join('\n')}
         </ul>
       </div>`,
   ).join('\n');
 
   const kriterien = [...categories]
-    .sort((a, b) => a.id - b.id)
+    .sort((a, b) => feldNr(a.id) - feldNr(b.id))
     .map(
       (k) => `      <div class="frage" id="feld-${k.id}">
-        <h3>${k.id}. ${artikelLink(k.id)} <span class="muted">· ${anzahl(k.id)} Anbieter</span></h3>
+        <h3>${feldNr(k.id)}. ${artikelLink(k.id)} <span class="muted">· ${anzahl(k.id)} Anbieter</span></h3>
         <p>${esc(k.description)}</p>
         <p>${k.aufnahme ? `<strong>Eigene Kriterien:</strong> ${esc(k.aufnahme)}` : '<span class="muted">Es gilt die Grundregel.</span>'}</p>
       </div>`,
@@ -1615,7 +1615,7 @@ ${ph.felder.map((id) => `          <li><span class="nr">${id}</span> ${artikelLi
         die Prüfung gebraucht werden.
       </p>
       <ul class="verweise">
-        <li><a href="${esc(mailto('Anbieter vorschlagen', ['Anbieter:', 'Website:', 'Passende Kategorie(n):', 'Länder (DE/AT/CH):', 'Kurzbeschreibung:', '']))}">Anbieter vorschlagen</a>: mit Website und passendem Lösungsfeld.</li>
+        <li><a href="${esc(mailto('Anbieter vorschlagen', ['Anbieter:', 'Website:', 'Passende Lösungsfelder:', 'Länder (DE/AT/CH):', 'Kurzbeschreibung:', '']))}">Anbieter vorschlagen</a>: mit Website und passendem Lösungsfeld.</li>
         <li><a href="${esc(mailto('Korrektur melden', ['Anbieter:', 'Was stimmt nicht?', 'Korrekte Angabe:', '']))}">Korrektur melden</a>: falsche Zuordnung, veraltete Beschreibung, fehlendes Land.</li>
         <li><a href="${esc(mailto('Logo entfernen lassen', ['Unternehmen:', 'Ich bin berechtigt, für dieses Unternehmen zu handeln.', 'Bitte entfernen: Logo / gesamter Eintrag', '']))}">Logo oder Eintrag entfernen lassen</a>: Rechteinhaber, die eine Darstellung ihres Logos oder Unternehmens nicht wünschen, melden sich; der Eintrag wird dann kurzfristig entfernt.</li>
       </ul>`
@@ -1648,8 +1648,10 @@ ${ph.felder.map((id) => `          <li><span class="nr">${id}</span> ${artikelLi
       <h2 id="aufbau">Aufbau der Karte</h2>
       <p>
         Die Karte folgt dem Weg eines Tierhalters durch den Tierarztbesuch. Jedes Lösungsfeld steht
-        bei dem Schritt, in dem die Lösung wirkt. „Praxis &amp; Team“ begleitet alle Schritte, die
-        Praxissoftware ist das Fundament darunter.
+        bei dem Schritt, in dem die Lösung wirkt. „Praxis &amp; Team“ begleitet alle Schritte.
+        „Neben der Praxis“ sammelt Angebote, die Tierhalter ohne ihre Praxis nutzen: Online-Tierärzte
+        und Heimtierregister. Die Praxissoftware ist das Fundament darunter. Die Nummern der Felder
+        folgen dieser Leserichtung.
       </p>
 ${schritte}
 
@@ -1872,7 +1874,7 @@ ${chronik}
       <ul class="pruefliste">
         <li><strong>Ein digitales Produkt</strong> für Tierarztpraxen – oder für Tierhalter auf dem Weg zur Praxis. Dienstleistungen wie Steuerberatung gehören nicht hinein.</li>
         <li><strong>Angeboten im DACH-Raum.</strong> Länder stehen erst dann beim Anbieter, wenn sie belegt sind.</li>
-        <li><strong>Eingeordnet wird nach der Website des Anbieters,</strong> nicht nach dem Hinweis. Eine Funktion, die dort nicht beschrieben ist, führt zu keiner zusätzlichen Kategorie.</li>
+        <li><strong>Eingeordnet wird nach der Website des Anbieters,</strong> nicht nach dem Hinweis. Eine Funktion, die dort nicht beschrieben ist, führt zu keinem zusätzlichen Lösungsfeld.</li>
         <li><strong>Neue Lösungsfelder</strong> entstehen erst, wenn mehrere Anbieter sie belegen – sonst zerfasert die Karte.</li>
         <li><strong>Kostenfrei und ohne Rangfolge.</strong> Sortiert wird alphabetisch.</li>
       </ul>
@@ -2084,7 +2086,7 @@ function volltext() {
       'ohne Preise, kein Anspruch auf Vollständigkeit.',
     '',
     `Herausgeber: ${AUTOR}, ${ROLLE}. Offenlegung: Der Herausgeber arbeitet für die Petleo GmbH ` +
-      'und ist als Late Co-Founder an ihr beteiligt; Petleo ist in mehreren Kategorien vertreten. ' +
+      'und ist als Late Co-Founder an ihr beteiligt; Petleo ist in mehreren Lösungsfeldern vertreten. ' +
       'Eine im strengen Sinne neutrale Übersicht ist das deshalb nicht.',
     '',
     `Interaktive Übersicht: ${siteUrl}/`,
@@ -2093,7 +2095,7 @@ function volltext() {
 
   for (const s of ALLE_ARTIKEL) {
     const kat = kategorieVon(s.kategorie);
-    teile.push('---', '', `## ${s.kategorie}. ${kat.title}`, '', `Quelle: ${absolut(s.pfad)}`, '');
+    teile.push('---', '', `## ${feldNr(s.kategorie)}. ${kat.title}`, '', `Quelle: ${absolut(s.pfad)}`, '');
 
     if (!s.inhalt) {
       // Hauptartikel: Praxissoftware, Begriffe, Fragen
@@ -2171,8 +2173,8 @@ function volltext() {
     '### Aufnahmekriterien je Lösungsfeld',
     '',
   );
-  for (const k of [...categories].sort((a, b) => a.id - b.id)) {
-    teile.push(`- ${k.id}. ${k.title}: ${md(k.aufnahme ?? AUFNAHME_STANDARD)}`);
+  for (const k of [...categories].sort((a, b) => feldNr(a.id) - feldNr(b.id))) {
+    teile.push(`- ${feldNr(k.id)}. ${k.title}: ${md(k.aufnahme ?? AUFNAHME_STANDARD)}`);
   }
   teile.push('', '### Häufige Fragen', '');
   for (const f of METHODIK_FRAGEN()) teile.push(`**${f.frage}** ${md(f.antwort)}`, '');

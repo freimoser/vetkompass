@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ExternalLink, Info, X } from 'lucide-react';
 import { asset, countryLabels, countryOrder, mailtoLink, siteConfig } from '../config/site';
-import { categoriesById } from '../data/categories';
+import { categoriesById, feldNr } from '../data/categories';
 import { descriptionFor, labelFor, merkmalFor } from '../lib/market';
 import { useBodyScrollLock } from '../lib/hooks';
 import type { ProviderEntry } from '../types/market';
@@ -148,7 +148,7 @@ export function ProviderModal({ entry, onClose }: ProviderModalProps) {
         </h2>
 
         {entry.label !== provider.name ? (
-          <p className="mt-1 text-sm text-ink-500">In dieser Kategorie als „{entry.label}“</p>
+          <p className="mt-1 text-sm text-ink-500">In diesem Lösungsfeld als „{entry.label}“</p>
         ) : null}
 
         <p className="mt-3 text-sm leading-relaxed text-ink-700">{descriptionFor(provider, entry.categoryId)}</p>
@@ -167,11 +167,11 @@ export function ProviderModal({ entry, onClose }: ProviderModalProps) {
         <dl className="mt-6 space-y-5 text-sm">
           <div>
             <dt className="text-xs font-bold uppercase tracking-[0.08em] text-ink-500">
-              Kategorien
+              Lösungsfelder
             </dt>
             <dd className="mt-2">
               <ul className="flex list-none flex-wrap gap-2 p-0">
-                {provider.categories.map((categoryId) => {
+                {[...provider.categories].sort((a, b) => feldNr(a) - feldNr(b)).map((categoryId) => {
                   const category = categoriesById.get(categoryId);
                   if (!category) return null;
                   const variantLabel = labelFor(provider, categoryId);
@@ -183,7 +183,7 @@ export function ProviderModal({ entry, onClose }: ProviderModalProps) {
                                  leading-relaxed text-ink-700"
                     >
                       <span aria-hidden="true" className="font-bold text-brand-600">
-                        {category.id}
+                        {feldNr(category.id)}
                       </span>
                       <span>
                         {category.title}

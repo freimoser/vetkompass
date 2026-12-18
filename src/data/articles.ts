@@ -154,14 +154,14 @@ export const artikel: Artikel[] = [
     ],
     abschnitte: [
       {
-        h2: 'Was in dieser Kategorie zusammengefasst ist',
+        h2: 'Was in diesem Lösungsfeld zusammengefasst ist',
         absaetze: [
           'Plattformen und Dienste, die eine Praxis selbst einsetzt, um für Tierhalter auffindbar ' +
             'zu werden, die sie noch nicht kennen – etwa Community-Plattformen oder Angebote, die ' +
-            'Praxisprofile bündeln. Reine Suchportale und Verzeichnisse stehen in einer eigenen ' +
-            'Kategorie, den Tierärzte-Suchmaschinen: Dort kommt eine Praxis vor, ob sie will oder ' +
+            'Praxisprofile bündeln. Reine Suchportale und Verzeichnisse stehen in einem eigenen ' +
+            'Lösungsfeld, den Tierärzte-Suchmaschinen: Dort kommt eine Praxis vor, ob sie will oder ' +
             'nicht, hier entscheidet sie sich dafür.',
-          'Nicht in dieser Kategorie: Werkzeuge, die sich an bestehende Kundinnen und Kunden ' +
+          'Nicht in diesem Lösungsfeld: Werkzeuge, die sich an bestehende Kundinnen und Kunden ' +
             'richten. Wer schon in der Kartei steht, wird nicht neu gewonnen, sondern gehalten – ' +
             'dafür sind Terminbuchung, Portal und Recall zuständig.',
           // Dieselbe Quelle wie der Hinweis in der gefilterten Übersicht.
@@ -290,7 +290,7 @@ export const artikel: Artikel[] = [
           'Integrierte Lösungen schreiben direkt in den Kalender des Praxismanagementsystems. ' +
             'Damit verschwindet die Doppelpflege, aber die Auswahl ist auf das beschränkt, was ' +
             'zum eigenen System passt. Etliche Praxissoftware-Anbieter führen eine eigene ' +
-            'Terminbuchung – in dieser Übersicht erscheinen sie deshalb in beiden Kategorien.',
+            'Terminbuchung – in dieser Übersicht erscheinen sie deshalb in beiden Lösungsfeldern.',
           'Wer die Frage überspringt, trifft sie trotzdem: Die Antwort ergibt sich dann aus dem, ' +
             'was der erste Anbieter zufällig anbietet.',
         ],
@@ -510,7 +510,7 @@ export const artikel: Artikel[] = [
       'Ein Assistent hört das Gespräch mit und erzeugt daraus einen Entwurf des ' +
         'Behandlungseintrags. Die Tierärztin prüft und gibt frei. Das ist der Kern – alles andere ' +
         'ist Ausstattung.',
-      'Die Kategorie wächst schnell, und sie ist noch nicht sortiert: Ambient-Dokumentation, ' +
+      'Das Lösungsfeld wächst schnell, und es ist noch nicht sortiert: Ambient-Dokumentation, ' +
         'reine Spracherkennung und KI-Telefonassistenz werden unter demselben Wort verkauft, ' +
         'lösen aber drei verschiedene Probleme.',
     ],
@@ -525,7 +525,7 @@ export const artikel: Artikel[] = [
           'Für die Auswahl ist die Unterscheidung entscheidend, weil sie an verschiedenen Stellen ' +
             'Zeit spart. Wer am Telefon ertrinkt, dem hilft auch ein guter Dokumentationsassistent ' +
             'nicht.',
-          'Anmerkung zur Einordnung: Telefonassistenz war in dieser Kategorie eine bekannte ' +
+          'Anmerkung zur Einordnung: Telefonassistenz war in diesem Lösungsfeld eine bekannte ' +
             'Lücke. Seit dem 26.10.2026 stehen auch diese Anbieter in der Liste unten; welche der ' +
             'drei Aufgaben ein Anbieter übernimmt, steht in seiner Beschreibung.',
         ],
@@ -634,8 +634,8 @@ export const artikel: Artikel[] = [
     definition:
       'Branchen-Newsletter und Fachmedien sind die Kanäle, über die Tierärztinnen, Tierärzte und Praxisteams von neuen Produkten, Fortbildungen und Entwicklungen erfahren – per E-Mail, Fachportal oder Magazin.',
     lead: [
-      'Diese Kategorie fällt aus dem Rahmen: Sie enthält keine Software, sondern Medien. Sie ' +
-        'steht trotzdem in der Übersicht, weil sie erklärt, wie der Markt überhaupt von neuen ' +
+      'Dieses Lösungsfeld fällt aus dem Rahmen: Es enthält keine Software, sondern Medien. Es ' +
+        'steht trotzdem in der Übersicht, weil es erklärt, wie der Markt überhaupt von neuen ' +
         'Lösungen erfährt.',
       'Für eine Praxis ist das ein Informationskanal. Für einen Anbieter ist es der wichtigste ' +
         'Verteiler, den es in dieser Branche gibt – und für diese Übersicht war es die Quelle ' +
@@ -691,7 +691,7 @@ export const artikel: Artikel[] = [
         ],
       },
       {
-        h2: 'Was diese Kategorie für die Übersicht selbst bedeutet',
+        h2: 'Was dieses Lösungsfeld für die Übersicht selbst bedeutet',
         absaetze: [
           'Die Lücken dieser Übersicht werden nicht durch Recherchewerkzeuge geschlossen, sondern ' +
             'durch Hinweise aus der Branche. Allein auf die erste Veröffentlichung hin kamen neun ' +
@@ -760,7 +760,7 @@ export const artikel: Artikel[] = [
       'Hier geht es um Plattformen mit eigenem Tierärzteteam, an die sich Tierhalter direkt ' +
         'wenden – ohne ihre Praxis. Das ist ein anderes Geschäftsmodell als eine Videosprechstunde, ' +
         'die eine Praxis ihren eigenen Kunden anbietet.',
-      'Aus Sicht einer Praxis ist diese Kategorie deshalb zweideutig: teils Ergänzung außerhalb ' +
+      'Aus Sicht einer Praxis ist dieses Lösungsfeld deshalb zweideutig: teils Ergänzung außerhalb ' +
         'der Öffnungszeiten, teils Wettbewerb um den Erstkontakt. Die Übersicht bewertet das ' +
         'nicht, benennt aber den Unterschied.',
     ],
@@ -819,7 +819,7 @@ export const artikel: Artikel[] = [
         ],
       },
       {
-        h2: 'Was die Kategorie für eine Praxis bedeutet',
+        h2: 'Was das Lösungsfeld für eine Praxis bedeutet',
         absaetze: [
           'Für eine Praxis gibt es drei Haltungen zu diesem Markt. Sie kann ihn ignorieren, weil ihre ' +
             'Kundschaft ihn kaum nutzt. Sie kann eine eigene Videosprechstunde anbieten, damit ' +
@@ -1059,7 +1059,7 @@ export const artikel: Artikel[] = [
         'Telefons: Viele Anrufe sind Auskünfte, keine Beratung – eine Erfahrung aus dem ' +
         'Praxisalltag, keine gemessene Zahl.',
       'Das Wort „App" ist in diesem Markt allerdings unbrauchbar geworden: Es bezeichnet ebenso ' +
-        'Endkundenangebote ohne jeden Praxisbezug. Die Kategorie meint ausdrücklich den Kanal ' +
+        'Endkundenangebote ohne jeden Praxisbezug. Das Lösungsfeld meint ausdrücklich den Kanal ' +
         'zwischen Praxis und Tierhalter.',
     ],
     abschnitte: [
@@ -1078,7 +1078,7 @@ export const artikel: Artikel[] = [
       {
         h2: 'Wem gehört der Kanal?',
         absaetze: [
-          'Das ist die strategische Frage hinter der Kategorie. Läuft die Kommunikation über ein ' +
+          'Das ist die strategische Frage hinter dem Lösungsfeld. Läuft die Kommunikation über ein ' +
             'Portal, das die Praxis kontrolliert, gehört die Beziehung der Praxis. Läuft sie über ' +
             'eine Plattform, die viele Praxen bündelt, ist sie bequemer eingerichtet – aber der ' +
             'Zugang zum Tierhalter liegt dann beim Plattformbetreiber.',
@@ -1177,12 +1177,12 @@ export const artikel: Artikel[] = [
     ],
     abschnitte: [
       {
-        h2: 'Warum die Kategorie von der Sichtbarkeit getrennt ist',
+        h2: 'Warum das Lösungsfeld von der Sichtbarkeit getrennt ist',
         absaetze: [
           'Eine Sichtbarkeitslösung ist etwas, das eine Praxis einsetzt. Eine Suchmaschine ist ' +
             'der Ort, an dem gesucht wird – sie existiert unabhängig davon, ob die Praxis sie ' +
             'kennt. Das ist ein Unterschied in der Richtung, nicht im Thema.',
-          'Praktisch folgt daraus die wichtigste Erkenntnis dieser Kategorie: Hier gibt es nichts ' +
+          'Praktisch folgt daraus die wichtigste Erkenntnis dieses Lösungsfelds: Hier gibt es nichts ' +
             'zu kaufen und nichts einzuführen. Es gibt etwas zu korrigieren.',
         ],
       },
@@ -1314,7 +1314,7 @@ export const artikel: Artikel[] = [
             'in der EU festgelegt in der Tierarzneimittelverordnung (EU) 2019/6, in der Schweiz in ' +
             'eigenem Recht. Bei Tieren, die Lebensmittel liefern, kommen Wartezeiten dazu.',
           'Diese Fragen hängen am Land. Eine Auskunft, die für Deutschland stimmt, muss es für die ' +
-            'Schweiz nicht. Deshalb sind die nationalen Nachschlagewerke in dieser Kategorie so ' +
+            'Schweiz nicht. Deshalb sind die nationalen Nachschlagewerke in diesem Lösungsfeld so ' +
             'wichtig wie die internationalen.',
         ],
       },
@@ -1462,7 +1462,7 @@ export const artikel: Artikel[] = [
       {
         h2: 'Warum das in eine Übersicht digitaler Praxislösungen gehört',
         absaetze: [
-          'Die Kategorie kam aus einem Kommentar: Der Moment des entlaufenen oder gefundenen Tiers ' +
+          'Das Lösungsfeld kam aus einem Kommentar: Der Moment des entlaufenen oder gefundenen Tiers ' +
             'kam in keinem Feld der Übersicht vor. Dabei ist er digital, er findet in der Praxis ' +
             'statt, und ob er gut ausgeht, hängt an einem Datensatz, den die Praxis anlegt.',
         ],
@@ -1516,7 +1516,7 @@ export const artikel: Artikel[] = [
     definition:
       'Praxismarketing ist alles, womit eine Tierarztpraxis bestimmt, wie Tierhalter und Bewerber sie wahrnehmen – von Positionierung und Erscheinungsbild über Website und Social Media bis zur Arbeitgebermarke.',
     lead: [
-      'In dieser Kategorie stehen keine Werkzeuge, sondern Menschen: Agenturen, die Website und ' +
+      'In diesem Lösungsfeld stehen keine Werkzeuge, sondern Menschen: Agenturen, die Website und ' +
         'Social Media umsetzen, und Beratungen, die mit der Praxis klären, wofür sie stehen will. ' +
         'Beides wird oft in einem Atemzug genannt, ist aber nicht dasselbe.',
       'Viele Praxen suchen heute nicht in erster Linie Kunden, sondern Personal. Marketing für ' +
@@ -1524,7 +1524,7 @@ export const artikel: Artikel[] = [
     ],
     abschnitte: [
       {
-        h2: 'Was in dieser Kategorie zusammengefasst ist',
+        h2: 'Was in diesem Lösungsfeld zusammengefasst ist',
         absaetze: [
           'Dienstleister, die Tierarztpraxen bei Positionierung, Erscheinungsbild, Website, Social ' +
             'Media, Anzeigen, Arbeitgebermarke oder Praxisentwicklung unterstützen – als Umsetzung, ' +
@@ -1646,7 +1646,7 @@ export const artikel: Artikel[] = [
     ],
     abschnitte: [
       {
-        h2: 'Was in dieser Kategorie zusammengefasst ist',
+        h2: 'Was in diesem Lösungsfeld zusammengefasst ist',
         absaetze: [
           'Plattformen, auf denen Tierärztinnen, Tierärzte und TFA Webinare, Online-Seminare und ' +
             'E-Learning-Kurse belegen können – live, auf Abruf oder als Mischung aus beidem. Dazu ' +
@@ -1739,7 +1739,7 @@ export const artikel: Artikel[] = [
         kategorie: 5,
         grund:
           'Fachmedien berichten über Fortbildungen, hier werden sie belegt. Einzelne Anbieter ' +
-          'stehen deshalb in beiden Kategorien.',
+          'stehen deshalb in beiden Lösungsfeldern.',
       },
       {
         kategorie: 11,

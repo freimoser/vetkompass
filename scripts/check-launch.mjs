@@ -248,7 +248,7 @@ for (const datei of [
   if (!datei.endsWith('.svg')) continue;
 
   const svg = lies(pfad);
-  const treffer = svg.match(/(\d+)\s+Anbieter in\s+(\d+)\s+Kategorien/);
+  const treffer = svg.match(/(\d+)\s+Anbieter in\s+(\d+)\s+(?:Kategorien|Lösungsfeldern)/);
   if (!treffer) {
     blocker.push(
       `${datei} nennt die Anbieterzahl nicht. Ohne sie lässt sich nicht prüfen, ` +

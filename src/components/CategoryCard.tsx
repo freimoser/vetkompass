@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { ProviderLogo } from './ProviderLogo';
+import { feldNr } from '../data/categories';
 import { DESKTOP_QUERY, useMediaQuery } from '../lib/hooks';
 import type { CategoryGroup } from '../lib/market';
 import type { ProviderEntry } from '../types/market';
@@ -45,12 +46,12 @@ export function CategoryCard({ group, onSelect, className = '', logoCols }: Cate
           aria-hidden="true"
           className="shrink-0 text-[2.5rem] font-bold leading-[0.78] text-brand-500 tabular-nums"
         >
-          {category.id}
+          {feldNr(category.id)}
         </span>
 
         <div className="min-w-0 flex-1 pt-0.5">
           <h3 id={headingId} className={isDesktop ? titleClasses : undefined}>
-            <span className="sr-only">Kategorie {category.id}: </span>
+            <span className="sr-only">Lösungsfeld {feldNr(category.id)}: </span>
             {isDesktop ? (
               category.title
             ) : (

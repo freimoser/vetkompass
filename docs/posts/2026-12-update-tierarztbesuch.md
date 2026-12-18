@@ -9,18 +9,18 @@ public/downloads/digitale-tierarztpraxis-marktuebersicht-1x1.png). 1:1 statt
 
 Uhrzeit: siehe Antwort im Chat (Zielgruppe in DACH, also Mitteleuropäische Zeit).
 
-## Post (≈ 880 Zeichen)
+## Post (≈ 900 Zeichen)
 
 Die Marktübersicht „Die digitale Tierarztpraxis“ folgt jetzt dem Tierarztbesuch.
 
 Vorbild war wieder die Digitale Praxis Solution Map von Michael Schober, die gestern ihr Dezember-Update bekommen hat. Zwei Ideen habe ich für die Tiermedizin übernommen:
 
-→ Die Felder stehen in der Reihenfolge des Besuchs: vor dem Besuch, Ankunft und Telemedizin, Behandlung, Nachsorge. Die Praxissoftware ist das Fundament darunter.
+→ Die Felder stehen in der Reihenfolge des Besuchs: vor, beim und nach dem Besuch. Online-Tierärzte und Heimtierregister stehen daneben, weil Tierhalter sie ohne ihre Praxis nutzen. Die Praxissoftware ist das Fundament.
 → Es gibt die Übersicht als klickbares PDF. Ein Klick auf ein Logo öffnet die Website des Anbieters.
 
 Neu ist auch eine Seite, auf der steht, nach welchen Kriterien ein Anbieter in welches Feld kommt.
 
-91 Anbieter in 14 Feldern, weiterhin alphabetisch, ohne Rangfolge und ohne Bewertung. Jeder Eintrag ist auf der Website des Anbieters geprüft.
+91 Anbieter in 14 Feldern, alphabetisch, ohne Rangfolge und ohne Bewertung.
 
 Offenlegung: Ich bin an Petleo beteiligt.
 

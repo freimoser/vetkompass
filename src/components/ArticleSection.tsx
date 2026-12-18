@@ -1,9 +1,10 @@
 import { ArrowUpRight } from 'lucide-react';
 import { anchors, resolveLink } from '../config/site';
 import { artikel, artikelPfad, HAUPTARTIKEL } from '../data/articles';
-import { categories } from '../data/categories';
+import { categories, feldNr } from '../data/categories';
 import { ratgeber } from '../data/ratgeber';
 import { zahlwort } from '../lib/zahlwort';
+import type { CategoryId } from '../types/market';
 
 /**
  * Verweise auf die Artikelseiten.
@@ -23,7 +24,7 @@ const seiten = [
     slug: HAUPTARTIKEL.slug,
     titel: 'Welche Tierarzt-Software gibt es? Anbieter und Begriffe',
   },
-].sort((a, b) => a.kategorie - b.kategorie);
+].sort((a, b) => feldNr(a.kategorie as CategoryId) - feldNr(b.kategorie as CategoryId));
 
 export function ArticleSection() {
   return (
@@ -32,7 +33,7 @@ export function ArticleSection() {
         Die {zahlwort(categories.length)} Lösungsfelder im Detail
       </h2>
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-700">
-        Zu jeder Kategorie der Übersicht gibt es einen Artikel: was das Lösungsfeld umfasst,
+        Zu jedem Lösungsfeld der Übersicht gibt es einen Artikel: was das Lösungsfeld umfasst,
         woran die Einführung in der Praxis scheitern kann, welche Fragen vor einer
         Entscheidung zu klären sind – und alle aufgenommenen Anbieter als Liste mit Kurzbeschreibung.
       </p>
@@ -51,7 +52,7 @@ export function ArticleSection() {
                   aria-hidden="true"
                   className="mt-px shrink-0 text-base font-bold tabular-nums text-brand-700"
                 >
-                  {seite.kategorie}
+                  {feldNr(seite.kategorie as CategoryId)}
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-xs font-bold uppercase tracking-[0.08em] text-ink-500">

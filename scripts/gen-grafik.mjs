@@ -24,7 +24,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { providers } from '../src/data/providers.ts';
-import { categories, PHASEN } from '../src/data/categories.ts';
+import { categories, feldNr, PHASEN } from '../src/data/categories.ts';
 import { MARKE } from '../src/config/verbund.ts';
 import { EDITION } from '../src/config/edition.ts';
 import { BILDFORMATE, BILDSTEMPEL } from '../src/config/bildstempel.ts';
@@ -274,7 +274,7 @@ function kopfVon(kategorie, innenBreite) {
   // Zweistellige Nummern (ab Kategorie 10) brauchen mehr Platz vor dem Titel.
   // 0,82 statt 0,72: gemessen an DejaVu Sans Bold mit Sperrung auf dem Build-Server
   // (18.12.2026) – mit 0,72 lief „TIERÄRZTE-SUCHMASCHINEN“ in die Anzahl hinein.
-  const titelZeilen = umbruch(kategorie.title.toUpperCase(), innenBreite - titelEinzug(kategorie.id) - ZAHL_B, 12, 0.82);
+  const titelZeilen = umbruch(kategorie.title.toUpperCase(), innenBreite - titelEinzug(feldNr(kategorie.id)) - ZAHL_B, 12, 0.82);
   /*
     Vier Zeilen, und wenn es dann immer noch nicht reicht, ein Auslassungs-
     zeichen. Ein Satz, der mitten im Wort endet, sieht aus wie ein Fehler –
@@ -316,18 +316,20 @@ function messeKarte(kategorie, breite, kachelH = KACHEL_H_BASIS, spalten = kateg
   return { art: 'karte', kategorie, breite, spalten, gruppen, kopf, kachelH, hoehe };
 }
 
-function messeBand(kategorie, breite = W - 2 * PAD, kachelMinB = BAND_KACHEL_MIN_B) {
+function messeBand(kategorie, breite = W - 2 * PAD, kachelMinB = BAND_KACHEL_MIN_B, kopfB = BAND_KOPF_B) {
   const gruppen = gruppenVon(kategorie);
-  const kopf = kopfVon(kategorie, BAND_KOPF_B - 2 * KARTEN_PAD);
+  const kopf = kopfVon(kategorie, kopfB - 2 * KARTEN_PAD);
 
   // So viele Kacheln nebeneinander, wie bei Mindestbreite passen.
-  const logoBreite = breite - BAND_KOPF_B - KARTEN_PAD;
+  const logoBreite = breite - kopfB - KARTEN_PAD;
   const meiste = Math.max(...gruppen.map((g) => g.eintraege.length));
-  const spalten = Math.max(1, Math.min(meiste, Math.floor(logoBreite / kachelMinB)));
+  const hoechstens = Math.max(1, Math.min(meiste, Math.floor(logoBreite / kachelMinB)));
+  // Reihen gleichmäßig füllen: 9 Logos als 5 + 4 statt 4 + 4 + 1.
+  const spalten = Math.ceil(meiste / Math.ceil(meiste / hoechstens));
 
   const raster = rasterHoehe(gruppen, spalten, BAND_KACHEL_H);
   const hoehe = Math.max(kopf.hoehe, raster + KARTEN_PAD) + KARTEN_PAD;
-  return { art: 'band', kategorie, breite, spalten, gruppen, kopf, kachelH: BAND_KACHEL_H, hoehe, logoBreite };
+  return { art: 'band', kategorie, breite, spalten, gruppen, kopf, kachelH: BAND_KACHEL_H, hoehe, logoBreite, kopfB };
 }
 
 /* ---- 2. Aufbau entlang des Tierarztbesuchs (seit 18.12.2026) -------- */
@@ -346,7 +348,8 @@ function messeBand(kategorie, breite = W - 2 * PAD, kachelMinB = BAND_KACHEL_MIN
 const SPALTEN_GAP = 24;
 const LEISTE_H = 58;
 const FUNDAMENT_KOPF = 30;
-const SPALTEN_PHASEN = PHASEN.filter((p) => p.id !== 'fundament');
+const SPALTEN_PHASEN = PHASEN.filter((p) => p.id !== 'fundament' && p.id !== 'neben');
+const NEBEN_PHASE = PHASEN.find((p) => p.id === 'neben');
 const ABLAUF_ANZAHL = SPALTEN_PHASEN.filter((p) => p.id !== 'praxis').length;
 const FUNDAMENT_PHASE = PHASEN.find((p) => p.id === 'fundament');
 const katNach = new Map(categories.map((k) => [k.id, k]));
@@ -359,7 +362,12 @@ function baueReise(breite, logoSpalten, kachelMinB = BAND_KACHEL_MIN_B) {
     return { phase, x: i * (cw + SPALTEN_GAP), karten, hoehe: bahnHoehe(karten) };
   });
   const fundament = FUNDAMENT_PHASE.felder.map((id) => messeBand(katNach.get(id), breite, kachelMinB));
-  return { breite, cw, logoSpalten, spalten, fundament };
+  // „Neben der Praxis“: Bänder nebeneinander, gleich hoch.
+  const nb = (breite - (NEBEN_PHASE.felder.length - 1) * SPALTEN_GAP) / NEBEN_PHASE.felder.length;
+  const neben = NEBEN_PHASE.felder.map((id) => messeBand(katNach.get(id), nb, kachelMinB, 300));
+  const nebenH = Math.max(...neben.map((b) => b.hoehe));
+  neben.forEach((b, i) => { b.hoehe = nebenH; b.x = i * (nb + SPALTEN_GAP); });
+  return { breite, cw, logoSpalten, spalten, fundament, neben, nebenH };
 }
 
 const bahnHoehe = (karten) => karten.reduce((h, k, i) => h + (k.gestreckt ?? k.hoehe) + (i > 0 ? KARTEN_GAP : 0), 0);
@@ -383,7 +391,7 @@ function gleicheAn(reise, ziel = 0, maxH = KACHEL_H_MAX) {
   }
   reise.spaltenH = zielH;
   reise.hoehe =
-    LEISTE_H + KARTEN_GAP + zielH + KARTEN_GAP + FUNDAMENT_KOPF +
+    LEISTE_H + KARTEN_GAP + zielH + KARTEN_GAP + FUNDAMENT_KOPF + reise.nebenH + KARTEN_GAP + FUNDAMENT_KOPF +
     reise.fundament.reduce((h, b, i) => h + b.hoehe + (i > 0 ? KARTEN_GAP : 0), 0);
   return reise;
 }
@@ -405,15 +413,15 @@ function titelEinzug(id) {
 function zeichneKopf(k, x, y) {
   const anzahl = k.gruppen.reduce((n, g) => n + g.eintraege.length, 0);
   // Rechts oben die Anzahl der Lösungen im Feld (Legende in der Fußzeile).
-  const zahlX = x + (k.art === 'band' ? BAND_KOPF_B : k.breite) - KARTEN_PAD;
+  const zahlX = x + (k.art === 'band' ? k.kopfB : k.breite) - KARTEN_PAD;
   const teile = [
-    `<text x="${x + KARTEN_PAD}" y="${y + KARTEN_PAD + 27}" font-size="32" font-weight="700" fill="${FARBE.brandHell}">${k.kategorie.id}</text>`,
+    `<text x="${x + KARTEN_PAD}" y="${y + KARTEN_PAD + 27}" font-size="32" font-weight="700" fill="${FARBE.brandHell}">${feldNr(k.kategorie.id)}</text>`,
     `<rect x="${zahlX - 30}" y="${y + KARTEN_PAD}" width="30" height="20" rx="10" fill="${FARBE.linie}"/>`,
     `<text x="${zahlX - 15}" y="${y + KARTEN_PAD + 14.5}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${FARBE.brand}">${anzahl}</text>`,
   ];
   k.kopf.titelZeilen.forEach((zeile, i) =>
     teile.push(
-      `<text x="${x + KARTEN_PAD + titelEinzug(k.kategorie.id)}" y="${y + k.kopf.titelY + i * 15}" font-size="12" font-weight="700" letter-spacing="1.1" fill="${FARBE.ink}">${esc(zeile)}</text>`,
+      `<text x="${x + KARTEN_PAD + titelEinzug(feldNr(k.kategorie.id))}" y="${y + k.kopf.titelY + i * 15}" font-size="12" font-weight="700" letter-spacing="1.1" fill="${FARBE.ink}">${esc(zeile)}</text>`,
     ),
   );
   k.kopf.beschrZeilen.forEach((zeile, i) =>
@@ -541,7 +549,7 @@ function zeichneBand(b, x, y) {
   const rasterH = rasterHoehe(b.gruppen, b.spalten, b.kachelH);
   // Logos senkrecht mittig zum Kopfbereich, wenn der höher ist.
   const rasterY = y + Math.max(KARTEN_PAD, (b.hoehe - rasterH) / 2);
-  const trennX = x + BAND_KOPF_B;
+  const trennX = x + b.kopfB;
   return [
     `<rect x="${x}" y="${y}" width="${b.breite}" height="${b.hoehe}" rx="14" fill="#ffffff" stroke="${FARBE.kartenRand}" stroke-width="1"/>`,
     ...zeichneKopf(b, x, y),
@@ -586,6 +594,13 @@ function zeichneReise(r, x, y) {
   }
   let fy = kartenY + r.spaltenH + KARTEN_GAP;
   teile.push(
+    `<text x="${x}" y="${fy + 19}" font-size="13" font-weight="700" letter-spacing="1.2" fill="${FARBE.ink}">${esc(NEBEN_PHASE.titel.toUpperCase())}</text>`,
+    `<text x="${x + 200}" y="${fy + 19}" font-size="13" fill="${FARBE.muted}">${esc(NEBEN_PHASE.beschreibung)}</text>`,
+  );
+  fy += FUNDAMENT_KOPF;
+  for (const b of r.neben) teile.push(zeichneBand(b, x + b.x, fy));
+  fy += r.nebenH + KARTEN_GAP;
+  teile.push(
     `<text x="${x}" y="${fy + 19}" font-size="13" font-weight="700" letter-spacing="1.2" fill="${FARBE.ink}">${esc(FUNDAMENT_PHASE.titel.toUpperCase())}</text>`,
     `<text x="${x + 118}" y="${fy + 19}" font-size="13" fill="${FARBE.muted}">${esc(FUNDAMENT_PHASE.beschreibung)}</text>`,
   );
@@ -627,7 +642,7 @@ if (BILDSTEMPEL.breite !== W || BILDSTEMPEL.rechts !== W - PAD || BILDSTEMPEL.ob
 const kopfRechts = [
   { text: `Stand der Übersicht: ${EDITION}`, groesse: 15, gewicht: 700, farbe: FARBE.ink },
   { text: `Bild erstellt am ${datumDe}`, groesse: 13, gewicht: 400, farbe: FARBE.muted },
-  { text: `${anzahl} Anbieter in ${kategorienAnzahl} Kategorien`, groesse: 13, gewicht: 400, farbe: FARBE.muted },
+  { text: `${anzahl} Anbieter in ${kategorienAnzahl} Lösungsfeldern`, groesse: 13, gewicht: 400, farbe: FARBE.muted },
 ];
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${SCHRIFT}">
