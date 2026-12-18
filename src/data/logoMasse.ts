@@ -152,6 +152,10 @@ export const LOGO_MASSE: Record<string, [number, number]> = {
     188,
     186
   ],
+  "logos/petleo-suche.png": [
+    419,
+    200
+  ],
   "logos/petleo.png": [
     426,
     154

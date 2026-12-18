@@ -429,6 +429,9 @@ export const providers: Provider[] = [
       // Geprüft 18.12.2026 auf https://www.petleo.net/de/: Suche nach Ort, Tierart und Leistung;
       // „415 Praxen online buchbar · 330 Städte · 5 Länder“.
       10: {
+        label: 'Petleo Tierarztsuche',
+        // Eigene Variante 18.12.2026: Petleo-Wortmarke mit Zusatz, wie bei News for Vets.
+        logo: 'logos/petleo-suche.png',
         description:
           'Tierarztsuche auf petleo.net nach Ort, Tierart und Leistung mit direkter Online-Buchung – laut Website 415 buchbare Praxen in 330 Städten und fünf Ländern (geprüft 18.12.2026).',
       },
