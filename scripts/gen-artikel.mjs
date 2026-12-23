@@ -345,7 +345,7 @@ function offenlegung(kategorieId) {
           }
         </p>
         <p>
-          Was dennoch gilt: Die Sortierung ist rein alphabetisch, es gibt keine Rangfolge,
+          Die Sortierung ist rein alphabetisch, es gibt keine Rangfolge,
           keine Bewertung und keine bezahlten Platzierungen. Die Aufnahme folgt für alle
           Anbieter denselben Kriterien und ist kostenfrei. Jeder Anbieter erhält genau einen
           Verweis je Lösungsfeld, in dem er steht, auch der hier genannte.
@@ -964,7 +964,7 @@ const FRAGEN = [
   {
     frage: 'Welche Tierarzt-Software ist die beste?',
     antwort:
-      'Diese Übersicht beantwortet das bewusst nicht. Es gibt keine Bewertung, keine Rangfolge ' +
+      'Das beantwortet diese Übersicht nicht. Es gibt keine Bewertung, keine Rangfolge ' +
       'und keine Empfehlung. Welche Lösung passt, hängt von Praxisgröße, Tierarten, vorhandener ' +
       'Technik und Arbeitsweise ab. Die Übersicht zeigt, welche Anbieter es gibt; die Auswahl ' +
       'trifft die Praxis.',
@@ -1007,7 +1007,7 @@ function hauptartikel() {
         </p>
         <p>
           <strong>Was hier nicht steht:</strong> keine Rangfolge, keine Bewertung, keine Preise,
-          kein „Testsieger". Das ist so gewollt; die Gründe stehen <a href="#keine-beste">weiter unten</a>.
+          kein „Testsieger". Die Gründe stehen <a href="#keine-beste">weiter unten</a>.
         </p>
       </div>
       <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(HAUPTARTIKEL.pfad)}</p>
@@ -1039,10 +1039,9 @@ ${tabelle(addOns, 6)}
 
       <h2 id="keine-beste">Warum hier nicht steht, welche die beste ist</h2>
       <p>
-        Die Frage wird oft gestellt, und sie ist berechtigt. Beantworten lässt sie sich trotzdem
-        nicht seriös aus der Ferne: Welche Praxissoftware passt, hängt von Praxisgröße, Tierarten,
+        Aus der Ferne lässt sich das nicht seriös beantworten: Welche Praxissoftware passt, hängt von Praxisgröße, Tierarten,
         vorhandener Technik, Laboranbindung und der Arbeitsweise des Teams ab. Zwei Praxen im
-        selben Ort kommen bei denselben Anbietern zu gegensätzlichen Ergebnissen, und beide zu Recht.
+        selben Ort können bei denselben Anbietern zu Recht zu gegensätzlichen Ergebnissen kommen.
       </p>
       <p>
         Der zweite Grund: Der Herausgeber dieser

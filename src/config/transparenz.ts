@@ -15,5 +15,5 @@ export const TRANSPARENZ = {
   limitation:
     'Petleo ist in mehreren Lösungsfeldern dieser Übersicht vertreten. Eine im strengen Sinne neutrale Marktübersicht kann sie deshalb nicht sein. Das sollte man beim Lesen wissen.',
   safeguards:
-    'Was dennoch gilt: Die Sortierung ist in allen Lösungsfeldern rein alphabetisch. Es gibt keine Rangfolge, keine Bewertung und keine bezahlten Platzierungen. Die Aufnahme folgt für alle Anbieter denselben Kriterien und ist kostenfrei.',
+    'Die Sortierung ist in allen Lösungsfeldern rein alphabetisch. Es gibt keine Rangfolge, keine Bewertung und keine bezahlten Platzierungen. Die Aufnahme folgt für alle Anbieter denselben Kriterien und ist kostenfrei.',
 } as const;

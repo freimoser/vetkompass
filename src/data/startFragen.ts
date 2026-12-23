@@ -53,7 +53,7 @@ export function startFragen(): Frage[] {
     },
     {
       frage: 'Ist die Marktübersicht unabhängig?',
-      antwort: `Nein, und das steht ausdrücklich so da. ${transparency.affiliation} ${transparency.limitation} ${transparency.safeguards}`,
+      antwort: `Nein. ${transparency.affiliation} ${transparency.limitation} ${transparency.safeguards}`,
     },
     {
       frage: 'Wie kommt ein Anbieter in die Übersicht?',

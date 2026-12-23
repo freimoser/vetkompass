@@ -47,14 +47,14 @@ export function TransparencySection() {
           <p>{transparency.safeguards}</p>
 
           <p className="text-ink-500">
-            Wer eine Zuordnung für falsch hält, meldet sich gerne:{' '}
+            Wer eine Zuordnung für falsch hält, kann sie melden:{' '}
             <a
               href={`#${anchors.submit}`}
               className="underline underline-offset-2 hover:text-ink-700"
             >
               hier entlang
             </a>
-            . Korrekturen sind ausdrücklich erwünscht, gerade an dieser Stelle. Wie Einträge
+            . Korrekturen sind ausdrücklich erwünscht. Wie Einträge
             entstehen und geprüft werden, steht auf der Seite{' '}
             <a
               href={resolveLink('methodik.html')}

@@ -148,9 +148,9 @@ export const artikel: Artikel[] = [
       'Sichtbarkeit entsteht heute an drei Stellen: im Kartendienst, in Bewertungen und in ' +
         'Communitys, in denen Tierhalter unterwegs sind. Eine eigene Website ist ' +
         'die Grundlage, aber selten der Ort, an dem die Suche beginnt.',
-      'Viele Praxen im DACH-Raum sind ausgelastet und nehmen keine neuen Patienten an. Für ' +
-        'sie geht es bei Sichtbarkeit um Steuerung statt um Wachstum. Gefunden werden will man ' +
-        'trotzdem, aber von den richtigen Leuten.',
+      'Viele Praxen im DACH-Raum sind ausgelastet und nehmen keine neuen Patienten an. Ihnen ' +
+        'hilft Sichtbarkeit, Anfragen zu steuern, damit sich die Tierhalter melden, die zur ' +
+        'Praxis passen.',
     ],
     abschnitte: [
       {
@@ -162,8 +162,8 @@ export const artikel: Artikel[] = [
             'Lösungsfeld, den Tierärzte-Suchmaschinen: Dort kommt eine Praxis vor, ob sie will oder ' +
             'nicht, hier entscheidet sie sich dafür.',
           'Nicht in diesem Lösungsfeld: Werkzeuge, die sich an bestehende Kundinnen und Kunden ' +
-            'richten. Wer schon in der Kartei steht, wird gehalten statt neu gewonnen; ' +
-            'dafür sind Terminbuchung, Portal und Recall zuständig.',
+            'richten. Für alle, die schon in der Kartei stehen, sind Terminbuchung, Portal und ' +
+            'Recall zuständig.',
           // Dieselbe Quelle wie der Hinweis in der gefilterten Übersicht.
           categories.find((c) => c.id === 1)!.aufnahme!,
         ],
@@ -175,13 +175,13 @@ export const artikel: Artikel[] = [
             'diesem Moment zählt, sind Öffnungszeiten, Entfernung, Telefonnummer und ob überhaupt ' +
             'ein Termin zu bekommen ist. Diese Angaben stehen im Kartendienst, ' +
             'im Verzeichnis oder im Portal, selten auf der Website.',
-          'Praktische Folge: Ein gepflegter Eintrag mit korrekten Zeiten und einem funktionierenden ' +
-            'Terminweg wirkt erfahrungsgemäß meist stärker als ein Website-Relaunch und kostet ' +
-            'weniger. Das ist eine Einschätzung aus der Praxis, keine gemessene Wirkung.',
+          'Ein gepflegter Eintrag mit korrekten Zeiten und einem funktionierenden Terminweg ' +
+            'wirkt meist stärker als ein Website-Relaunch und kostet weniger. Gemessen ist das ' +
+            'nicht, es ist eine Einschätzung aus der Praxis.',
         ],
       },
       {
-        h2: 'Bewertungen sind ein Kanal, kein Nebengeräusch',
+        h2: 'Wie eine Praxis mit Bewertungen umgeht',
         absaetze: [
           'Bewertungen beeinflussen sowohl die Auswahl als auch die Reihenfolge, in der Praxen ' +
             'angezeigt werden. Sie systematisch zu erbitten ist zulässig, solange man nicht ' +
@@ -189,8 +189,7 @@ export const artikel: Artikel[] = [
             'Bewertungen sind wettbewerbsrechtlich riskant und werden von den Plattformen ' +
             'zunehmend erkannt.',
           'Für die Praxis ist der Text ohnehin nützlicher als die Sternzahl. Dort steht ' +
-            'regelmäßig, woran es im Ablauf hakt: Wartezeit, Erreichbarkeit, Rückrufe. Für ' +
-            'solche Rückmeldung bezahlen andere Branchen.',
+            'regelmäßig, woran es im Ablauf hakt: Wartezeit, Erreichbarkeit, Rückrufe.',
         ],
       },
     ],
@@ -205,25 +204,24 @@ export const artikel: Artikel[] = [
       {
         kategorie: 10,
         grund:
-          'Der Ort, an dem tatsächlich gesucht wird. Sichtbarkeit ist das, was eine Praxis tut; ' +
-          'eine Suchmaschine ist der Kanal, in dem es ankommt.',
+          'Dort stehen die Portale, in denen Tierhalter gezielt nach einer Praxis suchen.',
       },
       {
         kategorie: 2,
         grund:
-          'Sichtbarkeit endet an dem Punkt, an dem jemand einen Termin will. Ob daraus ein Termin ' +
-          'wird, entscheidet der nächste Schritt.',
+          'Wer die Praxis gefunden hat, will meist einen Termin. Lösungen für die Buchung stehen ' +
+            'dort.',
       },
       {
         kategorie: 9,
         grund:
-          'Wer einmal da war, wird über ein Portal gehalten, nicht über ein Verzeichnis.',
+          'Apps und Portale halten den Kontakt zu Tierhaltern, die schon einmal da waren.',
       },
       {
         kategorie: 5,
         grund:
-          'Sichtbarkeit im Fachpublikum ist etwas anderes als Sichtbarkeit bei Tierhaltern, ' +
-          'wird aber regelmäßig damit verwechselt.',
+          'Newsletter und Fachmedien richten sich an Tierärztinnen, Tierärzte und Praxisteams ' +
+            'statt an Tierhalter.',
       },
     ],
     begriffe: ['patientenportal', 'recall'],
@@ -250,10 +248,9 @@ export const artikel: Artikel[] = [
       {
         frage: 'Sollte die Online-Buchung auch neuen Kunden offenstehen?',
         antwort:
-          'Das ist eine Steuerungsentscheidung, keine technische. Je nach System lassen sich ' +
-          'Neukunden ganz ausschließen, auf bestimmte Terminarten begrenzen oder erst nach ' +
-          'Bestätigung durch die Praxis zulassen. Für ausgelastete Praxen ist das ein einfacher ' +
-          'Hebel, ohne die Buchung abzuschalten.',
+          'Das entscheidet die Praxis. Je nach System lassen sich Neukunden ganz ausschließen, ' +
+            'auf bestimmte Terminarten begrenzen oder erst nach Bestätigung durch die Praxis ' +
+            'zulassen. Eine ausgelastete Praxis muss die Buchung dafür nicht abschalten.',
       },
       {
         frage: 'Wie viel vom Kalender gibt man online frei?',
@@ -274,9 +271,9 @@ export const artikel: Artikel[] = [
       'Online-Terminvereinbarung nimmt Anrufe vom Empfang und macht die Praxis außerhalb der ' +
         'Öffnungszeiten buchbar. Wichtiger als das Buchungsfenster ist aber, ' +
         'ob es in den vorhandenen Praxiskalender zurückschreibt.',
-      'Eine Tierarztpraxis ist dabei kein Friseursalon: Termindauer hängt von Tierart, Anlass und ' +
-        'Vorgeschichte ab, und Notfälle durchbrechen jeden Plan. Jedes System, das das nicht ' +
-        'abbildet, erzeugt am Empfang mehr Arbeit, als es abnimmt.',
+      'In einer Tierarztpraxis hängt die Termindauer von Tierart, Anlass und Vorgeschichte ' +
+        'ab, und Notfälle durchbrechen jeden Plan. Ein System, das das nicht abbildet, erzeugt ' +
+        'am Empfang mehr Arbeit, als es abnimmt.',
     ],
     abschnitte: [
       {
@@ -290,8 +287,8 @@ export const artikel: Artikel[] = [
             'Damit verschwindet die Doppelpflege, aber die Auswahl ist auf das beschränkt, was ' +
             'zum eigenen System passt. Etliche Praxissoftware-Anbieter führen eine eigene ' +
             'Terminbuchung und erscheinen deshalb in dieser Übersicht in beiden Lösungsfeldern.',
-          'Wer die Frage überspringt, trifft sie trotzdem: Die Antwort ergibt sich dann aus dem, ' +
-            'was der erste Anbieter zufällig anbietet.',
+          'Die Frage gehört vor das erste Anbietergespräch. Sonst bestimmt der Anbieter, mit dem ' +
+            'man zufällig zuerst spricht.',
         ],
       },
       {
@@ -312,9 +309,9 @@ export const artikel: Artikel[] = [
           'Der messbare Nutzen einer Online-Buchung liegt meist weniger in der Neugewinnung als ' +
             'in weniger Ausfällen: Erinnerungen per E-Mail oder Nachricht, ein Weg zum Absagen, ' +
             'der keinen Anruf verlangt, und eine Warteliste, die frei gewordene Zeiten nachbesetzt.',
-          'Ob eine Praxis Ausfallhonorare erhebt, ist eine vertragliche Frage und keine technische. ' +
-            'Wer sie stellen will, braucht eine nachweisbare Vereinbarung und sollte klären, ob ' +
-            'das gewählte System diesen Nachweis überhaupt erzeugt.',
+          'Ob eine Praxis Ausfallhonorare erhebt, ist eine vertragliche Frage. Wer sie berechnen ' +
+            'will, braucht eine nachweisbare Vereinbarung und sollte klären, ob das gewählte ' +
+            'System diesen Nachweis überhaupt erzeugt.',
         ],
       },
     ],
@@ -336,14 +333,13 @@ export const artikel: Artikel[] = [
       {
         kategorie: 3,
         grund:
-          'Der Termin ist gebucht, die Daten fehlen noch. Der nächste Schritt ist die Aufnahme ' +
-          'vor dem Besuch.',
+          'Nach der Buchung fehlen noch Stammdaten und Vorgeschichte. Dafür gibt es die digitale ' +
+            'Aufnahme vor dem Besuch.',
       },
       {
         kategorie: 1,
         grund:
-          'Eine Buchungsseite, die niemand findet, wird nicht genutzt. Sichtbarkeit kommt vor der ' +
-          'Buchung.',
+          'Eine Buchungsseite, die niemand findet, wird nicht genutzt.',
       },
     ],
     begriffe: ['pims', 'recall', 'schnittstelle'],
@@ -402,11 +398,10 @@ export const artikel: Artikel[] = [
       {
         h2: 'Was Intake tatsächlich einspart',
         absaetze: [
-          'Die Zeitersparnis am Empfang ist der sichtbare Teil. Der größere Effekt liegt woanders: ' +
-            'Wer eine Vorgeschichte in Ruhe zu Hause ausfüllt, erinnert sich an mehr als jemand, ' +
-            'der im Wartezimmer mit einem aufgeregten Tier an der Leine steht. Angaben zu ' +
-            'Fütterung, Vorbehandlungen und Dauer der Symptome werden im Gespräch selten ' +
-            'vollständig.',
+          'Intake spart Zeit am Empfang. Noch mehr bringt die bessere Vorgeschichte: Wer sie in ' +
+            'Ruhe zu Hause ausfüllt, erinnert sich an mehr als jemand, der im Wartezimmer mit ' +
+            'einem aufgeregten Tier an der Leine steht. Angaben zu Fütterung, Vorbehandlungen und ' +
+            'Dauer der Symptome werden im Gespräch selten vollständig.',
           'Gleichzeitig ist Intake der natürliche Ort für Einwilligungen und Aufklärungen, die ' +
             'sonst zwischen Tür und Angel unterschrieben werden.',
         ],
@@ -415,12 +410,10 @@ export const artikel: Artikel[] = [
         h2: 'Die zwei Wege ins System',
         absaetze: [
           'Entweder ein Anbieter schreibt die Antworten über eine Schnittstelle direkt in die ' +
-            'Patientenakte, oder er erzeugt ein Dokument, das jemand anhängt. Der Unterschied ' +
-            'klingt technisch, entscheidet aber über den gesamten Nutzen: Im ersten Fall sind die ' +
-            'Angaben durchsuchbar und auswertbar, im zweiten sind sie ein PDF.',
+            'Patientenakte, oder er erzeugt ein Dokument, das jemand anhängt. Im ersten Fall sind ' +
+            'die Angaben durchsuchbar und auswertbar, im zweiten sind sie ein PDF.',
           'Wer eine Anbindung prüft, sollte sich zeigen lassen, was konkret ankommt. Dass eine ' +
-            'Schnittstelle existiert, sagt darüber wenig; in der Praxis unterscheidet sich beides ' +
-            'erheblich.',
+            'Schnittstelle existiert, sagt darüber wenig.',
         ],
       },
       {
@@ -453,8 +446,7 @@ export const artikel: Artikel[] = [
       {
         kategorie: 6,
         grund:
-          'Ob die erfassten Daten ankommen, entscheidet die Praxissoftware, nicht der ' +
-          'Intake-Anbieter.',
+          'Ob die erfassten Daten in der Akte ankommen, hängt an der Praxissoftware.',
       },
       {
         kategorie: 4,
@@ -508,34 +500,32 @@ export const artikel: Artikel[] = [
       'KI-Dokumentationsassistenten sind Programme, die das Gespräch in der Sprechstunde aufzeichnen und daraus einen Entwurf für die Patientenakte schreiben, oft im SOAP-Format; geprüft und freigegeben wird er von der Tierärztin oder dem Tierarzt.',
     lead: [
       'Ein Assistent hört das Gespräch mit und erzeugt daraus einen Entwurf des ' +
-        'Behandlungseintrags. Die Tierärztin prüft und gibt frei; alles andere ' +
-        'ist Ausstattung.',
-      'Das Lösungsfeld wächst schnell, und es ist noch nicht sortiert: Ambient-Dokumentation, ' +
-        'reine Spracherkennung und KI-Telefonassistenz werden unter demselben Wort verkauft, ' +
-        'lösen aber drei verschiedene Probleme.',
+        'Behandlungseintrags. Die Tierärztin prüft ihn und gibt ihn frei.',
+      'Das Lösungsfeld wächst schnell. Ambient-Dokumentation, reine Spracherkennung und ' +
+        'KI-Telefonassistenz werden dabei unter demselben Wort verkauft, obwohl sie ' +
+        'verschiedene Probleme lösen.',
     ],
     abschnitte: [
       {
         h2: 'Drei Dinge, die alle „KI" heißen',
         absaetze: [
-          'Ambient-Dokumentation hört das Gespräch mit und strukturiert es zu einem Eintrag. Reine ' +
-            'Spracherkennung wandelt Diktiertes in Text um. Das ist hilfreich, aber etwas anderes, ' +
-            'denn hier spricht jemand bewusst für das Protokoll. KI-Telefonassistenz wiederum nimmt ' +
-            'Anrufe an. Das ist eine dritte Aufgabe, auch wenn manche Anbieter sie mit der Dokumentation verbinden.',
+          'Ambient-Dokumentation hört das Gespräch mit und strukturiert es zu einem Eintrag. ' +
+            'Reine Spracherkennung wandelt Diktiertes in Text um. Dabei spricht jemand bewusst für ' +
+            'das Protokoll. KI-Telefonassistenz nimmt Anrufe an; manche Anbieter verbinden sie mit ' +
+            'der Dokumentation.',
           'Für die Auswahl zählt die Unterscheidung, weil sie an verschiedenen Stellen ' +
             'Zeit spart. Wer am Telefon ertrinkt, dem hilft auch ein guter Dokumentationsassistent ' +
             'nicht.',
-          'Anmerkung zur Einordnung: Telefonassistenz war in diesem Lösungsfeld eine bekannte ' +
-            'Lücke. Seit dem 26.10.2026 stehen auch diese Anbieter in der Liste unten; welche der ' +
-            'drei Aufgaben ein Anbieter übernimmt, steht in seiner Beschreibung.',
+          'Anbieter von Telefonassistenz stehen seit dem 26.10.2026 in der Liste unten. Welche ' +
+            'der drei Aufgaben ein Anbieter übernimmt, steht in seiner Beschreibung.',
         ],
       },
       {
-        h2: 'Die Freigabe ist kein Formalismus',
+        h2: 'Wer den Entwurf freigibt',
         absaetze: [
-          'Ein erzeugter Entwurf ist ein Vorschlag. Die fachliche und rechtliche Verantwortung für ' +
-            'den Eintrag in der Patientenakte bleibt bei der behandelnden Tierärztin oder dem ' +
-            'behandelnden Tierarzt. Daran ändert kein Werkzeug etwas.',
+          'Ein erzeugter Entwurf ist ein Vorschlag. Die fachliche und rechtliche Verantwortung ' +
+            'für den Eintrag in der Patientenakte bleibt bei der behandelnden Tierärztin oder dem ' +
+            'behandelnden Tierarzt.',
           'Praktisch heißt das: Ein System, das die Freigabe bequem macht, wird benutzt; eines, ' +
             'das sie umständlich macht, führt dazu, dass ungeprüft freigegeben wird. Wie bequem ' +
             'die Freigabe ist, gehört deshalb zu den Auswahlkriterien.',
@@ -547,9 +537,9 @@ export const artikel: Artikel[] = [
           'Veterinärmedizinisches Vokabular unterscheidet sich vom humanmedizinischen, und ' +
             'Tiernamen, Rassebezeichnungen und Präparate sind für ein allgemeines Sprachmodell ' +
             'schwierig. Dazu kommen Dialekt und die Tatsache, dass im Behandlungsraum selten ' +
-            'gestochen scharf gesprochen wird.',
+            'deutlich gesprochen wird.',
           'Wer testet, sollte das mit echten Gesprächen tun statt mit einem vorgelesenen ' +
-            'Beispielfall; der Unterschied ist erheblich.',
+            'Beispielfall.',
         ],
       },
       {
@@ -570,20 +560,20 @@ export const artikel: Artikel[] = [
       'Wie gut kommt das System mit veterinärmedizinischem Vokabular und mit Dialekt zurecht? Mit echten Aufnahmen testen.',
       'Wo werden Aufnahmen verarbeitet und gespeichert, wie lange, und werden damit Modelle trainiert?',
       'Liegt ein Auftragsverarbeitungsvertrag vor, und nennt er Unterauftragnehmer?',
-      'Wie viele Sekunden dauert die Freigabe eines durchschnittlichen Eintrags? Das entscheidet über die Nutzung im Alltag.',
+      'Wie viele Sekunden dauert die Freigabe eines durchschnittlichen Eintrags? Davon hängt ' +
+        'ab, ob das Team es im Alltag nutzt.',
     ],
     abgrenzung: [
       {
         kategorie: 6,
         grund:
-          'Ein Dokumentationsassistent ohne Weg in die Praxissoftware verlagert Arbeit, statt sie ' +
-          'abzunehmen.',
+          'Ohne Weg in die Praxissoftware muss jemand den Eintrag von Hand übertragen.',
       },
       {
         kategorie: 3,
         grund:
-          'Die Vorgeschichte vor dem Termin zu erfassen, ist der billigere Teil derselben ' +
-          'Entlastung.',
+          'Wer die Vorgeschichte schon vor dem Termin erfasst, muss in der Sprechstunde weniger ' +
+            'dokumentieren.',
       },
       {
         kategorie: 8,
@@ -634,12 +624,10 @@ export const artikel: Artikel[] = [
     definition:
       'Branchen-Newsletter und Fachmedien sind die Kanäle, über die Tierärztinnen, Tierärzte und Praxisteams von neuen Produkten, Fortbildungen und Entwicklungen erfahren, per E-Mail, Fachportal oder Magazin.',
     lead: [
-      'Dieses Lösungsfeld fällt aus dem Rahmen: Es enthält keine Software, sondern Medien. Es ' +
-        'steht trotzdem in der Übersicht, weil es erklärt, wie der Markt überhaupt von neuen ' +
-        'Lösungen erfährt.',
-      'Für eine Praxis ist das ein Informationskanal. Für einen Anbieter ist es der wichtigste ' +
-        'Verteiler, den es in dieser Branche gibt. Für diese Übersicht war es die Quelle ' +
-        'mehrerer Einträge.',
+      'Hier stehen Medien, keine Software. Sie gehören in die Übersicht, weil der Markt über ' +
+        'sie von neuen Lösungen erfährt.',
+      'Praxen informieren sich dort, und für Anbieter sind sie der wichtigste Verteiler der ' +
+        'Branche. Auch mehrere Einträge dieser Übersicht stammen aus diesen Medien.',
     ],
     abschnitte: [
       {
@@ -650,8 +638,6 @@ export const artikel: Artikel[] = [
             'Dokumentationsassistenten erfährt eine Praxis erfahrungsgemäß oft, weil jemand darüber ' +
             'geschrieben oder gesprochen hat, und seltener durch eigene Suche. Das ist eine ' +
             'Einschätzung aus dem Markt, keine Erhebung.',
-          'Wer die Kanäle nicht kennt, über die dieser Markt redet, versteht seine Bewegungen ' +
-            'nicht. Deshalb gehören sie in eine Marktübersicht.',
         ],
       },
       {
@@ -680,24 +666,22 @@ export const artikel: Artikel[] = [
             'eine Praxisorganisation und Technik, und was relevant ist, kommt in die nächste ' +
             'Teambesprechung. So hängt die Information nicht an der einen Kollegin, die zufällig ' +
             'den richtigen Newsletter abonniert hat.',
-          'Bei Produktentscheidungen ist ein Bericht ein Anlass, keine Grundlage. Wer über eine neue ' +
-            'Lösung liest, erfährt, dass es sie gibt. Ob sie in die eigene Praxis passt, zeigen ' +
-            'erst ein Test mit echten Abläufen und ein Gespräch mit einer Praxis, die sie schon ' +
-            'einsetzt. Auch das Datum zählt: Ein Bericht beschreibt den Stand beim Schreiben, nicht ' +
-            'den heutigen.',
-          'Für Praxisinhaberinnen und -inhaber haben Fachmedien noch eine zweite Funktion: Sie zeigen, ' +
-            'worüber andere Praxen gerade sprechen: Personalmangel, Übernahmen durch Gruppen, ' +
-            'Gebührenfragen. Das hilft, die eigene Lage einzuordnen.',
+          'Aus einem Bericht erfährt eine Praxis, dass es eine neue Lösung gibt. Ob sie in die ' +
+            'eigene Praxis passt, zeigen erst ein Test mit echten Abläufen und ein Gespräch mit ' +
+            'einer Praxis, die sie schon einsetzt. Auch das Datum zählt: Ein Bericht beschreibt ' +
+            'den Stand beim Schreiben, nicht den heutigen.',
+          'Praxisinhaberinnen und -inhaber sehen in Fachmedien außerdem, worüber andere Praxen ' +
+            'gerade sprechen, etwa Personalmangel, Übernahmen durch Gruppen oder Gebührenfragen. ' +
+            'Das hilft, die eigene Lage einzuordnen.',
         ],
       },
       {
-        h2: 'Was dieses Lösungsfeld für die Übersicht selbst bedeutet',
+        h2: 'Woher die Hinweise für diese Übersicht kommen',
         absaetze: [
-          'Die Lücken dieser Übersicht schließen Hinweise aus der Branche, nicht ' +
-            'Recherchewerkzeuge. Allein auf die erste Veröffentlichung hin kamen neun ' +
-            'Anbieter dazu, die keine Keyword-Liste gezeigt hätte.',
-          'Darauf beruht die Methode: Eine Marktübersicht im Nischenmarkt lebt ' +
-            'von Korrekturen durch die, die darin vorkommen.',
+          'Lücken in dieser Übersicht schließen vor allem Hinweise aus der Branche. Allein auf ' +
+            'die erste Veröffentlichung hin kamen neun Anbieter dazu, die keine Keyword-Liste ' +
+            'gezeigt hätte.',
+          'Korrekturen von Anbietern, die hier vorkommen, sind deshalb ausdrücklich erwünscht.',
         ],
       },
     ],
@@ -711,8 +695,7 @@ export const artikel: Artikel[] = [
       {
         kategorie: 1,
         grund:
-          'Sichtbarkeit bei Tierhaltern und Sichtbarkeit im Fachpublikum sind zwei verschiedene ' +
-          'Aufgaben, die ständig verwechselt werden.',
+          'Dort geht es um Sichtbarkeit bei Tierhaltern, hier um das Fachpublikum.',
       },
       {
         kategorie: 6,
@@ -760,9 +743,8 @@ export const artikel: Artikel[] = [
       'Hier geht es um Plattformen mit eigenem Tierärzteteam, an die sich Tierhalter direkt ' +
         'wenden, ohne ihre Praxis. Das ist ein anderes Geschäftsmodell als eine Videosprechstunde, ' +
         'die eine Praxis ihren eigenen Kunden anbietet.',
-      'Aus Sicht einer Praxis ist dieses Lösungsfeld deshalb zweideutig: teils Ergänzung außerhalb ' +
-        'der Öffnungszeiten, teils Wettbewerb um den Erstkontakt. Die Übersicht bewertet das ' +
-        'nicht, benennt aber den Unterschied.',
+      'Für eine Praxis sind solche Plattformen teils Ergänzung außerhalb der Öffnungszeiten, ' +
+        'teils Wettbewerb um den Erstkontakt.',
     ],
     abschnitte: [
       {
@@ -771,20 +753,20 @@ export const artikel: Artikel[] = [
           'Offene Videosprechstunden verkaufen an Tierhalter, nicht an Praxen. Der Zugang läuft ' +
             'über eine App oder eine Website, das Team gehört dem Anbieter, und die Praxis ist am ' +
             'Vorgang nicht beteiligt, es sei denn, der Fall wird an sie weitergereicht.',
-          'Ein Teil dieses Markts entsteht inzwischen an einer Stelle, die man nicht sofort dort ' +
-            'sucht: bei Tierversicherungen, die eine Videosprechstunde als Leistungsbestandteil ' +
-            'mitliefern. Funktional ist das dasselbe Angebot, verkauft wird es über den ' +
-            'Versicherungsvertrag. Mit der Agria Tierversicherung steht seit Oktober 2026 ein erster ' +
-            'solcher Versicherer in der Übersicht; weitere Versicherer sind noch nicht geprüft.',
+          'Inzwischen liefern auch Tierversicherungen eine Videosprechstunde als ' +
+            'Leistungsbestandteil mit. Funktional ist das dasselbe Angebot, verkauft wird es über ' +
+            'den Versicherungsvertrag. Mit der Agria Tierversicherung steht seit Oktober 2026 ein ' +
+            'erster solcher Versicherer in der Übersicht; weitere Versicherer sind noch nicht ' +
+            'geprüft.',
         ],
       },
       {
         h2: 'Was eine Videosprechstunde leisten kann und was nicht',
         absaetze: [
           'Per Video lässt sich einordnen, beraten und beruhigen. Abtasten, Temperatur messen, ' +
-            'Blut abnehmen und bildgebende Diagnostik gehen nicht. Der häufigste ehrliche Ausgang ' +
-            'eines Videotermins ist deshalb eine Einschätzung, wie dringend ein Praxisbesuch ist. ' +
-            'Das ist ein echter Nutzen, gerade nachts.',
+            'Blut abnehmen und bildgebende Diagnostik gehen nicht. Am Ende eines Videotermins ' +
+            'steht deshalb häufig eine Einschätzung, wie dringend ein Praxisbesuch ist. Gerade ' +
+            'nachts hilft das.',
           'Was tierärztlich per Video zulässig ist, insbesondere bei Diagnosestellung, ' +
             'Verschreibung und Arzneimittelabgabe, ist eine Rechtsfrage und wird hier bewusst nicht beantwortet. ' +
             'Zuständig sind die Tierärztekammern und die geltenden Vorschriften.',
@@ -793,11 +775,11 @@ export const artikel: Artikel[] = [
       {
         h2: 'Offene Plattform und praxiseigene Sprechstunde im Vergleich',
         absaetze: [
-          'Technisch sehen beide gleich aus: ein Bildschirm, eine Kamera, ein Gespräch. Der ' +
-            'Unterschied liegt darin, wem der Kontakt gehört. Bei einer offenen Plattform ist der ' +
-            'Tierhalter Kunde des Anbieters. Er bucht dort, bezahlt dort und kommt beim nächsten ' +
-            'Mal vermutlich wieder dorthin. Bei einer praxiseigenen Videosprechstunde bleibt die ' +
-            'Beziehung bei der Praxis, die das Tier ohnehin betreut.',
+          'Technisch sehen beide gleich aus. Sie unterscheiden sich darin, wem der Kontakt ' +
+            'gehört. Bei einer offenen Plattform ist der Tierhalter Kunde des Anbieters. Er bucht ' +
+            'dort, bezahlt dort und kommt beim nächsten Mal vermutlich wieder dorthin. Bei einer ' +
+            'praxiseigenen Videosprechstunde bleibt die Beziehung bei der Praxis, die das Tier ' +
+            'ohnehin betreut.',
           'Ebenso unterschiedlich ist, wo die Dokumentation liegt. Die Plattform führt eigene ' +
             'Aufzeichnungen in ihrem System. Die Haustierarztpraxis sieht davon nur, was der ' +
             'Tierhalter weitergibt oder was der Anbieter auf Wunsch übermittelt. Umgekehrt kennt die ' +
@@ -821,13 +803,13 @@ export const artikel: Artikel[] = [
       {
         h2: 'Was das Lösungsfeld für eine Praxis bedeutet',
         absaetze: [
-          'Für eine Praxis gibt es drei Haltungen zu diesem Markt. Sie kann ihn ignorieren, weil ihre ' +
-            'Kundschaft ihn kaum nutzt. Sie kann eine eigene Videosprechstunde anbieten, damit ' +
-            'Bestandskunden nicht zu einer Plattform ausweichen. Oder sie kann gezielt mit einer ' +
-            'Plattform zusammenarbeiten, etwa als Anlaufstelle vor Ort.',
-          'Welche Haltung passt, hängt davon ab, wie oft Tierhalter außerhalb der Öffnungszeiten ' +
-            'anrufen und wie gut die Praxis selbst erreichbar ist. Das lässt sich am eigenen ' +
-            'Anrufaufkommen besser ablesen als an jeder Marktbeschreibung.',
+          'Eine Praxis kann diesen Markt ignorieren, weil ihre Kundschaft ihn kaum nutzt. Sie ' +
+            'kann auch eine eigene Videosprechstunde anbieten, damit Bestandskunden nicht zu einer ' +
+            'Plattform ausweichen, oder gezielt mit einer Plattform zusammenarbeiten, etwa als ' +
+            'Anlaufstelle vor Ort.',
+          'Was passt, hängt davon ab, wie oft Tierhalter außerhalb der Öffnungszeiten anrufen ' +
+            'und wie gut die Praxis selbst erreichbar ist. Das lässt sich am eigenen ' +
+            'Anrufaufkommen ablesen.',
         ],
       },
     ],
@@ -842,8 +824,7 @@ export const artikel: Artikel[] = [
       {
         kategorie: 8,
         grund:
-          'Derselbe technische Vorgang, gegenteiliges Geschäftsmodell. Wer eigene Kunden per Video ' +
-          'beraten will, ist dort richtig.',
+          'Wer eigene Kunden per Video beraten will, ist dort richtig.',
       },
       {
         kategorie: 9,
@@ -904,28 +885,26 @@ export const artikel: Artikel[] = [
       'Die Praxis berät ihre eigenen Patienten per Video, unter ihrem Namen und auf Basis der ' +
         'vorhandenen Akte. Anders als bei offenen Plattformen kennt man ' +
         'das Tier hier bereits.',
-      'Typische Anlässe sind Nachkontrollen, Wundbeurteilung, Verlaufsgespräche bei chronischen ' +
-        'Erkrankungen und die Frage, ob ein Besuch überhaupt nötig ist. Für all das ist die ' +
-        'Vorgeschichte der eigentliche Vorteil.',
+      'Typische Anlässe sind Nachkontrollen, Wundbeurteilung, Verlaufsgespräche bei ' +
+        'chronischen Erkrankungen und die Frage, ob ein Besuch überhaupt nötig ist.',
     ],
     abschnitte: [
       {
-        h2: 'Warum die Vorgeschichte den Unterschied macht',
+        h2: 'Warum die Vorgeschichte hilft',
         absaetze: [
           'Eine Nachkontrolle per Video funktioniert, weil bekannt ist, was zwei Wochen vorher war. ' +
             'Dieselbe Beratung ohne Akte wäre eine allgemeine Einschätzung. Der Wert liegt also ' +
             'in der Verbindung zur Patientenakte; die Videotechnik ist austauschbar.',
-          'Daraus folgt ein klares Auswahlkriterium: Eine Lösung, die neben der Praxissoftware ' +
-            'steht und nichts von ihr weiß, liefert genau den Teil nicht, der den Unterschied ' +
-            'ausmacht.',
+          'Bei der Auswahl zählt deshalb, ob die Lösung mit der Praxissoftware verbunden ist ' +
+            'oder nur neben ihr steht.',
         ],
       },
       {
-        h2: 'Der Ablauf drumherum ist das eigentliche Produkt',
+        h2: 'Was zu einem Videotermin dazugehört',
         absaetze: [
-          'Ein Videotermin besteht aus mehr als einem Gespräch: Buchung, Bezahlung, Erinnerung, ' +
-            'Wartebereich, Dokumentation, Rechnung. Lösungen unterscheiden sich vor allem darin, ' +
-            'wie viel davon sie mitbringen und wie viel die Praxis von Hand ergänzt.',
+          'Neben dem Gespräch gehören dazu Buchung, Bezahlung, Erinnerung, Wartebereich, ' +
+            'Dokumentation und Rechnung. Lösungen unterscheiden sich vor allem darin, wie viel ' +
+            'davon sie mitbringen und wie viel die Praxis von Hand ergänzt.',
           'Besonders zu prüfen ist der Zugang für den Tierhalter. Alles, was eine Installation, ' +
             'ein Konto oder ein Passwort verlangt, kostet Termine, gerade bei älteren ' +
             'Tierhaltern. Ein Link, der im Browser funktioniert, ist der verlässlichste Weg.',
@@ -939,8 +918,8 @@ export const artikel: Artikel[] = [
             'und die Praxis erfährt davon oft erst, wenn das Tier doch vorgestellt wird. Eine ' +
             'eigene Videosprechstunde hält diese Fragen im Haus: Die Beratung kommt von Menschen, ' +
             'die das Tier kennen, und sie schließt an die bisherige Behandlung an.',
-          'Nicht jede Praxis braucht Videotermine. Die Entscheidung dagegen hat aber eine Folge, ' +
-            'die im Kalender nicht auftaucht.',
+          'Nicht jede Praxis braucht Videotermine. Wer darauf verzichtet, sieht im Kalender aber ' +
+            'nicht, welche Fragen zu einer Plattform abwandern.',
         ],
       },
       {
@@ -962,9 +941,9 @@ export const artikel: Artikel[] = [
         h2: 'Wo der Videotermin dokumentiert wird',
         absaetze: [
           'Ein Videotermin gehört in dieselbe Akte wie jeder andere Termin, mit Anlass, ' +
-            'Einschätzung, Empfehlung und der Information, dass die Beurteilung per Video erfolgte. ' +
-            'Gerade dieser letzte Punkt ist wichtig, wenn später jemand nachvollziehen will, auf ' +
-            'welcher Grundlage entschieden wurde.',
+            'Einschätzung, Empfehlung und der Information, dass die Beurteilung per Video ' +
+            'erfolgte. Das ist wichtig, wenn später jemand nachvollziehen will, auf welcher ' +
+            'Grundlage entschieden wurde.',
           'Fotos und kurze Videos, die der Tierhalter vorab oder im Gespräch schickt, sind Teil der ' +
             'Vorgeschichte. Sie sollten in der Patientenakte liegen, nicht im Postfach einer ' +
             'Mitarbeiterin oder auf einem Diensthandy. Ob das Gespräch selbst aufgezeichnet wird, ' +
@@ -995,14 +974,13 @@ export const artikel: Artikel[] = [
       {
         kategorie: 7,
         grund:
-          'Die Gegenrichtung: Plattformen mit eigenem Team, an die sich Tierhalter ohne ihre ' +
-          'Praxis wenden.',
+          'Dort stehen Plattformen mit eigenem Team, an die sich Tierhalter ohne ihre Praxis ' +
+            'wenden.',
       },
       {
         kategorie: 6,
         grund:
-          'Die Verbindung zur Patientenakte entscheidet über den Nutzen, und sie hängt an der ' +
-          'Praxissoftware.',
+          'Ob die Lösung auf die Patientenakte zugreifen kann, hängt auch an der Praxissoftware.',
       },
       {
         kategorie: 2,
@@ -1053,22 +1031,21 @@ export const artikel: Artikel[] = [
     definition:
       'Eine Tierhalter-App oder ein Patientenportal ist der digitale Zugang des Tierhalters zu seiner Praxis: Termine, Impfungen, Befunde, Rechnungen und Nachrichten an einem Ort.',
     lead: [
-      'Ein Portal oder eine App gibt dem Tierhalter einen eigenen Zugang: Impfungen, Befunde, ' +
-        'Rechnungen, Termine, Nachrichten. Für die Praxis ist es vor allem eine Entlastung des ' +
-        'Telefons: Viele Anrufe sind Auskünfte, keine Beratung. Das ist eine Erfahrung ' +
-        'aus dem Praxisalltag, keine gemessene Zahl.',
-      'Das Wort „App" ist in diesem Markt allerdings unbrauchbar geworden: Es bezeichnet ebenso ' +
-        'Endkundenangebote ohne jeden Praxisbezug. Das Lösungsfeld meint ausdrücklich den Kanal ' +
-        'zwischen Praxis und Tierhalter.',
+      'Ein Portal oder eine App gibt dem Tierhalter einen eigenen Zugang: Impfungen, ' +
+        'Befunde, Rechnungen, Termine, Nachrichten. Die Praxis entlastet das vor allem am ' +
+        'Telefon, weil es bei vielen Anrufen nur um eine Auskunft geht. Diese Einschätzung ' +
+        'stammt aus dem Praxisalltag, eine Messung gibt es dazu hier nicht.',
+      '„App" heißen in diesem Markt auch Endkundenangebote ohne jeden Praxisbezug. Hier geht ' +
+        'es um den Kanal zwischen Praxis und Tierhalter.',
     ],
     abschnitte: [
       {
         h2: 'Portal oder App: Warum die Antwort meist „Portal" lautet',
         absaetze: [
-          'Ein Portal läuft im Browser, eine App muss installiert werden. Die Installationshürde ' +
-            'ist der teuerste Teil: Wer für eine Impferinnerung eine App herunterladen und ein ' +
-            'Konto anlegen soll, tut es nicht. Für eine einzelne Praxis mit ein paar tausend ' +
-            'Kunden rechnet sich eine eigene App selten.',
+          'Ein Portal läuft im Browser, eine App muss installiert werden. Die Installation ist ' +
+            'eine Hürde: Wer für eine Impferinnerung eine App herunterladen und ein Konto anlegen ' +
+            'soll, tut es nicht. Für eine einzelne Praxis mit ein paar tausend Kunden rechnet sich ' +
+            'eine eigene App selten.',
           'Umgekehrt kann eine App mehr: Push-Nachrichten, Offline-Zugriff auf den Impfpass, ' +
             'Kamerafunktionen für Fotos. Ob das den Aufwand wert ist, hängt davon ab, wie oft ' +
             'Tierhalter tatsächlich hineinsehen.',
@@ -1077,19 +1054,19 @@ export const artikel: Artikel[] = [
       {
         h2: 'Wem gehört der Kanal?',
         absaetze: [
-          'Das ist die strategische Frage hinter dem Lösungsfeld. Läuft die Kommunikation über ein ' +
-            'Portal, das die Praxis kontrolliert, gehört die Beziehung der Praxis. Läuft sie über ' +
-            'eine Plattform, die viele Praxen bündelt, ist sie bequemer eingerichtet, aber der ' +
-            'Zugang zum Tierhalter liegt dann beim Plattformbetreiber.',
-          'Beides kann richtig sein. Falsch ist nur, die Frage nicht zu stellen und sie später ' +
-            'beim Anbieterwechsel beantwortet zu bekommen.',
+          'Läuft die Kommunikation über ein Portal, das die Praxis kontrolliert, gehört die ' +
+            'Beziehung der Praxis. Läuft sie über eine Plattform, die viele Praxen bündelt, ist ' +
+            'sie bequemer eingerichtet, aber der Zugang zum Tierhalter liegt dann beim ' +
+            'Plattformbetreiber.',
+          'Beides kann richtig sein. Geklärt sein sollte es vor der Einführung und nicht erst ' +
+            'beim Anbieterwechsel.',
         ],
       },
       {
         h2: 'Was tatsächlich benutzt wird',
         absaetze: [
-          'Erfahrungsgemäß sind es wenige Funktionen, die ein Portal tragen: der Impfpass, offene ' +
-            'Rechnungen, der nächste Termin und ein Nachrichtenkanal. Alles Weitere ist Zugabe.',
+          'Erfahrungsgemäß nutzen Tierhalter vor allem den Impfpass, offene Rechnungen, den ' +
+            'nächsten Termin und einen Nachrichtenkanal.',
           'Ein Portal ohne Inhalt wird nicht genutzt. Wenn Befunde nicht automatisch aus der ' +
             'Praxissoftware erscheinen, sondern jemand sie hochladen muss, passiert es nach ' +
             'wenigen Wochen nicht mehr.',
@@ -1114,13 +1091,13 @@ export const artikel: Artikel[] = [
       {
         kategorie: 6,
         grund:
-          'Ein Portal ist nur so gut wie das, was automatisch aus der Praxissoftware hineinfließt.',
+          'Befunde, Impfungen und Rechnungen im Portal sollten automatisch aus der ' +
+            'Praxissoftware kommen.',
       },
       {
         kategorie: 8,
         grund:
-          'Der Videotermin ist die natürliche Erweiterung eines Portals, in dem die Akte ohnehin ' +
-          'schon liegt.',
+          'Ein Videotermin passt gut zu einem Portal, in dem die Akte ohnehin schon liegt.',
       },
     ],
     begriffe: ['patientenportal', 'recall', 'pims', 'schnittstelle'],
@@ -1170,19 +1147,18 @@ export const artikel: Artikel[] = [
         'der Schweiz ist die Suche des Berufsverbands GST das einzige eigene Verzeichnis. Dazu ' +
         'kommt für Deutschland die Suche des bpt. TASSO nimmt Praxen aus allen drei Ländern in ' +
         'seine Tierarztsuche auf, Petleo zeigt online buchbare Praxen in fünf Ländern.',
-      'Für eine Praxis heißt das: Sie steht in mehreren dieser Portale, ob sie will oder nicht. ' +
-        'Die Einträge stammen meist aus öffentlichen Quellen und wurden oft nie von der Praxis ' +
-        'geprüft. Dort liegt die Arbeit.',
+      'Eine Praxis steht in mehreren dieser Portale, auch ohne sich angemeldet zu haben. Die ' +
+        'Einträge stammen meist aus öffentlichen Quellen und wurden oft nie von der Praxis ' +
+        'geprüft.',
     ],
     abschnitte: [
       {
         h2: 'Warum das Lösungsfeld von der Sichtbarkeit getrennt ist',
         absaetze: [
           'Eine Sichtbarkeitslösung ist etwas, das eine Praxis einsetzt. Eine Suchmaschine ist ' +
-            'der Ort, an dem gesucht wird, und existiert unabhängig davon, ob die Praxis sie ' +
-            'kennt. Das ist ein Unterschied in der Richtung, nicht im Thema.',
-          'Praktisch heißt das: Hier gibt es nichts zu kaufen und nichts einzuführen, nur ' +
-            'etwas zu korrigieren.',
+            'der Ort, an dem gesucht wird, und existiert unabhängig davon, ob die Praxis sie kennt.',
+          'Einführen muss die Praxis hier nichts. Sie prüft und korrigiert Einträge, die es ' +
+            'schon gibt.',
         ],
       },
       {
@@ -1194,21 +1170,20 @@ export const artikel: Artikel[] = [
             'Quellen. Entsprechend häufig stehen dort alte Öffnungszeiten, überholte ' +
             'Telefonnummern, Vorgängernamen nach einer Übernahme oder Adressen, die seit einem ' +
             'Umzug nicht mehr stimmen.',
-          'Das trifft ausgerechnet den Moment, in dem es am meisten zählt: Wer nachts nach einem ' +
-            'Notdienst sucht, ruft die Nummer an, die dort steht. Ein falscher Eintrag ist in dem ' +
-            'Moment schlimmer als kein Eintrag.',
+          'Wer nachts nach einem Notdienst sucht, ruft die Nummer an, die dort steht. Ein ' +
+            'falscher Eintrag ist dann schlimmer als keiner.',
         ],
       },
       {
-        h2: 'Einheitliche Angaben schlagen viele Einträge',
+        h2: 'Überall dieselbe Schreibweise',
         absaetze: [
           'Name, Adresse und Telefonnummer sollten in allen Portalen exakt gleich geschrieben ' +
             'sein, bis zur Rechtsform und zur Schreibweise der Straße. Suchmaschinen gleichen ' +
             'diese Angaben untereinander ab; uneinheitliche Varianten werden als verschiedene ' +
             'Betriebe behandelt und schwächen sich gegenseitig.',
-          'Der lohnendste Arbeitsschritt ist deshalb unspektakulär: einmal eine verbindliche ' +
-            'Schreibweise festlegen, aufschreiben, und dann alle Einträge darauf ziehen. Das ist ' +
-            'in ein bis zwei Stunden erledigt und wirkt länger als jede Kampagne.',
+          'Am meisten lohnt es sich deshalb, einmal eine verbindliche Schreibweise festzulegen, ' +
+            'sie aufzuschreiben und alle Einträge daran anzupassen. Das ist in ein bis zwei ' +
+            'Stunden erledigt.',
         ],
       },
       {
@@ -1218,8 +1193,7 @@ export const artikel: Artikel[] = [
             'Regel gepflegter, weil sie aus der Mitgliederverwaltung stammen, dafür ist die ' +
             'Abdeckung auf Mitglieder beschränkt. Die kommerziellen Portale decken mehr ab, ' +
             'finanzieren sich aber über Werbung oder hervorgehobene Einträge.',
-          'Beides hat seine Berechtigung. Für die Praxis zählt, in welchen Portalen die eigenen ' +
-            'Tierhalter tatsächlich suchen. ' +
+          'Für die Praxis zählt, in welchen Portalen die eigenen Tierhalter tatsächlich suchen. ' +
             'Das lässt sich am einfachsten herausfinden, indem man am Empfang danach fragt.',
         ],
       },
@@ -1236,20 +1210,18 @@ export const artikel: Artikel[] = [
       {
         kategorie: 1,
         grund:
-          'Die Gegenrichtung: Lösungen, die eine Praxis aktiv einsetzt, um sichtbar zu werden, ' +
-          'statt Kanäle, in denen sie ohnehin vorkommt.',
+          'Dort stehen Lösungen, die eine Praxis selbst einsetzt, um sichtbar zu werden.',
       },
       {
         kategorie: 2,
         grund:
-          'Ein gefundener Eintrag ist wertlos, wenn er nur zu einer Telefonnummer führt. Der Weg ' +
-          'vom Fund zum Termin entscheidet.',
+          'Wer eine Praxis gefunden hat, will oft gleich einen Termin buchen. Welche Lösungen es ' +
+            'dafür gibt, steht dort.',
       },
       {
         kategorie: 9,
         grund:
-          'Eine Suchmaschine bringt einen Tierhalter einmal. Gehalten wird er über einen eigenen ' +
-          'Zugang zur Praxis.',
+          'Die Suchmaschine führt zum ersten Besuch. Den weiteren Kontakt tragen Apps und Portale.',
       },
     ],
     begriffe: [],
@@ -1299,10 +1271,9 @@ export const artikel: Artikel[] = [
         'der Universität Leipzig, das Tierarzneimittel-Kompendium der Schweiz kommt aus der ' +
         'Universität Zürich, PrimVeterinary ist eine englischsprachige Plattform aus den USA, die ' +
         'Antworten mit Literaturangaben erzeugt.',
-      'Für die Praxis ist das selten ein Softwarekauf im üblichen Sinn. Es geht um die Frage, ' +
-        'woher im Behandlungsalltag schnell eine Antwort kommt, auf die man sich verlassen kann: ' +
-        'zur Zulassung, zur Dosierung, zur Anwendung bei einer Tierart, für die ein Präparat nicht ' +
-        'zugelassen ist.',
+      'Für die Praxis geht es um die Frage, woher im Behandlungsalltag schnell eine Antwort ' +
+        'kommt, auf die man sich verlassen kann: zur Zulassung, zur Dosierung, zur Anwendung ' +
+        'bei einer Tierart, für die ein Präparat nicht zugelassen ist.',
     ],
     abschnitte: [
       {
@@ -1352,8 +1323,7 @@ export const artikel: Artikel[] = [
       {
         kategorie: 4,
         grund:
-          'Dieselbe Technik, eine andere Aufgabe: KI-Assistenten, die dokumentieren, statt ' +
-          'nachzuschlagen.',
+          'Dort stehen KI-Assistenten, die dokumentieren statt nachzuschlagen.',
       },
       {
         kategorie: 5,
@@ -1453,17 +1423,16 @@ export const artikel: Artikel[] = [
             'sich direkt aus der Praxissoftware bedienen: FINDEFIX nennt Schnittstellen zu ' +
             'easyVET, Vetera, VETINF und Animana, TASSO eine eigene Schnittstelle. Dann wird aus ' +
             'der Patientenakte gemeldet, ohne dass jemand die Chipnummer abtippt.',
-          'Der zweite Moment ist das Fundtier. Die Praxis liest den Chip aus und fragt die Nummer ' +
-            'ab. Wer weiß, in welchen Registern er suchen muss, spart in diesem Moment die Zeit, ' +
-            'die für das Tier und seine Familie zählt.',
+          'Wird ein Fundtier gebracht, liest die Praxis den Chip aus und fragt die Nummer ab. ' +
+            'Wer weiß, in welchen Registern er suchen muss, findet den Halter schneller.',
         ],
       },
       {
         h2: 'Warum das in eine Übersicht digitaler Praxislösungen gehört',
         absaetze: [
-          'Das Lösungsfeld kam aus einem Kommentar: Der Moment des entlaufenen oder gefundenen Tiers ' +
-            'kam in keinem Feld der Übersicht vor. Dabei ist er digital, er findet in der Praxis ' +
-            'statt, und ob er gut ausgeht, hängt an einem Datensatz, den die Praxis anlegt.',
+          'Das Lösungsfeld kam aus einem Kommentar: Der Moment des entlaufenen oder gefundenen ' +
+            'Tiers kam in keinem Feld der Übersicht vor. Dabei hängt viel an einem digitalen ' +
+            'Datensatz, den die Praxis anlegt.',
         ],
       },
     ],
@@ -1490,8 +1459,8 @@ export const artikel: Artikel[] = [
       {
         kategorie: 10,
         grund:
-          'Die Gegenrichtung: Dort sucht der Halter die Praxis, hier sucht die Praxis den Halter. ' +
-          'TASSO betreibt beides.',
+          'Dort sucht der Halter die Praxis, hier sucht die Praxis den Halter. TASSO betreibt ' +
+            'beides.',
       },
     ],
     begriffe: [],
@@ -1515,11 +1484,10 @@ export const artikel: Artikel[] = [
     definition:
       'Praxismarketing ist alles, womit eine Tierarztpraxis bestimmt, wie Tierhalter und Bewerber sie wahrnehmen, von Positionierung und Erscheinungsbild über Website und Social Media bis zur Arbeitgebermarke.',
     lead: [
-      'In diesem Lösungsfeld stehen keine Werkzeuge, sondern Menschen: Agenturen, die Website und ' +
-        'Social Media umsetzen, und Beratungen, die mit der Praxis klären, wofür sie stehen will. ' +
-        'Beides wird oft in einem Atemzug genannt, ist aber nicht dasselbe.',
-      'Viele Praxen suchen heute nicht in erster Linie Kunden, sondern Personal. Marketing für ' +
-        'eine Tierarztpraxis richtet sich deshalb oft an zwei Zielgruppen: Tierhalter und Bewerber.',
+      'In diesem Lösungsfeld stehen Dienstleister: Agenturen, die Website und Social Media ' +
+        'umsetzen, und Beratungen, die mit der Praxis klären, wofür sie stehen will.',
+      'Viele Praxen suchen heute vor allem Personal. Marketing für eine Tierarztpraxis ' +
+        'richtet sich deshalb oft an zwei Zielgruppen: Tierhalter und Bewerber.',
     ],
     abschnitte: [
       {
@@ -1537,10 +1505,10 @@ export const artikel: Artikel[] = [
       {
         h2: 'Umsetzen lassen, beraten lassen oder selbst lernen',
         absaetze: [
-          'Eine Agentur liefert Ergebnisse: eine Website, ein Logo, eine Kampagne. Eine Beratung ' +
-            'liefert Entscheidungen: Welche Leistungen sollen wachsen, welche Tierhalter will die ' +
-            'Praxis erreichen, wie soll sie als Arbeitgeber wirken. Ein Coaching liefert Können: ' +
-            'Das Team pflegt die Kanäle danach selbst.',
+          'Eine Agentur setzt um, etwa eine Website, ein Logo oder eine Kampagne. Eine Beratung ' +
+            'klärt mit der Praxis, welche Leistungen wachsen sollen, welche Tierhalter sie ' +
+            'erreichen will und wie sie als Arbeitgeber wirken soll. Nach einem Coaching pflegt ' +
+            'das Team die Kanäle selbst.',
           'Welche Form passt, hängt davon ab, wer in der Praxis Zeit dafür hat. Ein Social-Media-' +
             'Auftritt, den niemand im Team weiterführt, endet mit dem Vertrag. Eine Website, die ' +
             'nur die Agentur ändern kann, macht jede Änderung der Öffnungszeiten zum Auftrag.',
@@ -1606,8 +1574,7 @@ export const artikel: Artikel[] = [
       {
         kategorie: 2,
         grund:
-          'Marketing endet dort, wo jemand einen Termin will. Ob die Website buchbar ist, ' +
-          'entscheidet die Terminlösung, nicht das Design.',
+          'Ob sich über die Website ein Termin buchen lässt, hängt an der Terminlösung.',
       },
       {
         kategorie: 14,
@@ -1640,8 +1607,9 @@ export const artikel: Artikel[] = [
       'Online-Fortbildung ist für viele Praxisteams der Weg, Fortbildung neben Dienstplan und ' +
         'Notdienst unterzubringen. Die Plattformen unterscheiden sich weniger in der Technik als ' +
         'darin, wer sie betreibt, welche Stunden anerkannt werden und wie lange Inhalte abrufbar sind.',
-      'Neben unabhängigen Plattformen bieten auch Hersteller aus der Tiergesundheit Webinare an, ' +
-        'oft kostenfrei. Das ist kein Makel, aber ein Unterschied, den man kennen sollte.',
+      'Neben unabhängigen Plattformen bieten auch Hersteller aus der Tiergesundheit Webinare ' +
+        'an, oft kostenfrei. Vor der Buchung lohnt deshalb ein Blick darauf, wer die Plattform ' +
+        'betreibt.',
     ],
     abschnitte: [
       {
