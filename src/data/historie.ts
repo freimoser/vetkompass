@@ -43,8 +43,8 @@ export const FASSUNGEN: Fassung[] = [
     bildBreite: 1920,
     bildHoehe: 1080,
     text:
-      'Von Hand gestaltet, vorgestellt in einem LinkedIn-Beitrag. Ausdrücklich mit der Bitte, ' +
-      'fehlende Anbieter zu ergänzen – und mit der Offenlegung, dass der Herausgeber an Petleo ' +
+      'Von Hand gestaltet, vorgestellt in einem LinkedIn-Beitrag, mit der ausdrücklichen Bitte, ' +
+      'fehlende Anbieter zu ergänzen, und mit der Offenlegung, dass der Herausgeber an Petleo ' +
       'beteiligt ist.',
   },
   {
@@ -116,7 +116,7 @@ export const MEILENSTEINE: Meilenstein[] = [
     anbieter: 51,
     kategorien: 10,
     titel: 'Neues Lösungsfeld: Tierärzte-Suchmaschinen',
-    text: 'Die Portale, über die Tierhalter eine Praxis finden – getrennt von der Sichtbarkeit, die eine Praxis selbst gestaltet. Dazu zwölf fehlende Logos.',
+    text: 'Die Portale, über die Tierhalter eine Praxis finden, getrennt von der Sichtbarkeit, die eine Praxis selbst gestaltet. Dazu zwölf fehlende Logos.',
   },
   {
     datum: '2026-09-27',
@@ -170,7 +170,7 @@ export const MEILENSTEINE: Meilenstein[] = [
     text:
       'Praxissoftware VetSet aufgenommen, gefunden in einer weiteren Übersicht und auf der ' +
       'eigenen Website geprüft. Eine zweite Stichprobe in ChatGPT nannte ein Register „ÖHUND“, ' +
-      'das sich nirgends belegen ließ – nicht aufgenommen.',
+      'das sich nirgends belegen ließ. Es wurde nicht aufgenommen.',
   },
   {
     datum: '2026-11-05',
@@ -210,7 +210,7 @@ export const MEILENSTEINE: Meilenstein[] = [
     titel: 'Aufbau nach dem Tierarztbesuch, klickbares PDF',
     text:
       'Die Karte ordnet die Felder jetzt nach den Schritten eines Tierarztbesuchs: vor dem ' +
-      'Besuch, Ankunft und Telemedizin, Behandlung, Nachsorge – dazu Praxis & Team und die ' +
+      'Besuch, Ankunft und Telemedizin, Behandlung, Nachsorge. Dazu kommen Praxis & Team und die ' +
       'Praxissoftware als Fundament. Die Feldnummern folgen jetzt der ' +
       'Leserichtung. Neu als klickbares PDF, in dem jedes Logo zur Website des ' +
       'Anbieters führt, und mit einer Seite zur Methodik. Petleo steht zusätzlich bei den ' +

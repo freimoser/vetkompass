@@ -370,7 +370,7 @@ export const providers: Provider[] = [
     categories: [1, 2, 3, 4, 5, 6, 8, 9, 10],
     subgroups: ['pims-addons'],
     disclosureNote:
-      'Offenlegung: Der Herausgeber dieser Übersicht ist an diesem Anbieter beteiligt und für ihn tätig. Eine Sonderplatzierung entsteht daraus nicht – die Sortierung ist in allen Kategorien rein alphabetisch.',
+      'Offenlegung: Der Herausgeber dieser Übersicht ist an diesem Anbieter beteiligt und für ihn tätig. Eine Sonderplatzierung entsteht daraus nicht: Die Sortierung ist in allen Kategorien rein alphabetisch.',
     description:
       'Digitale Plattform für Tierarztpraxen mit Bausteinen für Sichtbarkeit, Tierarztsuche, Online-Terminvereinbarung, digitale Patientenaufnahme, KI-Unterstützung, Videosprechstunde und Tierhalter-App.',
     tags: [
@@ -407,7 +407,7 @@ export const providers: Provider[] = [
         description: 'Bausteine der Petleo-Plattform, die eine bestehende Praxissoftware um digitale Services ergänzen.',
       },
       8: { description: 'Videosprechstunde für die eigenen Patienten einer Praxis als Baustein der Petleo-Plattform.' },
-      9: { description: 'Tierhalter-App als Baustein der Petleo-Plattform – der direkte Kanal zwischen Praxis und Tierhalter.' },
+      9: { description: 'Tierhalter-App als Baustein der Petleo-Plattform: ein direkter Kanal zwischen Praxis und Tierhalter.' },
       // Geprüft 18.12.2026 auf https://www.petleo.net/de/: Suche nach Ort, Tierart und Leistung;
       // „415 Praxen online buchbar · 330 Städte · 5 Länder“.
       10: {
@@ -415,7 +415,7 @@ export const providers: Provider[] = [
         // Eigene Variante 18.12.2026: Petleo-Wortmarke mit Zusatz, wie bei News for Vets.
         logo: 'logos/petleo-suche.png',
         description:
-          'Tierarztsuche auf petleo.net nach Ort, Tierart und Leistung mit direkter Online-Buchung – laut Website 415 buchbare Praxen in 330 Städten und fünf Ländern (geprüft 18.12.2026).',
+          'Tierarztsuche auf petleo.net nach Ort, Tierart und Leistung mit direkter Online-Buchung; laut Website 415 buchbare Praxen in 330 Städten und fünf Ländern (geprüft 18.12.2026).',
       },
     },
   },
@@ -428,7 +428,7 @@ export const providers: Provider[] = [
     categories: [6],
     subgroups: ['pims-addons'],
     disclosureNote:
-      'Offenlegung: Der Herausgeber dieser Übersicht ist an diesem Anbieter beteiligt und für ihn tätig. Eine Sonderplatzierung entsteht daraus nicht – die Sortierung ist in allen Kategorien rein alphabetisch.',
+      'Offenlegung: Der Herausgeber dieser Übersicht ist an diesem Anbieter beteiligt und für ihn tätig. Eine Sonderplatzierung entsteht daraus nicht: Die Sortierung ist in allen Kategorien rein alphabetisch.',
     description:
       'Add-on für die Anbindung bildgebender Verfahren (DICOM) an bestehende Praxissoftware.',
     tags: ['Add-on', 'DICOM', 'Bildgebung'],
@@ -577,7 +577,7 @@ export const providers: Provider[] = [
     merkmalQuelle: 'https://www.tierarzt-online.org/ (geprüft 25.11.2026)',
     categories: [7, 8],
     description:
-      'Tierärztliche Beratung per Videochat – sowohl als Angebot für Tierhalter als auch für Praxen, die eigene Videotermine anbieten.',
+      'Tierärztliche Beratung per Videochat, als Angebot für Tierhalter und für Praxen, die eigene Videotermine anbieten.',
     tags: ['Telemedizin', 'Videosprechstunde'],
   },
   {

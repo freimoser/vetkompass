@@ -79,7 +79,7 @@ export default function App() {
                     Für diese Filter gibt es keine Treffer.
                   </p>
                   <p className="max-w-md text-sm text-ink-500">
-                    Passen Sie Suche, Kategorie oder Land an – oder schlagen Sie den fehlenden
+                    Passen Sie Suche, Kategorie oder Land an, oder schlagen Sie den fehlenden
                     Anbieter für die nächste Ausgabe vor.
                   </p>
                   <button

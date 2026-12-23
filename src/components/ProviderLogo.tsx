@@ -24,7 +24,7 @@ export function ProviderLogo({ entry, onSelect }: ProviderLogoProps) {
     <button
       type="button"
       onClick={() => onSelect(entry)}
-      aria-label={`${entry.label} – Details anzeigen`}
+      aria-label={`${entry.label}: Details anzeigen`}
       className="group relative flex h-20 w-full items-center justify-center rounded-lg
                  px-2 py-2 transition duration-150 ease-out
                  hover:scale-[1.03] hover:shadow-[0_4px_16px_-4px_rgba(15,20,25,0.22)]

@@ -73,7 +73,7 @@ export const ratgeber: Ratgeber[] = [
             'vereinbart, in Textform, mit Doppel für den Zahlungspflichtigen (§ 5 Abs. 1).',
           'Notdienst: bei Nacht (18 bis 8 Uhr), am Wochenende (Freitag 18 Uhr bis Montag 8 Uhr) ' +
             'und an Feiertagen im Rahmen eines Notdienstes zweifacher bis vierfacher Satz, dazu ' +
-            'eine Notdienstgebühr von 50 Euro – je Angelegenheit nur einmal, auch bei mehreren ' +
+            'eine Notdienstgebühr von 50 Euro, je Angelegenheit nur einmal, auch bei mehreren ' +
             'Tieren (§ 2 Abs. 2, § 4 Abs. 1 und 2).',
           'Keine Doppelbewertung: Eine Leistung, die Teil einer anderen abgerechneten Leistung ' +
             'ist, wird nicht zusätzlich berechnet (§ 6).',
@@ -100,7 +100,7 @@ export const ratgeber: Ratgeber[] = [
           'Entschädigungen, Auslagen, Arzneimittel und Material sind gesondert auszuweisen. Auf ' +
             'Verlangen ist die Rechnung aufzugliedern. Fällig wird die Vergütung erst mit der ' +
             'Rechnung (§ 7 Abs. 3).',
-          'Die Abrechnung kann die Praxis selbst stellen oder über eine Abrechnungsstelle – in ' +
+          'Die Abrechnung kann die Praxis selbst stellen oder über eine Abrechnungsstelle, in ' +
             'jedem Fall auf Grundlage der GOT und mit der laufenden Nummer der Leistung, wie das ' +
             'Ministerium schreibt.',
         ],
@@ -122,7 +122,7 @@ export const ratgeber: Ratgeber[] = [
       'Ist das Gebührenverzeichnis der GOT 2022 vollständig hinterlegt, mit laufender Nummer je Leistung?',
       'Wie schnell und zu welchen Kosten übernimmt die Software eine geänderte Fassung, etwa nach der Evaluierung 2026?',
       'Lässt sich der Satz je Position wählen, und wird die Begründung für einen höheren Satz mitgeführt?',
-      'Erkennt die Software Notdienstzeiten und setzt die Notdienstgebühr je Angelegenheit nur einmal an – auch bei mehreren Tieren?',
+      'Erkennt die Software Notdienstzeiten und setzt die Notdienstgebühr je Angelegenheit nur einmal an, auch bei mehreren Tieren?',
       'Erzeugt sie die Vereinbarung in Textform nach § 5 und legt das Doppel ab?',
       'Stehen die sechs Pflichtangaben nach § 7 Abs. 4 auf jeder Rechnung, und werden Arzneimittel und Material getrennt ausgewiesen?',
       'Lassen sich Rechnungen auf Verlangen aufgliedern?',
@@ -193,9 +193,9 @@ export const ratgeber: Ratgeber[] = [
       'Tierarztpraxis aus dem bisherigen in ein neues Programm: Tierhalter und Patienten, ' +
       'Behandlungsdokumentation, Arzneimittelnachweise, Rechnungen und Lager.',
     lead: [
-      'Ein Wechsel der Praxissoftware endet nicht mit dem ersten Tag im neuen Programm. Viele ' +
-        'Daten muss die Praxis noch Jahre später vorlegen können – dem Finanzamt, der ' +
-        'Behörde für Tierarzneimittel oder dem Tierhalter.',
+      'Viele Daten muss die Praxis auch nach einem Wechsel der Praxissoftware noch Jahre ' +
+        'später vorlegen können: dem Finanzamt, der Behörde für Tierarzneimittel oder dem ' +
+        'Tierhalter.',
       'Diese Seite zeigt, welche Daten mitmüssen, was Abgabenordnung, GoBD, ' +
         'Hausapothekenverordnung und Datenschutz dazu sagen und welche Fragen vor der ' +
         'Kündigung des alten Vertrags geklärt sein sollten.',
@@ -207,7 +207,7 @@ export const ratgeber: Ratgeber[] = [
           'Stammdaten: Tierhalter mit Kontaktdaten, Patienten mit Tierart, Rasse, Geburtsdatum ' +
             'und Kennzeichnung.',
           'Behandlungsdokumentation: Befunde, Diagnosen, Leistungen, Laborwerte, Bilder und ' +
-            'angehängte Dokumente – mit Datum und Bezug zum Patienten.',
+            'angehängte Dokumente, jeweils mit Datum und Bezug zum Patienten.',
           'Arzneimittel: Abgabe und Anwendung. Als Nachweis gelten nach § 15 Abs. 4 TÄHAV ' +
             'insbesondere Aufzeichnungen im Tagebuch der Praxis oder in der Patientenkartei.',
           'Abrechnung: Rechnungen, Gutschriften, Zahlungen, offene Posten und Mahnungen.',
@@ -239,8 +239,8 @@ export const ratgeber: Ratgeber[] = [
             'zehn, acht und sechs Jahren.',
           'Die GoBD des Bundesfinanzministeriums regeln den Systemwechsel ausdrücklich ' +
             '(Rz. 142). Die alte Hard- und Software muss nur dann nicht weiter vorgehalten werden, ' +
-            'wenn zwei Bedingungen erfüllt sind: Die Daten – einschließlich Metadaten, Stammdaten, ' +
-            'Bewegungsdaten und Verknüpfungen – werden vollständig und gleichwertig in das neue ' +
+            'wenn zwei Bedingungen erfüllt sind: Die Daten (einschließlich Metadaten, Stammdaten, ' +
+            'Bewegungsdaten und Verknüpfungen) werden vollständig und gleichwertig in das neue ' +
             'System oder ein Archiv überführt. Und das neue System ermöglicht die gleichen ' +
             'Auswertungen wie das alte.',
           'Andernfalls ist die alte Hard- und Software für die Dauer der Aufbewahrungsfrist ' +
@@ -268,8 +268,8 @@ export const ratgeber: Ratgeber[] = [
             'was auch elektronisch geht (Art. 28 Abs. 9). Nach Auffassung der Datenschutzkonferenz ' +
             'gilt das auch für Fernwartung und Support, wenn dabei Zugriff auf personenbezogene ' +
             'Daten möglich ist.',
-          'Endet der Auftrag, löscht der Auftragsverarbeiter alle personenbezogenen Daten oder gibt ' +
-            'sie zurück – nach Wahl der Praxis –, sofern keine Pflicht zur Speicherung besteht ' +
+          'Endet der Auftrag, löscht der Auftragsverarbeiter nach Wahl der Praxis alle ' +
+            'personenbezogenen Daten oder gibt sie zurück, sofern keine Pflicht zur Speicherung besteht ' +
             '(Art. 28 Abs. 3 Buchst. g DSGVO). Diese Wahl sollte die Praxis erst treffen, wenn die ' +
             'Übernahme geprüft ist.',
         ],
@@ -277,7 +277,7 @@ export const ratgeber: Ratgeber[] = [
       {
         h2: 'Fragen an den bisherigen Anbieter',
         liste: [
-          'In welchen Formaten lassen sich die Daten exportieren – getrennt nach Stammdaten, ' +
+          'In welchen Formaten lassen sich die Daten exportieren, getrennt nach Stammdaten, ' +
             'Behandlungen, Rechnungen, Lager und Dokumenten?',
           'Enthält der Export die Verknüpfungen, etwa welcher Befund zu welchem Patienten und ' +
             'welche Rechnung zu welcher Behandlung gehört?',
@@ -323,7 +323,7 @@ export const ratgeber: Ratgeber[] = [
       'Enthält der Export die Verknüpfungen zwischen Patient, Behandlung, Arzneimittel und Rechnung?',
       'Sind die Arzneimittelnachweise nach der Übernahme vollständig, zeitlich geordnet und unveränderlich?',
       'Lassen sich die übernommenen Daten im neuen System so auswerten wie im alten?',
-      'Gibt es einen Vertrag zur Auftragsverarbeitung mit dem neuen Anbieter – und, falls nötig, mit dem Dienstleister für die Übernahme?',
+      'Gibt es einen Vertrag zur Auftragsverarbeitung mit dem neuen Anbieter und, falls nötig, mit dem Dienstleister für die Übernahme?',
       'Ist geregelt, wie lange der Lesezugriff auf das alte System bleibt und wann die Löschung oder Rückgabe beim bisherigen Anbieter erfolgt?',
     ],
     fragen: [

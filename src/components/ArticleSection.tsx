@@ -35,7 +35,7 @@ export function ArticleSection() {
       <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-700">
         Zu jedem Lösungsfeld der Übersicht gibt es einen Artikel: was das Lösungsfeld umfasst,
         woran die Einführung in der Praxis scheitern kann, welche Fragen vor einer
-        Entscheidung zu klären sind – und alle aufgenommenen Anbieter als Liste mit Kurzbeschreibung.
+        Entscheidung zu klären sind, dazu alle aufgenommenen Anbieter als Liste mit Kurzbeschreibung.
       </p>
 
       <ul className="mt-8 grid list-none gap-x-6 gap-y-px p-0 sm:grid-cols-2 lg:grid-cols-3">

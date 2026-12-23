@@ -31,8 +31,8 @@ export const categories: Category[] = [
     aufnahme:
       'Hier stehen Plattformen mit eigener Reichweite bei Tierhaltern: Über sie erreicht eine Praxis ' +
       'Menschen, die sie noch nicht kennt, und gewinnt neue Patienten. Mindestgröße: eine App für ' +
-      'Tierhalter mit mindestens 100.000 Downloads bei Google Play – eine Zahl, die jeder im Store ' +
-      'nachprüfen kann. Lösungen, mit denen eine Praxis über eigene Kanäle sichtbar wird, etwa ' +
+      'Tierhalter mit mindestens 100.000 Downloads bei Google Play. Diese Zahl kann jeder im Store ' +
+      'nachprüfen. Lösungen, mit denen eine Praxis über eigene Kanäle sichtbar wird, etwa ' +
       'Terminbuchung, Messenger oder praxiseigene App, stehen in dem Feld, das ihre Funktion beschreibt.',
     phase: 'vor',
     logoColumns: 2,
@@ -137,12 +137,12 @@ export const categories: Category[] = [
     title: 'Tierärzte-Suchmaschinen',
     shortTitle: 'Suchmaschinen',
     description:
-      'Portale und Verzeichnisse, über die Tierhalter gezielt nach einer Tierarztpraxis oder Tierklinik suchen – kommerziell betrieben oder von Berufsverbänden.',
+      'Portale und Verzeichnisse, über die Tierhalter gezielt nach einer Tierarztpraxis oder Tierklinik suchen, ob kommerziell betrieben oder von Berufsverbänden.',
     // Kriterien seit 18.12.2026, Abgrenzung zu Feld 1 auf Wunsch des Herausgebers.
     aufnahme:
       'Hier stehen Portale, in denen Tierhalter gezielt eine Praxis suchen: nach Ort, Tierart oder ' +
       'Leistung. Aufgenommen wird jedes Verzeichnis mit eigener Suche, das Tierarztpraxen oder ' +
-      'Tierkliniken im DACH-Raum listet – kommerziell betrieben oder von einer Kammer oder einem ' +
+      'Tierkliniken im DACH-Raum listet, ob kommerziell betrieben oder von einer Kammer oder einem ' +
       'Verband. Eine Mindestgröße gibt es nicht. Plattformen, die darüber hinaus mit großer ' +
       'Tierhalter-App neue Patienten vermitteln, stehen zusätzlich im Feld Digitale Sichtbarkeit.',
     phase: 'vor',
@@ -176,7 +176,7 @@ export const categories: Category[] = [
     title: 'Heimtierregister & Fundtiere',
     shortTitle: 'Heimtierregister',
     description:
-      'Register, in denen gechippte Tiere mit ihrem Halter verknüpft sind – damit ein Fundtier über die Chipnummer nach Hause findet.',
+      'Register, in denen gechippte Tiere mit ihrem Halter verknüpft sind, damit ein Fundtier über die Chipnummer nach Hause findet.',
     phase: 'nachsorge',
     logoColumns: 3,
   },
@@ -196,7 +196,7 @@ export const categories: Category[] = [
     aufnahme:
       'Aufgenommen werden Agenturen und Beratungen, die auf ihrer eigenen Website ein Angebot ' +
       'ausdrücklich für Tierarztpraxen oder Tierkliniken ausweisen. Allgemeine Agenturen, die ' +
-      'Tierarztpraxen nur als eine Branche unter vielen nennen, stehen nicht hier – ebenso wenig ' +
+      'Tierarztpraxen nur als eine Branche unter vielen nennen, stehen nicht hier. Dasselbe gilt für ' +
       'Steuer-, Rechts- und Finanzberatung, die nicht Marketing oder Praxisentwicklung betrifft.',
     phase: 'praxis',
     logoColumns: 2,

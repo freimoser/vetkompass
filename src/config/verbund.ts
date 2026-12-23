@@ -53,7 +53,7 @@ export const VERBUND = [
     url: 'https://tiermedizin-in-zahlen.org/',
     rolle: 'Schwesterseite, vom selben Herausgeber',
     beschreibung:
-      'Zahlen zu Tierärzten, Praxen und Haustieren in Deutschland – jede mit Quelle und Jahr.',
+      'Zahlen zu Tierärzten, Praxen und Haustieren in Deutschland, jede mit Quelle und Jahr.',
   },
   {
     name: 'Humanmedizin in Zahlen',

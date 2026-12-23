@@ -36,7 +36,7 @@ export const BILDFORMATE = [
   {
     id: '16x9',
     label: '16:9',
-    titel: 'Querformat 16:9 – für Folien und Link-Posts',
+    titel: 'Querformat 16:9 für Folien und Link-Posts',
     datei: 'downloads/digitale-tierarztpraxis-marktuebersicht-16x9.png',
     /** Logische Größe (Bildkoordinaten) und Breite des PNG in Pixeln. */
     w: 2400,
@@ -47,7 +47,7 @@ export const BILDFORMATE = [
   {
     id: '1x1',
     label: '1:1',
-    titel: 'Quadrat 1:1 – für Feed-Posts',
+    titel: 'Quadrat 1:1 für Feed-Posts',
     datei: 'downloads/digitale-tierarztpraxis-marktuebersicht-1x1.png',
     w: 1440,
     h: 1440,
@@ -57,7 +57,7 @@ export const BILDFORMATE = [
   {
     id: 'original',
     label: 'Original',
-    titel: 'Ganze Karte in voller Auflösung – zum Hineinzoomen',
+    titel: 'Ganze Karte in voller Auflösung zum Hineinzoomen',
     datei: 'downloads/digitale-tierarztpraxis-marktuebersicht.png',
     w: BILDSTEMPEL.breite,
     h: 0,

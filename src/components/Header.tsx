@@ -148,7 +148,7 @@ export function Header() {
           <a
             href={asset(PDF_DATEI)}
             download={PDF_DATEI.split('/').pop()}
-            title="Klickbares PDF – ein Klick auf ein Logo öffnet die Website des Anbieters"
+            title="Klickbares PDF: Ein Klick auf ein Logo öffnet die Website des Anbieters"
             className="inline-flex items-center gap-1.5 rounded-full border border-brand-600 bg-brand-600 px-3 py-1.5 font-medium text-white
                        hover:bg-brand-700"
           >

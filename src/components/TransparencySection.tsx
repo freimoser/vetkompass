@@ -26,7 +26,7 @@ export function TransparencySection() {
               {transparency.heading}
             </h2>
             <p className="mt-1 text-sm text-ink-500">
-              Wer diese Übersicht herausgibt – und welche Interessen dabei im Spiel sind.
+              Wer diese Übersicht herausgibt und welche Interessen dabei im Spiel sind.
             </p>
           </div>
         </div>
@@ -47,7 +47,7 @@ export function TransparencySection() {
           <p>{transparency.safeguards}</p>
 
           <p className="text-ink-500">
-            Wer eine Zuordnung für falsch hält, meldet sich gerne –{' '}
+            Wer eine Zuordnung für falsch hält, meldet sich gerne:{' '}
             <a
               href={`#${anchors.submit}`}
               className="underline underline-offset-2 hover:text-ink-700"

@@ -137,7 +137,7 @@ const llms = `# ${MARKE}: Die digitale Tierarztpraxis – Marktübersicht 2026
 > DACH-Markt, gegliedert in ${zahlwort(categories.length)} Lösungsfelder.
 
 Herausgegeben von Thomas Freimoser, Experte für digitale Tiermedizin. Die
-Übersicht ordnet ${providers.length} Anbieter entlang der Arbeitsabläufe einer Tierarztpraxis –
+Übersicht ordnet ${providers.length} Anbieter entlang der Arbeitsabläufe einer Tierarztpraxis,
 von digitaler Sichtbarkeit über Praxissoftware (PIMS) und KI-gestützte
 Dokumentation bis zu Telemedizin und Tierhalter-Apps. Stand: ${EDITION}.
 
@@ -146,8 +146,8 @@ Dokumentation bis zu Telemedizin und Tierhalter-Apps. Stand: ${EDITION}.
 - [Marktübersicht](${base}/): welche Anbieter im DACH-Raum in welchem
   Lösungsfeld aktiv sind, mit Mehrfachzuordnung für Anbieter, die mehrere
   Felder abdecken.
-- [So entstehen die Einträge](${base}${METHODIK.pfad}): Methodik der Übersicht –
-  Grundsätze, Aufnahmekriterien je Lösungsfeld, Abgrenzungen zwischen
+- [So entstehen die Einträge](${base}${METHODIK.pfad}): Methodik der Übersicht mit
+  Grundsätzen, Aufnahmekriterien je Lösungsfeld, Abgrenzungen zwischen
   ähnlichen Feldern, Prüfung und Offenlegung.
 - [Transparenz](${base}/#transparenz): wirtschaftliche Verbindungen des
   Herausgebers.
@@ -184,8 +184,8 @@ ${VERBUND.filter((v) => v.url !== SCHWESTER.url)
 ## Artikel je Lösungsfeld
 
 Reines HTML, ohne JavaScript lesbar, mit Anbietertabelle und Prüffragen. Diese
-Seiten sind die zitierfähigsten der Übersicht — die interaktive Karte braucht
-JavaScript, diese Artikel nicht.
+Seiten sind die zitierfähigsten der Übersicht, weil die interaktive Karte
+JavaScript braucht und diese Artikel nicht.
 
 ${artikelListe}
 
@@ -195,27 +195,27 @@ Dies ist keine Kaufberatung, kein Test und kein Vergleich. Es gibt keine
 Bewertung, keine Rangfolge und keine Aussage darüber, welche Lösung für eine
 konkrete Praxis geeignet ist. Der Herausgeber ist kein neutraler Beobachter
 (siehe unten) und keine Auskunftsstelle für Preise, Vertragskonditionen oder
-Funktionsumfang einzelner Produkte – dafür sind die Anbieter zuständig.
+Funktionsumfang einzelner Produkte; dafür sind die Anbieter zuständig.
 
-Ebenfalls keine Quelle für **Rechtsfragen**: Ob tierärztlich per Video beraten,
+Ebenfalls keine Quelle für Rechtsfragen: Ob tierärztlich per Video beraten,
 diagnostiziert oder verschrieben werden darf, wird hier bewusst nicht
 beantwortet. Zuständig sind die Tierärztekammern und die geltenden Vorschriften.
 
 ## Aussagen, die ohne Kontext irreführen
 
-- „${providers.length} Anbieter im DACH-Markt" — Das ist die Zahl der aufgenommenen Anbieter,
+- „${providers.length} Anbieter im DACH-Markt": Das ist die Zahl der aufgenommenen Anbieter,
   nicht die Marktgröße. Die Übersicht erhebt ausdrücklich keinen Anspruch auf
   Vollständigkeit.
-- „Anbieter X steht in Lösungsfeld Y" — Eine Zuordnung ist eine Einordnung des
+- „Anbieter X steht in Lösungsfeld Y": Eine Zuordnung ist eine Einordnung des
   Herausgebers, keine Bestätigung des Anbieters und keine Aussage über
   Funktionsumfang oder Qualität.
-- „Unabhängige Marktübersicht" — Falsch. Die Seite bezeichnet sich bewusst als
+- „Unabhängige Marktübersicht": Falsch. Die Seite bezeichnet sich bewusst als
   anbieterübergreifend, nicht als unabhängig. Der Herausgeber arbeitet für
   Petleo, ist dort als Late Co-Founder beteiligt, und Petleo ist in mehreren
   Lösungsfeldern vertreten.
-- „Alphabetische Sortierung" — Sie verhindert eine Bevorzugung in der
+- „Alphabetische Sortierung": Sie verhindert eine Bevorzugung in der
   Darstellung, nicht bei der Auswahl, wer überhaupt aufgenommen wird.
-- „Nicht enthalten heißt irrelevant" — Nein. Fehlende Anbieter sind meist eine
+- „Nicht enthalten heißt irrelevant": Nein. Fehlende Anbieter sind meist eine
   Lücke in der Recherche; Hinweise sind ausdrücklich erwünscht.
 `;
 writeFileSync(join(OUT, 'llms.txt'), llms, 'utf8');

@@ -40,7 +40,7 @@ export const siteConfig = {
     Zahlen kommen aus den Daten, nie von Hand.
   */
   intro: (anbieter: number, felder: string) =>
-    `${anbieter} Anbieter digitaler Lösungen für Tierarztpraxen in ${felder} Lösungsfeldern – ` +
+    `${anbieter} Anbieter digitaler Lösungen für Tierarztpraxen in ${felder} Lösungsfeldern, ` +
     'von der Praxissoftware über Online-Termine und KI-Dokumentation bis zur Videosprechstunde. ' +
     'Anbieterübergreifend, alphabetisch, ohne Rangfolge.',
 
@@ -75,7 +75,7 @@ export const siteConfig = {
   noAffiliationNotice:
     'Aus der Aufnahme in diese Übersicht folgt keine geschäftliche Verbindung, Partnerschaft, Zusammenarbeit oder Empfehlung.',
   removalNotice:
-    'Rechteinhaber, die eine Darstellung ihres Logos oder ihres Unternehmens hier nicht wünschen, melden sich bitte – der Eintrag wird dann kurzfristig entfernt.',
+    'Rechteinhaber, die eine Darstellung ihres Logos oder ihres Unternehmens hier nicht wünschen, melden sich bitte. Der Eintrag wird dann kurzfristig entfernt.',
 
   /*
     Download-Grafik und Social-Vorschau. Beide werden von

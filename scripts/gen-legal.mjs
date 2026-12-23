@@ -549,7 +549,7 @@ const fehlerseite = page({
         </p>`,
   body: `      <h2>Weiter geht es hier</h2>
       <ul>
-        <li><a href="./">Zur Marktübersicht</a> – alle aufgenommenen Anbieter auf einen Blick</li>
+        <li><a href="./">Zur Marktübersicht</a> mit allen aufgenommenen Anbietern</li>
         <li><a href="./#artikel">Artikel zu allen Lösungsfeldern</a></li>
         <li><a href="tierarzt-software.html">Welche Tierarzt-Software gibt es?</a></li>
       </ul>`,

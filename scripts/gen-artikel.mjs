@@ -240,7 +240,7 @@ function abgrenzungsBlock(eintraege) {
       const kat = kategorieVon(kategorie);
       if (!ziel || !kat) return '';
       return `        <li>
-          <a href="${esc(ziel.datei)}"><strong>${esc(kat.title)}</strong></a> —
+          <a href="${esc(ziel.datei)}"><strong>${esc(kat.title)}</strong></a>:
           ${esc(grund)}
         </li>`;
     })
@@ -249,8 +249,8 @@ function abgrenzungsBlock(eintraege) {
 
   return `      <h2 id="abgrenzung">Wo das Lösungsfeld aufhört</h2>
       <p>
-        Die Übersicht trennt ${zahlwort(categories.length)} Lösungsfelder. Die Grenzen dazwischen sind der
-        eigentliche Inhalt – hier verlaufen sie:
+        Die Übersicht trennt ${zahlwort(categories.length)} Lösungsfelder. So grenzt sich dieses Feld
+        von den benachbarten ab:
       </p>
       <ul class="verweise">
 ${punkte}
@@ -287,7 +287,7 @@ function weiterlesen(aktuellerPfad) {
     const kat = kategorieVon(s.kategorie);
     const nr = `<span class="nr">${feldNr(s.kategorie)}</span>`;
     return aktiv
-      ? `        <li class="aktiv">${nr} ${esc(kat?.title ?? s.kurzTitel)} <span class="muted">— Sie sind hier</span></li>`
+      ? `        <li class="aktiv">${nr} ${esc(kat?.title ?? s.kurzTitel)} <span class="muted">(Sie sind hier)</span></li>`
       : `        <li>${nr} <a href="${esc(s.datei)}">${esc(kat?.title ?? s.kurzTitel)}</a></li>`;
   }).join('\n');
 
@@ -306,7 +306,7 @@ ${punkte}
       <ul class="verweise">
 ${RATGEBER_SEITEN.map((r) =>
   r.pfad === aktuellerPfad
-    ? `        <li>${esc(r.inhalt.h1)} <span class="muted">— Sie sind hier</span></li>`
+    ? `        <li>${esc(r.inhalt.h1)} <span class="muted">(Sie sind hier)</span></li>`
     : `        <li><a href="${esc(r.datei)}">${esc(r.inhalt.h1)}</a></li>`,
 ).join('\n')}
       </ul>`
@@ -329,7 +329,7 @@ function offenlegung(kategorieId) {
   const angebote = VERBUNDENE_ANGEBOTE.map(
     (a) =>
       `          <li>
-            <a href="${esc(a.url)}" rel="${REL_OFFENLEGUNG}">${esc(a.name)}</a> —
+            <a href="${esc(a.url)}" rel="${REL_OFFENLEGUNG}">${esc(a.name)}</a>:
             ${esc(a.beschreibung)}
           </li>`,
   ).join('\n');
@@ -340,7 +340,7 @@ function offenlegung(kategorieId) {
           ${esc(AUTOR)} arbeitet für die Petleo GmbH und ist als Late Co-Founder an ihr
           beteiligt. Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv.${
             petleoDrin
-              ? ' <strong>Petleo ist in genau diesem Lösungsfeld vertreten.</strong> Eine im strengen Sinne neutrale Darstellung kann dieser Artikel deshalb nicht sein – das sollte man beim Lesen wissen.'
+              ? ' <strong>Petleo ist in genau diesem Lösungsfeld vertreten.</strong> Eine im strengen Sinne neutrale Darstellung kann dieser Artikel deshalb nicht sein. Das sollte man beim Lesen wissen.'
               : ''
           }
         </p>
@@ -348,7 +348,7 @@ function offenlegung(kategorieId) {
           Was dennoch gilt: Die Sortierung ist rein alphabetisch, es gibt keine Rangfolge,
           keine Bewertung und keine bezahlten Platzierungen. Die Aufnahme folgt für alle
           Anbieter denselben Kriterien und ist kostenfrei. Jeder Anbieter erhält genau einen
-          Verweis je Lösungsfeld, in dem er steht – auch der hier genannte.
+          Verweis je Lösungsfeld, in dem er steht, auch der hier genannte.
         </p>
         <ul>
 ${angebote}
@@ -622,7 +622,7 @@ function zahlenAbschnitt(kategorie) {
         <h2 id="zahlen-titel">Was die Zahlen sagen</h2>
         <p>
           Statistiken aus <a href="${esc(SCHWESTER.url)}">${esc(SCHWESTER.name)}</a>, der Schwesterseite
-          vom selben Herausgeber – jede Zahl mit Quelle und Jahr.
+          vom selben Herausgeber. Dort steht jede Zahl mit Quelle und Jahr.
         </p>
         <ul>
 ${verweise.map((v) => `          <li>${esc(v.satz)} <a href="${esc(v.url)}">${esc(v.titel)}</a></li>`).join('\n')}
@@ -644,7 +644,7 @@ function feldAbbildung(kategorieId) {
       <figure class="feldbild">
         <img src="og/kategorie/${kat.slug}.png" width="1200" height="630" loading="lazy"
           alt="Logos der ${n} Anbieter im Lösungsfeld ${esc(kat.title)}">
-        <figcaption>Alle ${n} Anbieter im Lösungsfeld „${esc(kat.title)}“ – alphabetisch, ohne Rangfolge. Stand: ${esc(EDITION)}. Quelle: Marktübersicht „Die digitale Tierarztpraxis“.</figcaption>
+        <figcaption>Alle ${n} Anbieter im Lösungsfeld „${esc(kat.title)}“, alphabetisch und ohne Rangfolge. Stand: ${esc(EDITION)}. Quelle: Marktübersicht „Die digitale Tierarztpraxis“.</figcaption>
       </figure>
 `;
 }
@@ -800,7 +800,7 @@ ${koerper}
         <p>
           Herausgeber: <a href="${esc(HERAUSGEBER.sameAs[0])}" rel="me noopener">${esc(HERAUSGEBER.name)} auf LinkedIn</a>.
           Schwesterseite vom selben Herausgeber:
-          <a href="${esc(SCHWESTER.url)}">${esc(SCHWESTER.name)}</a> –
+          <a href="${esc(SCHWESTER.url)}">${esc(SCHWESTER.name)}</a>.
           ${esc(SCHWESTER.beschreibung)}
         </p>
       </footer>
@@ -878,7 +878,7 @@ const BEGRIFFE = [
       'On-Premise heißt: Die Software läuft auf einem Rechner oder Server in der Praxis, die ' +
       'Daten liegen dort. Cloud heißt: Die Software läuft im Rechenzentrum des Anbieters und ' +
       'wird über den Browser genutzt. Der Unterschied betrifft nicht den Funktionsumfang, ' +
-      'sondern wer Betrieb, Sicherung und Verfügbarkeit verantwortet – und was passiert, wenn ' +
+      'sondern wer Betrieb, Sicherung und Verfügbarkeit verantwortet und was passiert, wenn ' +
       'die Internetverbindung ausfällt.',
   },
   {
@@ -899,8 +899,8 @@ const BEGRIFFE = [
       'Eine praxiseigene Videosprechstunde ist ein Werkzeug der Praxis: Die Praxis berät ihre ' +
       'eigenen Patienten per Video, unter ihrem Namen. Eine offene Videosprechstunde ist eine ' +
       'Plattform mit eigenem Tierärzteteam, an die sich Tierhalter direkt wenden, ohne ihre ' +
-      'Praxis. Aus Sicht der Praxis ist das eine ein Angebot, das andere ein Wettbewerber – ' +
-      'deshalb führt diese Übersicht beide als getrennte Lösungsfelder.',
+      'Praxis. Aus Sicht der Praxis ist das eine ein Angebot, das andere ein Wettbewerber. ' +
+      'Deshalb führt diese Übersicht beide als getrennte Lösungsfelder.',
   },
   {
     id: 'intake',
@@ -918,7 +918,7 @@ const BEGRIFFE = [
     text:
       'Ein eigener Bereich für den Tierhalter: Impfungen, Befunde, Rechnungen, Termine, ' +
       'Nachrichten. Ein Portal läuft im Browser, eine App wird installiert. Der Begriff „App" ' +
-      'allein ist im Markt mehrdeutig – er bezeichnet ebenso Endkundenangebote ohne jeden ' +
+      'allein ist im Markt mehrdeutig: Er bezeichnet ebenso Endkundenangebote ohne jeden ' +
       'Praxisbezug.',
   },
   {
@@ -937,7 +937,7 @@ const BEGRIFFE = [
     text:
       'Ein vereinbarter Weg, auf dem zwei Programme Daten austauschen. In der Tierarztpraxis ' +
       'betrifft das vor allem Labor, Bildgebung, Kassensystem und Zahlungsdienstleister. Ob ein ' +
-      'Zusatzangebot ohne doppelte Eingabe nutzbar ist, entscheidet sich an dieser Stelle – ' +
+      'Zusatzangebot ohne doppelte Eingabe nutzbar ist, hängt an der Schnittstelle und ' +
       'nicht am Funktionsumfang des Zusatzangebots.',
   },
 ];
@@ -965,7 +965,7 @@ const FRAGEN = [
     frage: 'Welche Tierarzt-Software ist die beste?',
     antwort:
       'Diese Übersicht beantwortet das bewusst nicht. Es gibt keine Bewertung, keine Rangfolge ' +
-      'und keine Empfehlung – welche Lösung passt, hängt von Praxisgröße, Tierarten, vorhandener ' +
+      'und keine Empfehlung. Welche Lösung passt, hängt von Praxisgröße, Tierarten, vorhandener ' +
       'Technik und Arbeitsweise ab. Die Übersicht zeigt, welche Anbieter es gibt; die Auswahl ' +
       'trifft die Praxis.',
   },
@@ -980,7 +980,7 @@ const FRAGEN = [
     frage: 'Was bedeutet PIMS bei Tierarzt-Software?',
     antwort:
       'PIMS steht für Practice Information Management System und bezeichnet die zentrale ' +
-      'Verwaltungssoftware einer Tierarztpraxis – Patientenakte, Termine, Abrechnung und ' +
+      'Verwaltungssoftware einer Tierarztpraxis: Patientenakte, Termine, Abrechnung und ' +
       'Warenwirtschaft in einem System. Im deutschsprachigen Raum sagt man meist Praxissoftware ' +
       'oder Praxismanagementsystem.',
   },
@@ -989,7 +989,7 @@ const FRAGEN = [
 function hauptartikel() {
   const titel = 'Welche Tierarzt-Software gibt es?';
   const beschreibung =
-    'Praxissoftware-Anbieter für Tierarztpraxen im deutschsprachigen Raum – alphabetisch, ' +
+    'Praxissoftware-Anbieter für Tierarztpraxen im deutschsprachigen Raum, alphabetisch und ' +
     'ohne Rangfolge. Dazu PIMS, Add-ons und Auswahlfragen erklärt.';
 
   const koerper = `
@@ -1007,8 +1007,7 @@ function hauptartikel() {
         </p>
         <p>
           <strong>Was hier nicht steht:</strong> keine Rangfolge, keine Bewertung, keine Preise,
-          kein „Testsieger". Die Gründe dafür stehen <a href="#keine-beste">weiter unten</a> –
-          sie sind eine Grundentscheidung, keine Lücke.
+          kein „Testsieger". Das ist so gewollt; die Gründe stehen <a href="#keine-beste">weiter unten</a>.
         </p>
       </div>
       <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(HAUPTARTIKEL.pfad)}</p>
@@ -1028,13 +1027,13 @@ ${tabelle(addOns, 6)}
       <p>
         Zum Vergleich mit der Humanmedizin: Welche Praxissoftware Arztpraxen nutzen, wer sie
         liefert und wie vernetzt die ambulante Versorgung ist, zeigt
-        <a href="https://humanmedizin-in-zahlen.org/">Humanmedizin in Zahlen</a> – eine Seite
+        <a href="https://humanmedizin-in-zahlen.org/">Humanmedizin in Zahlen</a>, eine Seite
         vom selben Herausgeber.
       </p>
 
       <p class="muted">
         Diese Liste erhebt keinen Anspruch auf Vollständigkeit. Fehlt ein Anbieter, ist das fast
-        immer eine Lücke in der Recherche – Hinweise sind ausdrücklich erwünscht.
+        immer eine Lücke in der Recherche. Hinweise sind ausdrücklich erwünscht.
         <a href="./#anbieter-vorschlagen">Anbieter vorschlagen</a>.
       </p>
 
@@ -1043,17 +1042,16 @@ ${tabelle(addOns, 6)}
         Die Frage wird oft gestellt, und sie ist berechtigt. Beantworten lässt sie sich trotzdem
         nicht seriös aus der Ferne: Welche Praxissoftware passt, hängt von Praxisgröße, Tierarten,
         vorhandener Technik, Laboranbindung und der Arbeitsweise des Teams ab. Zwei Praxen im
-        selben Ort kommen bei denselben Anbietern zu gegensätzlichen Ergebnissen – beide zu Recht.
+        selben Ort kommen bei denselben Anbietern zu gegensätzlichen Ergebnissen, und beide zu Recht.
       </p>
       <p>
-        Dazu kommt ein zweiter Grund, der hier offen genannt gehört: Der Herausgeber dieser
+        Der zweite Grund: Der Herausgeber dieser
         Übersicht ist an einem der aufgeführten Anbieter beteiligt. Eine Rangfolge wäre in dieser
         Lage nicht glaubwürdig, gleich wie sie ausfiele.
       </p>
       <p>
-        <strong>Die ehrliche Antwort auf „Welche ist die beste?" lautet deshalb: „Hier sind die,
-        die es gibt – soweit sie bekannt sind."</strong> Den Rest entscheidet die Praxis – am besten mit zwei, drei
-        Teststellungen.
+        Diese Seite zeigt deshalb nur, welche Anbieter es gibt, soweit sie bekannt sind. Die Auswahl
+        trifft die Praxis, am besten nach zwei oder drei Teststellungen.
       </p>
 
       <h2 id="begriffe">Begriffe der digitalen Tierarztpraxis</h2>
@@ -1064,7 +1062,7 @@ ${tabelle(addOns, 6)}
       </p>
 ${BEGRIFFE.map(
   (b) => `      <div class="begriff" id="begriff-${esc(b.id)}">
-        <h3>${esc(b.term)} <span class="muted">— ${esc(b.kurz)}</span></h3>
+        <h3>${esc(b.term)} <span class="muted">(${esc(b.kurz)})</span></h3>
         <p>${esc(b.text)}</p>
       </div>`,
 ).join('\n')}
@@ -1086,10 +1084,10 @@ ${FRAGEN.map(
         und die geltenden Vorschriften verbindlich Auskunft.
       </p>
       <p>
-        <strong>Keine Kaufberatung und kein Test.</strong> Kein Anbieter wurde im Praxisbetrieb
+        <strong>Kein Test.</strong> Kein Anbieter wurde im Praxisbetrieb
         geprüft. Die Kurzbeschreibungen fassen zusammen, wie ein Anbieter sein Angebot darstellt,
-        und sind eine Einordnung des Herausgebers – keine Bestätigung des Anbieters und keine
-        Aussage über Funktionsumfang oder Qualität.
+        und sind eine Einordnung des Herausgebers, vom Anbieter nicht bestätigt. Über
+        Funktionsumfang oder Qualität sagen sie nichts aus.
       </p>
       <p>
         <strong>Keine Angebote für Tierhalter.</strong> Diese Übersicht richtet sich an Praxen.
@@ -1211,7 +1209,7 @@ function funktionsTabelle(kat, liste) {
   return `      <h2 id="funktionen">Wer welche Aufgabe nennt</h2>
       <p>
         Laut Beschreibung der Anbieter: ${esc(summe)}. Ein Haken heißt, die Aufgabe steht in der
-        Beschreibung – kein Haken heißt nicht, dass ein Produkt sie nicht kann.
+        Beschreibung. Fehlt der Haken, heißt das nicht, dass ein Produkt sie nicht kann.
       </p>
       <table>
         <thead>
@@ -1483,7 +1481,7 @@ function ueberSeite() {
     'Wer die Marktübersicht „Die digitale Tierarztpraxis“ herausgibt: Werdegang, ' +
     'Beteiligungen und wie die Übersicht entsteht.';
   const angebote = VERBUNDENE_ANGEBOTE.map(
-    (a) => `          <li><a href="${esc(a.url)}" rel="${REL_OFFENLEGUNG}">${esc(a.name)}</a> — ${esc(a.beschreibung)}</li>`,
+    (a) => `          <li><a href="${esc(a.url)}" rel="${REL_OFFENLEGUNG}">${esc(a.name)}</a>: ${esc(a.beschreibung)}</li>`,
   ).join('\n');
   const koerper = `
       <h1>Über den Herausgeber</h1>
@@ -1763,7 +1761,7 @@ ${abgrenzungen}
 
       <h2 id="pruefung">Prüfung und Aktualisierung</h2>
       <ol class="m-ablauf">
-        <li><strong>Hinweis</strong><span>per E-Mail oder aus den Kommentaren zu den LinkedIn-Beiträgen – ${ausHinweisen} Anbieter kamen bisher so dazu.</span></li>
+        <li><strong>Hinweis</strong><span>per E-Mail oder aus den Kommentaren zu den LinkedIn-Beiträgen. Bisher kamen so ${ausHinweisen} Anbieter dazu.</span></li>
         <li><strong>Prüfung</strong><span>auf der Website des Anbieters. Eingeordnet wird nach dem, was dort beschrieben ist, nicht nach dem Hinweis.</span></li>
         <li><strong>Veröffentlichung</strong><span>mit Datum auf der Seite <a href="${ENTWICKLUNG.datei}">${esc(ENTWICKLUNG.kurzTitel)}</a>. Merkmale tragen die belegende Seite und das Prüfdatum.</span></li>
       </ol>
@@ -1843,7 +1841,7 @@ function entwicklungsSeite() {
     return `      <figure>
         <a href="${esc(f.bild)}"><img src="${esc(vorschau)}" width="1600" height="${Math.round((1600 * f.bildHoehe) / f.bildBreite)}" loading="lazy" decoding="async" alt="${esc(`Marktübersicht vom ${datumDe(f.datum)}: ${f.anbieter} Anbieter`)}" /></a>
         <figcaption>
-          <strong>${esc(f.titel)}, ${datumDe(f.datum)}</strong> – ${f.anbieter} Anbieter in ${f.kategorien} Feldern.
+          <strong>${esc(f.titel)}, ${datumDe(f.datum)}</strong>: ${f.anbieter} Anbieter in ${f.kategorien} Feldern.
           ${esc(f.text)}${esc(zahlen)}
           <br /><a href="${esc(f.bild)}">Bild in voller Auflösung</a>${
             k ? ` · <a href="${esc(k.url)}" rel="noopener">Beitrag auf LinkedIn</a>` : ''
@@ -1926,10 +1924,10 @@ ${chronik}
       <h2 id="aufnahme">So kommen Anbieter in die Übersicht</h2>
       <p>Für jeden Hinweis gilt dieselbe Regel, auch für den Anbieter, an dem der Herausgeber beteiligt ist:</p>
       <ul class="pruefliste">
-        <li><strong>Ein digitales Produkt</strong> für Tierarztpraxen – oder für Tierhalter auf dem Weg zur Praxis. Dienstleistungen wie Steuerberatung gehören nicht hinein.</li>
+        <li><strong>Ein digitales Produkt</strong> für Tierarztpraxen oder für Tierhalter auf dem Weg zur Praxis. Dienstleistungen wie Steuerberatung gehören nicht hinein.</li>
         <li><strong>Angeboten im DACH-Raum.</strong> Länder stehen erst dann beim Anbieter, wenn sie belegt sind.</li>
         <li><strong>Eingeordnet wird nach der Website des Anbieters,</strong> nicht nach dem Hinweis. Eine Funktion, die dort nicht beschrieben ist, führt zu keinem zusätzlichen Lösungsfeld.</li>
-        <li><strong>Neue Lösungsfelder</strong> entstehen erst, wenn mehrere Anbieter sie belegen – sonst zerfasert die Karte.</li>
+        <li><strong>Neue Lösungsfelder</strong> entstehen erst, wenn mehrere Anbieter sie belegen, damit die Karte nicht zerfasert.</li>
         <li><strong>Kostenfrei und ohne Rangfolge.</strong> Sortiert wird alphabetisch.</li>
       </ul>
       <p>
@@ -1957,7 +1955,7 @@ ${beteiligung}
         <p>
           Wie viele Tierärztinnen und Tierärzte es gibt, wie viele Praxen und wie viele Haustiere
           sie versorgen: Diese Zahlen stehen auf der Schwesterseite
-          <a href="${esc(SCHWESTER.url)}">${esc(SCHWESTER.name)}</a> – jede mit Quelle.
+          <a href="${esc(SCHWESTER.url)}">${esc(SCHWESTER.name)}</a>, jede mit Quelle.
         </p>
         <p>Diese Übersicht zeigt, welche Lösungen es gibt. ${esc(SCHWESTER.name)} zeigt, für wen.</p>
       </aside>

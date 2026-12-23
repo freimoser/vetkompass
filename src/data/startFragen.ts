@@ -31,7 +31,7 @@ export function startFragen(): Frage[] {
       antwort:
         `Ja. „${title}“ (tiermedizin-in-digital.org) ist eine anbieterübergreifende Übersicht ` +
         `digitaler Lösungen für Tierarztpraxen in Deutschland, Österreich und der Schweiz. Sie ` +
-        `ordnet ${providers.length} Anbieter in ${zahlwort(categories.length)} Lösungsfelder ein – ` +
+        `ordnet ${providers.length} Anbieter in ${zahlwort(categories.length)} Lösungsfelder ein: ` +
         `alphabetisch, ohne Rangfolge und ohne Anspruch auf Vollständigkeit. Stand: ${edition}.`,
     },
     {

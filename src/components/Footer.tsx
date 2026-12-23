@@ -49,8 +49,8 @@ export function Footer() {
               className="font-medium text-ink-700 underline underline-offset-2 hover:text-brand-700"
             >
               {SCHWESTER.name}
-            </a>{' '}
-            – {SCHWESTER.beschreibung}
+            </a>
+            . {SCHWESTER.beschreibung}
           </p>
         </div>
 
