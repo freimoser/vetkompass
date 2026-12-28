@@ -216,6 +216,15 @@ export const MEILENSTEINE: Meilenstein[] = [
       'Anbieters führt, und mit einer Seite zur Methodik. Petleo steht zusätzlich bei den ' +
       'Tierärzte-Suchmaschinen. DogPack und petsXL stehen nicht mehr im Feld Sichtbarkeit.',
   },
+  {
+    datum: '2026-12-28',
+    anbieter: 91,
+    kategorien: 14,
+    titel: 'DogPack und petsXL wieder im Feld Sichtbarkeit',
+    text:
+      'Beide erfüllen das veröffentlichte Kriterium für das Feld (mindestens 100.000 Downloads ' +
+      'bei Google Play, erneut geprüft am 28.12.2026) und sind deshalb wieder aufgeführt.',
+  },
 ];
 
 /**
