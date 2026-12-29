@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 3 (29.12.2026)
+
+- Neue Seite `/praxissoftware-zahlen`: Marktanteile von Praxissoftware in Nordamerika, Cloud gegen Server, Praxen ohne Software
+- Neues Video, 15 Sekunden, quer (16:9) und hochkant (4:5)
+- 5 neue Statistiken auf `/zahlen`: erste Anlaufstelle bei Symptomen, Vertrauen in KI, Tierarzttermin und Beruf, Arzttermine online (Humanmedizin), Telemedizin in den USA
+- 5 Artikel mit neuen Zahlen: Praxissoftware, Online-Terminvereinbarung, KI-Dokumentation, Online-Videosprechstunde, praxiseigene Videosprechstunde
+- CSV um alle neuen Werte erweitert
+
 ## Durchgang 2 (29.12.2026)
 
 - Neue Seite `/haustierregister-zahlen`: registrierte Hunde und Katzen in der Schweiz (Monatswerte seit 2016), Hunde in Österreich (2020 bis 2024), TASSO
@@ -23,7 +31,7 @@ Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
 - Eigene Auszählung: welche Merkmale die Anbieter nennen, welche Länder belegt sind
 - FINDEFIX: keine Gesamtzahl gefunden, beim Tierschutzbund anfragen
-- Hunde- und Katzenrassen in der Schweiz (Identitas, CSV vorhanden)
+- Marktanteile von Praxissoftware für Deutschland, Österreich und die Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
 - China-Umfrage zu KI (455 Befragte, Frontiers 2026), Originalzahlen noch nicht gelesen
 - BVA-Umfrage im Original statt über Vet Times
 - Hochformat-Video auch für das erste Video

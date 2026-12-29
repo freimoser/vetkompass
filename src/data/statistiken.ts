@@ -22,7 +22,7 @@ export interface StatistikWert {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -33,6 +33,8 @@ export interface Statistik {
   werte: StatistikWert[];
   /** Ohne Angabe Prozent. `mindestens`: Stufen wie „100.000+“ im Play Store. */
   einheit?: 'tiere' | 'mindestens';
+  /** Ende der Balkenskala bei Prozentwerten, sonst 100. */
+  skala?: number;
   /** Zeitreihe als Liniendiagramm, ein Wert je Monat ab `beginn`. */
   linie?: { beginn: { jahr: number; monat: number }; reihen: { name: string; farbe: string; werte: number[] }[] };
   /** Themenseite, auf der die Statistik ausführlich steht; auf /zahlen steht dann nur der Kernsatz. */
@@ -46,8 +48,10 @@ export interface Statistik {
 
 export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'ki', titel: 'Künstliche Intelligenz in Tierarztpraxen' },
+  { id: 'software', titel: 'Praxissoftware' },
   { id: 'telemedizin', titel: 'Telemedizin aus Sicht der Tierärzte' },
   { id: 'tierhalter', titel: 'Tierhalter und digitale Kontaktwege' },
+  { id: 'termine', titel: 'Termine und Online-Buchung' },
   { id: 'apps', titel: 'Apps für Tierhalter' },
   { id: 'register', titel: 'Heimtierregister' },
 ];
@@ -77,6 +81,22 @@ const TIERHALTER = '404 Tierhalter, davon 206 auf Papier in vier Kleintierpraxen
 const TIERHALTER_ZEIT = 'April 2023 bis April 2024';
 
 const REGISTER = 'haustierregister-zahlen';
+const SOFTWARE = 'praxissoftware-zahlen';
+const ASIPS = {
+  titel: 'Ayers und Wysocki: The PIMS Share Report (Teil VIII), VetSoftwareHub, 13.04.2026',
+  url: 'https://www.vetsoftwarehub.com/papers/companion-animal-veterinary-software-ai-paper-part-8.pdf',
+  geprueft: '2026-12-29',
+};
+const UELZENER = {
+  titel: 'Uelzener Versicherungen: Haustier-Studie 2026, Pressemitteilung vom 06.10.2026',
+  url: 'https://uelzener-versicherungen-presse.keysquare-pr.com/haustier-studie-2026-hunde-und-katzenhalter-vertrauen-der-tierarztpraxis-statt-dr-ki',
+  geprueft: '2026-12-29',
+};
+const AVMA_DVM360 = {
+  titel: 'dvm360 über den AVMA-Bericht 2025 zur wirtschaftlichen Lage des Berufsstands, 02.04.2025',
+  url: 'https://www.dvm360.com/view/2025-economic-state-of-the-veterinary-profession-trends-and-opportunities-for-your-practice',
+  geprueft: '2026-12-29',
+};
 const jeDezember = (reihe: number[]) =>
   reihe.flatMap((wert, i) => (i % 12 === 11 ? [{ name: `Dezember ${REIHE_BEGINN.jahr + Math.floor(i / 12)}`, wert }] : []));
 
@@ -225,6 +245,179 @@ export const STATISTIKEN: Statistik[] = [
     felder: [7],
   },
   {
+    id: 'erste-anlaufstelle-tierhalter',
+    gruppe: 'tierhalter',
+    titel: 'Wen fragen Tierhalter zuerst, wenn ihr Tier krank wirkt?',
+    kern:
+      'In Deutschland wenden sich 61 Prozent der Hunde- und Katzenhalter bei Krankheitssymptomen zuerst an eine Tierarztpraxis. ' +
+      '22 Prozent suchen zuerst im Internet, 6 Prozent fragen zuerst ein KI-Werkzeug wie ChatGPT (2026).',
+    land: 'Deutschland',
+    befragte: 'mehr als 1.000 Hunde- und Katzenhalter',
+    zeitraum: 'veröffentlicht im Oktober 2026',
+    werte: [
+      { name: 'Tierarztpraxis', wert: 61 },
+      { name: 'Internetsuche', wert: 22 },
+      { name: 'KI-Werkzeug wie ChatGPT', wert: 6 },
+    ],
+    hinweis:
+      'Die übrigen Antworten nennt die Mitteilung nicht. Auftraggeber ist ein Tierversicherer. Wie die Befragten ausgewählt ' +
+      'wurden, steht nicht dabei.',
+    quelle: UELZENER,
+    felder: [7],
+  },
+  {
+    id: 'ki-vertrauen-tierhalter',
+    gruppe: 'tierhalter',
+    titel: 'Wie sehr vertrauen Tierhalter der KI bei der Gesundheit ihres Tieres?',
+    kern:
+      'In Deutschland vertrauen 66 Prozent der Hunde- und Katzenhalter Auskünften von KI-Werkzeugen zur Gesundheit ihres Tieres ' +
+      'eher wenig oder gar nicht (2026).',
+    land: 'Deutschland',
+    befragte: 'mehr als 1.000 Hunde- und Katzenhalter',
+    zeitraum: 'veröffentlicht im Oktober 2026',
+    werte: [
+      { name: 'sehr stark', wert: 5 },
+      { name: 'eher stark', wert: 29 },
+      { name: 'eher wenig', wert: 46 },
+      { name: 'gar nicht', wert: 20 },
+    ],
+    hinweis: 'Gefragt waren Tierhalter und ihre eigene Nutzung. Über KI in der Praxis sagt die Frage nichts. Auftraggeber ist ein Tierversicherer.',
+    quelle: UELZENER,
+    felder: [4],
+  },
+  {
+    id: 'tierarzttermin-und-beruf',
+    gruppe: 'termine',
+    titel: 'Wie oft scheitert der Tierarzttermin am Beruf?',
+    kern:
+      '40 Prozent der befragten Tierhalter in Deutschland haben aus beruflichen Gründen schon einmal auf einen Tierarzttermin ' +
+      'verzichtet oder ihn verschoben (YouGov, 2026).',
+    land: 'Deutschland',
+    befragte: 'Tierhalter, Zahl in der Meldung nicht genannt',
+    zeitraum: 'veröffentlicht im Juli 2026',
+    werte: [
+      { name: 'schon einmal verzichtet oder verschoben', wert: 40 },
+      { name: 'beim letzten Besuch Überstunden oder Freizeitausgleich genutzt', wert: 22.6 },
+      { name: 'beim letzten Besuch Urlaub genommen', wert: 9.4 },
+      { name: 'beim letzten Besuch anders freigestellt', wert: 6.6 },
+    ],
+    hinweis: 'Auftraggeber ist die Tierarztkette Rex. Wir kennen nur die Meldung, nicht die Umfrage im Original.',
+    quelle: {
+      titel: 'Thieme Tiermedizin über die YouGov-Umfrage, 10.07.2026',
+      url: 'https://tiermedizin.thieme.de/aktuelles/vet-news/detail/wenn-der-tierarztbesuch-zur-organisationsfrage-wird-2430',
+      geprueft: '2026-12-29',
+    },
+    felder: [2],
+  },
+  {
+    id: 'arzttermine-online',
+    gruppe: 'termine',
+    titel: 'Zum Vergleich: Wie viele Menschen buchen Arzttermine online?',
+    kern:
+      'In der Humanmedizin haben 64 Prozent der Menschen in Deutschland ab 16 Jahren schon einmal einen Arzttermin online ' +
+      'vereinbart (2025). 2023 waren es 36 Prozent.',
+    land: 'Deutschland, Humanmedizin',
+    befragte: '1.145 Personen ab 16 Jahren, repräsentativ (2025)',
+    zeitraum: '2023 bis 2025',
+    werte: [
+      { name: '2023', wert: 36 },
+      { name: '2024', wert: 50 },
+      { name: '2025', wert: 64 },
+    ],
+    hinweis:
+      'Die Zahl gilt für Arztpraxen. Für Tierarztpraxen in Deutschland haben wir keine vergleichbare Erhebung gefunden.',
+    quelle: {
+      titel: 'Bitkom: Zwei Drittel vereinbaren Arzttermine online, 22.12.2025',
+      url: 'https://www.bitkom.org/Presse/Presseinformation/Zwei-Drittel-vereinbaren-Arzttermine-online',
+      geprueft: '2026-12-29',
+    },
+    felder: [2],
+  },
+  {
+    id: 'telemedizin-usa-rueckgang',
+    gruppe: 'telemedizin',
+    titel: 'Wie viele Praxen in den USA bieten Telemedizin an?',
+    kern: 'In den USA nutzten 2024 laut Tierärzteverband AVMA 29,2 Prozent der Praxen Telemedizin, 2023 waren es 38 Prozent.',
+    land: 'USA',
+    befragte: '524 Praxen (2024), davon 93,9 Prozent unabhängig',
+    zeitraum: '2023 und 2024',
+    werte: [
+      { name: '2023', wert: 38 },
+      { name: '2024', wert: 29.2 },
+    ],
+    hinweis: 'Praxen großer Ketten sind in der Stichprobe schwach vertreten.',
+    quelle: AVMA_DVM360,
+    felder: [8],
+  },
+  {
+    id: 'marktanteile-praxissoftware',
+    gruppe: 'software',
+    thema: SOFTWARE,
+    titel: 'Welche Praxissoftware nutzen Tierarztpraxen in Nordamerika?',
+    kern:
+      'In Nordamerika ist Avimark mit 25,4 Prozent der Praxen die am weitesten verbreitete Praxissoftware, vor Cornerstone ' +
+      '(19,5 Prozent) und ezyVet (16,5 Prozent, 2026).',
+    land: 'USA und Kanada ohne Québec',
+    befragte: '1.273 Praxen, davon 1.155 Nennungen einer Software',
+    zeitraum: '13.01. bis 04.03.2026',
+    skala: 30,
+    werte: [
+      { name: 'Avimark (Covetrus)', wert: 25.4 },
+      { name: 'Cornerstone (IDEXX)', wert: 19.5 },
+      { name: 'ezyVet (IDEXX)', wert: 16.5 },
+      { name: 'Pulse (Covetrus)', wert: 7.4 },
+      { name: 'Impromed und Infinity (Covetrus)', wert: 5.8 },
+      { name: 'Shepherd', wert: 4.2 },
+      { name: 'DaySmart Vet', wert: 4 },
+      { name: 'Neo (IDEXX)', wert: 4 },
+      { name: 'Vetspire', wert: 3.2 },
+      { name: 'Instinct', wert: 1.9 },
+      { name: 'Digitail', wert: 0.8 },
+      { name: 'Provet Cloud', wert: 0.6 },
+      { name: 'alle übrigen', wert: 6.5 },
+    ],
+    hinweis:
+      'Anteile nach Zahl der Praxen, gewichtet nach Land. Die Ketten Banfield und VCA fehlen, weil sie eigene Software nutzen. ' +
+      'Auftraggeber und Hauptautor Jon Ayers leitete bis 2019 den Anbieter IDEXX. Die Balken enden bei 30 Prozent.',
+    quelle: ASIPS,
+    felder: [6],
+  },
+  {
+    id: 'cloud-oder-server',
+    gruppe: 'software',
+    thema: SOFTWARE,
+    titel: 'Cloud oder eigener Server: Wo läuft die Praxissoftware?',
+    kern: 'In Nordamerika läuft die Praxissoftware bei 56,9 Prozent der Praxen auf einem eigenen Server und bei 43,1 Prozent in der Cloud (2026).',
+    land: 'USA und Kanada ohne Québec',
+    befragte: '1.147 Nennungen einer Software',
+    zeitraum: '13.01. bis 04.03.2026',
+    werte: [
+      { name: 'Server in der Praxis', wert: 56.9 },
+      { name: 'Cloud', wert: 43.1 },
+    ],
+    hinweis: 'Ungewichtete Auszählung derselben Umfrage, Tierheime ausgenommen.',
+    quelle: ASIPS,
+    felder: [6],
+  },
+  {
+    id: 'praxissoftware-nutzung-usa',
+    gruppe: 'software',
+    thema: SOFTWARE,
+    titel: 'Wie viele Praxen arbeiten ohne Praxissoftware?',
+    kern: 'In den USA arbeiteten 2024 laut Tierärzteverband AVMA 23,5 Prozent der Praxen ohne Praxissoftware.',
+    land: 'USA',
+    befragte: '524 Praxen, davon 93,9 Prozent unabhängig',
+    zeitraum: '2024',
+    werte: [
+      { name: 'mit Praxissoftware', wert: 76.5 },
+      { name: 'ohne Praxissoftware', wert: 23.5 },
+    ],
+    hinweis:
+      'Der Artikel nennt den Anteil ohne Praxissoftware, der Rest ist daraus berechnet. Praxen großer Ketten sind schwach vertreten.',
+    quelle: AVMA_DVM360,
+    felder: [],
+  },
+  {
     id: 'downloads-tierhalter-apps',
     gruppe: 'apps',
     titel: 'Welche Apps aus dieser Übersicht laden Tierhalter am häufigsten?',
@@ -359,6 +552,64 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: SOFTWARE,
+    kategorie: 6,
+    kurzTitel: 'Praxissoftware in Zahlen',
+    h1: 'Welche Praxissoftware nutzen Tierarztpraxen?',
+    titleTag: 'Marktanteile: Praxissoftware für Tierärzte in Zahlen',
+    description:
+      'Marktanteile von Avimark, Cornerstone, ezyVet und anderen in Nordamerika, Cloud gegen Server und was für Deutschland, Österreich und die Schweiz fehlt.',
+    definition:
+      'In Nordamerika nutzen 25,4 Prozent der Tierarztpraxen Avimark, 19,5 Prozent Cornerstone und 16,5 Prozent ezyVet (2026). ' +
+      'Für Deutschland, Österreich und die Schweiz haben wir keine vergleichbare Umfrage gefunden.',
+    lead:
+      'Die Zahlen stammen aus einer Befragung von 1.273 Praxen in den USA und Kanada. Auf den deutschsprachigen Markt ' +
+      'lassen sie sich nicht übertragen: Die meisten dieser Programme kommen in unserer Marktübersicht nicht vor.',
+    statistiken: ['marktanteile-praxissoftware', 'cloud-oder-server', 'praxissoftware-nutzung-usa'],
+    abschnitte: [
+      {
+        h2: 'Zwei Konzerne, sechs Programme',
+        absaetze: [
+          'Avimark, Pulse und Impromed gehören zu Covetrus, Cornerstone, ezyVet und Neo zu IDEXX. Zusammengezählt kommt IDEXX auf ' +
+            '40,0 Prozent der Praxen und Covetrus auf 38,6 Prozent.',
+          'ezyVet steht häufiger in großen Praxen: Dort arbeiten im Schnitt 6,0 Tierärzte in Vollzeit, bei Avimark 3,9. ' +
+            'Nach Tierärzten gerechnet liegt ezyVet deshalb bei 21,8 Prozent und Avimark bei 23,0 Prozent.',
+        ],
+      },
+      {
+        h2: 'Was davon im deutschsprachigen Raum vorkommt',
+        absaetze: [
+          'Von den Programmen im Diagramm stehen Digitail und Provet Cloud auch in unserer Marktübersicht. Beide sind in Nordamerika ' +
+            'mit weniger als 1 Prozent vertreten. IDEXX ist in der Übersicht mit einem anderen Produkt dabei, mit Animana.',
+          'Einzelne Hersteller nennen eigene Nutzerzahlen, zählen aber mal Personen und mal Praxen. Marktanteile ergeben sich daraus nicht.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Welche Praxissoftware ist in Deutschland am weitesten verbreitet?',
+        antwort:
+          'Das ist öffentlich nicht belegt. Wir haben bei einer Suche am 29.12.2026 keine Umfrage gefunden, die Marktanteile für ' +
+          'Deutschland, Österreich oder die Schweiz ausweist.',
+      },
+      {
+        frage: 'Läuft neue Praxissoftware nur noch in der Cloud?',
+        antwort:
+          'Für Nordamerika sagt der Bericht: Jedes Programm, das dort in den vergangenen fünf Jahren auf den Markt kam, läuft in der Cloud.',
+      },
+    ],
+    video: {
+      datei: 'videos/praxissoftware-marktanteile.mp4',
+      hochformat: 'videos/praxissoftware-marktanteile-4x5.mp4',
+      poster: 'videos/praxissoftware-marktanteile.png',
+      titel: 'Praxissoftware in Nordamerika: Marktanteile 2026',
+      beschreibung:
+        'Animierte Balken: Anteile der zehn meistgenutzten Programme, danach Server und Cloud im Vergleich. Ohne Ton.',
+      veroeffentlicht: '2026-12-29',
+      sekunden: 15,
+    },
+  },
   {
     slug: REGISTER,
     kategorie: 12,

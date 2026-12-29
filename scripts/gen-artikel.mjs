@@ -642,14 +642,18 @@ function zahlenAbschnitt(kategorie) {
 ${eigene.map((s) => `          <li>${esc(s.kern)} <a href="${statistikLink(s)}">Diagramm und Quelle</a></li>`).join('\n')}
         </ul>`
             : ''
-        }
+        }${
+          verweise.length
+            ? `
         <p>
           Statistiken aus <a href="${esc(SCHWESTER.url)}">${esc(SCHWESTER.name)}</a>, der Schwesterseite
           vom selben Herausgeber. Dort steht jede Zahl mit Quelle und Jahr.
         </p>
         <ul>
 ${verweise.map((v) => `          <li>${esc(v.satz)} <a href="${esc(v.url)}">${esc(v.titel)}</a></li>`).join('\n')}
-        </ul>
+        </ul>`
+            : ''
+        }
       </section>
 `;
 }
@@ -2033,7 +2037,7 @@ ${Array.from({ length: n }, (_, i) => i).filter((i) => (beginn.monat - 1 + i) % 
 }
 
 function statistikKarte(s) {
-  const max = s.einheit ? Math.max(...s.werte.map((w) => w.wert)) : 100;
+  const max = s.einheit ? Math.max(...s.werte.map((w) => w.wert)) : (s.skala ?? 100);
   return `        <article class="statistik" id="${s.id}">
           <h3>${esc(s.titel)}</h3>
           <p class="kern">${esc(s.kern)}</p>
@@ -2102,7 +2106,7 @@ function zahlenSeite() {
       <div class="lead">
         <p class="definition">
           Diese Seite sammelt Statistiken zur Digitalisierung von Tierarztpraxen: künstliche
-          Intelligenz, Telemedizin, Apps, Heimtierregister und das Angebot an Software.
+          Intelligenz, Praxissoftware, Telemedizin, Termine, Apps, Heimtierregister und das Angebot an Software.
         </p>
         <p>
           Bei jeder Zahl stehen Land, Zeitraum, Befragte und Quelle. Für Deutschland gibt es bisher
