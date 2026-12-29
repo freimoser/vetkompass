@@ -116,6 +116,19 @@ const AVMA_DVM360 = {
   url: 'https://www.dvm360.com/view/2025-economic-state-of-the-veterinary-profession-trends-and-opportunities-for-your-practice',
   geprueft: '2026-12-29',
 };
+const TERMINE = 'tierarzttermine-zahlen';
+const DIEZ = {
+  titel: 'Diez, Renner, Ózsvári: Digitalization in Veterinary Medicine. Acta Veterinaria Eurasia 49(2), 2023 (PDF)',
+  url: 'https://actavet.org/index.php/pub/article/download/587/584',
+  geprueft: '2026-12-29',
+};
+const DIEZ_BEFRAGTE = '362 Personen, davon 325 mit eigenem Tier, 43 Prozent aus Bayern';
+const VETSTORIA = {
+  titel: 'Vetstoria: 2026 Pet Parent Research Report (PDF)',
+  url: 'https://petdesk-20193302.hs-sites.com/hubfs/2026%20VS%20Pet%20Parent%20Research%20Report/Vetstoria%202026%20Pet%20Parent%20Research%20Report.pdf',
+  geprueft: '2026-12-29',
+};
+const VETSTORIA_BEFRAGTE = '2.000 Tierhalter, je 1.000 in Großbritannien und Australien';
 const jeDezember = (reihe: number[]) =>
   reihe.flatMap((wert, i) => (i % 12 === 11 ? [{ name: `Dezember ${REIHE_BEGINN.jahr + Math.floor(i / 12)}`, wert }] : []));
 
@@ -400,8 +413,155 @@ export const STATISTIKEN: Statistik[] = [
     felder: [4],
   },
   {
+    id: 'testanrufe-tierarztpraxen',
+    gruppe: 'termine',
+    thema: TERMINE,
+    titel: 'Wie oft führt ein Anruf in der Tierarztpraxis zum Termin?',
+    kern:
+      'In den USA kamen Testanrufer 2025 bei 67 Prozent von 5.053 Tierarztpraxen zu einem Terminangebot. Bei 15,1 Prozent lief ' +
+      'nur der Anrufbeantworter, bei 8,2 Prozent dauerte die Warteschleife länger als fünf Minuten.',
+    land: 'USA (Kalifornien, Minnesota, Ohio, Pennsylvania, Texas, Washington)',
+    befragte: '5.053 Anrufe bei allgemeinen Tierarztpraxen',
+    zeitraum: '4. Februar bis 11. April 2025',
+    werte: [
+      { name: 'Termin angeboten', wert: 67 },
+      { name: 'nur Anrufbeantworter', wert: 15.1 },
+      { name: 'Warteschleife über fünf Minuten', wert: 8.2 },
+      { name: 'keine freien Termine oder keine neuen Kunden', wert: 3.9 },
+      { name: 'falsche Angaben bei Google Maps', wert: 2.2 },
+      { name: 'Auskunft verweigert, etwa ohne Anzahlung', wert: 1.9 },
+    ],
+    hinweis:
+      'Die Anrufer gaben sich als neue Hundehalter mit einem 15 Wochen alten Welpen aus und riefen zu üblichen Geschäftszeiten zwischen 9 und 17 Uhr an. ' +
+      'Notfälle und Stammkunden wurden nicht geprüft. Aus Deutschland haben wir keine solche Studie gefunden.',
+    quelle: {
+      titel: 'Aggarwal, Ramirez-Guillen, Haeder: Secret shopper survey. Journal of the American Veterinary Medical Association 264(1)',
+      url: 'https://doi.org/10.2460/javma.25.05.0311',
+      geprueft: '2026-12-29',
+    },
+    felder: [2],
+  },
+  {
+    id: 'online-buchbar-tierhalter',
+    gruppe: 'termine',
+    thema: TERMINE,
+    titel: 'Welche Tierarzttermine wollen Tierhalter online buchen?',
+    kern:
+      '75,4 Prozent der Befragten in Deutschland würden Impftermine beim Tierarzt gern online buchen, Notfalltermine nur ' +
+      '8,8 Prozent (2021).',
+    land: 'Deutschland',
+    befragte: DIEZ_BEFRAGTE,
+    zeitraum: 'März bis August 2021',
+    werte: [
+      { name: 'Impfung', wert: 75.4 },
+      { name: 'Nachkontrolle', wert: 61.6 },
+      { name: 'allgemeine Untersuchung', wert: 57.7 },
+      { name: 'Kontrolle nach einer Operation', wert: 45.3 },
+      { name: 'Ultraschall, Röntgen, Bluttest', wert: 41.2 },
+      { name: 'Notfall', wert: 8.8 },
+    ],
+    hinweis:
+      'Die Umfrage lief online und wurde auch von Telemedizin-Anbietern verteilt. Sie ist nicht repräsentativ: 59 Prozent der ' +
+      'Befragten waren unter 35 Jahre alt. Mehrere Antworten waren möglich.',
+    quelle: DIEZ,
+    felder: [2],
+  },
+  {
+    id: 'stoert-beim-tierarztbesuch',
+    gruppe: 'termine',
+    thema: TERMINE,
+    titel: 'Was stört Tierhalter am Besuch in der Tierarztpraxis?',
+    kern: '59,2 Prozent der Befragten in Deutschland stören am Tierarztbesuch die Wartezeiten, 11 Prozent die Kosten (2021).',
+    land: 'Deutschland',
+    befragte: DIEZ_BEFRAGTE,
+    zeitraum: 'März bis August 2021',
+    werte: [
+      { name: 'Wartezeiten', wert: 59.2 },
+      { name: 'nervöse oder aggressive Tiere', wert: 55 },
+      { name: 'Stress', wert: 38.4 },
+      { name: 'Anfahrt', wert: 29.6 },
+      { name: 'Zeitaufwand', wert: 29.6 },
+      { name: 'Kosten', wert: 11 },
+    ],
+    hinweis:
+      'Die Befragung liegt vor der neuen Gebührenordnung vom November 2022. Beim Thema Kosten kann die Antwort heute anders ' +
+      'ausfallen. Nicht repräsentativ, mehrere Antworten möglich.',
+    quelle: DIEZ,
+    felder: [],
+  },
+  {
+    id: 'buchungsweg-tierhalter',
+    gruppe: 'termine',
+    thema: TERMINE,
+    titel: 'Telefon oder online: Wie buchen Tierhalter am liebsten?',
+    kern:
+      'Für Termine ohne Eile greifen 43 Prozent der Tierhalter in Großbritannien und Australien am liebsten zum Telefon, ' +
+      '27 Prozent nutzen am liebsten eine Online-Buchung (Oktober 2025).',
+    land: 'Großbritannien und Australien',
+    befragte: VETSTORIA_BEFRAGTE,
+    zeitraum: 'Oktober 2025',
+    werte: [
+      { name: 'Telefon', wert: 43 },
+      { name: 'Online-Buchung', wert: 27 },
+      { name: 'persönlich in der Praxis', wert: 11 },
+      { name: 'E-Mail', wert: 8 },
+      { name: 'Chat', wert: 6 },
+      { name: 'Textnachricht', wert: 5 },
+    ],
+    hinweis: 'Auftraggeber ist Vetstoria, ein Anbieter von Online-Buchung für Tierarztpraxen.',
+    quelle: VETSTORIA,
+    felder: [2],
+  },
+  {
+    id: 'probleme-terminbuchung',
+    gruppe: 'termine',
+    thema: TERMINE,
+    titel: 'Woran hakt es bei der Terminbuchung?',
+    kern:
+      '58 Prozent der Tierhalter in Großbritannien und Australien hatten schon Probleme, einen Tierarzttermin zu buchen. ' +
+      'Am häufigsten fehlte ein freier Termin (Oktober 2025).',
+    land: 'Großbritannien und Australien',
+    befragte: `${VETSTORIA_BEFRAGTE}; die Werte gelten für jene mit Problemen`,
+    zeitraum: 'Oktober 2025',
+    werte: [
+      { name: 'kein freier Termin', wert: 47 },
+      { name: 'lange Warteschleife', wert: 41 },
+      { name: 'keine Online-Buchung', wert: 34 },
+      { name: 'keine Buchung außerhalb der Öffnungszeiten', wert: 32 },
+      { name: 'Praxis schwer erreichbar', wert: 32 },
+      { name: 'umständlicher Ablauf', wert: 25 },
+    ],
+    hinweis:
+      'Auftraggeber ist Vetstoria, ein Anbieter von Online-Buchung. Im Blog nennt Vetstoria an einer Stelle 38 statt 58 Prozent, ' +
+      'wir folgen dem Bericht.',
+    quelle: VETSTORIA,
+    felder: [],
+  },
+  {
+    id: 'telemedizin-erfahrung-tierhalter',
+    gruppe: 'tierhalter',
+    titel: 'Wie viele Tierhalter hatten 2021 schon eine Online-Beratung?',
+    kern:
+      '11 Prozent der Befragten in Deutschland hatten sich 2021 schon einmal telemedizinisch von einem Tierarzt beraten lassen. ' +
+      '70,7 Prozent hielten Telemedizin für nützlich.',
+    land: 'Deutschland',
+    befragte: DIEZ_BEFRAGTE,
+    zeitraum: 'März bis August 2021',
+    werte: [
+      { name: 'halten Telemedizin für nützlich', wert: 70.7 },
+      { name: 'schon beim Tierarzt genutzt', wert: 11 },
+      { name: 'schon beim Arzt genutzt', wert: 5.5 },
+      { name: 'noch nie genutzt', wert: 84.3 },
+    ],
+    hinweis:
+      'Die Umfrage wurde auch von Telemedizin-Anbietern verteilt und ist nicht repräsentativ. Sie stammt aus der Corona-Zeit.',
+    quelle: DIEZ,
+    felder: [7, 8],
+  },
+  {
     id: 'tierarzttermin-und-beruf',
     gruppe: 'termine',
+    thema: TERMINE,
     titel: 'Wie oft scheitert der Tierarzttermin am Beruf?',
     kern:
       '40 Prozent der befragten Tierhalter in Deutschland haben aus beruflichen Gründen schon einmal auf einen Tierarzttermin ' +
@@ -426,6 +586,7 @@ export const STATISTIKEN: Statistik[] = [
   {
     id: 'arzttermine-online',
     gruppe: 'termine',
+    thema: TERMINE,
     titel: 'Zum Vergleich: Wie viele Menschen buchen Arzttermine online?',
     kern:
       'In der Humanmedizin haben 64 Prozent der Menschen in Deutschland ab 16 Jahren schon einmal einen Arzttermin online ' +
@@ -439,7 +600,7 @@ export const STATISTIKEN: Statistik[] = [
       { name: '2025', wert: 64 },
     ],
     hinweis:
-      'Die Zahl gilt für Arztpraxen. Für Tierarztpraxen in Deutschland haben wir keine vergleichbare Erhebung gefunden.',
+      'Die Zahl gilt für Arztpraxen. Für Tierarztpraxen in Deutschland haben wir keine repräsentative Erhebung gefunden.',
     quelle: {
       titel: 'Bitkom: Zwei Drittel vereinbaren Arzttermine online, 22.12.2025',
       url: 'https://www.bitkom.org/Presse/Presseinformation/Zwei-Drittel-vereinbaren-Arzttermine-online',
@@ -450,6 +611,7 @@ export const STATISTIKEN: Statistik[] = [
   {
     id: 'online-termine-arztpraxen',
     gruppe: 'termine',
+    thema: TERMINE,
     titel: 'Zum Vergleich: Wie viele Arztpraxen bieten Online-Termine an?',
     kern:
       'In der Humanmedizin bieten 40 Prozent der Arztpraxen in Deutschland Online-Termine an (2025), 7 Prozentpunkte mehr als ' +
@@ -753,6 +915,75 @@ export const THEMEN: Themenseite[] = [
       titel: 'KI in der Tiermedizin: Ländervergleich, Einsatz und Risiken',
       beschreibung:
         'Animierte Balken in drei Szenen: Verbreitung nach Ländern, Einsatzzwecke in den USA, Risiken aus Sicht britischer Tierärzte. Ohne Ton.',
+      veroeffentlicht: '2026-12-29',
+      sekunden: 21,
+    },
+  },
+  {
+    slug: TERMINE,
+    kategorie: 2,
+    kurzTitel: 'Tierarzttermine in Zahlen',
+    h1: 'Wie kommen Tierhalter an einen Tierarzttermin?',
+    titleTag: 'Tierarzttermine in Zahlen: Telefon und Online-Buchung',
+    description:
+      'Wie oft ein Anruf zum Termin führt, welche Termine Tierhalter online buchen wollen und woran die Buchung hakt. Mit Diagrammen, Video und CSV.',
+    definition:
+      '67 Prozent von 5.053 Testanrufen bei Tierarztpraxen in den USA führten zu einem Terminangebot (2025). In Deutschland ' +
+      'würden 75,4 Prozent der Befragten Impftermine gern online buchen (2021).',
+    lead:
+      'Die Zahlen zeigen, wie gut Praxen am Telefon erreichbar sind und welche Termine Tierhalter selbst buchen würden. ' +
+      'Eine repräsentative Umfrage zur Online-Buchung beim Tierarzt haben wir für Deutschland, Österreich und die Schweiz nicht gefunden.',
+    statistiken: [
+      'testanrufe-tierarztpraxen',
+      'online-buchbar-tierhalter',
+      'buchungsweg-tierhalter',
+      'probleme-terminbuchung',
+      'stoert-beim-tierarztbesuch',
+      'tierarzttermin-und-beruf',
+      'arzttermine-online',
+      'online-termine-arztpraxen',
+    ],
+    abschnitte: [
+      {
+        h2: 'Wie lange Neukunden in den USA warten',
+        absaetze: [
+          'Wer bei den Testanrufen einen Termin bekam, wartete im Schnitt 6,4 Tage. Die Hälfte der Termine lag innerhalb von ' +
+            '3 Tagen, 90 Prozent innerhalb von 16 Tagen. Auf dem Land waren es im Schnitt 8,6 Tage, sonst 5,8.',
+          'Auch die Bundesstaaten unterscheiden sich: In Texas dauerte es im Schnitt 2,7 Tage, in Pennsylvania 8,5.',
+        ],
+      },
+      {
+        h2: 'Was das für die Online-Buchung heißt',
+        absaetze: [
+          'In den Testanrufen scheiterten 23,3 Prozent daran, dass niemand ans Telefon ging oder die Warteschleife zu lang war. ' +
+            'Nur 3,9 Prozent scheiterten an fehlenden Plätzen. Ob eine Online-Buchung diese Anrufer aufgefangen hätte, hat die ' +
+            'Studie nicht untersucht.',
+          'In der deutschen Umfrage liegen Impfungen und Nachkontrollen vorn, Notfälle weit hinten. Praxen, die Online-Buchung ' +
+            'einführen, können deshalb mit diesen beiden Terminarten anfangen.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Tierarztpraxen in Deutschland bieten Online-Termine an?',
+        antwort:
+          'Dazu haben wir bei einer Suche am 29.12.2026 keine Erhebung gefunden. In der Humanmedizin sind es 40 Prozent der ' +
+          'Arztpraxen (2025).',
+      },
+      {
+        frage: 'Buchen Tierhalter lieber online oder am Telefon?',
+        antwort:
+          'In Großbritannien und Australien liegt das Telefon mit 43 Prozent vor der Online-Buchung mit 27 Prozent. Gefragt ' +
+          'wurde nach Terminen ohne Eile, Auftraggeber war ein Anbieter von Online-Buchung.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarzttermine-telefon-online.mp4',
+      hochformat: 'videos/tierarzttermine-telefon-online-4x5.mp4',
+      poster: 'videos/tierarzttermine-telefon-online.png',
+      titel: 'Tierarzttermine: Telefon und Online-Buchung in Zahlen',
+      beschreibung:
+        'Animierte Balken: Ergebnis von 5.053 Testanrufen in den USA, online buchbare Terminarten in Deutschland und bevorzugte Buchungswege. Ohne Ton.',
       veroeffentlicht: '2026-12-29',
       sekunden: 21,
     },

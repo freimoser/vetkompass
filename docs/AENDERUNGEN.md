@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 5 (29.12.2026)
+
+- Neue Seite `/tierarzttermine-zahlen`: Testanrufe bei 5.053 US-Praxen, Online-Buchung in Deutschland, Buchungswege in Großbritannien und Australien
+- Neues Video, 21 Sekunden, 3 Szenen, quer (16:9) und hochkant (4:5)
+- 6 neue Statistiken: Testanrufe, online buchbare Terminarten, bevorzugter Buchungsweg, Probleme bei der Buchung, was am Tierarztbesuch stört, Erfahrung mit Telemedizin
+- 3 Artikel mit neuen Zahlen: Online-Terminvereinbarung, Online-Videosprechstunde, praxiseigene Videosprechstunde
+- 3 vorhandene Terminstatistiken auf die neue Seite verschoben, auf `/zahlen` steht weiter der Kernsatz
+
 ## Durchgang 4 (29.12.2026)
 
 - Neue Seite `/ki-tiermedizin-zahlen`: KI-Nutzung im Ländervergleich (Großbritannien, USA, Kanada, China), Einsatzzwecke, Risiken
@@ -40,6 +48,6 @@ Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 - Eigene Auszählung: welche Merkmale die Anbieter nennen, welche Länder belegt sind
 - FINDEFIX: keine Gesamtzahl gefunden, beim Tierschutzbund anfragen
 - Marktanteile von Praxissoftware für Deutschland, Österreich und die Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
-- Telefonische Erreichbarkeit: Testanrufe bei 5.053 US-Praxen (2025), Original noch nicht gelesen
+- Online-Termine: Anteil der Tierarztpraxen in Deutschland ist nicht erhoben, eigene Auszählung von Praxis-Websites möglich
 - KI-Nutzung unter Tierärzten in Deutschland, Österreich und der Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
 - Hochformat-Video auch für das erste Video

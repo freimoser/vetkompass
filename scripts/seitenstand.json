@@ -15,7 +15,7 @@
     "geaendert": "2026-12-29"
   },
   "/entwicklung.html": {
-    "hash": "be5107f3eb93f067",
+    "hash": "cc0d565c6686c212",
     "veroeffentlicht": "2026-10-14",
     "geaendert": "2026-12-29"
   },
@@ -65,17 +65,17 @@
     "geaendert": "2026-12-23"
   },
   "/online-terminvereinbarung.html": {
-    "hash": "02559d17013965d7",
+    "hash": "f53b66031cc3dccf",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-29"
   },
   "/online-videosprechstunde.html": {
-    "hash": "36bd0b6582b07b86",
+    "hash": "a7b84420d6d75a05",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-29"
   },
   "/praxiseigene-videosprechstunde.html": {
-    "hash": "0a3a394cfa29cf13",
+    "hash": "e0e6bfcf26f41b76",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-29"
   },
@@ -104,6 +104,11 @@
     "veroeffentlicht": "2026-09-23",
     "geaendert": "2026-12-29"
   },
+  "/tierarzttermine-zahlen.html": {
+    "hash": "11f0336414934d2b",
+    "veroeffentlicht": "2026-12-29",
+    "geaendert": "2026-12-29"
+  },
   "/tierhalter-app.html": {
     "hash": "0edfdf9a192f3afa",
     "veroeffentlicht": "2026-09-24",
@@ -115,7 +120,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "64eb342aaa2f0a86",
+    "hash": "7ebde4ad2aaa903f",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-29"
   }

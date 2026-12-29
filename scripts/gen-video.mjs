@@ -108,6 +108,8 @@ function balkenSzenen(szenen, W, HO, sek) {
   const { id, titel, unter, anzahl, quelle, namen = {} } = szenen[i];
   const s = STATISTIKEN.find((x) => x.id === id);
   const L = hoch ? 70 : 100, werte = s.werte.slice(0, anzahl), skala = s.skala ?? 100, gross = werte.length <= 4;
+  // Nennt die Quelle nur ganze Prozente, zeigt das Video keine Nachkommastelle.
+  const stellen = werte.every((w) => Number.isInteger(w.wert)) ? 0 : 1;
   let g = `<rect width="${W}" height="${HO}" fill="#f7fbfe"/><rect width="${W}" height="14" fill="#176595"/>`, y = 125;
   for (const z of umbruch(titel, hoch ? 28 : 60)) { g += text(L, y, z, hoch ? 64 : 62, '#0f1419', 'font-weight="700"'); y += 76; }
   g += text(L, y - 10, unter, hoch ? 34 : 36, '#5b6874');
@@ -119,12 +121,17 @@ function balkenSzenen(szenen, W, HO, sek) {
     const v = w.wert * sanft((t - 0.4 - k * 0.3) / 1.2), yy = y + k * zeile, by = breit ? yy + 40 : yy + 6;
     g += text(breit ? L : x0 - 24, breit ? yy + 28 : by + dick - 10, namen[w.name] ?? w.name, gross ? (hoch ? 36 : 42) : 34, '#333c45', breit ? '' : 'text-anchor="end"');
     g += `<rect x="${x0}" y="${by}" width="${voll}" height="${dick}" rx="6" fill="#dceffa"/><rect x="${x0}" y="${by}" width="${Math.max(1, (voll * v) / skala)}" height="${dick}" rx="6" fill="#176595"/>`;
-    g += text(x0 + voll + 20, by + dick / 2 + (gross ? 17 : 14), `${v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`, gross ? 48 : 40, '#0f1419', 'font-weight="700"');
+    g += text(x0 + voll + 20, by + dick / 2 + (gross ? 17 : 14), `${v.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })} %`, gross ? 48 : 40, '#0f1419', 'font-weight="700"');
   });
   g += text(L, HO - 40, `Quelle: ${quelle} · tiermedizin-in-digital.org`, hoch ? 25 : 30, '#5b6874');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarzttermine-zahlen': [
+    { id: 'testanrufe-tierarztpraxen', dauer: 7, titel: '5.053 Testanrufe bei Tierarztpraxen', unter: 'Sechs US-Bundesstaaten, Februar bis April 2025', quelle: 'Aggarwal u. a., JAVMA 264(1)', namen: { 'keine freien Termine oder keine neuen Kunden': 'keine Plätze für Neukunden' } },
+    { id: 'online-buchbar-tierhalter', dauer: 7, titel: 'Welche Termine wollen Tierhalter online buchen?', unter: 'Deutschland, 362 Befragte, 2021', quelle: 'Diez u. a., Acta Veterinaria Eurasia 2023' },
+    { id: 'buchungsweg-tierhalter', dauer: 7, titel: 'Wie buchen Tierhalter am liebsten?', unter: 'Großbritannien und Australien, Termine ohne Eile, 2025', quelle: 'Umfrage des Buchungsanbieters Vetstoria, 2026' },
+  ],
   'praxissoftware-zahlen': [
     { id: 'marktanteile-praxissoftware', dauer: 9, anzahl: 10, titel: 'Praxissoftware in Nordamerika: Anteil der Tierarztpraxen', unter: 'USA und Kanada, Januar bis März 2026', quelle: 'VetSoftwareHub, PIMS Share Report 2026' },
     { id: 'cloud-oder-server', dauer: 6, titel: 'Wo läuft die Praxissoftware?', unter: 'USA und Kanada, Januar bis März 2026', quelle: 'VetSoftwareHub, PIMS Share Report 2026' },
