@@ -2,6 +2,13 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 13 (30.12.2026)
+
+- Neue Seite `/smarte-haustiere-zahlen`: GPS-Tracker, Gesundheits-Apps und Kameras bei Tierhaltern in Deutschland und Großbritannien
+- Neues Video, 29 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- 7 neue Statistiken aus vier Umfragen (Bitkom, Haustier-Studie, Purina, Petplan), dazu die App-Downloads von `/zahlen`
+- Artikel Tierhalter-App mit drei neuen Zahlen
+
 ## Durchgang 12 (30.12.2026)
 
 - Neue Seite `/telemedizin-tierarzt-zahlen`: wer Telemedizin nutzt, was dafür spricht und was Praxen bremst, mit 11 Statistiken aus sechs Ländern

@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'smarte-haustiere-zahlen': [
+    { id: 'smarte-geraete-nutzung', dauer: 8, titel: 'Welche smarten Geräte Tierhalter nutzen', unter: 'Deutschland, Sommer 2026, Skala bis 50 Prozent', quelle: 'Bitkom, 436 Haustierhalter' },
+    { id: 'smarte-geraete-interesse', dauer: 7, titel: 'Was sich Tierhalter vorstellen können', unter: 'Deutschland, Sommer 2026, Skala bis 50 Prozent', quelle: 'Bitkom, 436 Haustierhalter' },
+    { id: 'smarte-geraete-meinung', dauer: 7, titel: 'Was Tierhalter über smarte Technik denken', unter: 'Deutschland, Sommer 2026, Zustimmung', quelle: 'Bitkom, 436 Haustierhalter', namen: { 'Pflege automatisieren ist falsch': 'Automatisieren ist falsch', 'Nähe zum Tier geht verloren': 'Nähe geht verloren', 'Tier lässt sich leichter allein lassen': 'leichter allein lassen' } },
+    { id: 'wuensche-tiertechnik-uk', dauer: 7, titel: 'Welche Technik sie sich wünschen', unter: 'Großbritannien, 1.000 Techniknutzer, Dezember 2025', quelle: 'Petplan und Censuswide', namen: { 'KI-Auswertung von Verhalten': 'KI-Auswertung' } },
+  ],
   'telemedizin-tierarzt-zahlen': [
     { id: 'telemedizin-oesterreich', dauer: 7, titel: 'Wie viele Tierhalter haben Telemedizin genutzt?', unter: 'März 2022, Skala bis 50 Prozent', quelle: 'Springer u. a., Veterinary Record 2024' },
     { id: 'telemedizin-meinung-oesterreich', dauer: 9, titel: 'Was Tierhalter in Österreich über Telemedizin denken', unter: 'Zustimmung, 800 Hunde- und Katzenhalter, 2022', quelle: 'Springer u. a., Veterinary Record 2024', namen: { 'sollte weniger kosten als ein normaler Termin': 'sollte weniger kosten', 'hilft zu entscheiden, ob das Tier in die Praxis muss': 'hilft bei der Einschätzung', 'erspart dem Tier eine stressige Fahrt': 'erspart eine stressige Fahrt', 'Gefahr, dass etwas übersehen wird': 'Risiko, etwas zu übersehen', 'besserer Zugang zu Spezialisten': 'Zugang zu Spezialisten', 'bequemer als der Besuch vor Ort': 'bequemer als vor Ort', 'schwächt die Bindung zur Praxis': 'schwächt die Bindung' } },

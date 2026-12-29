@@ -62,7 +62,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'telemedizin', titel: 'Telemedizin und Videosprechstunde' },
   { id: 'tierhalter', titel: 'Tierhalter und digitale Kontaktwege' },
   { id: 'termine', titel: 'Termine und Online-Buchung' },
-  { id: 'apps', titel: 'Apps für Tierhalter' },
+  { id: 'apps', titel: 'Apps und smarte Geräte für Tierhalter' },
   { id: 'register', titel: 'Heimtierregister' },
 ];
 
@@ -77,6 +77,32 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const SMART = 'smarte-haustiere-zahlen';
+const BITKOM = {
+  titel: 'Bitkom: Auch Haustierhaltung wird smart, 23.10.2026',
+  url: 'https://www.bitkom.org/Presse/Presseinformation/Auch-Haustierhaltung-wird-smart',
+  geprueft: '2026-12-30',
+};
+const INTERZOO = {
+  titel: 'Interzoo: Studie zu Konsumverhalten von Heimtierhaltern, 15.01.2025',
+  url: 'https://www.interzoo.com/de-de/news/2025/artikel/studie-konsumverhalten-heimtierhaltern',
+  geprueft: '2026-12-30',
+};
+const HAUSTIERSTUDIE = {
+  titel: 'Takefive-media: Haustier-Studie 2024/2025, 05.12.2024',
+  url: 'https://just4vets.online/artikel/haustierstudie-2425',
+  geprueft: '2026-12-30',
+};
+const PURINA = {
+  titel: 'Purina Pro Plan: The UK Pet Wellness Index, 2026',
+  url: 'https://www.purina.co.uk/brands/pro-plan/pet-wellness-index',
+  geprueft: '2026-12-30',
+};
+const PETPLAN = {
+  titel: 'Petplan: How UK pet owners are embracing technology, 2026',
+  url: 'https://www.petplan.co.uk/pet-insurance/pet-care-and-advice/pet-tech-explored-how-uk-pet-owners-are-embracing-technology.html',
+  geprueft: '2026-12-30',
+};
 const TELEMEDIZIN = 'telemedizin-tierarzt-zahlen';
 const SPRINGER = {
   titel: 'Springer, Lund, Corr, Sandøe: Dog and cat owners’ beliefs about veterinary telemedicine. Veterinary Record 194(5), 2024',
@@ -1502,8 +1528,171 @@ export const STATISTIKEN: Statistik[] = [
     felder: [],
   },
   {
+    id: 'smarte-geraete-nutzung',
+    gruppe: 'apps',
+    thema: SMART,
+    titel: 'Welche smarten Geräte nutzen Tierhalter?',
+    kern:
+      '32 Prozent der Haustierhalter in Deutschland nutzen mindestens ein smartes Gerät für ihr Tier. Am häufigsten sind GPS-Tracker mit 13 Prozent (Bitkom, Sommer 2026).',
+    land: 'Deutschland',
+    befragte: '436 Haustierhalter ab 16 Jahren, Teil einer repräsentativen Telefonumfrage unter 1.006 Personen',
+    zeitraum: '6. Juli bis 9. August 2026',
+    skala: 50,
+    werte: [
+      { name: 'mindestens ein Gerät', wert: 32 },
+      { name: 'GPS-Tracker', wert: 13 },
+      { name: 'Trinksystem', wert: 12 },
+      { name: 'Spielzeug', wert: 9 },
+      { name: 'Haustierklappe', wert: 6 },
+      { name: 'Kamera', wert: 5 },
+      { name: 'Fütterungssystem', wert: 4 },
+      { name: 'selbstreinigendes Tierklo', wert: 3 },
+    ],
+    hinweis:
+      'Gefragt wurde nach Geräten, nicht nach Apps von Tierarztpraxen. Bei 436 Befragten können kleine Unterschiede Zufall sein. Die Balken enden bei 50 Prozent.',
+    quelle: BITKOM,
+    felder: [9],
+  },
+  {
+    id: 'smarte-geraete-interesse',
+    gruppe: 'apps',
+    thema: SMART,
+    titel: 'Welche smarten Geräte kommen für Tierhalter infrage?',
+    kern:
+      '26 Prozent der Haustierhalter in Deutschland können sich vorstellen, einen GPS-Tracker für ihr Tier zu nutzen, 28 Prozent ein selbstreinigendes Tierklo (Bitkom, Sommer 2026).',
+    land: 'Deutschland',
+    befragte: '436 Haustierhalter ab 16 Jahren, Teil einer repräsentativen Telefonumfrage unter 1.006 Personen',
+    zeitraum: '6. Juli bis 9. August 2026',
+    skala: 50,
+    werte: [
+      { name: 'selbstreinigendes Tierklo', wert: 28 },
+      { name: 'GPS-Tracker', wert: 26 },
+      { name: 'Trinksystem', wert: 26 },
+      { name: 'Haustierklappe', wert: 23 },
+      { name: 'Spielzeug', wert: 18 },
+      { name: 'Fütterungssystem', wert: 11 },
+      { name: 'Kamera', wert: 6 },
+    ],
+    hinweis:
+      'Vorstellen können heißt nicht kaufen. Die Balken enden bei 50 Prozent.',
+    quelle: BITKOM,
+    felder: [],
+  },
+  {
+    id: 'smarte-geraete-meinung',
+    gruppe: 'apps',
+    thema: SMART,
+    titel: 'Was denken Tierhalter über smarte Technik?',
+    kern:
+      '57 Prozent der Haustierhalter in Deutschland finden, dass smarte Geräte den Alltag mit dem Tier erleichtern. 63 Prozent finden es falsch, die Pflege zu automatisieren (Bitkom, Sommer 2026).',
+    land: 'Deutschland',
+    befragte: '436 Haustierhalter ab 16 Jahren, Teil einer repräsentativen Telefonumfrage unter 1.006 Personen',
+    zeitraum: '6. Juli bis 9. August 2026',
+    werte: [
+      { name: 'Pflege automatisieren ist falsch', wert: 63 },
+      { name: 'erleichtert den Alltag', wert: 57 },
+      { name: 'Nähe zum Tier geht verloren', wert: 56 },
+      { name: 'Tier lässt sich leichter allein lassen', wert: 39 },
+      { name: 'Gesundheit besser im Blick', wert: 31 },
+    ],
+    hinweis:
+      'Anteil der Befragten, die der Aussage zustimmen. Auftraggeber ist der Digitalverband Bitkom, ein Verband der Digitalwirtschaft.',
+    quelle: BITKOM,
+    felder: [],
+  },
+  {
+    id: 'gesundheits-app-wunsch',
+    gruppe: 'apps',
+    thema: SMART,
+    titel: 'Wollen Tierhalter eine Gesundheits-App für ihr Tier?',
+    kern:
+      '47 Prozent von 1.948 befragten Tierhaltern in Deutschland wünschen sich digitale Lösungen wie eine Gesundheits-App für ihr Tier (Haustier-Studie, Sommer 2024).',
+    land: 'Deutschland',
+    befragte: '1.948 Tierhalter, online befragt',
+    zeitraum: 'Juni bis August 2024',
+    werte: [
+      { name: 'wünschen sich digitale Lösungen', wert: 47 },
+    ],
+    hinweis:
+      'Die Studie kommt von der Agentur Takefive-media, mehrere Unternehmen der Heimtierbranche haben sie unterstützt. Ob die Befragten repräsentativ sind, steht in den veröffentlichten Texten nicht.',
+    quelle: INTERZOO,
+    felder: [9],
+  },
+  {
+    id: 'informationsquellen-tierhalter',
+    gruppe: 'apps',
+    thema: SMART,
+    titel: 'Wo informieren sich Tierhalter?',
+    kern:
+      '63 Prozent der befragten Tierhalter in Deutschland informieren sich im Internet über ihr Tier, 59 Prozent bei Tierärzten (Haustier-Studie, Sommer 2024).',
+    land: 'Deutschland',
+    befragte: '1.948 Tierhalter, online befragt',
+    zeitraum: 'Juni bis August 2024',
+    werte: [
+      { name: 'Internet', wert: 63 },
+      { name: 'Tierärzte', wert: 59 },
+      { name: 'andere Tierhalter', wert: 51 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich. Wer online befragt wird, nutzt das Internet vermutlich häufiger als andere. KI-Werkzeuge zieht laut Studie rund ein Fünftel für Recherche und Einkauf in Betracht.',
+    quelle: HAUSTIERSTUDIE,
+    felder: [],
+  },
+  {
+    id: 'gesundheit-ueberwachen-uk',
+    gruppe: 'apps',
+    thema: SMART,
+    titel: 'Womit überwachen Tierhalter die Gesundheit ihres Tieres?',
+    kern:
+      'In Großbritannien nutzen 10 Prozent der Hunde- und Katzenhalter, die auf das Wohlbefinden ihres Tieres achten, eine App, die an Medikamente oder andere Gesundheitsthemen erinnert (Herbst 2026).',
+    land: 'Großbritannien',
+    befragte: '4.848 Hunde- und Katzenhalter, die auf das Wohlbefinden ihres Tieres achten',
+    zeitraum: 'Oktober und November 2026',
+    skala: 50,
+    werte: [
+      { name: 'Kamera', wert: 16 },
+      { name: 'GPS- oder Ortungstracker', wert: 13 },
+      { name: 'digitaler Tierarzt- oder Gesundheitsdienst', wert: 11 },
+      { name: 'Aktivitäts- oder Schritttracker', wert: 10 },
+      { name: 'App zur Erinnerung an Medikamente', wert: 10 },
+      { name: 'App oder Gerät für Futter', wert: 10 },
+      { name: 'App für das Gewicht', wert: 9 },
+      { name: 'Schlafmonitor', wert: 7 },
+      { name: 'Blutzuckermessgerät', wert: 5 },
+    ],
+    hinweis:
+      'Auftraggeber ist die Futtermarke Purina Pro Plan, befragt hat OnePoll. Die Balken enden bei 50 Prozent.',
+    quelle: PURINA,
+    felder: [9],
+  },
+  {
+    id: 'wuensche-tiertechnik-uk',
+    gruppe: 'apps',
+    thema: SMART,
+    titel: 'Welche Technik wünschen sich Tierhalter als Nächstes?',
+    kern:
+      'In Großbritannien wünschen sich 39 Prozent der Hunde- und Katzenhalter, die schon Technik für ihr Tier nutzen, eine bessere Überwachung der Gesundheit, um Krankheiten früh zu erkennen (Dezember 2025).',
+    land: 'Großbritannien',
+    befragte: '1.000 Hunde- und Katzenhalter, die mindestens ein technisches Gerät für ihr Tier nutzen',
+    zeitraum: '24. bis 29. Dezember 2025',
+    werte: [
+      { name: 'Krankheiten früher erkennen', wert: 39 },
+      { name: 'Schutz vor Diebstahl', wert: 38 },
+      { name: 'mehrere Tiere verwalten', wert: 34 },
+      { name: 'persönliches Training', wert: 32 },
+      { name: 'KI-Auswertung von Verhalten', wert: 28 },
+      { name: 'Geräte besser verbinden', wert: 27 },
+      { name: 'kein Interesse', wert: 9 },
+    ],
+    hinweis:
+      'Halter ohne Technik wurden nicht befragt. Mit den deutschen Zahlen lässt sich die Umfrage deshalb nicht vergleichen. Auftraggeber ist der Tierversicherer Petplan.',
+    quelle: PETPLAN,
+    felder: [],
+  },
+  {
     id: 'downloads-tierhalter-apps',
     gruppe: 'apps',
+    thema: SMART,
     titel: 'Welche Apps aus dieser Übersicht laden Tierhalter am häufigsten?',
     kern:
       'DogPack hat bei Google Play mindestens 1 Million Downloads, DOGORAMA mindestens 500.000. Agria, felmo, ' +
@@ -1636,6 +1825,72 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: SMART,
+    kategorie: 9,
+    kurzTitel: 'Smarte Technik und Apps für Haustiere in Zahlen',
+    h1: 'Wie viele Tierhalter nutzen smarte Technik und Apps?',
+    titleTag: 'Smarte Haustiere: Zahlen zu GPS-Trackern und Apps',
+    description:
+      'GPS-Tracker, Gesundheits-Apps, Kameras: Wie viele Tierhalter in Deutschland und Großbritannien smarte Technik nutzen. Mit Diagrammen und CSV.',
+    definition:
+      '32 Prozent der Haustierhalter in Deutschland nutzen mindestens ein smartes Gerät für ihr Tier, 13 Prozent einen GPS-Tracker ' +
+      '(Bitkom, Sommer 2026).',
+    lead:
+      '47 Prozent der Tierhalter in einer Umfrage von 2024 wünschen sich digitale Lösungen wie eine Gesundheits-App für ihr Tier. ' +
+      'Dazu kommen Zahlen aus Großbritannien und die Downloads der Apps aus dieser Marktübersicht.',
+    statistiken: [
+      'smarte-geraete-nutzung',
+      'smarte-geraete-interesse',
+      'smarte-geraete-meinung',
+      'gesundheits-app-wunsch',
+      'informationsquellen-tierhalter',
+      'downloads-tierhalter-apps',
+      'gesundheit-ueberwachen-uk',
+      'wuensche-tiertechnik-uk',
+    ],
+    abschnitte: [
+      {
+        h2: 'Beim Tierklo ist der Abstand am größten',
+        absaetze: [
+          '3 Prozent der Haustierhalter in Deutschland haben ein selbstreinigendes Tierklo, 28 Prozent können sich eines vorstellen. ' +
+            'Bei Kameras liegen Nutzung und Interesse fast gleichauf, mit 5 und 6 Prozent.',
+        ],
+      },
+      {
+        h2: 'Was zu Praxis-Apps fehlt',
+        absaetze: [
+          'Die Umfragen fragen nach Geräten oder allgemein nach Gesundheits-Apps. Wie viele Tierhalter in Deutschland die App ihrer ' +
+            'Tierarztpraxis nutzen, haben wir bei der Suche am 30.12.2026 nicht gefunden. Einen Anhaltspunkt geben die Downloads bei Google Play.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Haustiere in Deutschland tragen einen GPS-Tracker?',
+        antwort:
+          'Gezählt werden Halter, nicht Tiere: 13 Prozent der Haustierhalter in Deutschland nutzen einen GPS-Tracker, 26 Prozent ' +
+          'können es sich vorstellen (Bitkom, Sommer 2026).',
+      },
+      {
+        frage: 'Nutzen Tierhalter smarte Geräte, um die Gesundheit ihres Tieres zu überwachen?',
+        antwort:
+          '31 Prozent der Haustierhalter in Deutschland meinen, dass sie mit smarten Geräten Gesundheit und Wohlbefinden besser im Blick ' +
+          'behalten können (Bitkom, Sommer 2026). In Großbritannien nutzen 10 Prozent der Halter, die auf das Wohlbefinden ihres Tieres ' +
+          'achten, einen Aktivitätstracker (Purina, Herbst 2026).',
+      },
+    ],
+    video: {
+      datei: 'videos/smarte-haustiere.mp4',
+      hochformat: 'videos/smarte-haustiere-4x5.mp4',
+      poster: 'videos/smarte-haustiere.png',
+      titel: 'Smarte Technik für Haustiere in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: smarte Geräte in Deutschland, Interesse daran, Meinungen dazu und Wünsche von Tierhaltern in Großbritannien. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 29,
+    },
+  },
   {
     slug: TELEMEDIZIN,
     kategorie: 7,
