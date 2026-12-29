@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 7 (29.12.2026)
+
+- Eigene Erhebung auf Österreich (272 Praxen) und die Schweiz (154) erweitert, zusammen 2.488 Websites
+- Neue Seite `/online-termine-tierarzt-dach`: Online-Termine, Facebook und Instagram im Ländervergleich
+- Neues Video, 15 Sekunden, 2 Szenen, quer (16:9) und hochkant (4:5)
+- 2 neue Statistiken, 2 Artikel mit neuen Zahlen: Online-Terminvereinbarung, digitale Sichtbarkeit
+- Deutschland mit erweiterter Liste der Buchungssysteme neu gezählt: 26,9 statt 26,8 Prozent, drei Länderwerte angepasst
+
 ## Durchgang 6 (29.12.2026)
 
 - Erste eigene Erhebung: 2.062 Websites von Tierarztpraxen in Deutschland ausgewertet
@@ -58,6 +66,5 @@ Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 - Eigene Auszählung: welche Merkmale die Anbieter nennen, welche Länder belegt sind
 - FINDEFIX: keine Gesamtzahl gefunden, beim Tierschutzbund anfragen
 - Marktanteile von Praxissoftware für Deutschland, Österreich und die Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
-- Praxis-Websites: dieselbe Auszählung für Österreich und die Schweiz, dann echter DACH-Vergleich
 - KI-Nutzung unter Tierärzten in Deutschland, Österreich und der Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
 - Hochformat-Video auch für das erste Video

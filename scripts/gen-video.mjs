@@ -127,6 +127,10 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'online-termine-tierarzt-dach': [
+    { id: 'online-termine-dach', dauer: 7, titel: 'Wer bietet Online-Termine beim Tierarzt an?', unter: 'Anteil der Praxen mit Website, Skala bis 50 Prozent', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'soziale-netzwerke-dach', dauer: 8, titel: 'Facebook und Instagram auf Praxis-Websites', unter: 'Anteil der Praxen mit Website, Skala bis 50 Prozent', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+  ],
   'tierarztpraxen-websites-zahlen': [
     { id: 'praxis-websites-online-termine', dauer: 7, titel: 'Wie viele Tierarztpraxen bieten Online-Termine an?', unter: 'Deutschland, 2.062 Praxis-Websites, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
     { id: 'praxis-websites-bundeslaender', dauer: 8, titel: 'Online-Termine beim Tierarzt nach Bundesland', unter: 'Anteil der Praxen mit Website, Skala bis 50 Prozent', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },

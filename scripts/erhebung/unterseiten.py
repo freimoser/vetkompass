@@ -9,7 +9,7 @@ def eins(f):
         x=re.sub(r'<[^>]+>|\s+',' ',x); u=urllib.parse.urljoin(o['ziel'],html.unescape(a).strip()).split('#')[0]
         s=urllib.parse.urlsplit(u)
         if s.scheme not in('http','https') or s.netloc.removeprefix('www.')!=host or u==o['ziel']: continue
-        p=(3 if re.search(r'online|buch',x+s.path,re.I) else 1) if re.search(r'termin(?!ologie)|online.{0,3}buch',x+s.path,re.I) else 0
+        p=(3 if re.search(r'online|buch|en-?ligne|book',x+s.path,re.I) else 1) if re.search(r'termin(?!ologie)|online.{0,3}buch|rendez-?vous|\brdv\b|appuntament|prenota|booking',x+s.path,re.I) else 0
         if p: k[u]=max(k.get(u,0),p)
     o['unter']={}
     rp=urllib.robotparser.RobotFileParser(); ok=False

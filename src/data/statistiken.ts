@@ -138,6 +138,9 @@ const AUSZAEHLUNG = {
   geprueft: '2026-12-29',
 };
 const AUSZAEHLUNG_BASIS = 'keine Befragung, 2.062 Websites von Tierarztpraxen automatisch ausgewertet';
+const DACH = 'online-termine-tierarzt-dach';
+const DACH_BASIS =
+  'keine Befragung, automatisch ausgewertete Praxis-Websites: 2.062 in Deutschland, 272 in Österreich, 154 in der Schweiz';
 const jeDezember = (reihe: number[]) =>
   reihe.flatMap((wert, i) => (i % 12 === 11 ? [{ name: `Dezember ${REIHE_BEGINN.jahr + Math.floor(i / 12)}`, wert }] : []));
 
@@ -422,20 +425,69 @@ export const STATISTIKEN: Statistik[] = [
     felder: [4],
   },
   {
+    id: 'online-termine-dach',
+    gruppe: 'websites',
+    thema: DACH,
+    titel: 'Online-Termine beim Tierarzt in Deutschland, Österreich und der Schweiz',
+    kern:
+      'Mindestens 26,9 Prozent der Tierarztpraxen mit Website in Deutschland bieten Online-Termine an, in der Schweiz sind es ' +
+      '26,6 und in Österreich 26,1 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Deutschland', wert: 26.9 },
+      { name: 'Schweiz', wert: 26.6 },
+      { name: 'Österreich', wert: 26.1 },
+    ],
+    hinweis:
+      'Alle Werte sind Untergrenzen. Die Unterschiede liegen innerhalb der statistischen Unsicherheit von rund 5 Prozentpunkten für ' +
+      'Österreich und 7 für die Schweiz. Die Balken enden bei 50 Prozent. Der Herausgeber ist an Petleo beteiligt, einem der erkannten Systeme.',
+    quelle: AUSZAEHLUNG,
+    felder: [2],
+  },
+  {
+    id: 'soziale-netzwerke-dach',
+    gruppe: 'websites',
+    thema: DACH,
+    titel: 'Facebook und Instagram auf Praxis-Websites im Ländervergleich',
+    kern:
+      'In der Schweiz verlinken 37,7 Prozent der Tierarztpraxen mit Website Instagram, in Deutschland 21,7 und in Österreich ' +
+      '18,8 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Facebook, Schweiz', wert: 43.5 },
+      { name: 'Facebook, Österreich', wert: 36.8 },
+      { name: 'Facebook, Deutschland', wert: 26.5 },
+      { name: 'Instagram, Schweiz', wert: 37.7 },
+      { name: 'Instagram, Deutschland', wert: 21.7 },
+      { name: 'Instagram, Österreich', wert: 18.8 },
+    ],
+    hinweis:
+      'Gezählt sind Links auf der Website. Bei Ketten führt der Link oft zum Konto der Kette. Für die Schweiz beträgt die statistische ' +
+      'Unsicherheit rund 8 Prozentpunkte. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG,
+    felder: [1],
+  },
+  {
     id: 'praxis-websites-online-termine',
     gruppe: 'websites',
     thema: WEBSITES,
     titel: 'Wie viele Tierarztpraxen in Deutschland bieten Online-Termine an?',
     kern:
-      'Mindestens 26,8 Prozent der Tierarztpraxen mit Website in Deutschland bieten dort eine Online-Terminbuchung an: ' +
-      '552 von 2.062 ausgewerteten Praxen (Dezember 2026).',
+      'Mindestens 26,9 Prozent der Tierarztpraxen mit Website in Deutschland bieten dort eine Online-Terminbuchung an: ' +
+      '555 von 2.062 ausgewerteten Praxen (Dezember 2026).',
     land: 'Deutschland',
     befragte: AUSZAEHLUNG_BASIS,
     zeitraum: '29.12.2026',
     werte: [
-      { name: 'Buchungssystem erkannt', wert: 26.8 },
-      { name: 'Online-Termine nur im Text erwähnt', wert: 4.1 },
-      { name: 'nichts gefunden', wert: 69.1 },
+      { name: 'Buchungssystem erkannt', wert: 26.9 },
+      { name: 'Online-Termine nur im Text erwähnt', wert: 3.9 },
+      { name: 'nichts gefunden', wert: 69.2 },
     ],
     hinweis:
       'Der Wert ist eine Untergrenze: Gezählt sind bekannte Buchungssysteme auf der Startseite und bis zu zwei Unterseiten. ' +
@@ -484,13 +536,13 @@ export const STATISTIKEN: Statistik[] = [
     werte: [
       { name: 'Berlin', wert: 35.1 },
       { name: 'Rheinland-Pfalz', wert: 30.8 },
-      { name: 'Nordrhein-Westfalen', wert: 29.5 },
-      { name: 'Sachsen', wert: 27.9 },
+      { name: 'Nordrhein-Westfalen', wert: 29.8 },
+      { name: 'Sachsen', wert: 28.8 },
       { name: 'Baden-Württemberg', wert: 26.7 },
       { name: 'Schleswig-Holstein', wert: 25.9 },
+      { name: 'Bayern', wert: 25.4 },
       { name: 'Brandenburg', wert: 25.3 },
       { name: 'Niedersachsen', wert: 25.2 },
-      { name: 'Bayern', wert: 25.1 },
       { name: 'Hessen', wert: 23.2 },
     ],
     hinweis:
@@ -1007,6 +1059,72 @@ export const THEMEN: Themenseite[] = [
     },
   },
   {
+    slug: DACH,
+    kategorie: 2,
+    kurzTitel: 'Online-Termine beim Tierarzt im DACH-Vergleich',
+    h1: 'Online-Termine beim Tierarzt: Deutschland, Österreich und Schweiz',
+    titleTag: 'Online-Termine beim Tierarzt: DACH-Vergleich 2026',
+    description:
+      'Wie viele Tierarztpraxen in Deutschland, Österreich und der Schweiz Online-Termine anbieten. Eigene Auszählung von 2.488 Praxis-Websites, mit CSV.',
+    definition:
+      'Rund jede vierte Tierarztpraxis mit Website bietet Online-Termine an: mindestens 26,9 Prozent in Deutschland, 26,6 Prozent in ' +
+      'der Schweiz und 26,1 Prozent in Österreich (Dezember 2026).',
+    lead:
+      'Wir haben dafür am 29.12.2026 die Websites von 2.488 Tierarztpraxen automatisch ausgewertet: 2.062 in Deutschland, 272 in ' +
+      'Österreich und 154 in der Schweiz. Bei Facebook und Instagram unterscheiden sich die Länder deutlich.',
+    statistiken: ['online-termine-dach', 'soziale-netzwerke-dach'],
+    abschnitte: [
+      {
+        h2: 'So haben wir gezählt',
+        absaetze: [
+          'Die Praxislisten stammen aus OpenStreetMap. Dort hatten 351 von 784 Einträgen in Österreich und 188 von 415 in der Schweiz ' +
+            'eine Website. Nach Abzug von Dubletten, nicht erreichbaren Seiten und fremden Inhalten blieben 272 und 154 Praxen.',
+          'Als Online-Buchung zählt ein Link oder ein eingebautes Fenster eines bekannten Buchungssystems auf der Startseite oder auf ' +
+            'bis zu zwei Unterseiten zu Terminen. Kontaktformulare zählen nicht. Für die Schweiz haben wir auch nach französischen und ' +
+            'italienischen Bezeichnungen gesucht.',
+          'Praxen ohne Website oder ohne Eintrag bei OpenStreetMap fehlen. Der Anteil unter allen Praxen eines Landes kann deshalb ' +
+            'niedriger liegen.',
+        ],
+      },
+      {
+        h2: 'Andere Länder, andere Buchungssysteme',
+        absaetze: [
+          'In Österreich und der Schweiz sind Buchungssysteme verbreitet, die in Deutschland kaum vorkommen. Mit der Liste der in ' +
+            'Deutschland üblichen Systeme hätten wir in Österreich nur 11 Prozent gefunden. Wir haben die Liste deshalb für alle drei ' +
+            'Länder erweitert und Deutschland neu gezählt. Der deutsche Wert stieg dadurch von 26,8 auf 26,9 Prozent.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Tierarztpraxen in Österreich bieten Online-Termine an?',
+        antwort:
+          'Mindestens 26,1 Prozent der Praxen mit Website: 71 von 272 ausgewerteten Praxen (Dezember 2026).',
+      },
+      {
+        frage: 'Wie viele Tierarztpraxen in der Schweiz bieten Online-Termine an?',
+        antwort:
+          'Mindestens 26,6 Prozent der Praxen mit Website: 41 von 154 ausgewerteten Praxen (Dezember 2026).',
+      },
+      {
+        frage: 'Wie oft verlinken Praxen WhatsApp?',
+        antwort:
+          'Selten: 3,2 Prozent in der Schweiz, 2,3 Prozent in Deutschland und 2,2 Prozent in Österreich verlinken einen WhatsApp-Kontakt ' +
+          '(Dezember 2026).',
+      },
+    ],
+    video: {
+      datei: 'videos/online-termine-dach.mp4',
+      hochformat: 'videos/online-termine-dach-4x5.mp4',
+      poster: 'videos/online-termine-dach.png',
+      titel: 'Online-Termine beim Tierarzt im DACH-Vergleich',
+      beschreibung:
+        'Animierte Balken: Online-Terminbuchung sowie Facebook und Instagram auf Praxis-Websites in Deutschland, Österreich und der Schweiz. Ohne Ton.',
+      veroeffentlicht: '2026-12-29',
+      sekunden: 15,
+    },
+  },
+  {
     slug: WEBSITES,
     kategorie: 1,
     kurzTitel: 'Websites von Tierarztpraxen in Zahlen',
@@ -1015,7 +1133,7 @@ export const THEMEN: Themenseite[] = [
     description:
       'Eigene Auszählung: Wie viele Tierarztpraxen in Deutschland Online-Termine, WhatsApp, Facebook oder Instagram anbieten. Mit Ländervergleich und CSV.',
     definition:
-      'Mindestens 26,8 Prozent der Tierarztpraxen mit Website in Deutschland bieten dort eine Online-Terminbuchung an. ' +
+      'Mindestens 26,9 Prozent der Tierarztpraxen mit Website in Deutschland bieten dort eine Online-Terminbuchung an. ' +
       'Facebook verlinken 26,5 Prozent, Instagram 21,7 Prozent und WhatsApp 2,3 Prozent (Dezember 2026).',
     lead:
       'Wir haben dafür am 29.12.2026 die Websites von 2.062 Tierarztpraxen automatisch ausgewertet. Eine andere Erhebung zu ' +
@@ -1117,7 +1235,7 @@ export const THEMEN: Themenseite[] = [
       {
         frage: 'Wie viele Tierarztpraxen in Deutschland bieten Online-Termine an?',
         antwort:
-          'Mindestens 26,8 Prozent der Praxen mit Website. Das ergab unsere eigene Auszählung von 2.062 Praxis-Websites im ' +
+          'Mindestens 26,9 Prozent der Praxen mit Website. Das ergab unsere eigene Auszählung von 2.062 Praxis-Websites im ' +
           'Dezember 2026. In der Humanmedizin gaben 40 Prozent der Arztpraxen an, Online-Termine anzubieten (2025).',
       },
       {

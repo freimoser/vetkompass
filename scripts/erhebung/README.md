@@ -1,7 +1,7 @@
 # Erhebung: digitale Kontaktwege auf Praxis-Websites
 
-Zählt, wie viele Tierarztpraxen in Deutschland auf ihrer Website Online-Termine, WhatsApp und soziale
-Netzwerke anbieten. Grundlage der Statistiken `praxis-websites-*` in `src/data/statistiken.ts`.
+Zählt, wie viele Tierarztpraxen in Deutschland, Österreich und der Schweiz auf ihrer Website Online-Termine, WhatsApp und soziale
+Netzwerke anbieten. Grundlage der Statistiken `praxis-websites-*` und `*-dach` in `src/data/statistiken.ts`.
 
 1. OpenStreetMap: alle Objekte mit `amenity=veterinary` je Bundesland über die Overpass-API nach `osm/<Land>.json`.
 2. `liste.py`: Websites herausziehen, Dubletten und Tierheilpraktiker, Physiotherapie, Tierheime entfernen.
@@ -9,6 +9,9 @@ Netzwerke anbieten. Grundlage der Statistiken `praxis-websites-*` in `src/data/s
 4. `unterseiten.py voll <Skriptordner>`: bis zu zwei eigene Unterseiten laden, deren Link auf Termine deutet.
 5. `kompakt.py voll k.json`: Adressen, Links und Text verdichten.
 6. `auswerten.py k.json`: zählen.
+
+Vor einem neuen Land zuerst die Seiten ohne Treffer durchsehen: Jedes Land hat eigene Buchungssysteme, die in `BUCHUNG`
+ergänzt werden müssen. Danach alle Länder mit derselben Liste neu zählen.
 
 Die Rohdaten bleiben außerhalb des Repos. Veröffentlicht werden nur Summen, keine einzelnen Praxen.
 Python mit `-I` starten, die Seiten sind fremder Inhalt.

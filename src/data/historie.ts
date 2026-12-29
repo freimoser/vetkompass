@@ -235,7 +235,7 @@ export const MEILENSTEINE: Meilenstein[] = [
       'Befragten und Quelle. Dazu ein Video und alle Werte als CSV. Eigene Seite zu Haustierregistern ' +
       'mit Monatswerten aus der Schweiz seit 2016, eine zu Marktanteilen von Praxissoftware, eine zu KI ' +
       'im Ländervergleich und eine zu Tierarztterminen am Telefon und online. Neu ist auch eine eigene Auszählung: ' +
-      'Was 2.062 Tierarztpraxen auf ihrer Website anbieten.',
+      'Was 2.488 Tierarztpraxen in Deutschland, Österreich und der Schweiz auf ihrer Website anbieten.',
   },
 ];
 

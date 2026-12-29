@@ -28,7 +28,15 @@ BUCHUNG = {
     'filu':'my.filu.vet/book',
     'Vetera':'my.vetera.com/',
     'Lupa':'store.lupapets.com/booking',
-    'andere':['simplybook','shore.com/','appointmind','setmore.com','acuityscheduling','//cal.com/','tucalendi','calenso','dr-flex','calendar.app.google','calendar.google.com/calendar/appointments','/bookwithme','outlook.office365.com/owa/calendar'],
+    'vet-booking.net':'.vet-booking.net',
+    'VetNative':'bookings.vetnative.com/book',
+    'Diana':'dianaonlineappointments',
+    'localsearch':['booking.localsearch.ch/','booking-widget.services.local.ch/'],
+    'Doctena':'doctena.at/',
+    'oneclic.vet':'oneclic.vet/fr/widget',
+    'monrendezvousveto':'monrendezvousveto.fr/clinique',
+    'sowasol':'terminsuche.sowasol.de/',
+    'andere':['youcanbook.me','simplybook','shore.com/','appointmind','setmore.com','acuityscheduling','//cal.com/','tucalendi','calenso','dr-flex','calendar.app.google','calendar.google.com/calendar/appointments','calendar.google.com/calendar/u/0/appointments','/bookwithme','outlook.office365.com/owa/calendar'],
 }
 KANAL = {
     'Facebook': r'facebook\.com/(?!tr\b|sharer|share|policy|policies|privacy|about|legal|help|plugins|dialog|wix\b)[\w.%-]{3,}',
@@ -50,7 +58,7 @@ def buchung(o):
 
 def wirbt(o):
     """Text wirbt mit Online-Terminen, ein bekanntes System ist nicht verlinkt."""
-    return re.search(r'(?<!t-)online[ -](?:termin|buch)|termin\w*.{0,20}(?<!t-)online|(?<!t-)online.{0,25}termin', o['text'], re.I)
+    return re.search(r'(?<!t-)online[ -](?:termin|buch)|termin\w*.{0,20}(?<!t-)online|(?<!t-)online.{0,25}termin|(?:rendez-?vous|rdv) en ligne|réserver en ligne|appuntament\w* online|prenota\w* online', o['text'], re.I)
 
 
 def praxen(datei):
@@ -64,7 +72,7 @@ def praxen(datei):
             continue
         # Abgelaufene Domains, auf denen heute etwas anderes steht.
         if re.search(r'casino|domain (?:is )?(?:registered|for sale)|domain steht zum verkauf', o['text'][:3000], re.I) or not re.search(
-            r'tierarzt|tierärzt|tieraerzt|tiermedizin|tierklinik|kleintier|pferde|veterin|\bvet', o['text'] + o['ziel'], re.I
+            r'tierarzt|tierärzt|tieraerzt|tiermedizin|tierklinik|kleintier|pferde|veterin|\bvet|vétérin', o['text'] + o['ziel'], re.I
         ):
             continue
         gesehen.add(ziel)
