@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 4 (29.12.2026)
+
+- Neue Seite `/ki-tiermedizin-zahlen`: KI-Nutzung im Ländervergleich (Großbritannien, USA, Kanada, China), Einsatzzwecke, Risiken
+- Neues Video, 21 Sekunden, 3 Szenen, quer (16:9) und hochkant (4:5)
+- 5 neue Statistiken: Ländervergleich, KI-Einsatz in den USA, KI-Einsatz in China, Risiken aus britischer Sicht, Online-Termine in Arztpraxen
+- 2 Artikel mit neuen Zahlen: KI-Dokumentation, Online-Terminvereinbarung
+- Quelle verbessert: britische Zahlen jetzt direkt vom Tierärzteverband BVA statt aus der Presse
+
 ## Durchgang 3 (29.12.2026)
 
 - Neue Seite `/praxissoftware-zahlen`: Marktanteile von Praxissoftware in Nordamerika, Cloud gegen Server, Praxen ohne Software
@@ -32,6 +40,6 @@ Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 - Eigene Auszählung: welche Merkmale die Anbieter nennen, welche Länder belegt sind
 - FINDEFIX: keine Gesamtzahl gefunden, beim Tierschutzbund anfragen
 - Marktanteile von Praxissoftware für Deutschland, Österreich und die Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
-- China-Umfrage zu KI (455 Befragte, Frontiers 2026), Originalzahlen noch nicht gelesen
-- BVA-Umfrage im Original statt über Vet Times
+- Telefonische Erreichbarkeit: Testanrufe bei 5.053 US-Praxen (2025), Original noch nicht gelesen
+- KI-Nutzung unter Tierärzten in Deutschland, Österreich und der Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
 - Hochformat-Video auch für das erste Video

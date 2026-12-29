@@ -233,7 +233,8 @@ export const MEILENSTEINE: Meilenstein[] = [
     text:
       'Zahlen zu KI, Telemedizin und digitalen Kontaktwegen in Tierarztpraxen, je Zahl mit Land, ' +
       'Befragten und Quelle. Dazu ein Video und alle Werte als CSV. Eigene Seite zu Haustierregistern ' +
-      'mit Monatswerten aus der Schweiz seit 2016 und eine zu Marktanteilen von Praxissoftware.',
+      'mit Monatswerten aus der Schweiz seit 2016, eine zu Marktanteilen von Praxissoftware und eine zu KI ' +
+      'im Ländervergleich.',
   },
 ];
 

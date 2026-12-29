@@ -20,6 +20,12 @@ export interface StatistikWert {
   wert: number;
 }
 
+export interface Quelle {
+  titel: string;
+  url: string;
+  geprueft: string;
+}
+
 export interface Statistik {
   id: string;
   gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine';
@@ -41,7 +47,9 @@ export interface Statistik {
   thema?: string;
   /** Was die Zahl nicht zeigt. */
   hinweis: string;
-  quelle: { titel: string; url: string; geprueft: string };
+  quelle: Quelle;
+  /** Bei Vergleichen aus mehreren Erhebungen die übrigen Quellen. */
+  weitereQuellen?: Quelle[];
   /** Lösungsfelder, in deren Artikel der Kernsatz erscheint. */
   felder: number[];
 }
@@ -62,8 +70,19 @@ const DIGITAIL = {
   geprueft: '2026-12-29',
 };
 const BVA = {
-  titel: 'Vet Times: Fifth of vets already using AI daily, BVA survey (29.05.2025)',
-  url: 'https://www.vettimes.com/news/vets/wellbeing-at-work/fifth-of-vets-already-using-ai-daily-bva-survey',
+  titel: 'British Veterinary Association: 1 in 5 vets is already using artificial intelligence in daily work, 29.05.2025',
+  url: 'https://www.bva.co.uk/news-and-blog/news-article/1-in-5-vets-is-already-using-artificial-intelligence-in-daily-work/',
+  geprueft: '2026-12-29',
+};
+const KI = 'ki-tiermedizin-zahlen';
+const CHINA = {
+  titel: 'Li und Lai: The adoption paradox for veterinary professionals in China. Frontiers in Veterinary Science 2026',
+  url: 'https://doi.org/10.3389/fvets.2026.1727001',
+  geprueft: '2026-12-29',
+};
+const INSTINCT = {
+  titel: 'Instinct Science: The State of General Practice Veterinary Care, 2026 Edition (PDF)',
+  url: 'https://instinct.vet/wp-content/uploads/2026/02/Instinct-GP-The-State-of-General-Practice-Veterinary-Care-2026-Edition-2.pdf',
   geprueft: '2026-12-29',
 };
 const BECKER = {
@@ -102,8 +121,102 @@ const jeDezember = (reihe: number[]) =>
 
 export const STATISTIKEN: Statistik[] = [
   {
+    id: 'ki-laendervergleich',
+    gruppe: 'ki',
+    thema: KI,
+    titel: 'Wie verbreitet ist KI in Tierarztpraxen im Ländervergleich?',
+    kern:
+      'Je nach Umfrage nutzen 21 Prozent (Tierärzte in Großbritannien, 2025) bis 83,7 Prozent (Praxisteams in den USA und ' +
+      'Kanada, 2026) KI im tiermedizinischen Beruf. In China waren es 71 Prozent (2025).',
+    land: 'Großbritannien, USA, Kanada, China',
+    befragte: 'China 455, USA (Instinct) 763, USA und Kanada (Digitail) 1.730, Großbritannien nicht genannt',
+    zeitraum: 'Mai 2025 bis August 2026',
+    werte: [
+      { name: 'Großbritannien: Tierärzte, 2025 (BVA)', wert: 21 },
+      { name: 'USA: allgemeine Praxen, Ende 2025 (Instinct)', wert: 48 },
+      { name: 'China: Praxispersonal, Mitte 2025 (Li und Lai)', wert: 71 },
+      { name: 'USA und Kanada: Praxisteams, Mitte 2026 (Digitail und AAHA)', wert: 83.7 },
+    ],
+    hinweis:
+      'Die vier Umfragen fragen verschieden: Instinct zählt Praxen, die anderen zählen Personen. In China wurde auf einem ' +
+      'Kongress und über den Berufsverband geworben, was die Zahl erhöhen kann. Instinct und Digitail verkaufen selbst ' +
+      'Software mit KI. Für Deutschland, Österreich und die Schweiz haben wir keine Umfrage gefunden.',
+    quelle: BVA,
+    weitereQuellen: [INSTINCT, CHINA, DIGITAIL],
+    felder: [4],
+  },
+  {
+    id: 'ki-anwendungen-usa',
+    gruppe: 'ki',
+    thema: KI,
+    titel: 'Wofür setzen Praxen in den USA KI ein?',
+    kern:
+      '63 Prozent der US-Praxen mit KI lassen sie Behandlungsdokumentation schreiben, 38 Prozent nutzen sie als Hilfe bei ' +
+      'Befunden (Ende 2025).',
+    land: 'USA',
+    befragte: '763 Beschäftigte aus allgemeinen Tierarztpraxen, Werte für Praxen mit KI',
+    zeitraum: 'Ende 2025',
+    werte: [
+      { name: 'Behandlungsdokumentation schreiben', wert: 63 },
+      { name: 'Hilfe bei der Befundung', wert: 38 },
+      { name: 'Patientenakten zusammenfassen', wert: 33 },
+      { name: 'Chatbots für Termine und Erinnerungen', wert: 11 },
+      { name: 'Verwaltung und Abrechnung', wert: 7 },
+      { name: 'Lagerverwaltung', wert: 7 },
+      { name: 'Vorhersagen aus Daten', wert: 4 },
+      { name: 'Individuelle Therapiepläne', wert: 3 },
+    ],
+    hinweis: 'Mehrfachnennungen. Auftraggeber Instinct Science verkauft selbst KI-Dokumentation für Tierärzte.',
+    quelle: INSTINCT,
+    felder: [4],
+  },
+  {
+    id: 'ki-anwendungen-china',
+    gruppe: 'ki',
+    thema: KI,
+    titel: 'Wofür nutzen Tierärzte in China KI?',
+    kern:
+      'In China nennen 50,1 Prozent der befragten Fachleute KI für Diagnose und Behandlung und 44,8 Prozent für Dosierung und ' +
+      'Verordnung (2025). Behandlungsakten kommen auf 20,7 Prozent.',
+    land: 'China',
+    befragte: '455 Fachleute, davon 81,5 Prozent Tierärzte',
+    zeitraum: 'Mai bis Juli 2025',
+    werte: [
+      { name: 'Diagnose und Behandlung', wert: 50.1 },
+      { name: 'Dosierung und Verordnung', wert: 44.8 },
+      { name: 'Bildgebung und Röntgen', wert: 24.8 },
+      { name: 'Behandlungsakten', wert: 20.7 },
+    ],
+    hinweis:
+      'Mehrfachnennungen. Gefragt war, welche Anwendungen man kennt oder nutzt, die tatsächliche Nutzung kann also niedriger sein.',
+    quelle: CHINA,
+    felder: [],
+  },
+  {
+    id: 'ki-risiken-grossbritannien',
+    gruppe: 'ki',
+    thema: KI,
+    titel: 'Welche Risiken sehen britische Tierärzte bei KI?',
+    kern:
+      'In Großbritannien nennen 83 Prozent der befragten Tierärzte als Risiko, dass KI-Ergebnisse ohne Zusammenhang gedeutet ' +
+      'werden. Fehlenden Datenschutz nennen 25 Prozent (2025).',
+    land: 'Großbritannien',
+    befragte: 'Tierärzte im Panel „Voice of the Veterinary Profession“ der BVA, Zahl nicht genannt',
+    zeitraum: 'veröffentlicht Mai 2025',
+    werte: [
+      { name: 'Ergebnisse ohne Zusammenhang gedeutet', wert: 83 },
+      { name: 'falsch eingesetzt, ohne Nachkontrolle', wert: 82 },
+      { name: 'Können der Menschen leidet', wert: 68 },
+      { name: 'fehlender Datenschutz', wert: 25 },
+    ],
+    hinweis: 'Mehrfachnennungen. Gefragt wurden alle Tierärzte im Panel, auch solche ohne eigene KI-Nutzung.',
+    quelle: BVA,
+    felder: [4],
+  },
+  {
     id: 'ki-nutzung-nordamerika',
     gruppe: 'ki',
+    thema: KI,
     titel: 'Wie viele Tierarztpraxen nutzen KI?',
     kern:
       'In den USA und Kanada nutzten 2026 laut Digitail und AAHA 83,7 Prozent der befragten ' +
@@ -119,11 +232,12 @@ export const STATISTIKEN: Statistik[] = [
       'Digitail verkauft selbst Praxissoftware mit KI und steht in dieser Marktübersicht. In beiden ' +
       'Jahren wurden verschiedene Personen befragt. Für Deutschland haben wir keine vergleichbare Umfrage gefunden.',
     quelle: DIGITAIL,
-    felder: [4],
+    felder: [],
   },
   {
     id: 'ki-sorgen-nordamerika',
     gruppe: 'ki',
+    thema: KI,
     titel: 'Welche Bedenken haben Praxisteams bei KI?',
     kern:
       '67,4 Prozent der 2026 in den USA und Kanada Befragten sorgen sich um die Zuverlässigkeit von KI, ' +
@@ -144,6 +258,7 @@ export const STATISTIKEN: Statistik[] = [
   {
     id: 'ki-einsatz-grossbritannien',
     gruppe: 'ki',
+    thema: KI,
     titel: 'Wofür setzen britische Tierärzte KI ein?',
     kern:
       'In Großbritannien nutzten 2025 laut Tierärzteverband BVA 21 Prozent der befragten Tierärzte KI im ' +
@@ -158,10 +273,9 @@ export const STATISTIKEN: Statistik[] = [
       { name: 'Verwaltung', wert: 7 },
     ],
     hinweis:
-      'Gelesen im Bericht der Vet Times, nicht in der BVA-Auswertung. Der Bericht sagt nicht eindeutig, ob sich die vier Werte ' +
-      'auf alle Befragten oder nur auf die KI-Nutzer beziehen.',
+      'Die Mitteilung sagt nicht eindeutig, ob sich die vier Werte auf alle Befragten oder nur auf die KI-Nutzer beziehen.',
     quelle: BVA,
-    felder: [4],
+    felder: [],
   },
   {
     id: 'telemedizin-recht-tieraerzte',
@@ -329,6 +443,31 @@ export const STATISTIKEN: Statistik[] = [
     quelle: {
       titel: 'Bitkom: Zwei Drittel vereinbaren Arzttermine online, 22.12.2025',
       url: 'https://www.bitkom.org/Presse/Presseinformation/Zwei-Drittel-vereinbaren-Arzttermine-online',
+      geprueft: '2026-12-29',
+    },
+    felder: [2],
+  },
+  {
+    id: 'online-termine-arztpraxen',
+    gruppe: 'termine',
+    titel: 'Zum Vergleich: Wie viele Arztpraxen bieten Online-Termine an?',
+    kern:
+      'In der Humanmedizin bieten 40 Prozent der Arztpraxen in Deutschland Online-Termine an (2025), 7 Prozentpunkte mehr als ' +
+      'im Vorjahr. Ein Drittel der Praxen rechnet dadurch mit mehr versäumten Terminen.',
+    land: 'Deutschland, Humanmedizin',
+    befragte: '1.719 Praxen, davon 340 psychotherapeutische, repräsentativ gewichtet',
+    zeitraum: 'Juni und Juli 2025',
+    werte: [
+      { name: 'Arztpraxen', wert: 40 },
+      { name: 'psychotherapeutische Praxen', wert: 14 },
+      { name: 'alle Praxen', wert: 31 },
+    ],
+    hinweis:
+      'Praxen mit Online-Terminen berichten laut Studie tendenziell auch häufiger von höheren Ausfallquoten. Ob das an der ' +
+      'Buchung selbst liegt, zeigt die Befragung nicht. Tierarztpraxen wurden nicht befragt.',
+    quelle: {
+      titel: 'IGES Institut für die KBV: PraxisBarometer Digitalisierung 2025, Kurzbericht (PDF)',
+      url: 'https://www.iges.com/sites/igesgruppe/iges/content/e2622/e2634/e5722/e16695/e16696/e16698/attr_objs16700/Praxisbarometer_Digitalisierung_2025_Kurzbericht_IGES_ger.pdf',
       geprueft: '2026-12-29',
     },
     felder: [2],
@@ -552,6 +691,72 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: KI,
+    kategorie: 4,
+    kurzTitel: 'KI in Zahlen',
+    h1: 'Wie viele Tierärzte nutzen KI?',
+    titleTag: 'KI in der Tiermedizin: Zahlen im Ländervergleich',
+    description:
+      'Wie viele Tierärzte KI nutzen, wofür und mit welchen Bedenken: Umfragen aus Großbritannien, den USA, Kanada und China mit Quelle und Diagramm.',
+    definition:
+      'Je nach Land und Umfrage nutzen 21 bis 83,7 Prozent der Befragten KI im tiermedizinischen Beruf (2025 und 2026). ' +
+      'Für Deutschland, Österreich und die Schweiz haben wir keine Umfrage gefunden.',
+    lead:
+      'Die Spanne ist groß, weil die Umfragen verschiedene Gruppen befragen und über ein Jahr auseinanderliegen. ' +
+      'Bei jeder Zahl stehen deshalb Land, Befragte und Auftraggeber.',
+    statistiken: [
+      'ki-laendervergleich',
+      'ki-nutzung-nordamerika',
+      'ki-anwendungen-usa',
+      'ki-anwendungen-china',
+      'ki-einsatz-grossbritannien',
+      'ki-risiken-grossbritannien',
+      'ki-sorgen-nordamerika',
+    ],
+    abschnitte: [
+      {
+        h2: 'Dokumentation in den USA, Diagnose in China',
+        absaetze: [
+          'In den USA schreibt KI vor allem Behandlungsberichte. In China nennen die Befragten zuerst Diagnose und Dosierung, ' +
+            'in Großbritannien die Auswertung von Röntgenbildern.',
+          'Von den Praxen in den USA, die KI nutzen, sagen knapp drei Viertel, dass sie damit effizienter arbeiten (Instinct). ' +
+            'Bei Digitail und AAHA sieht etwa jeder fünfte Befragte bisher keine messbare Wirkung.',
+        ],
+      },
+      {
+        h2: 'Regeln fehlen oft',
+        absaetze: [
+          'Fast ein Drittel der Befragten in den USA und Kanada arbeitet ohne Vorgaben, Schulung oder Ansprechpartner für KI ' +
+            '(Digitail und AAHA, 2026). In China wollen 93,8 Prozent, dass Behörden den Einsatz regeln.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Tierärzte in Deutschland nutzen KI?',
+        antwort:
+          'Das ist öffentlich nicht belegt. Bei einer Suche am 29.12.2026 haben wir keine Umfrage unter Tierärzten in Deutschland, ' +
+          'Österreich oder der Schweiz gefunden.',
+      },
+      {
+        frage: 'Vertrauen Tierhalter der KI?',
+        antwort:
+          'Eher nicht: 66 Prozent der Hunde- und Katzenhalter in Deutschland vertrauen Auskünften von KI-Werkzeugen zur Gesundheit ' +
+          'ihres Tieres eher wenig oder gar nicht (Uelzener Haustier-Studie 2026).',
+      },
+    ],
+    video: {
+      datei: 'videos/ki-tiermedizin-laendervergleich.mp4',
+      hochformat: 'videos/ki-tiermedizin-laendervergleich-4x5.mp4',
+      poster: 'videos/ki-tiermedizin-laendervergleich.png',
+      titel: 'KI in der Tiermedizin: Ländervergleich, Einsatz und Risiken',
+      beschreibung:
+        'Animierte Balken in drei Szenen: Verbreitung nach Ländern, Einsatzzwecke in den USA, Risiken aus Sicht britischer Tierärzte. Ohne Ton.',
+      veroeffentlicht: '2026-12-29',
+      sekunden: 21,
+    },
+  },
   {
     slug: SOFTWARE,
     kategorie: 6,

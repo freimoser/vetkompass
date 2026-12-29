@@ -97,28 +97,52 @@ function linienBild(s, titel, W, HO, sek, dauer) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 
-/** Zwei Balkenszenen nacheinander, in beliebigem Format. */
-function softwareBild(W, HO, sek) {
-  const hoch = HO > W, WECHSEL = 9;
-  const s = STATISTIKEN.find((x) => x.id === (sek < WECHSEL ? 'marktanteile-praxissoftware' : 'cloud-oder-server'));
-  const erste = sek < WECHSEL, t = erste ? sek : sek - WECHSEL;
-  const titel = erste ? 'Praxissoftware in Nordamerika: Anteil der Tierarztpraxen' : 'Wo läuft die Praxissoftware?';
-  const L = hoch ? 70 : 100, werte = erste ? s.werte.slice(0, 10) : s.werte, skala = s.skala ?? 100;
+/**
+ * Balkenszenen nacheinander, in beliebigem Format. Bis zu zwei Werte stehen
+ * groß, längere Listen kompakt; im Querformat dann mit dem Namen links.
+ */
+function balkenSzenen(szenen, W, HO, sek) {
+  const hoch = HO > W;
+  let i = 0, t = sek;
+  while (i < szenen.length - 1 && t >= szenen[i].dauer) t -= szenen[i++].dauer;
+  const { id, titel, unter, anzahl, quelle, namen = {} } = szenen[i];
+  const s = STATISTIKEN.find((x) => x.id === id);
+  const L = hoch ? 70 : 100, werte = s.werte.slice(0, anzahl), skala = s.skala ?? 100, gross = werte.length <= 4;
   let g = `<rect width="${W}" height="${HO}" fill="#f7fbfe"/><rect width="${W}" height="14" fill="#176595"/>`, y = 125;
   for (const z of umbruch(titel, hoch ? 28 : 60)) { g += text(L, y, z, hoch ? 64 : 62, '#0f1419', 'font-weight="700"'); y += 76; }
-  g += text(L, y - 10, 'USA und Kanada, Januar bis März 2026', hoch ? 34 : 36, '#5b6874');
-  y += erste ? 40 : hoch ? 180 : 110;
-  const zeile = Math.min(erste ? 170 : 220, (HO - 110 - y) / werte.length), breit = !erste || hoch;
-  const x0 = breit ? L : 760, voll = W - x0 - (hoch ? 210 : 230), dick = breit ? (erste ? 36 : 90) : 44;
+  g += text(L, y - 10, unter, hoch ? 34 : 36, '#5b6874');
+  y += !gross ? 40 : werte.length > 2 ? 70 : hoch ? 180 : 110;
+  const zeile = Math.min(gross ? 220 : 170, (HO - 110 - y) / werte.length), breit = gross || hoch;
+  const x0 = breit ? L : 760, voll = W - x0 - (hoch ? 210 : 230);
+  const dick = breit ? (gross ? Math.min(90, zeile - 90) : Math.min(52, zeile - 48)) : 44;
   werte.forEach((w, k) => {
     const v = w.wert * sanft((t - 0.4 - k * 0.3) / 1.2), yy = y + k * zeile, by = breit ? yy + 40 : yy + 6;
-    g += text(breit ? L : x0 - 24, breit ? yy + 28 : by + dick - 10, w.name, erste ? 34 : 42, '#333c45', breit ? '' : 'text-anchor="end"');
+    g += text(breit ? L : x0 - 24, breit ? yy + 28 : by + dick - 10, namen[w.name] ?? w.name, gross ? (hoch ? 36 : 42) : 34, '#333c45', breit ? '' : 'text-anchor="end"');
     g += `<rect x="${x0}" y="${by}" width="${voll}" height="${dick}" rx="6" fill="#dceffa"/><rect x="${x0}" y="${by}" width="${Math.max(1, (voll * v) / skala)}" height="${dick}" rx="6" fill="#176595"/>`;
-    g += text(x0 + voll + 20, by + dick - (erste ? 5 : 28), `${v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`, erste ? 40 : 48, '#0f1419', 'font-weight="700"');
+    g += text(x0 + voll + 20, by + dick / 2 + (gross ? 17 : 14), `${v.toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`, gross ? 48 : 40, '#0f1419', 'font-weight="700"');
   });
-  g += text(L, HO - 40, 'Quelle: VetSoftwareHub, PIMS Share Report 2026 · tiermedizin-in-digital.org', hoch ? 25 : 30, '#5b6874');
+  g += text(L, HO - 40, `Quelle: ${quelle} · tiermedizin-in-digital.org`, hoch ? 25 : 30, '#5b6874');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
+const BALKENVIDEOS = {
+  'praxissoftware-zahlen': [
+    { id: 'marktanteile-praxissoftware', dauer: 9, anzahl: 10, titel: 'Praxissoftware in Nordamerika: Anteil der Tierarztpraxen', unter: 'USA und Kanada, Januar bis März 2026', quelle: 'VetSoftwareHub, PIMS Share Report 2026' },
+    { id: 'cloud-oder-server', dauer: 6, titel: 'Wo läuft die Praxissoftware?', unter: 'USA und Kanada, Januar bis März 2026', quelle: 'VetSoftwareHub, PIMS Share Report 2026' },
+  ],
+  'ki-tiermedizin-zahlen': [
+    {
+      id: 'ki-laendervergleich', dauer: 7, titel: 'Wie viele nutzen KI in der Tiermedizin?', unter: 'Vier Umfragen mit verschiedenen Befragten', quelle: 'BVA, Instinct, Li und Lai, Digitail/AAHA',
+      namen: {
+        'Großbritannien: Tierärzte, 2025 (BVA)': 'Großbritannien, Tierärzte, 2025',
+        'USA: allgemeine Praxen, Ende 2025 (Instinct)': 'USA, allgemeine Praxen, Ende 2025',
+        'China: Praxispersonal, Mitte 2025 (Li und Lai)': 'China, Praxispersonal, Mitte 2025',
+        'USA und Kanada: Praxisteams, Mitte 2026 (Digitail und AAHA)': 'USA und Kanada, Praxisteams, Mitte 2026',
+      },
+    },
+    { id: 'ki-anwendungen-usa', dauer: 7, titel: 'Wofür nutzen Praxen in den USA KI?', unter: 'Praxen mit KI, Ende 2025', quelle: 'Instinct Science 2026' },
+    { id: 'ki-risiken-grossbritannien', dauer: 7, titel: 'Welche Risiken sehen britische Tierärzte bei KI?', unter: 'Großbritannien, 2025', quelle: 'British Veterinary Association 2025' },
+  ],
+};
 
 async function schreibe(datei, W, HO, sekunden, zeichne) {
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${HO}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(ROOT, 'public', datei)], { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -152,11 +176,12 @@ if (register.datei.includes(nur)) {
   ]);
   await poster(linienBild(s, titel, 1920, 1080, register.sekunden, register.sekunden), register.poster);
 }
-const software = THEMEN.find((t) => t.slug === 'praxissoftware-zahlen').video;
-if (software.datei.includes(nur)) {
+for (const [slug, szenen] of Object.entries(BALKENVIDEOS)) {
+  const { video } = THEMEN.find((t) => t.slug === slug);
+  if (!video.datei.includes(nur)) continue;
   await Promise.all([
-    schreibe(software.datei, 1920, 1080, software.sekunden, (t) => softwareBild(1920, 1080, t)),
-    schreibe(software.hochformat, 1080, 1350, software.sekunden, (t) => softwareBild(1080, 1350, t)),
+    schreibe(video.datei, 1920, 1080, video.sekunden, (t) => balkenSzenen(szenen, 1920, 1080, t)),
+    schreibe(video.hochformat, 1080, 1350, video.sekunden, (t) => balkenSzenen(szenen, 1080, 1350, t)),
   ]);
-  await poster(softwareBild(1920, 1080, 8.5), software.poster);
+  await poster(balkenSzenen(szenen, 1920, 1080, szenen[0].dauer - 0.5), video.poster);
 }

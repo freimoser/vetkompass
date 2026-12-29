@@ -15,7 +15,7 @@
     "geaendert": "2026-12-29"
   },
   "/entwicklung.html": {
-    "hash": "2cf2ef67a3981cfc",
+    "hash": "be5107f3eb93f067",
     "veroeffentlicht": "2026-10-14",
     "geaendert": "2026-12-29"
   },
@@ -40,8 +40,13 @@
     "geaendert": "2026-12-23"
   },
   "/ki-dokumentation.html": {
-    "hash": "6e79dcac7efcfe10",
+    "hash": "6997dccc80bf1b09",
     "veroeffentlicht": "2026-09-24",
+    "geaendert": "2026-12-29"
+  },
+  "/ki-tiermedizin-zahlen.html": {
+    "hash": "b3db1186b7793c48",
+    "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-29"
   },
   "/klinisches-wissen.html": {
@@ -60,7 +65,7 @@
     "geaendert": "2026-12-23"
   },
   "/online-terminvereinbarung.html": {
-    "hash": "fe4e1fb189e90c44",
+    "hash": "02559d17013965d7",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-29"
   },
@@ -110,7 +115,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "c6dac2fd3d689926",
+    "hash": "64eb342aaa2f0a86",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-29"
   }

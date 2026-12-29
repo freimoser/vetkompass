@@ -2001,6 +2001,7 @@ ${offenlegung(null)}`;
 /* Statistiken                                                        */
 /* ================================================================== */
 
+const quellenVon = (s) => [s.quelle, ...(s.weitereQuellen ?? [])];
 function statistikLink(s) {
   return `${s.thema ? THEMEN_SEITEN.find((t) => t.inhalt.slug === s.thema).datei : ZAHLEN.datei}#${s.id}`;
 }
@@ -2044,7 +2045,7 @@ function statistikKarte(s) {
 ${s.linie ? linienDiagramm(s) : balken(s.werte, wertText(s), max)}
           <p class="angaben">${esc(s.land)} · ${esc(s.zeitraum)} · ${esc(s.befragte)}</p>
           <p class="angaben">${esc(s.hinweis)}</p>
-          <p class="angaben">Quelle: <a href="${esc(s.quelle.url)}" rel="noopener external">${esc(s.quelle.titel)}</a>, gelesen am ${datumDe(s.quelle.geprueft)}</p>
+          <p class="angaben">${s.weitereQuellen ? 'Quellen' : 'Quelle'}: ${quellenVon(s).map((q) => `<a href="${esc(q.url)}" rel="noopener external">${esc(q.titel)}</a>`).join('; ')}, gelesen am ${datumDe(s.quelle.geprueft)}</p>
         </article>`;
 }
 const statistikVerweis = (s) => `        <article class="statistik" id="${s.id}">
@@ -2084,7 +2085,7 @@ function statistikCsv() {
   const kopf = ['Statistik', 'Merkmal', 'Wert', 'Einheit', 'Land', 'Zeitraum', 'Befragte', 'Quelle', 'Quelladresse'];
   const zeilenCsv = [
     ...STATISTIKEN.flatMap((s) =>
-      s.werte.map((w) => [s.titel, w.name, csvZahl(w.wert), { tiere: 'Tiere', mindestens: 'Downloads, mindestens' }[s.einheit] ?? 'Prozent', s.land, s.zeitraum, s.befragte, s.quelle.titel, s.quelle.url]),
+      s.werte.map((w) => [s.titel, w.name, csvZahl(w.wert), { tiere: 'Tiere', mindestens: 'Downloads, mindestens' }[s.einheit] ?? 'Prozent', s.land, s.zeitraum, s.befragte, quellenVon(s).map((q) => q.titel).join(' | '), quellenVon(s).map((q) => q.url).join(' | ')]),
     ),
     ...FELD_ZAHLEN.map((f) => ['Anbieter je Lösungsfeld', f.name, f.wert, 'Anbieter', 'DACH', datumDe(STAND), '', `${MARKE}, eigene Auszählung`, absolut(ZAHLEN.pfad).replace(/\.html$/, '')]),
   ];
@@ -2110,7 +2111,7 @@ function zahlenSeite() {
         </p>
         <p>
           Bei jeder Zahl stehen Land, Zeitraum, Befragte und Quelle. Für Deutschland gibt es bisher
-          wenige Erhebungen, deshalb stehen hier auch Zahlen aus Nordamerika und Großbritannien.
+          wenige Erhebungen, deshalb stehen hier auch Zahlen aus Nordamerika, Großbritannien und China.
           Auf Deutschland übertragen lassen sie sich nicht ohne Weiteres.
         </p>
       </div>
@@ -2156,7 +2157,7 @@ ${balken(FELD_ZAHLEN, (n) => String(n), FELD_ZAHLEN[0].wert)}
 ${weiterlesen(ZAHLEN.pfad)}
 ${offenlegung(null)}`;
 
-  const quellen = [...new Map(STATISTIKEN.map((s) => [s.quelle.url, s.quelle])).values()];
+  const quellen = [...new Map(STATISTIKEN.flatMap(quellenVon).map((q) => [q.url, q])).values()];
   return seite({
     pfad: ZAHLEN.pfad,
     titleTag,
@@ -2193,7 +2194,7 @@ ${offenlegung(null)}`;
 function themenSeite(seiteInfo) {
   const t = seiteInfo.inhalt;
   const stats = t.statistiken.map((id) => STATISTIKEN.find((s) => s.id === id));
-  const quellen = stats.map((s) => s.quelle);
+  const quellen = [...new Map(stats.flatMap(quellenVon).map((q) => [q.url, q])).values()];
   const koerper = `
       <h1>${esc(t.h1)}</h1>
 
@@ -2504,7 +2505,7 @@ function volltext() {
   teile.push('---', '', '## Die digitale Tierarztpraxis in Zahlen', '', `Quelle: ${absolut(ZAHLEN.pfad)}`, '');
   for (const s of STATISTIKEN) {
     teile.push(`### ${s.titel}`, '', md(s.kern), '', s.werte.map((w) => `- ${w.name}: ${wertText(s)(w.wert)}`).join('\n'), '');
-    teile.push(`${s.land}, ${s.zeitraum}, ${s.befragte}. ${md(s.hinweis)} Quelle: [${s.quelle.titel}](${s.quelle.url})`, '');
+    teile.push(`${s.land}, ${s.zeitraum}, ${s.befragte}. ${md(s.hinweis)} Quelle: ${quellenVon(s).map((q) => `[${q.titel}](${q.url})`).join('; ')}`, '');
   }
   teile.push('### Anbieter je Lösungsfeld (eigene Auszählung)', '', FELD_ZAHLEN.map((f) => `- ${f.name}: ${f.wert}`).join('\n'), '');
   for (const { pfad, inhalt: t } of THEMEN_SEITEN) {
