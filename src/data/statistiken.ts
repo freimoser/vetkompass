@@ -131,6 +131,13 @@ const VETSTORIA = {
   geprueft: '2026-12-29',
 };
 const VETSTORIA_BEFRAGTE = '2.000 Tierhalter, je 1.000 in Großbritannien und Australien';
+const PRAXISWAHL = 'tierarztpraxis-auswahl-zahlen';
+const CMA = {
+  titel: 'Competition and Markets Authority: How people purchase veterinary services, 2025 (PDF)',
+  url: 'https://assets.publishing.service.gov.uk/media/67a3e676567402152f553cc3/How_people_purchase_veterinary_services_-_Demand.pdf',
+  geprueft: '2026-12-30',
+};
+const CMA_BEFRAGTE = '2.376 Tierhalter, befragt für die britische Wettbewerbsbehörde CMA';
 const WEBSITES = 'tierarztpraxen-websites-zahlen';
 /** Eigene Erhebung, Ablauf und Skripte unter scripts/erhebung/. */
 const AUSZAEHLUNG = {
@@ -432,6 +439,148 @@ export const STATISTIKEN: Statistik[] = [
     hinweis: 'Gefragt waren Tierhalter und ihre eigene Nutzung. Über KI in der Praxis sagt die Frage nichts. Auftraggeber ist ein Tierversicherer.',
     quelle: UELZENER,
     felder: [4],
+  },
+  {
+    id: 'praxiswahl-gruende',
+    gruppe: 'tierhalter',
+    thema: PRAXISWAHL,
+    titel: 'Wonach wählen Tierhalter ihre Tierarztpraxis aus?',
+    kern:
+      '68 Prozent der Tierhalter in Großbritannien achten bei der Wahl der Tierarztpraxis auf die Lage, 44 Prozent auf Empfehlungen und 19 Prozent auf Online-Bewertungen (2024).',
+    land: 'Großbritannien',
+    befragte: `${CMA_BEFRAGTE}. Die Frage ging an alle, die seit weniger als zehn Jahren bei ihrer Praxis sind`,
+    zeitraum: 'Ende 2024',
+    werte: [
+      { name: 'Lage', wert: 68 },
+      { name: 'Empfehlung', wert: 44 },
+      { name: 'Eindruck von Praxis, Team oder Website', wert: 29 },
+      { name: 'freie Termine', wert: 28 },
+      { name: 'Leistungen', wert: 26 },
+      { name: 'Öffnungszeiten', wert: 26 },
+      { name: 'Preise', wert: 25 },
+      { name: 'Parkplatz und Anfahrt', wert: 25 },
+      { name: 'Eigentümer der Praxis', wert: 21 },
+      { name: 'Online-Bewertungen', wert: 19 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich. Die Behörde hat zufällig ausgewählte Haushalte angeschrieben. Sie hält für möglich, dass Halter mit Tierversicherung zu stark vertreten sind.',
+    quelle: CMA,
+    felder: [10],
+  },
+  {
+    id: 'praxiswahl-weg',
+    gruppe: 'tierhalter',
+    thema: PRAXISWAHL,
+    titel: 'Wie sind Tierhalter auf ihre Praxis gekommen?',
+    kern:
+      '49 Prozent der Tierhalter in Großbritannien und Australien kamen über eine Empfehlung zu ihrer Praxis, 26 Prozent über eine Suchmaschine und 6 Prozent über einen KI-Chatbot (Oktober 2025).',
+    land: 'Großbritannien und Australien',
+    befragte: VETSTORIA_BEFRAGTE,
+    zeitraum: 'Oktober 2025',
+    werte: [
+      { name: 'Empfehlung', wert: 49 },
+      { name: 'Online-Bewertungen', wert: 31 },
+      { name: 'Suchmaschine', wert: 26 },
+      { name: 'im Vorbeigehen gesehen', wert: 21 },
+      { name: 'einzige Praxis in der Gegend', wert: 18 },
+      { name: 'soziale Netzwerke', wert: 16 },
+      { name: 'KI-Chatbot', wert: 6 },
+    ],
+    hinweis:
+      'Auftraggeber ist Vetstoria, ein Anbieter von Online-Buchung und Websites für Tierarztpraxen. Mehrere Antworten waren möglich.',
+    quelle: VETSTORIA,
+    felder: [1],
+  },
+  {
+    id: 'bewertungen-nach-alter',
+    gruppe: 'tierhalter',
+    thema: PRAXISWAHL,
+    titel: 'Wer liest Online-Bewertungen vor der Wahl einer Tierarztpraxis?',
+    kern:
+      '88 Prozent der Tierhalter unter 35 Jahren in Großbritannien und Australien lesen vor der Wahl einer Praxis immer oder meistens Online-Bewertungen. Ab 55 Jahren sind es 54 Prozent (Oktober 2025).',
+    land: 'Großbritannien und Australien',
+    befragte: VETSTORIA_BEFRAGTE,
+    zeitraum: 'Oktober 2025',
+    werte: [
+      { name: '18 bis 34 Jahre', wert: 88 },
+      { name: '35 bis 54 Jahre', wert: 75 },
+      { name: 'ab 55 Jahren', wert: 54 },
+    ],
+    hinweis:
+      'Auftraggeber ist Vetstoria, ein Anbieter von Online-Buchung und Websites für Tierarztpraxen. Die Werte fassen die Antworten „immer“ und „meistens“ zusammen.',
+    quelle: VETSTORIA,
+    felder: [],
+  },
+  {
+    id: 'website-verlassen',
+    gruppe: 'websites',
+    thema: PRAXISWAHL,
+    titel: 'Warum verlassen Tierhalter die Website einer Praxis?',
+    kern:
+      '48 Prozent der Tierhalter in Großbritannien und Australien würden eine Praxis-Website verlassen, weil Angaben wie Öffnungszeiten oder Leistungen fehlen (Oktober 2025).',
+    land: 'Großbritannien und Australien',
+    befragte: VETSTORIA_BEFRAGTE,
+    zeitraum: 'Oktober 2025',
+    werte: [
+      { name: 'gesuchte Angaben nicht gefunden', wert: 48 },
+      { name: 'Angaben wirken veraltet', wert: 41 },
+      { name: 'Seite lädt nicht richtig', wert: 39 },
+      { name: 'keine Online-Buchung', wert: 38 },
+      { name: 'Team nicht vorgestellt', wert: 30 },
+      { name: 'schlecht auf dem Handy', wert: 28 },
+      { name: 'Links oder Knöpfe defekt', wert: 28 },
+    ],
+    hinweis:
+      'Auftraggeber ist Vetstoria, ein Anbieter von Online-Buchung und Websites für Tierarztpraxen. Mehrere Antworten waren möglich.',
+    quelle: VETSTORIA,
+    felder: [13],
+  },
+  {
+    id: 'wichtig-digitaler-service',
+    gruppe: 'apps',
+    thema: PRAXISWAHL,
+    titel: 'Welche digitalen Dienste sind Tierhaltern wichtig?',
+    kern:
+      '89 Prozent der Tierhalter in Großbritannien und Australien finden Erinnerungen an Termine und Impfungen wichtig, 82 Prozent den Zugriff auf die Gesundheitsdaten ihres Tieres (Oktober 2025).',
+    land: 'Großbritannien und Australien',
+    befragte: VETSTORIA_BEFRAGTE,
+    zeitraum: 'Oktober 2025',
+    werte: [
+      { name: 'Erinnerung an Termine und Impfungen', wert: 89 },
+      { name: 'Zusammenfassung nach dem Besuch', wert: 85 },
+      { name: 'Termine jederzeit online buchen', wert: 84 },
+      { name: 'Zugriff auf Gesundheitsdaten', wert: 82 },
+      { name: 'Rezepte online nachbestellen', wert: 75 },
+      { name: 'Tipps auf der Praxis-Website', wert: 74 },
+      { name: 'Textnachricht oder Chat', wert: 71 },
+      { name: 'Formulare vorab ausfüllen', wert: 71 },
+      { name: 'am Handy bezahlen', wert: 70 },
+      { name: 'Treuepunkte', wert: 49 },
+    ],
+    hinweis:
+      'Auftraggeber ist Vetstoria, ein Anbieter von Online-Buchung und Websites für Tierarztpraxen.',
+    quelle: VETSTORIA,
+    felder: [9],
+  },
+  {
+    id: 'telemedizin-grossbritannien',
+    gruppe: 'telemedizin',
+    thema: PRAXISWAHL,
+    titel: 'Wie viele Tierhalter nutzen Telemedizin in Großbritannien?',
+    kern:
+      '7 Prozent der Tierhalter in Großbritannien haben in den vergangenen zwei Jahren Telemedizin für ihr Tier genutzt, 3 Prozent nutzen sie weiterhin (2024).',
+    land: 'Großbritannien',
+    befragte: CMA_BEFRAGTE,
+    zeitraum: 'Ende 2024',
+    skala: 20,
+    werte: [
+      { name: 'in den vergangenen zwei Jahren genutzt', wert: 7 },
+      { name: 'nutzen sie weiterhin', wert: 3 },
+    ],
+    hinweis:
+      'Befragt wurden nur Halter, die in den vergangenen zwei Jahren in einer Praxis waren. Wer ausschließlich Online-Dienste nutzt, fehlt deshalb.',
+    quelle: CMA,
+    felder: [7],
   },
   {
     id: 'ki-fachartikel',
@@ -1226,6 +1375,73 @@ export const THEMEN: Themenseite[] = [
         'Animierte Balken in drei Szenen: Verbreitung nach Ländern, Einsatzzwecke in den USA, Risiken aus Sicht britischer Tierärzte. Ohne Ton.',
       veroeffentlicht: '2026-12-29',
       sekunden: 21,
+    },
+  },
+  {
+    slug: PRAXISWAHL,
+    kategorie: 1,
+    kurzTitel: 'Wahl der Tierarztpraxis in Zahlen',
+    h1: 'Wie wählen Tierhalter ihre Tierarztpraxis aus?',
+    titleTag: 'Wie Tierhalter ihre Tierarztpraxis auswählen: Zahlen',
+    description:
+      'Lage, Empfehlung, Online-Bewertungen, Website: Wonach Tierhalter ihre Tierarztpraxis auswählen. Umfragen aus Großbritannien und Australien mit CSV.',
+    definition:
+      'In Großbritannien achten 68 Prozent der Tierhalter bei der Wahl der Praxis auf die Lage und 44 Prozent auf Empfehlungen. ' +
+      'Online-Bewertungen nennen 19 Prozent (Wettbewerbsbehörde CMA, 2024).',
+    lead:
+      'Die Zahlen stammen aus einer Befragung der britischen Wettbewerbsbehörde und einer Umfrage im Auftrag des Softwareanbieters ' +
+      'Vetstoria. Für Deutschland, Österreich und die Schweiz haben wir bei einer Suche am 30.12.2026 keine Umfrage zu dieser Frage gefunden.',
+    statistiken: [
+      'praxiswahl-gruende',
+      'praxiswahl-weg',
+      'bewertungen-nach-alter',
+      'website-verlassen',
+      'wichtig-digitaler-service',
+      'telemedizin-grossbritannien',
+    ],
+    abschnitte: [
+      {
+        h2: 'Wo sich die beiden Umfragen unterscheiden',
+        absaetze: [
+          'Online-Bewertungen kommen bei der Behörde auf 19 Prozent, bei Vetstoria auf 31 Prozent. Beide fragen verschieden: Die Behörde ' +
+            'will wissen, was bei der Wahl eine Rolle spielte, Vetstoria, wie die Wahl zustande kam. Vetstoria verkauft außerdem Websites ' +
+            'und Online-Buchung.',
+          'Noch größer ist der Abstand beim Wechsel der Praxis. Laut Vetstoria halten es 35 Prozent für wahrscheinlich, dass sie im ' +
+            'nächsten Jahr wechseln. Laut Behörde haben in den zwölf Monaten vor der Befragung 3 Prozent von sich aus gewechselt.',
+        ],
+      },
+      {
+        h2: 'Die Hälfte vergleicht nicht',
+        absaetze: [
+          '51 Prozent der Befragten in Großbritannien haben nur eine einzige Praxis in Betracht gezogen. 29 Prozent haben zwei verglichen, ' +
+            '15 Prozent drei oder mehr (CMA). 35 Prozent haben ihre Praxis ausgesucht, bevor das Tier eine Behandlung brauchte. ' +
+            'Gefragt wurden dazu nur Halter, die seit weniger als zehn Jahren bei ihrer Praxis sind.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie wichtig ist die Website bei der Wahl der Tierarztpraxis?',
+        antwort:
+          '29 Prozent der Tierhalter in Großbritannien und Australien haben sich schon einmal wegen der Website gegen eine Praxis ' +
+          'entschieden. 60 Prozent haben das noch nie getan (Vetstoria, Oktober 2025).',
+      },
+      {
+        frage: 'Suchen Tierhalter mit KI nach einer Tierarztpraxis?',
+        antwort:
+          'Bisher wenige: 6 Prozent der Tierhalter in Großbritannien und Australien nennen einen KI-Chatbot als Weg zu ihrer Praxis ' +
+          '(Vetstoria, Oktober 2025). Für Deutschland haben wir keine belegte Zahl gefunden.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarztpraxis-auswahl.mp4',
+      hochformat: 'videos/tierarztpraxis-auswahl-4x5.mp4',
+      poster: 'videos/tierarztpraxis-auswahl.png',
+      titel: 'Wie Tierhalter ihre Tierarztpraxis auswählen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Gründe für die Wahl der Praxis, Weg zur Praxis, Online-Bewertungen nach Alter, Schwächen von Websites. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 29,
     },
   },
   {

@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarztpraxis-auswahl-zahlen': [
+    { id: 'praxiswahl-gruende', dauer: 9, titel: 'Wonach Tierhalter ihre Praxis auswählen', unter: 'Großbritannien, 2024, mehrere Antworten möglich', quelle: 'Wettbewerbsbehörde CMA, 2025', namen: { 'Eindruck von Praxis, Team oder Website': 'Eindruck von Praxis und Team' } },
+    { id: 'praxiswahl-weg', dauer: 7, titel: 'So kamen Tierhalter zu ihrer Praxis', unter: 'Großbritannien und Australien, Oktober 2025', quelle: 'Vetstoria, Pet Parent Report 2026' },
+    { id: 'bewertungen-nach-alter', dauer: 6, titel: 'Wer liest vorher Online-Bewertungen?', unter: 'Immer oder meistens, UK und Australien, 2025', quelle: 'Vetstoria, Pet Parent Report 2026' },
+    { id: 'website-verlassen', dauer: 7, titel: 'Warum Tierhalter Praxis-Websites verlassen', unter: 'Großbritannien und Australien, Oktober 2025', quelle: 'Vetstoria, Pet Parent Report 2026' },
+  ],
   'ki-forschung-tiermedizin-zahlen': [
     { id: 'ki-fachartikel', dauer: 8, titel: 'Fachartikel zu KI in der Tiermedizin', unter: 'Neu in PubMed je Jahr, weltweit, 2026 bis 29.12.', quelle: 'PubMed, eigene Abfrage vom 29.12.2026' },
     { id: 'ki-fachartikel-themen', dauer: 7, titel: 'Worum geht es in den KI-Artikeln?', unter: '323 Fachartikel aus 2026, mehrere Themen möglich', quelle: 'PubMed, eigene Abfrage vom 29.12.2026' },

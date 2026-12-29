@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 10 (30.12.2026)
+
+- Neue Seite `/tierarztpraxis-auswahl-zahlen`: wie Tierhalter ihre Praxis finden und auswählen
+- Neues Video, 29 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- 6 neue Statistiken: Gründe für die Wahl, Weg zur Praxis, Bewertungen nach Alter, Schwächen von Websites, digitale Dienste, Telemedizin in Großbritannien
+- 5 Artikel mit neuen Zahlen: Suchmaschinen, Sichtbarkeit, Praxismarketing, Tierhalter-App, Online-Videosprechstunde
+- Neue Quelle: Befragung der britischen Wettbewerbsbehörde mit 2.376 Tierhaltern
+
 ## Durchgang 9 (29.12.2026)
 
 - Neue Seite `/ki-forschung-tiermedizin-zahlen`: Fachartikel zu KI und Telemedizin je Jahr, ausgezählt in PubMed
@@ -81,6 +89,7 @@ Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
 - Eigene Auszählung: welche Merkmale die Anbieter nennen, welche Länder belegt sind
 - Google-Suchvolumen über mehrere Jahre (Notdienst, Online-Termin, Online-Tierarzt): DataForSEO-Guthaben ist aufgebraucht
+- Wahl der Tierarztpraxis in Deutschland, Österreich und der Schweiz: keine Umfrage gefunden
 - FINDEFIX: keine Gesamtzahl gefunden, beim Tierschutzbund anfragen
 - Marktanteile von Praxissoftware für Deutschland, Österreich und die Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
 - KI-Nutzung unter Tierärzten in Deutschland, Österreich und der Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
