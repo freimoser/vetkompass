@@ -2118,7 +2118,7 @@ function zahlenSeite() {
       <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · ${geaendertAm(ZAHLEN.pfad)}</p>
 
       <ul class="kennzahlen">
-${kennzahl('ki-nutzung-nordamerika', 1, 'nutzen KI in Praxen in den USA und Kanada (2026)')}
+${kennzahl('ki-sprachmodelle-dach', 2, 'der Befragten aus der Tiermedizin in Deutschland nutzen Sprachmodelle wie ChatGPT (2026)')}
 ${kennzahl('digitaler-kontakt-tierhalter', 0, 'der befragten Tierhalter in Deutschland haben ihre Praxis digital kontaktiert')}
 ${kennzahl('telemedizin-recht-tieraerzte', 0, 'der befragten Tierärzte in Deutschland finden Telemedizin unzureichend geregelt')}
         <li><strong>${providers.length}</strong><span>Anbieter digitaler Lösungen in dieser Übersicht</span></li>

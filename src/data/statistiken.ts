@@ -77,6 +77,14 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const KI_EUROPA = 'ki-tieraerzte-europa-zahlen';
+const FVE = {
+  titel: 'Federation of Veterinarians of Europe: Survey of the Veterinary Profession in Europe 2026 (PDF)',
+  url: 'https://fve.org/cms/wp-content/uploads/FVE-4th-VetSurvey.pdf',
+  geprueft: '2026-12-30',
+};
+const FVE_BASIS = '11.341 Personen aus 37 Ländern, fast alle Tierärzte, dazu einige Fachangestellte';
+const FVE_BEFRAGTE = 'europaweit 9.389 Antworten auf diese Frage, fast alle von Tierärzten, dazu einige Fachangestellte';
 const CHINA = {
   titel: 'Li und Lai: The adoption paradox for veterinary professionals in China. Frontiers in Veterinary Science 2026',
   url: 'https://doi.org/10.3389/fvets.2026.1727001',
@@ -162,6 +170,161 @@ const jeDezember = (reihe: number[]) =>
 
 export const STATISTIKEN: Statistik[] = [
   {
+    id: 'ki-sprachmodelle-dach',
+    gruppe: 'ki',
+    thema: KI_EUROPA,
+    titel: 'Wie viele Tierärzte in Deutschland, Österreich und der Schweiz nutzen Sprachmodelle wie ChatGPT?',
+    kern:
+      '40 Prozent der Befragten aus der Tiermedizin in Deutschland nutzen im Beruf offene Sprachmodelle wie ChatGPT oder Gemini. In Österreich sind es 38 Prozent, in der Schweiz 62 Prozent (FVE, Anfang 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: `${FVE_BEFRAGTE}. An der ganzen Umfrage nahmen 1.195 Tierärzte aus Deutschland teil, 653 aus Österreich und 114 aus der Schweiz`,
+    zeitraum: 'Dezember 2025 bis März 2026',
+    werte: [
+      { name: 'Schweiz', wert: 62 },
+      { name: 'Europa insgesamt', wert: 45 },
+      { name: 'Deutschland', wert: 40 },
+      { name: 'Österreich', wert: 38 },
+    ],
+    hinweis:
+      'Die Umfrage ist laut FVE nicht repräsentativ. Wie viele Personen je Land die Frage zu KI beantwortet haben, nennt der Bericht nicht. In der Schweiz sind die Befragten im Schnitt 40 Jahre alt, in Deutschland 47, das kann einen Teil des Abstands erklären.',
+    quelle: FVE,
+    felder: [4, 11],
+  },
+  {
+    id: 'ki-werkzeuge-dach',
+    gruppe: 'ki',
+    thema: KI_EUROPA,
+    titel: 'Welche KI-Werkzeuge nutzen Tierärzte in Deutschland?',
+    kern:
+      '9 Prozent der Befragten aus der Tiermedizin in Deutschland nutzen KI-Chatbots und Assistenten, 8 Prozent KI in der Diagnostik und 6 Prozent automatische Diktate (FVE, Anfang 2026).',
+    land: 'Deutschland',
+    befragte: FVE_BEFRAGTE,
+    zeitraum: 'Dezember 2025 bis März 2026',
+    werte: [
+      { name: 'offene Sprachmodelle wie ChatGPT oder Gemini', wert: 40 },
+      { name: 'Auswertung von Sensoren, etwa Halsbänder', wert: 12 },
+      { name: 'KI-Chatbots und Assistenten', wert: 9 },
+      { name: 'KI in der Diagnostik, etwa für Röntgenbilder', wert: 8 },
+      { name: 'automatisches Diktat', wert: 6 },
+    ],
+    hinweis:
+      'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. Wie viele Befragte in Deutschland gar keine KI nutzen, steht nicht im Bericht, für ganz Europa sind es 44 Prozent.',
+    quelle: FVE,
+    felder: [4],
+  },
+  {
+    id: 'ki-sprachmodelle-europa',
+    gruppe: 'ki',
+    thema: KI_EUROPA,
+    titel: 'Wie viele Tierärzte in Europa nutzen ChatGPT und andere Sprachmodelle?',
+    kern:
+      '45 Prozent der Befragten aus der Tiermedizin in Europa nutzen im Beruf offene Sprachmodelle wie ChatGPT oder Gemini. Die Spanne reicht von 28 Prozent in Schweden bis 63 Prozent in Kroatien, Griechenland und Norwegen (FVE, Anfang 2026).',
+    land: 'Europa, 23 Länder',
+    befragte: FVE_BEFRAGTE,
+    zeitraum: 'Dezember 2025 bis März 2026',
+    werte: [
+      { name: 'Kroatien', wert: 63 },
+      { name: 'Griechenland', wert: 63 },
+      { name: 'Norwegen', wert: 63 },
+      { name: 'Albanien', wert: 62 },
+      { name: 'Schweiz', wert: 62 },
+      { name: 'Spanien', wert: 55 },
+      { name: 'Portugal', wert: 54 },
+      { name: 'Belgien', wert: 53 },
+      { name: 'Dänemark', wert: 53 },
+      { name: 'Finnland', wert: 51 },
+      { name: 'Ungarn', wert: 47 },
+      { name: 'Nordmazedonien', wert: 47 },
+      { name: 'Tschechien', wert: 46 },
+      { name: 'Italien', wert: 46 },
+      { name: 'Lettland', wert: 45 },
+      { name: 'Polen', wert: 44 },
+      { name: 'Niederlande', wert: 42 },
+      { name: 'Deutschland', wert: 40 },
+      { name: 'Österreich', wert: 38 },
+      { name: 'Frankreich', wert: 38 },
+      { name: 'Großbritannien', wert: 36 },
+      { name: 'Irland', wert: 35 },
+      { name: 'Schweden', wert: 28 },
+    ],
+    hinweis:
+      'Die Umfrage ist laut FVE nicht repräsentativ. In kleinen Ländern antworteten teils weniger als 100 Personen. Die Tabelle im Bericht nennt außerdem die Slowakei, von dort kamen aber nur 9 Antworten. Diese Zeile haben wir weggelassen.',
+    quelle: FVE,
+    felder: [],
+  },
+  {
+    id: 'ki-werkzeuge-europa',
+    gruppe: 'ki',
+    thema: KI_EUROPA,
+    titel: 'Welche KI-Werkzeuge nutzen Tierärzte in Europa?',
+    kern:
+      '44 Prozent der Befragten aus der Tiermedizin in Europa nutzen keine KI-Werkzeuge. Offene Sprachmodelle nutzen 45 Prozent, automatisches Diktat 5 Prozent (FVE, Anfang 2026).',
+    land: 'Europa',
+    befragte: FVE_BEFRAGTE,
+    zeitraum: 'Dezember 2025 bis März 2026',
+    werte: [
+      { name: 'offene Sprachmodelle wie ChatGPT oder Gemini', wert: 45 },
+      { name: 'keine KI-Werkzeuge', wert: 44 },
+      { name: 'Auswertung von Sensoren, etwa Halsbänder', wert: 9 },
+      { name: 'KI in der Diagnostik, etwa für Röntgenbilder', wert: 7 },
+      { name: 'KI-Chatbots und Assistenten', wert: 7 },
+      { name: 'automatisches Diktat', wert: 5 },
+      { name: 'andere', wert: 2 },
+    ],
+    hinweis:
+      'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. Die Werte sind nach der Zahl der Tierärzte je Land gewichtet.',
+    quelle: FVE,
+    felder: [],
+  },
+  {
+    id: 'digitale-faehigkeiten-europa',
+    gruppe: 'ki',
+    thema: KI_EUROPA,
+    titel: 'Was brauchen Tierärzte für die nächsten fünf Jahre?',
+    kern:
+      '50 Prozent der Befragten aus der Tiermedizin in Europa halten bessere digitale Fähigkeiten für wichtig, um die nächsten fünf Jahre zu meistern. 2023 waren es 47 Prozent (FVE, Anfang 2026).',
+    land: 'Europa',
+    befragte: FVE_BASIS,
+    zeitraum: 'Dezember 2025 bis März 2026',
+    werte: [
+      { name: 'mehr Spezialisierung', wert: 54 },
+      { name: 'bessere digitale Fähigkeiten', wert: 50 },
+      { name: 'mehr kaufmännische Schulung', wert: 39 },
+      { name: 'bessere Kommunikation', wert: 38 },
+      { name: 'mehr Regeln für den Beruf', wert: 30 },
+      { name: 'weniger Regeln und Bürokratie', wert: 25 },
+    ],
+    hinweis:
+      'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
+    quelle: FVE,
+    felder: [14],
+  },
+  {
+    id: 'fortbildungsstunden-europa',
+    gruppe: 'ki',
+    thema: KI_EUROPA,
+    titel: 'Wie viele Stunden bilden sich Tierärzte im Jahr fort?',
+    kern:
+      'Tierärzte in Europa bilden sich nach eigener Angabe im Schnitt 47 Stunden im Jahr fort. 2023 waren es 45 Stunden, 2018 waren es 40 (FVE, Anfang 2026).',
+    land: 'Europa',
+    befragte: '8.372 Antworten auf diese Frage',
+    zeitraum: 'Dezember 2025 bis März 2026',
+    werte: [
+      { name: 'bis 10 Stunden', wert: 7 },
+      { name: '11 bis 20 Stunden', wert: 16 },
+      { name: '21 bis 30 Stunden', wert: 15 },
+      { name: '31 bis 40 Stunden', wert: 20 },
+      { name: '41 bis 50 Stunden', wert: 15 },
+      { name: '51 bis 75 Stunden', wert: 8 },
+      { name: '76 bis 100 Stunden', wert: 14 },
+      { name: 'über 100 Stunden', wert: 5 },
+    ],
+    hinweis:
+      'Die Umfrage ist laut FVE nicht repräsentativ. Wie viel davon online stattfindet, wurde nicht ausgewiesen.',
+    quelle: FVE,
+    felder: [14],
+  },
+  {
     id: 'ki-laendervergleich',
     gruppe: 'ki',
     thema: KI,
@@ -181,7 +344,7 @@ export const STATISTIKEN: Statistik[] = [
     hinweis:
       'Die vier Umfragen fragen verschieden: Instinct zählt Praxen, die anderen zählen Personen. In China wurde auf einem ' +
       'Kongress und über den Berufsverband geworben, was die Zahl erhöhen kann. Instinct und Digitail verkaufen selbst ' +
-      'Software mit KI. Für Deutschland, Österreich und die Schweiz haben wir keine Umfrage gefunden.',
+      'Software mit KI. Werte für Deutschland, Österreich und die Schweiz stehen auf der Seite „KI bei Tierärzten in Europa“.',
     quelle: BVA,
     weitereQuellen: [INSTINCT, CHINA, DIGITAIL],
     felder: [4],
@@ -1312,6 +1475,68 @@ export interface Video {
 
 export const THEMEN: Themenseite[] = [
   {
+    slug: KI_EUROPA,
+    kategorie: 4,
+    kurzTitel: 'KI bei Tierärzten in Europa',
+    h1: 'Wie viele Tierärzte in Deutschland und Europa nutzen KI?',
+    titleTag: 'KI bei Tierärzten in Deutschland und Europa: Zahlen',
+    description:
+      'ChatGPT, Diagnostik, Diktat: Wie viele Tierärzte in Deutschland, Österreich, der Schweiz und 20 weiteren Ländern KI nutzen. Mit Diagramm und CSV.',
+    definition:
+      'In Deutschland nutzen 40 Prozent der Befragten aus der Tiermedizin im Beruf offene Sprachmodelle wie ChatGPT oder Gemini, ' +
+      'in Österreich 38 Prozent und in der Schweiz 62 Prozent. In ganz Europa sind es 45 Prozent (FVE, Anfang 2026).',
+    lead:
+      'Die Zahlen stammen aus der Umfrage des europäischen Tierärzteverbands FVE. Sie lief von Dezember 2025 bis März 2026 und ' +
+      'fragte zum ersten Mal nach KI. Repräsentativ ist sie laut FVE nicht.',
+    statistiken: [
+      'ki-sprachmodelle-dach',
+      'ki-werkzeuge-dach',
+      'ki-sprachmodelle-europa',
+      'ki-werkzeuge-europa',
+      'digitale-faehigkeiten-europa',
+      'fortbildungsstunden-europa',
+    ],
+    abschnitte: [
+      {
+        h2: 'Offene Sprachmodelle liegen weit vor anderen KI-Werkzeugen',
+        absaetze: [
+          'In allen 23 Ländern nutzen mehr Befragte ein offenes Sprachmodell als jedes andere abgefragte KI-Werkzeug. ' +
+            'Automatisches Diktat kommt in Deutschland auf 6 Prozent, am höchsten liegt es in den Niederlanden mit 10 Prozent.',
+          'Bei KI in der Diagnostik führt Großbritannien mit 11 Prozent. In Deutschland sind es 8 Prozent, in Österreich 7 und in der Schweiz 5.',
+        ],
+      },
+      {
+        h2: 'Praxisketten und unabhängige Praxen',
+        absaetze: [
+          'Bei offenen Sprachmodellen unterscheiden sich beide kaum: 42 Prozent in Ketten, 41 Prozent in unabhängigen Praxen. ' +
+            'Außerhalb der Praxis, etwa in Behörden und an Hochschulen, sind es 55 Prozent.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Tierärzte in Deutschland nutzen ChatGPT?',
+        antwort:
+          '40 Prozent der Befragten nutzen im Beruf offene Sprachmodelle wie ChatGPT oder Gemini (FVE, Anfang 2026). ' +
+          'ChatGPT allein wurde nicht abgefragt.',
+      },
+      {
+        frage: 'Wie viele Tierärzte in Europa nutzen gar keine KI?',
+        antwort: '44 Prozent der Befragten in Europa nutzen keine KI-Werkzeuge (FVE, Anfang 2026).',
+      },
+    ],
+    video: {
+      datei: 'videos/ki-tieraerzte-europa.mp4',
+      hochformat: 'videos/ki-tieraerzte-europa-4x5.mp4',
+      poster: 'videos/ki-tieraerzte-europa.png',
+      titel: 'KI bei Tierärzten in Deutschland und Europa',
+      beschreibung:
+        'Animierte Balken in drei Szenen: Sprachmodelle in Deutschland, Österreich und der Schweiz, KI-Werkzeuge in Deutschland, die zehn Länder mit den höchsten Werten. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 23,
+    },
+  },
+  {
     slug: KI,
     kategorie: 4,
     kurzTitel: 'KI in Zahlen',
@@ -1321,7 +1546,7 @@ export const THEMEN: Themenseite[] = [
       'Wie viele Tierärzte KI nutzen, wofür und mit welchen Bedenken: Umfragen aus Großbritannien, den USA, Kanada und China mit Quelle und Diagramm.',
     definition:
       'Je nach Land und Umfrage nutzen 21 bis 83,7 Prozent der Befragten KI im tiermedizinischen Beruf (2025 und 2026). ' +
-      'Für Deutschland, Österreich und die Schweiz haben wir keine Umfrage gefunden.',
+      'In Deutschland nutzen 40 Prozent offene Sprachmodelle wie ChatGPT (FVE, Anfang 2026).',
     lead:
       'Die Spanne ist groß, weil die Umfragen verschiedene Gruppen befragen und über ein Jahr auseinanderliegen. ' +
       'Bei jeder Zahl stehen deshalb Land, Befragte und Auftraggeber.',
@@ -1356,8 +1581,8 @@ export const THEMEN: Themenseite[] = [
       {
         frage: 'Wie viele Tierärzte in Deutschland nutzen KI?',
         antwort:
-          'Das ist öffentlich nicht belegt. Bei einer Suche am 29.12.2026 haben wir keine Umfrage unter Tierärzten in Deutschland, ' +
-          'Österreich oder der Schweiz gefunden.',
+          '40 Prozent der Befragten aus der Tiermedizin in Deutschland nutzen im Beruf offene Sprachmodelle wie ChatGPT oder Gemini. ' +
+          'In Österreich sind es 38 Prozent, in der Schweiz 62 Prozent (Umfrage des europäischen Tierärzteverbands FVE, Anfang 2026).',
       },
       {
         frage: 'Vertrauen Tierhalter der KI?',
@@ -1488,8 +1713,8 @@ export const THEMEN: Themenseite[] = [
       {
         frage: 'Wie viele Tierärzte nutzen KI?',
         antwort:
-          'Je nach Land und Umfrage 21 bis 83,7 Prozent der Befragten (2025 und 2026). Für Deutschland, Österreich und die Schweiz ' +
-          'haben wir keine Umfrage gefunden.',
+          'Je nach Land und Umfrage 21 bis 83,7 Prozent der Befragten (2025 und 2026). In Deutschland nutzen 40 Prozent ' +
+          'offene Sprachmodelle wie ChatGPT (FVE, Anfang 2026).',
       },
     ],
     video: {

@@ -127,6 +127,11 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'ki-tieraerzte-europa-zahlen': [
+    { id: 'ki-sprachmodelle-dach', dauer: 7, titel: 'Wie viele Tierärzte nutzen ChatGPT und Co.?', unter: 'Offene Sprachmodelle im Beruf, Anfang 2026', quelle: 'FVE VetSurvey 2026' },
+    { id: 'ki-werkzeuge-dach', dauer: 7, titel: 'Welche KI nutzen Tierärzte in Deutschland?', unter: 'Mehrere Antworten möglich, Anfang 2026', quelle: 'FVE VetSurvey 2026', namen: { 'offene Sprachmodelle wie ChatGPT oder Gemini': 'Sprachmodelle wie ChatGPT', 'Auswertung von Sensoren, etwa Halsbänder': 'Sensoren, etwa Halsbänder', 'KI in der Diagnostik, etwa für Röntgenbilder': 'KI in der Diagnostik' } },
+    { id: 'ki-sprachmodelle-europa', dauer: 9, anzahl: 10, titel: 'Wo Tierärzte am häufigsten Sprachmodelle nutzen', unter: 'Zehn höchste Werte aus 23 Ländern, Anfang 2026', quelle: 'FVE VetSurvey 2026' },
+  ],
   'tierarztpraxis-auswahl-zahlen': [
     { id: 'praxiswahl-gruende', dauer: 9, titel: 'Wonach Tierhalter ihre Praxis auswählen', unter: 'Großbritannien, 2024, mehrere Antworten möglich', quelle: 'Wettbewerbsbehörde CMA, 2025', namen: { 'Eindruck von Praxis, Team oder Website': 'Eindruck von Praxis und Team' } },
     { id: 'praxiswahl-weg', dauer: 7, titel: 'So kamen Tierhalter zu ihrer Praxis', unter: 'Großbritannien und Australien, Oktober 2025', quelle: 'Vetstoria, Pet Parent Report 2026' },

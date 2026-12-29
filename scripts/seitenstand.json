@@ -40,24 +40,29 @@
     "geaendert": "2026-12-29"
   },
   "/ki-dokumentation.html": {
-    "hash": "e983cfbabcff5070",
+    "hash": "04ba508f113a481c",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-29"
+    "geaendert": "2026-12-30"
   },
   "/ki-forschung-tiermedizin-zahlen.html": {
-    "hash": "e967412e60b4c418",
+    "hash": "575f3441697c10b2",
     "veroeffentlicht": "2026-12-29",
-    "geaendert": "2026-12-29"
+    "geaendert": "2026-12-30"
+  },
+  "/ki-tieraerzte-europa-zahlen.html": {
+    "hash": "2b501453e05e74f4",
+    "veroeffentlicht": "2026-12-30",
+    "geaendert": "2026-12-30"
   },
   "/ki-tiermedizin-zahlen.html": {
-    "hash": "b3db1186b7793c48",
+    "hash": "cd9a137f07be2fb9",
     "veroeffentlicht": "2026-12-29",
-    "geaendert": "2026-12-29"
+    "geaendert": "2026-12-30"
   },
   "/klinisches-wissen.html": {
-    "hash": "f2a6b3e0f073ef27",
+    "hash": "7d17361d96f4aaf6",
     "veroeffentlicht": "2026-10-14",
-    "geaendert": "2026-12-29"
+    "geaendert": "2026-12-30"
   },
   "/methodik.html": {
     "hash": "c371c0461626a919",
@@ -65,9 +70,9 @@
     "geaendert": "2026-12-29"
   },
   "/online-fortbildung.html": {
-    "hash": "65b8d186d8f2b2a1",
+    "hash": "942d746077b07ddf",
     "veroeffentlicht": "2026-11-25",
-    "geaendert": "2026-12-23"
+    "geaendert": "2026-12-30"
   },
   "/online-termine-tierarzt-dach.html": {
     "hash": "f819af91ac25dca9",
@@ -145,7 +150,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "c687c56470c089b5",
+    "hash": "9fb560de8c7bede2",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-30"
   }

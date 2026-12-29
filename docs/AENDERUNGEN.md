@@ -2,6 +2,15 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 11 (30.12.2026)
+
+- Berichtigt: Auf den zwei Seiten zu KI stand, es gebe keine Umfrage zur KI-Nutzung in Deutschland, Österreich und der Schweiz. Es gibt eine, vom europäischen Tierärzteverband FVE
+- Neue Seite `/ki-tieraerzte-europa-zahlen`: KI bei Tierärzten in Deutschland, Österreich, der Schweiz und 20 weiteren Ländern
+- Neues Video, 23 Sekunden, 3 Szenen, quer (16:9) und hochkant (4:5)
+- 6 neue Statistiken: Sprachmodelle DACH und Europa, KI-Werkzeuge Deutschland und Europa, digitale Fähigkeiten, Fortbildungsstunden
+- 3 Artikel mit neuen Zahlen: KI-Assistenten, klinisches Wissen, Fortbildung (dort die ersten Statistiken)
+- `/zahlen` beginnt jetzt mit der KI-Nutzung in Deutschland statt in den USA
+
 ## Durchgang 10 (30.12.2026)
 
 - Neue Seite `/tierarztpraxis-auswahl-zahlen`: wie Tierhalter ihre Praxis finden und auswählen
@@ -92,5 +101,4 @@ Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 - Wahl der Tierarztpraxis in Deutschland, Österreich und der Schweiz: keine Umfrage gefunden
 - FINDEFIX: keine Gesamtzahl gefunden, beim Tierschutzbund anfragen
 - Marktanteile von Praxissoftware für Deutschland, Österreich und die Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
-- KI-Nutzung unter Tierärzten in Deutschland, Österreich und der Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
 - Hochformat-Video auch für das erste Video
