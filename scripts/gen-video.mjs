@@ -107,7 +107,7 @@ function balkenSzenen(szenen, W, HO, sek) {
   while (i < szenen.length - 1 && t >= szenen[i].dauer) t -= szenen[i++].dauer;
   const { id, titel, unter, anzahl, quelle, namen = {} } = szenen[i];
   const s = STATISTIKEN.find((x) => x.id === id);
-  const L = hoch ? 70 : 100, werte = s.werte.slice(0, anzahl), skala = s.skala ?? 100, gross = werte.length <= 4;
+  const L = hoch ? 70 : 100, werte = s.werte.slice(0, anzahl), skala = s.einheit ? Math.max(...s.werte.map((w) => w.wert)) : (s.skala ?? 100), gross = werte.length <= 4;
   // Nennt die Quelle nur ganze Prozente, zeigt das Video keine Nachkommastelle.
   const stellen = werte.every((w) => Number.isInteger(w.wert)) ? 0 : 1;
   let g = `<rect width="${W}" height="${HO}" fill="#f7fbfe"/><rect width="${W}" height="14" fill="#176595"/>`, y = 125;
@@ -121,12 +121,17 @@ function balkenSzenen(szenen, W, HO, sek) {
     const v = w.wert * sanft((t - 0.4 - k * 0.3) / 1.2), yy = y + k * zeile, by = breit ? yy + 40 : yy + 6;
     g += text(breit ? L : x0 - 24, breit ? yy + 28 : by + dick - 10, namen[w.name] ?? w.name, gross ? (hoch ? 36 : 42) : 34, '#333c45', breit ? '' : 'text-anchor="end"');
     g += `<rect x="${x0}" y="${by}" width="${voll}" height="${dick}" rx="6" fill="#dceffa"/><rect x="${x0}" y="${by}" width="${Math.max(1, (voll * v) / skala)}" height="${dick}" rx="6" fill="#176595"/>`;
-    g += text(x0 + voll + 20, by + dick / 2 + (gross ? 17 : 14), `${v.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })} %`, gross ? 48 : 40, '#0f1419', 'font-weight="700"');
+    g += text(x0 + voll + 20, by + dick / 2 + (gross ? 17 : 14), `${v.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })}${s.einheit ? '' : ' %'}`, gross ? 48 : 40, '#0f1419', 'font-weight="700"');
   });
   g += text(L, HO - 40, `Quelle: ${quelle} · tiermedizin-in-digital.org`, hoch ? 25 : 30, '#5b6874');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'ki-forschung-tiermedizin-zahlen': [
+    { id: 'ki-fachartikel', dauer: 8, titel: 'Fachartikel zu KI in der Tiermedizin', unter: 'Neu in PubMed je Jahr, weltweit, 2026 bis 29.12.', quelle: 'PubMed, eigene Abfrage vom 29.12.2026' },
+    { id: 'ki-fachartikel-themen', dauer: 7, titel: 'Worum geht es in den KI-Artikeln?', unter: '323 Fachartikel aus 2026, mehrere Themen möglich', quelle: 'PubMed, eigene Abfrage vom 29.12.2026' },
+    { id: 'telemedizin-fachartikel', dauer: 7, titel: 'Fachartikel zu Telemedizin in der Tiermedizin', unter: 'Neu in PubMed je Jahr, weltweit, 2026 bis 29.12.', quelle: 'PubMed, eigene Abfrage vom 29.12.2026' },
+  ],
   'praxis-website-technik-zahlen': [
     { id: 'website-systeme', dauer: 8, titel: 'Womit sind Praxis-Websites gebaut?', unter: 'Deutschland, 2.062 Websites, Skala bis 50 Prozent', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
     { id: 'website-technik', dauer: 7, titel: 'Bereit für Handy und Suchmaschine?', unter: 'Deutschland, 2.062 Praxis-Websites, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },

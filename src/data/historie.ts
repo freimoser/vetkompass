@@ -245,7 +245,7 @@ export const MEILENSTEINE: Meilenstein[] = [
     text:
       'Beide fielen bei der Auszählung der Praxis-Websites auf. Diana Software aus Zürich steht neu bei Praxissoftware, ' +
       'Online-Terminvereinbarung und Intake. VET7.well steht jetzt auch bei Online-Terminvereinbarung, Intake und ' +
-      'KI-Assistenten. Dazu kommt eine Statistik zur Technik von Praxis-Websites.',
+      'KI-Assistenten. Dazu kommen Statistiken zur Technik von Praxis-Websites und zur KI-Forschung in der Tiermedizin.',
   },
 ];
 

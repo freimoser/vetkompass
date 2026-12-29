@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -38,7 +38,7 @@ export interface Statistik {
   zeitraum: string;
   werte: StatistikWert[];
   /** Ohne Angabe Prozent. `mindestens`: Stufen wie „100.000+“ im Play Store. */
-  einheit?: 'tiere' | 'mindestens';
+  einheit?: 'tiere' | 'mindestens' | 'artikel';
   /** Ende der Balkenskala bei Prozentwerten, sonst 100. */
   skala?: number;
   /** Zeitreihe als Liniendiagramm, ein Wert je Monat ab `beginn`. */
@@ -55,6 +55,7 @@ export interface Statistik {
 }
 
 export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
+  { id: 'forschung', titel: 'Forschung zu digitaler Tiermedizin' },
   { id: 'websites', titel: 'Websites von Tierarztpraxen in Deutschland' },
   { id: 'ki', titel: 'Künstliche Intelligenz in Tierarztpraxen' },
   { id: 'software', titel: 'Praxissoftware' },
@@ -142,6 +143,13 @@ const DACH = 'online-termine-tierarzt-dach';
 const DACH_BASIS =
   'keine Befragung, automatisch ausgewertete Praxis-Websites: 2.062 in Deutschland, 272 in Österreich, 154 in der Schweiz';
 const TECHNIK = 'praxis-website-technik-zahlen';
+const FORSCHUNG = 'ki-forschung-tiermedizin-zahlen';
+const PUBMED_BASIS = 'Fachartikel in der Datenbank PubMed mit passenden Begriffen in Titel oder Zusammenfassung';
+const PUBMED_KI = {
+  titel: 'PubMed, eigene Abfrage „veterinar*“ und KI-Begriffe',
+  url: 'https://pubmed.ncbi.nlm.nih.gov/?term=veterinar%2A%5Btiab%5D%20AND%20%28%22artificial%20intelligence%22%5Btiab%5D%20OR%20%22machine%20learning%22%5Btiab%5D%20OR%20%22deep%20learning%22%5Btiab%5D%20OR%20%22large%20language%20model%2A%22%5Btiab%5D%20OR%20chatgpt%5Btiab%5D%29%20AND%202017%3A2026%5Bcrdt%5D',
+  geprueft: '2026-12-29',
+};
 const jeDezember = (reihe: number[]) =>
   reihe.flatMap((wert, i) => (i % 12 === 11 ? [{ name: `Dezember ${REIHE_BEGINN.jahr + Math.floor(i / 12)}`, wert }] : []));
 
@@ -424,6 +432,92 @@ export const STATISTIKEN: Statistik[] = [
     hinweis: 'Gefragt waren Tierhalter und ihre eigene Nutzung. Über KI in der Praxis sagt die Frage nichts. Auftraggeber ist ein Tierversicherer.',
     quelle: UELZENER,
     felder: [4],
+  },
+  {
+    id: 'ki-fachartikel',
+    gruppe: 'forschung',
+    thema: FORSCHUNG,
+    titel: 'Wie viele Fachartikel zu KI in der Tiermedizin erscheinen pro Jahr?',
+    kern:
+      'In PubMed kamen 2026 bis zum 29. Dezember 323 Fachartikel zu künstlicher Intelligenz mit Bezug zur Tiermedizin hinzu. ' +
+      'Im Jahr 2020 waren es 25.',
+    land: 'weltweit',
+    befragte: PUBMED_BASIS,
+    zeitraum: '2017 bis 29.12.2026',
+    einheit: 'artikel',
+    werte: [
+      { name: '2017', wert: 5 },
+      { name: '2018', wert: 2 },
+      { name: '2019', wert: 16 },
+      { name: '2020', wert: 25 },
+      { name: '2021', wert: 35 },
+      { name: '2022', wert: 41 },
+      { name: '2023', wert: 70 },
+      { name: '2024', wert: 109 },
+      { name: '2025', wert: 196 },
+      { name: '2026', wert: 323 },
+    ],
+    hinweis:
+      'Gezählt nach dem Jahr der Aufnahme in PubMed. In einer Stichprobe von 30 Artikeln betraf rund ein Drittel die Tiermedizin nur am ' +
+      'Rand, etwa Studien zu Lebensmitteln. Artikel ohne diese Begriffe in Titel oder Zusammenfassung fehlen.',
+    quelle: PUBMED_KI,
+    felder: [4],
+  },
+  {
+    id: 'ki-fachartikel-themen',
+    gruppe: 'forschung',
+    thema: FORSCHUNG,
+    titel: 'Worum geht es in den Fachartikeln zu KI in der Tiermedizin?',
+    kern:
+      'Von 323 Fachartikeln zu KI mit Bezug zur Tiermedizin aus dem Jahr 2026 erwähnen 98 Hunde oder Katzen, 70 Bildgebung und ' +
+      '51 Sprachmodelle wie ChatGPT.',
+    land: 'weltweit',
+    befragte: '323 Fachartikel in PubMed, aufgenommen 2026',
+    zeitraum: '2026, bis 29.12.',
+    einheit: 'artikel',
+    werte: [
+      { name: 'Hund oder Katze', wert: 98 },
+      { name: 'Bildgebung', wert: 70 },
+      { name: 'Sprachmodelle', wert: 51 },
+      { name: 'Pathologie und Zytologie', wert: 48 },
+      { name: 'Rind', wert: 36 },
+      { name: 'Studium und Ausbildung', wert: 22 },
+      { name: 'Pferd', wert: 16 },
+    ],
+    hinweis: 'Ein Artikel kann in mehreren Zeilen stehen oder in keiner. Gesucht ist nach englischen Begriffen in Titel und Zusammenfassung.',
+    quelle: PUBMED_KI,
+    felder: [11],
+  },
+  {
+    id: 'telemedizin-fachartikel',
+    gruppe: 'forschung',
+    thema: FORSCHUNG,
+    titel: 'Wie viele Fachartikel zu Telemedizin in der Tiermedizin erscheinen pro Jahr?',
+    kern:
+      'Zu Telemedizin mit Bezug zur Tiermedizin kamen in PubMed 2026 bis zum 29. Dezember 18 Fachartikel hinzu, genauso viele wie 2023.',
+    land: 'weltweit',
+    befragte: PUBMED_BASIS,
+    zeitraum: '2017 bis 29.12.2026',
+    einheit: 'artikel',
+    werte: [
+      { name: '2017', wert: 3 },
+      { name: '2018', wert: 3 },
+      { name: '2019', wert: 5 },
+      { name: '2020', wert: 5 },
+      { name: '2021', wert: 8 },
+      { name: '2022', wert: 16 },
+      { name: '2023', wert: 18 },
+      { name: '2024', wert: 13 },
+      { name: '2025', wert: 14 },
+      { name: '2026', wert: 18 },
+    ],
+    hinweis: 'Gezählt nach dem Jahr der Aufnahme in PubMed. Bei so kleinen Zahlen schwanken die Jahre stark.',
+    quelle: {
+      titel: 'PubMed, eigene Abfrage „veterinar*“ und Telemedizin-Begriffe',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/?term=veterinar%2A%5Btiab%5D%20AND%20%28telemedicine%5Btiab%5D%20OR%20telehealth%5Btiab%5D%20OR%20teleconsult%2A%5Btiab%5D%20OR%20teletriage%5Btiab%5D%20OR%20%22video%20consult%2A%22%5Btiab%5D%29%20AND%202017%3A2026%5Bcrdt%5D',
+      geprueft: '2026-12-29',
+    },
+    felder: [7],
   },
   {
     id: 'website-systeme',
@@ -1132,6 +1226,65 @@ export const THEMEN: Themenseite[] = [
         'Animierte Balken in drei Szenen: Verbreitung nach Ländern, Einsatzzwecke in den USA, Risiken aus Sicht britischer Tierärzte. Ohne Ton.',
       veroeffentlicht: '2026-12-29',
       sekunden: 21,
+    },
+  },
+  {
+    slug: FORSCHUNG,
+    kategorie: 4,
+    kurzTitel: 'KI-Forschung in der Tiermedizin in Zahlen',
+    h1: 'Wie viel wird zu KI in der Tiermedizin geforscht?',
+    titleTag: 'KI-Forschung in der Tiermedizin: Zahlen seit 2017',
+    description:
+      'Fachartikel zu KI und Telemedizin in der Tiermedizin pro Jahr, ausgezählt in PubMed: von 25 KI-Artikeln 2020 auf 323 im Jahr 2026. Mit CSV.',
+    definition:
+      'In der Datenbank PubMed kamen 2026 bis zum 29. Dezember 323 Fachartikel zu künstlicher Intelligenz mit Bezug zur Tiermedizin ' +
+      'hinzu. 2020 waren es 25.',
+    lead:
+      'Damit ist 2026 rund jeder neunzehnte neue Fachartikel mit Bezug zur Tiermedizin auch ein Artikel zu KI: 323 von 6.209. ' +
+      'Im Jahr 2020 waren es 25 von 3.831.',
+    statistiken: ['ki-fachartikel', 'ki-fachartikel-themen', 'telemedizin-fachartikel'],
+    abschnitte: [
+      {
+        h2: 'Was die Zahlen über die Praxis sagen',
+        absaetze: [
+          'Mehr Fachartikel bedeuten nicht, dass ein Werkzeug in der Praxis geprüft ist. Wer ein KI-Produkt kaufen will, kann den ' +
+            'Hersteller nach einer Studie zu genau diesem Produkt fragen und sie in PubMed nachlesen.',
+          'Bei der Telemedizin ist kein vergleichbarer Anstieg zu sehen. Seit 2022 kommen jedes Jahr zwischen 13 und 18 Artikel hinzu.',
+        ],
+      },
+      {
+        h2: 'So haben wir gezählt',
+        absaetze: [
+          'Gesucht haben wir am 29.12.2026 nach „veterinar*“ zusammen mit „artificial intelligence“, „machine learning“, „deep ' +
+            'learning“, „large language model“ oder „ChatGPT“ in Titel und Zusammenfassung. Die Quelle unter jedem Diagramm ' +
+            'öffnet die Suche direkt in PubMed.',
+          'PubMed nimmt vor allem englische Zusammenfassungen auf. Deutschsprachige Fachzeitschriften sind nur zum Teil enthalten.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Studien gibt es zu ChatGPT in der Tiermedizin?',
+        antwort:
+          '51 der 323 Fachartikel zu KI mit Bezug zur Tiermedizin, die 2026 in PubMed aufgenommen wurden, erwähnen Sprachmodelle ' +
+          'wie ChatGPT (Stand 29.12.2026).',
+      },
+      {
+        frage: 'Wie viele Tierärzte nutzen KI?',
+        antwort:
+          'Je nach Land und Umfrage 21 bis 83,7 Prozent der Befragten (2025 und 2026). Für Deutschland, Österreich und die Schweiz ' +
+          'haben wir keine Umfrage gefunden.',
+      },
+    ],
+    video: {
+      datei: 'videos/ki-forschung-tiermedizin.mp4',
+      hochformat: 'videos/ki-forschung-tiermedizin-4x5.mp4',
+      poster: 'videos/ki-forschung-tiermedizin.png',
+      titel: 'KI-Forschung in der Tiermedizin seit 2017',
+      beschreibung:
+        'Animierte Balken: Fachartikel zu KI in der Tiermedizin je Jahr, ihre Themen und Fachartikel zu Telemedizin. Ohne Ton.',
+      veroeffentlicht: '2026-12-29',
+      sekunden: 22,
     },
   },
   {

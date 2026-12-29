@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 9 (29.12.2026)
+
+- Neue Seite `/ki-forschung-tiermedizin-zahlen`: Fachartikel zu KI und Telemedizin je Jahr, ausgezählt in PubMed
+- Neues Video, 22 Sekunden, 3 Szenen, quer (16:9) und hochkant (4:5)
+- 3 neue Statistiken: KI-Fachartikel (25 im Jahr 2020, 323 im Jahr 2026), Themen, Telemedizin
+- 3 Artikel mit neuen Zahlen: KI-Assistenten, klinisches Wissen, Online-Videosprechstunde
+- Abfrage als Skript `scripts/erhebung/pubmed.py`, jederzeit wiederholbar
+
 ## Durchgang 8 (29.12.2026)
 
 - Neue Seite `/praxis-website-technik-zahlen`: Website-Systeme, Handy-Ansicht, strukturierte Daten, Videosprechstunde und KI-Telefon
@@ -72,6 +80,7 @@ Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 ## Ideen für die nächsten Runden
 
 - Eigene Auszählung: welche Merkmale die Anbieter nennen, welche Länder belegt sind
+- Google-Suchvolumen über mehrere Jahre (Notdienst, Online-Termin, Online-Tierarzt): DataForSEO-Guthaben ist aufgebraucht
 - FINDEFIX: keine Gesamtzahl gefunden, beim Tierschutzbund anfragen
 - Marktanteile von Praxissoftware für Deutschland, Österreich und die Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
 - KI-Nutzung unter Tierärzten in Deutschland, Österreich und der Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert

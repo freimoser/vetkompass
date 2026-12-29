@@ -15,7 +15,7 @@
     "geaendert": "2026-12-29"
   },
   "/entwicklung.html": {
-    "hash": "4d63c8a4dec33e66",
+    "hash": "5e8702c2119323f5",
     "veroeffentlicht": "2026-10-14",
     "geaendert": "2026-12-29"
   },
@@ -40,8 +40,13 @@
     "geaendert": "2026-12-29"
   },
   "/ki-dokumentation.html": {
-    "hash": "8e2bdf098888241b",
+    "hash": "e983cfbabcff5070",
     "veroeffentlicht": "2026-09-24",
+    "geaendert": "2026-12-29"
+  },
+  "/ki-forschung-tiermedizin-zahlen.html": {
+    "hash": "e967412e60b4c418",
+    "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-29"
   },
   "/ki-tiermedizin-zahlen.html": {
@@ -50,9 +55,9 @@
     "geaendert": "2026-12-29"
   },
   "/klinisches-wissen.html": {
-    "hash": "e9f6f6a60b0419dd",
+    "hash": "f2a6b3e0f073ef27",
     "veroeffentlicht": "2026-10-14",
-    "geaendert": "2026-12-23"
+    "geaendert": "2026-12-29"
   },
   "/methodik.html": {
     "hash": "c371c0461626a919",
@@ -75,7 +80,7 @@
     "geaendert": "2026-12-29"
   },
   "/online-videosprechstunde.html": {
-    "hash": "a7b84420d6d75a05",
+    "hash": "0ced52134cf5e76f",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-29"
   },
@@ -135,7 +140,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "6d679bdf19b22c98",
+    "hash": "c8c72056d693b013",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-29"
   }
