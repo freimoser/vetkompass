@@ -141,6 +141,7 @@ const AUSZAEHLUNG_BASIS = 'keine Befragung, 2.062 Websites von Tierarztpraxen au
 const DACH = 'online-termine-tierarzt-dach';
 const DACH_BASIS =
   'keine Befragung, automatisch ausgewertete Praxis-Websites: 2.062 in Deutschland, 272 in Österreich, 154 in der Schweiz';
+const TECHNIK = 'praxis-website-technik-zahlen';
 const jeDezember = (reihe: number[]) =>
   reihe.flatMap((wert, i) => (i % 12 === 11 ? [{ name: `Dezember ${REIHE_BEGINN.jahr + Math.floor(i / 12)}`, wert }] : []));
 
@@ -423,6 +424,81 @@ export const STATISTIKEN: Statistik[] = [
     hinweis: 'Gefragt waren Tierhalter und ihre eigene Nutzung. Über KI in der Praxis sagt die Frage nichts. Auftraggeber ist ein Tierversicherer.',
     quelle: UELZENER,
     felder: [4],
+  },
+  {
+    id: 'website-systeme',
+    gruppe: 'websites',
+    thema: TECHNIK,
+    titel: 'Womit sind die Websites von Tierarztpraxen gebaut?',
+    kern:
+      '40,7 Prozent der Tierarztpraxen mit Website in Deutschland nutzen WordPress, 21,2 Prozent einen Homepage-Baukasten wie ' +
+      'Jimdo, IONOS oder Wix (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'WordPress', wert: 40.7 },
+      { name: 'Jimdo', wert: 5.9 },
+      { name: 'IONOS', wert: 5.2 },
+      { name: 'Joomla', wert: 4.4 },
+      { name: 'Strato', wert: 3.1 },
+      { name: 'Wix', wert: 3.0 },
+      { name: 'Contao', wert: 2.5 },
+      { name: 'andere erkannte Systeme', wert: 6.5 },
+      { name: 'System nicht erkennbar', wert: 28.7 },
+    ],
+    hinweis:
+      'Erkannt an Merkmalen im Quelltext der Startseite. Als Baukasten zählen Jimdo, IONOS, Strato, Wix, Duda, Webflow, Squarespace ' +
+      'und One.com. Unter den nicht erkennbaren Seiten können weitere Baukästen und WordPress-Seiten sein. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG,
+    felder: [13],
+  },
+  {
+    id: 'website-technik',
+    gruppe: 'websites',
+    thema: TECHNIK,
+    titel: 'Wie gut sind Praxis-Websites für Handy und Suchmaschinen vorbereitet?',
+    kern:
+      '9,6 Prozent der Tierarztpraxen mit Website in Deutschland haben eine Startseite ohne Einstellung für Handys, 14,4 Prozent ' +
+      'zeichnen die Praxis mit strukturierten Daten aus (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '29.12.2026',
+    werte: [
+      { name: 'verschlüsselt erreichbar (https)', wert: 91.5 },
+      { name: 'Einstellung für Handys vorhanden', wert: 90.4 },
+      { name: 'strukturierte Daten vorhanden', wert: 43.6 },
+      { name: 'strukturierte Daten zur Praxis selbst', wert: 14.4 },
+    ],
+    hinweis:
+      'Geprüft ist, ob die Startseite die Angabe „viewport“ und Daten im Format JSON-LD enthält. Ob die Seite auf dem Handy gut ' +
+      'bedienbar ist, sagt das nicht.',
+    quelle: AUSZAEHLUNG,
+    felder: [1],
+  },
+  {
+    id: 'website-video-ki',
+    gruppe: 'websites',
+    thema: TECHNIK,
+    titel: 'Wie viele Praxen nennen Videosprechstunde oder KI-Telefonassistenz auf ihrer Website?',
+    kern:
+      '2,2 Prozent der Tierarztpraxen mit Website in Deutschland nennen dort eine Videosprechstunde oder Telemedizin, 0,4 Prozent ' +
+      'einen digitalen Telefonassistenten (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Online-Terminbuchung', wert: 26.9 },
+      { name: 'Videosprechstunde oder Telemedizin', wert: 2.2 },
+      { name: 'digitaler Telefonassistent', wert: 0.4 },
+    ],
+    hinweis:
+      '46 Praxen nennen Videosprechstunde oder Telemedizin, 9 einen Telefonassistenten. Diese Treffer haben wir einzeln gelesen. ' +
+      'Ausgewertet sind die Startseite und bis zu zwei Unterseiten zu Terminen, Angebote auf anderen Unterseiten fehlen. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG,
+    felder: [4, 8],
   },
   {
     id: 'online-termine-dach',
@@ -1056,6 +1132,65 @@ export const THEMEN: Themenseite[] = [
         'Animierte Balken in drei Szenen: Verbreitung nach Ländern, Einsatzzwecke in den USA, Risiken aus Sicht britischer Tierärzte. Ohne Ton.',
       veroeffentlicht: '2026-12-29',
       sekunden: 21,
+    },
+  },
+  {
+    slug: TECHNIK,
+    kategorie: 13,
+    kurzTitel: 'Technik von Praxis-Websites in Zahlen',
+    h1: 'Womit sind die Websites von Tierarztpraxen gebaut?',
+    titleTag: 'Praxis-Websites beim Tierarzt: Technik in Zahlen 2026',
+    description:
+      'WordPress, Baukasten, Handy-Ansicht, strukturierte Daten: Technik von 2.062 Websites deutscher Tierarztpraxen, selbst ausgezählt. Mit CSV.',
+    definition:
+      '40,7 Prozent der Tierarztpraxen mit Website in Deutschland nutzen WordPress und 21,2 Prozent einen Homepage-Baukasten. Bei ' +
+      '9,6 Prozent fehlt auf der Startseite die Einstellung für Handys (Dezember 2026).',
+    lead:
+      'Grundlage ist unsere Auszählung von 2.062 Praxis-Websites vom 29.12.2026. Sie zeigt auch, wie selten Praxen eine ' +
+      'Videosprechstunde oder einen digitalen Telefonassistenten auf der Website nennen.',
+    statistiken: ['website-systeme', 'website-technik', 'website-video-ki'],
+    abschnitte: [
+      {
+        h2: 'Was die Technik für Praxen bedeutet',
+        absaetze: [
+          'Fehlt die Einstellung für Handys, zeigt der Browser die Seite verkleinert wie am Computer. Tierhalter müssen dann ' +
+            'hineinzoomen, um Telefonnummer oder Öffnungszeiten zu lesen.',
+          'Strukturierte Daten geben Name, Adresse und Öffnungszeiten in einer Form an, die Suchmaschinen direkt auslesen können. Mit ' +
+            'den Typen „VeterinaryCare“ oder „LocalBusiness“ erkennen sie die Seite als Praxis vor Ort. Ob eine Praxis dadurch ' +
+            'weiter oben erscheint, haben wir nicht untersucht.',
+        ],
+      },
+      {
+        h2: 'So haben wir gezählt',
+        absaetze: [
+          'Das System erkennen wir an Dateipfaden und Angaben im Quelltext, zum Beispiel „wp-content“ bei WordPress. Nennungen im ' +
+            'sichtbaren Text zählen nicht. Die Praxisliste stammt aus OpenStreetMap, Praxen ohne Eintrag oder ohne Website fehlen.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Tierarztpraxen bieten eine Videosprechstunde an?',
+        antwort:
+          '46 von 2.062 ausgewerteten Praxen in Deutschland nennen auf der Startseite oder einer Terminseite eine Videosprechstunde ' +
+          'oder Telemedizin, das sind 2,2 Prozent (Dezember 2026). Wer das Angebot nur auf einer anderen Unterseite nennt, ist nicht erfasst.',
+      },
+      {
+        frage: 'Wie viele Tierarztpraxen nutzen eine KI am Telefon?',
+        antwort:
+          'Auf der Website nennen das bisher 9 von 2.062 ausgewerteten Praxen (Dezember 2026). Praxen, die einen Telefonassistenten ' +
+          'nutzen und das nicht auf der Website schreiben, sind nicht erfasst.',
+      },
+    ],
+    video: {
+      datei: 'videos/praxis-website-technik.mp4',
+      hochformat: 'videos/praxis-website-technik-4x5.mp4',
+      poster: 'videos/praxis-website-technik.png',
+      titel: 'Womit sind die Websites von Tierarztpraxen gebaut?',
+      beschreibung:
+        'Animierte Balken: Website-Systeme, Handy-Ansicht und strukturierte Daten sowie Videosprechstunde und KI-Telefonassistenz. Ohne Ton.',
+      veroeffentlicht: '2026-12-29',
+      sekunden: 22,
     },
   },
   {

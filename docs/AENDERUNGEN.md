@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 8 (29.12.2026)
+
+- Neue Seite `/praxis-website-technik-zahlen`: Website-Systeme, Handy-Ansicht, strukturierte Daten, Videosprechstunde und KI-Telefon
+- Neues Video, 22 Sekunden, 3 Szenen, quer (16:9) und hochkant (4:5)
+- 3 neue Statistiken aus der eigenen Erhebung, 4 Artikel mit neuen Zahlen: Praxismarketing, Sichtbarkeit, KI-Assistenten, praxiseigene Videosprechstunde
+- Neuer Anbieter: Diana Software (Praxissoftware, Online-Termine, Intake), jetzt 92 Anbieter
+- VET7.well steht zusätzlich bei Online-Terminen, Intake und KI-Assistenten
+
 ## Durchgang 7 (29.12.2026)
 
 - Eigene Erhebung auf Österreich (272 Praxen) und die Schweiz (154) erweitert, zusammen 2.488 Websites

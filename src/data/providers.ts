@@ -131,6 +131,28 @@ export const providers: Provider[] = [
     tags: ['PIMS', 'Praxissoftware', 'Cloud'],
   },
   {
+    // Aufgefallen bei der eigenen Auszählung der Praxis-Websites. Alle Angaben
+    // von https://diana.ch/de/default.aspx (geprüft 29.12.2026): Onlinebooking,
+    // Vet Check-In, DianaSuisse. Märkte nennt die Seite nicht ausdrücklich.
+    id: 'diana',
+    aufgenommen: '2026-12-29',
+    name: 'Diana Software',
+    logo: 'logos/diana.png',
+    website: 'https://diana.ch',
+    countries: [],
+    merkmal: 'Schnittstellen zu den Schweizer Registern Amicus und Anis.',
+    merkmalQuelle: 'https://diana.ch/de/default.aspx (geprüft 29.12.2026)',
+    categories: [2, 3, 6],
+    description:
+      'Praxissoftware DianaSuisse für Tierarztpraxen und Kliniken mit Agenda, Krankengeschichte, Lager und Rechnungen.',
+    variants: {
+      2: { description: 'Online-Buchung über die Praxis-Website, gebuchte Termine stehen sofort in der Praxissoftware.' },
+      3: { label: 'Diana Vet Check-In', description: 'Tierhalter geben ihre Daten und die des Tieres im Wartezimmer selbst ein.' },
+      6: { label: 'DianaSuisse' },
+    },
+    tags: ['PIMS', 'Praxissoftware', 'Terminbuchung', 'Self-Check-in'],
+  },
+  {
     id: 'digitail',
     name: 'Digitail',
     logo: 'logos/digitail.png',
@@ -673,9 +695,18 @@ export const providers: Provider[] = [
     countries: ['DE', 'AT', 'CH'],
     merkmal: 'Varianten für Kleintier-, Groß- und Nutztier- sowie Pferdepraxen, Tierphysiotherapie und -homöopathie.',
     merkmalQuelle: 'https://www.vet7.net/ (geprüft 25.11.2026)',
-    categories: [6],
+    // Felder 2, 3 und 4 ergänzt am 29.12.2026: Online-Buchungstool
+    // (https://www.vet7.net/preise/), Check-in-Kiosk (https://www.vet7.net/kiosktool/)
+    // und VET7.AI (https://www.vet7.net/ki-dokumentation-mit-vet7-well-vet7-ai-die-zukunft-der-tiermedizin/).
+    // Aufgefallen bei der eigenen Auszählung: Buchungskalender unter *.vet-booking.net.
+    categories: [2, 3, 4, 6],
     description: 'Praxismanagementsystem für die tierärztliche Praxis.',
-    tags: ['PIMS', 'Praxissoftware'],
+    variants: {
+      2: { description: 'Online-Buchungskalender auf der Praxis-Website, verknüpft mit dem Kalender der Praxissoftware.' },
+      3: { description: 'Check-in-Kiosk: Anmeldung per Tablet oder QR-Link, Registrierung neuer Kunden und digitale Unterschrift.' },
+      4: { label: 'VET7.AI', description: 'KI-Funktionen in VET7.well: gesprochene Behandlungsdokumentation, Arztbriefe und Befundtexte.' },
+    },
+    tags: ['PIMS', 'Praxissoftware', 'Terminbuchung', 'Self-Check-in', 'KI'],
   },
   {
     id: 'veterinaere-at',

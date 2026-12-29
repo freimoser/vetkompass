@@ -40,6 +40,10 @@ export const LOGO_MASSE: Record<string, [number, number]> = {
     250,
     76
   ],
+  "logos/diana.png": [
+    540,
+    100
+  ],
   "logos/digitail.png": [
     418,
     88

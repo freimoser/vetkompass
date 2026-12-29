@@ -9,6 +9,9 @@ Netzwerke anbieten. Grundlage der Statistiken `praxis-websites-*` und `*-dach` i
 4. `unterseiten.py voll <Skriptordner>`: bis zu zwei eigene Unterseiten laden, deren Link auf Termine deutet.
 5. `kompakt.py voll k.json`: Adressen, Links und Text verdichten.
 6. `auswerten.py k.json`: zählen.
+7. `technik.py k.json voll`: Website-System, Handy-Ansicht und strukturierte Daten der Startseiten zählen.
+
+Videosprechstunde und Telefonassistent werden per Suchwort gefunden und dann einzeln gelesen (2026: 53 Treffer, 46 gezählt).
 
 Vor einem neuen Land zuerst die Seiten ohne Treffer durchsehen: Jedes Land hat eigene Buchungssysteme, die in `BUCHUNG`
 ergänzt werden müssen. Danach alle Länder mit derselben Liste neu zählen.

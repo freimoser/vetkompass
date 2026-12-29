@@ -237,6 +237,16 @@ export const MEILENSTEINE: Meilenstein[] = [
       'im Ländervergleich und eine zu Tierarztterminen am Telefon und online. Neu ist auch eine eigene Auszählung: ' +
       'Was 2.488 Tierarztpraxen in Deutschland, Österreich und der Schweiz auf ihrer Website anbieten.',
   },
+  {
+    datum: '2026-12-29',
+    anbieter: 92,
+    kategorien: 14,
+    titel: 'Diana Software aufgenommen, VET7.well in drei weiteren Feldern',
+    text:
+      'Beide fielen bei der Auszählung der Praxis-Websites auf. Diana Software aus Zürich steht neu bei Praxissoftware, ' +
+      'Online-Terminvereinbarung und Intake. VET7.well steht jetzt auch bei Online-Terminvereinbarung, Intake und ' +
+      'KI-Assistenten. Dazu kommt eine Statistik zur Technik von Praxis-Websites.',
+  },
 ];
 
 /**
