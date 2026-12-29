@@ -13,6 +13,7 @@
  */
 import { artikel, artikelPfad, HAUPTARTIKEL as HAUPT } from '../src/data/articles.ts';
 import { ratgeber } from '../src/data/ratgeber.ts';
+import { THEMEN } from '../src/data/statistiken.ts';
 import { categories, feldNr } from '../src/data/categories.ts';
 import { providers } from '../src/data/providers.ts';
 import { zahlwort } from '../src/lib/zahlwort.ts';
@@ -129,7 +130,15 @@ export const ZAHLEN = {
   kurzTitel: 'Statistiken',
   prioritaet: '0.9',
 };
-export const ZUSATZSEITEN = [ZAHLEN, ENTWICKLUNG, METHODIK, ...RATGEBER_SEITEN, UEBER];
+/** Themenseiten zu den Statistiken. */
+export const THEMEN_SEITEN = THEMEN.map((t) => ({
+  datei: artikelPfad(t.slug),
+  pfad: `/${artikelPfad(t.slug)}`,
+  kurzTitel: t.kurzTitel,
+  prioritaet: '0.8',
+  inhalt: t,
+}));
+export const ZUSATZSEITEN = [ZAHLEN, ...THEMEN_SEITEN, ENTWICKLUNG, METHODIK, ...RATGEBER_SEITEN, UEBER];
 
 /**
  * Anker eines Meilensteins auf der Entwicklungsseite. Der Atom-Feed

@@ -13,6 +13,8 @@
  *    Ländern werden nie als deutsche Zahlen ausgegeben.
  *  - Selbst gerechnete Werte sind als solche benannt.
  */
+import { HUNDE_CH, KATZEN_CH, REIHE_BEGINN } from './identitasReihen.ts';
+
 export interface StatistikWert {
   name: string;
   wert: number;
@@ -20,7 +22,7 @@ export interface StatistikWert {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -29,6 +31,12 @@ export interface Statistik {
   befragte: string;
   zeitraum: string;
   werte: StatistikWert[];
+  /** Ohne Angabe Prozent. `mindestens`: Stufen wie „100.000+“ im Play Store. */
+  einheit?: 'tiere' | 'mindestens';
+  /** Zeitreihe als Liniendiagramm, ein Wert je Monat ab `beginn`. */
+  linie?: { beginn: { jahr: number; monat: number }; reihen: { name: string; farbe: string; werte: number[] }[] };
+  /** Themenseite, auf der die Statistik ausführlich steht; auf /zahlen steht dann nur der Kernsatz. */
+  thema?: string;
   /** Was die Zahl nicht zeigt. */
   hinweis: string;
   quelle: { titel: string; url: string; geprueft: string };
@@ -40,6 +48,8 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'ki', titel: 'Künstliche Intelligenz in Tierarztpraxen' },
   { id: 'telemedizin', titel: 'Telemedizin aus Sicht der Tierärzte' },
   { id: 'tierhalter', titel: 'Tierhalter und digitale Kontaktwege' },
+  { id: 'apps', titel: 'Apps für Tierhalter' },
+  { id: 'register', titel: 'Heimtierregister' },
 ];
 
 const DIGITAIL = {
@@ -65,6 +75,10 @@ const KARSCH = {
 
 const TIERHALTER = '404 Tierhalter, davon 206 auf Papier in vier Kleintierpraxen und 198 online';
 const TIERHALTER_ZEIT = 'April 2023 bis April 2024';
+
+const REGISTER = 'haustierregister-zahlen';
+const jeDezember = (reihe: number[]) =>
+  reihe.flatMap((wert, i) => (i % 12 === 11 ? [{ name: `Dezember ${REIHE_BEGINN.jahr + Math.floor(i / 12)}`, wert }] : []));
 
 export const STATISTIKEN: Statistik[] = [
   {
@@ -210,10 +224,204 @@ export const STATISTIKEN: Statistik[] = [
     quelle: KARSCH,
     felder: [7],
   },
+  {
+    id: 'downloads-tierhalter-apps',
+    gruppe: 'apps',
+    titel: 'Welche Apps aus dieser Übersicht laden Tierhalter am häufigsten?',
+    kern:
+      'DogPack hat bei Google Play mindestens 1 Million Downloads, DOGORAMA mindestens 500.000. Agria, felmo, ' +
+      'FirstVet, Petleo, PetsApp und petsXL liegen bei mindestens 100.000 (Dezember 2026).',
+    land: 'weltweit',
+    befragte: 'Downloadstufen im Google Play Store, 11 Apps von Anbietern dieser Übersicht ab 10.000 Downloads',
+    zeitraum: '29.12.2026',
+    einheit: 'mindestens',
+    werte: [
+      { name: 'DogPack', wert: 1000000 },
+      { name: 'DOGORAMA', wert: 500000 },
+      { name: 'Agria', wert: 100000 },
+      { name: 'felmo', wert: 100000 },
+      { name: 'FirstVet', wert: 100000 },
+      { name: 'Petleo', wert: 100000 },
+      { name: 'PetsApp', wert: 100000 },
+      { name: 'petsXL', wert: 100000 },
+      { name: 'AnimalChat', wert: 10000 },
+      { name: 'MeinTASSO', wert: 10000 },
+      { name: 'Pfotendoctor', wert: 10000 },
+    ],
+    hinweis:
+      'Google nennt nur Stufen, der wahre Wert liegt zwischen der genannten und der nächsten Stufe. Gleiche Stufen stehen ' +
+      'alphabetisch. Downloads aus Apples App Store fehlen, und die Zahl sagt nichts über aktive Nutzer. Der Herausgeber ist an Petleo beteiligt.',
+    quelle: { titel: 'Google Play, Seiten der einzelnen Apps', url: 'https://play.google.com/store/apps', geprueft: '2026-12-29' },
+    felder: [1, 9],
+  },
+  {
+    id: 'register-schweiz',
+    gruppe: 'register',
+    thema: REGISTER,
+    titel: 'Wie viele Hunde und Katzen sind in der Schweiz registriert?',
+    kern:
+      'In der Schweiz waren Ende September 2026 laut Identitas 817.712 Katzen und 548.304 Hunde registriert. ' +
+      'Im Januar 2016 waren es 274.360 Katzen und 485.482 Hunde.',
+    land: 'Schweiz',
+    befragte: 'alle registrierten lebenden Tiere mit Halteradresse in der Schweiz',
+    zeitraum: 'Januar 2016 bis September 2026, monatlich',
+    einheit: 'tiere',
+    linie: {
+      beginn: REIHE_BEGINN,
+      reihen: [
+        { name: 'Katzen', farbe: '#b4470b', werte: KATZEN_CH },
+        { name: 'Hunde', farbe: '#176595', werte: HUNDE_CH },
+      ],
+    },
+    werte: [
+      ...jeDezember(KATZEN_CH).map((w) => ({ ...w, name: `Katzen, ${w.name}` })),
+      { name: 'Katzen, September 2026', wert: KATZEN_CH[KATZEN_CH.length - 1] },
+      ...jeDezember(HUNDE_CH).map((w) => ({ ...w, name: `Hunde, ${w.name}` })),
+      { name: 'Hunde, September 2026', wert: HUNDE_CH[HUNDE_CH.length - 1] },
+    ],
+    hinweis:
+      'Hunde müssen in der Schweiz registriert werden, Katzen freiwillig. Die Kurve der Katzen zeigt deshalb vor allem, ' +
+      'dass mehr Halter ihr Tier eintragen, und nicht, wie viele Katzen es gibt.',
+    quelle: { titel: 'Identitas AG: Tierstatistik, Auswertung vom 19.10.2026', url: 'https://www.identitas.ch/tierstatistik', geprueft: '2026-12-29' },
+    felder: [12],
+  },
+  {
+    id: 'register-oesterreich',
+    gruppe: 'register',
+    thema: REGISTER,
+    titel: 'Wie viele Hunde sind in Österreich registriert?',
+    kern:
+      'In der österreichischen Heimtierdatenbank standen 2024 laut Tierschutzbericht 730.861 Hunde, 2020 waren es 547.652.',
+    land: 'Österreich',
+    befragte: 'alle Hunde in der amtlichen Heimtierdatenbank',
+    zeitraum: '2020 bis 2024',
+    einheit: 'tiere',
+    werte: [
+      { name: '2020', wert: 547652 },
+      { name: '2021', wert: 597052 },
+      { name: '2022', wert: 643082 },
+      { name: '2023', wert: 686677 },
+      { name: '2024', wert: 730861 },
+    ],
+    hinweis:
+      'Der Zuwachs besteht laut Ministerium wahrscheinlich nicht nur aus neuen Hunden. Dazu kommen Nachmeldungen und verstorbene ' +
+      'Hunde, die nicht abgemeldet wurden. Zugleich fehlt nach Schätzungen eine sechsstellige Zahl nicht registrierter Hunde.',
+    quelle: { titel: 'Bundesministerium für Arbeit, Soziales, Gesundheit, Pflege und Konsumentenschutz: Tierschutzbericht 2025, Tabelle 1', url: 'https://www.parlament.gv.at/dokument/XXVIII/III/215/imfname_1707348.pdf', geprueft: '2026-12-29' },
+    felder: [12],
+  },
+  {
+    id: 'register-tasso',
+    gruppe: 'register',
+    thema: REGISTER,
+    titel: 'Wie viele Tiere sind bei TASSO registriert?',
+    kern: 'Bei TASSO sind nach eigenen Angaben rund 11,5 Millionen Tiere registriert (2025), 2021 waren es 10 Millionen.',
+    land: 'vor allem Deutschland',
+    befragte: 'Eigenangabe des Vereins',
+    zeitraum: '2021 und 2025',
+    einheit: 'tiere',
+    werte: [
+      { name: '2021', wert: 10000000 },
+      { name: '2025', wert: 11500000 },
+    ],
+    hinweis:
+      'Gerundete Angaben aus einer Broschüre. TASSO nimmt auch Tiere aus Österreich und der Schweiz auf. In Deutschland gibt es ' +
+      'keine bundesweite Registrierungspflicht und mehrere Register, eine Gesamtzahl fehlt deshalb.',
+    quelle: { titel: 'TASSO e.V.: Broschüre „TASSO in Zahlen“, Oktober 2025', url: 'https://www.tasso.net/getattachment/0832285f-2c9b-48bd-a045-8138d5eeb541/attachment.aspx', geprueft: '2026-12-29' },
+    felder: [12],
+  },
+];
+
+/** Themenseiten: ein Thema aus den Statistiken, ausführlich und mit eigenem Video. */
+export interface Themenseite {
+  slug: string;
+  kategorie: number;
+  kurzTitel: string;
+  h1: string;
+  titleTag: string;
+  description: string;
+  definition: string;
+  lead: string;
+  statistiken: string[];
+  abschnitte: { h2: string; absaetze: string[] }[];
+  fragen: { frage: string; antwort: string }[];
+  video: Video;
+}
+
+export interface Video {
+  datei: string;
+  poster: string;
+  titel: string;
+  beschreibung: string;
+  veroeffentlicht: string;
+  sekunden: number;
+  /** Fassung 4:5 für soziale Netzwerke. */
+  hochformat?: string;
+}
+
+export const THEMEN: Themenseite[] = [
+  {
+    slug: REGISTER,
+    kategorie: 12,
+    kurzTitel: 'Haustierregister in Zahlen',
+    h1: 'Wie viele Haustiere sind registriert?',
+    titleTag: 'Wie viele Haustiere sind registriert? Zahlen für DACH',
+    description:
+      'Registrierte Hunde und Katzen in der Schweiz seit 2016, Hunde in Österreich seit 2020 und die Zahlen von TASSO, mit Diagramm, Video und CSV.',
+    definition:
+      'In der Schweiz waren Ende September 2026 817.712 Katzen und 548.304 Hunde registriert, in Österreich 2024 ' +
+      '730.861 Hunde. TASSO nennt nach eigenen Angaben rund 11,5 Millionen Tiere.',
+    lead:
+      'Ein Register verbindet die Chipnummer eines Tieres mit seinem Halter. Die Zahlen zeigen, wie viele Tiere ' +
+      'eingetragen sind. Wie viele Tiere in einem Land leben, lässt sich daraus nicht ablesen.',
+    statistiken: ['register-schweiz', 'register-oesterreich', 'register-tasso'],
+    abschnitte: [
+      {
+        h2: 'Was die Schweizer Kurve zeigt',
+        absaetze: [
+          'Im November 2020 waren in der Schweiz erstmals mehr Katzen als Hunde registriert. Seit Januar 2016 hat sich ' +
+            'die Zahl der registrierten Katzen fast verdreifacht, bei den Hunden kamen 13 Prozent dazu.',
+          'Bei den Hunden war der Höchststand im Mai 2024 mit 557.162 Tieren erreicht. Im September 2026 waren es ' +
+            '8.858 weniger.',
+        ],
+      },
+      {
+        h2: 'Warum sich die Länder schlecht vergleichen lassen',
+        absaetze: [
+          'In der Schweiz ist der Eintrag für Hunde Pflicht und für Katzen freiwillig. In Österreich müssen Hunde und ' +
+            'Zuchtkatzen eingetragen werden: Im August 2025 standen dort 753.194 Hunde und 15.538 Katzen in der Datenbank. ' +
+            'In Deutschland fehlt eine bundesweite Pflicht, und die Register gehören Vereinen und Verbänden.',
+          'Auch das Löschen läuft verschieden. Die Schweizer Zahlen zählen lebende Tiere. In Österreich verschwindet ein ' +
+            'nicht abgemeldeter Hund erst 20 beziehungsweise 25 Jahre nach seinem Geburtsjahr automatisch aus der Datenbank.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Tiere vermittelt TASSO im Jahr zurück?',
+        antwort: 'TASSO nennt auf seiner Website mehr als 96.500 Tiere pro Jahr (gelesen am 29.12.2026).',
+      },
+      {
+        frage: 'Wie viele Hunde sind in Deutschland registriert?',
+        antwort:
+          'Eine Gesamtzahl gibt es nicht. Es fehlt eine bundesweite Pflicht, mehrere Register arbeiten nebeneinander, und ' +
+          'ein Tier kann in mehreren stehen.',
+      },
+    ],
+    video: {
+      datei: 'videos/registrierte-katzen-hunde-schweiz.mp4',
+      hochformat: 'videos/registrierte-katzen-hunde-schweiz-4x5.mp4',
+      poster: 'videos/registrierte-katzen-hunde-schweiz.png',
+      titel: 'Registrierte Katzen und Hunde in der Schweiz, 2016 bis 2026',
+      beschreibung:
+        'Animiertes Liniendiagramm: Die registrierten Katzen in der Schweiz überholen im November 2020 die registrierten Hunde. Ohne Ton.',
+      veroeffentlicht: '2026-12-29',
+      sekunden: 16,
+    },
+  },
 ];
 
 /** Video zur Seite, erzeugt mit scripts/gen-video.mjs aus denselben Daten. */
-export const VIDEO = {
+export const VIDEO: Video = {
   datei: 'videos/digitale-tierarztpraxis-in-zahlen.mp4',
   poster: 'videos/digitale-tierarztpraxis-in-zahlen.png',
   titel: 'Die digitale Tierarztpraxis in Zahlen',

@@ -9,7 +9,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { STATISTIKEN, VIDEO } from '../src/data/statistiken.ts';
+import { STATISTIKEN, THEMEN, VIDEO } from '../src/data/statistiken.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const FPS = 25, B = 1920, H = 1080;
@@ -19,7 +19,7 @@ const SZENEN = ['ki-nutzung-nordamerika', 'telemedizin-recht-tieraerzte', 'digit
     if (!s) throw new Error(`Statistik ${id} fehlt`);
     return s;
   });
-const TITEL = 2.5, SZENE = 5, ENDE = VIDEO.sekunden - TITEL - SZENE * SZENEN.length;
+const TITEL = 2.5, SZENE = 5;
 const QUELLE = {
   'ki-nutzung-nordamerika': 'Digitail und AAHA 2026',
   'telemedizin-recht-tieraerzte': 'Becker et al., Frontiers in Veterinary Science 2023',
@@ -60,18 +60,72 @@ function bild(sek) {
   return rahmen(svg);
 }
 
-mkdirSync(join(ROOT, 'public/videos'), { recursive: true });
-const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${B}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(ROOT, 'public', VIDEO.datei)], { stdio: ['pipe', 'inherit', 'inherit'] });
-const fertig = new Promise((ok, nein) => ff.on('close', (c) => (c ? nein(new Error(`ffmpeg ${c}`)) : ok())));
-const rgb = (sek) => sharp(Buffer.from(bild(sek))).removeAlpha().raw().toBuffer();
-let letztes, puffer;
-const gesamt = VIDEO.sekunden * FPS;
-for (let n = 0; n < gesamt; n++) {
-  const svg = bild(n / FPS);
-  if (svg !== letztes) { puffer = await rgb(n / FPS); letztes = svg; }
-  if (!ff.stdin.write(puffer)) await new Promise((r) => ff.stdin.once('drain', r));
+/**
+ * Zeitreihe als wachsende Linie, in beliebigem Format. Monatswerte werden
+ * zwischen den Bildern linear verbunden, die Zahl am Kopf ist immer ein echter
+ * Monatswert.
+ */
+function linienBild(s, titel, W, HO, sek, dauer) {
+  const { beginn, reihen } = s.linie;
+  const n = reihen[0].werte.length, hoch = HO > W;
+  const k = hoch ? 1.05 : 1;
+  const L = hoch ? 150 : 210, R = W - (hoch ? 300 : 440), O = hoch ? 440 : 330, U = HO - 190;
+  const pos = Math.min(1, Math.max(0, (sek - 1) / (dauer - 5))) * (n - 1);
+  const m = Math.floor(pos + 1e-9), oben = 900000;
+  const x = (i) => L + (i / (n - 1)) * (R - L), y = (v) => U - (v / oben) * (U - O);
+  const tausender = (v) => v.toLocaleString('de-DE');
+  const monate = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  let g = `<rect width="${W}" height="${HO}" fill="#f7fbfe"/><rect width="${W}" height="14" fill="#176595"/>`;
+  let ty = hoch ? 130 : 130;
+  for (const z of umbruch(titel, hoch ? 27 : 60)) { g += text(hoch ? 70 : 100, ty, z, hoch ? 66 : 64, '#0f1419', 'font-weight="700"'); ty += 80; }
+  const mi = beginn.monat - 1 + m;
+  g += text(hoch ? 70 : 100, ty + 6, `${monate[mi % 12]} ${beginn.jahr + Math.floor(mi / 12)}`, 48, '#176595', 'font-weight="700"');
+  for (let v = 0; v <= 800000; v += 200000) g += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="#cfe6f5" stroke-width="2"/>` + text(L - 16, y(v) + 10, tausender(v), 28, '#5b6874', 'text-anchor="end"');
+  for (let i = 0; i < n; i += 24) g += text(x(i), U + 48, beginn.jahr + i / 12, 30, '#5b6874', 'text-anchor="middle"');
+  const kopf = reihen.map((r) => {
+    const v = r.werte[m] + ((r.werte[m + 1] ?? r.werte[m]) - r.werte[m]) * (pos - m);
+    const p = r.werte.slice(0, m + 1).map((w, i) => `${x(i).toFixed(1)},${y(w).toFixed(1)}`);
+    p.push(`${x(pos).toFixed(1)},${y(v).toFixed(1)}`);
+    g += `<polyline points="${p.join(' ')}" fill="none" stroke="${r.farbe}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(pos)}" cy="${y(v)}" r="14" fill="${r.farbe}"/>`;
+    return { r, y: y(v) };
+  }).sort((a, b) => a.y - b.y);
+  // Beschriftungen weichen einander aus, wenn sich die Linien kreuzen.
+  const luecke = 104 * k, fehlt = luecke - (kopf[1].y - kopf[0].y);
+  if (fehlt > 0) { kopf[0].y -= fehlt / 2; kopf[1].y += fehlt / 2; }
+  for (const { r, y: yy } of kopf) g += text(x(pos) + 30, yy - 6, r.name, 36, r.farbe, 'font-weight="700"') + text(x(pos) + 30, yy + 42, tausender(r.werte[m]), 48, '#0f1419', 'font-weight="700"');
+  g += text(hoch ? 70 : 100, HO - 50, 'Quelle: Identitas AG, Tierstatistik 2026 · tiermedizin-in-digital.org', hoch ? 27 : 30, '#5b6874');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
-ff.stdin.end();
-await fertig;
-await sharp(Buffer.from(bild(TITEL + 4))).png({ palette: true }).toFile(join(ROOT, 'public', VIDEO.poster));
-console.log(`${VIDEO.datei}: ${VIDEO.sekunden} s, ${ENDE} s Abspann`);
+
+async function schreibe(datei, W, HO, sekunden, zeichne) {
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', `${W}x${HO}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '22', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(ROOT, 'public', datei)], { stdio: ['pipe', 'inherit', 'inherit'] });
+  const fertig = new Promise((ok, nein) => ff.on('close', (c) => (c ? nein(new Error(`ffmpeg ${c}`)) : ok())));
+  let letztes, puffer;
+  for (let i = 0; i < sekunden * FPS; i++) {
+    const svg = zeichne(i / FPS);
+    if (svg !== letztes) { puffer = await sharp(Buffer.from(svg)).removeAlpha().raw().toBuffer(); letztes = svg; }
+    if (!ff.stdin.write(puffer)) await new Promise((r) => ff.stdin.once('drain', r));
+  }
+  ff.stdin.end();
+  await fertig;
+  console.log(`${datei}: ${sekunden} s`);
+}
+const poster = (svg, datei) => sharp(Buffer.from(svg)).png({ palette: true }).toFile(join(ROOT, 'public', datei));
+
+/* Aufruf mit Namensteil erzeugt nur passende Videos: node scripts/gen-video.mjs registrierte */
+const nur = process.argv[2] ?? '';
+mkdirSync(join(ROOT, 'public/videos'), { recursive: true });
+if (VIDEO.datei.includes(nur)) {
+  await schreibe(VIDEO.datei, B, H, VIDEO.sekunden, bild);
+  await poster(bild(TITEL + 4), VIDEO.poster);
+}
+const register = THEMEN.find((t) => t.slug === 'haustierregister-zahlen').video;
+if (register.datei.includes(nur)) {
+  const s = STATISTIKEN.find((x) => x.id === 'register-schweiz');
+  const titel = 'Registrierte Katzen und Hunde in der Schweiz';
+  await Promise.all([
+    schreibe(register.datei, 1920, 1080, register.sekunden, (t) => linienBild(s, titel, 1920, 1080, t, register.sekunden)),
+    schreibe(register.hochformat, 1080, 1350, register.sekunden, (t) => linienBild(s, titel, 1080, 1350, t, register.sekunden)),
+  ]);
+  await poster(linienBild(s, titel, 1920, 1080, register.sekunden, register.sekunden), register.poster);
+}

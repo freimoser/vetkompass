@@ -1354,14 +1354,15 @@ export const artikel: Artikel[] = [
       kopf: ['Register', 'Land', 'Betreiber', 'Für', 'Eintrag'],
       zeilen: [
         ['AMICUS', 'Schweiz', 'Identitas AG im Auftrag der Kantone', 'Hunde', 'vorgeschrieben'],
-        ['ANIS', 'Schweiz', 'Identitas AG', 'sämtliche Heimtiere, vorwiegend Katzen', 'keine Angabe zur Pflicht auf anis.ch'],
+        ['ANIS', 'Schweiz', 'Identitas AG', 'sämtliche Heimtiere, vorwiegend Katzen', 'freiwillig'],
         ['FINDEFIX', 'Deutschland', 'Deutscher Tierschutzbund', 'Haustiere', 'freiwillig, kostenlos'],
-        ['Heimtierdatenbank', 'Österreich', 'Gesundheitsministerium (amtlich)', 'Hunde', 'für Hunde vorgeschrieben'],
+        ['Heimtierdatenbank', 'Österreich', 'Gesundheitsministerium (amtlich)', 'Hunde und Zuchtkatzen', 'vorgeschrieben'],
         ['TASSO', 'Deutschland, Österreich, Schweiz', 'TASSO e.V.', 'Haustiere', 'freiwillig, kostenfrei'],
       ],
       quelle:
         'Angaben der Register auf amicus.ch, anis.ch, findefix.com, heimtierdatenbank.ehealth.gv.at ' +
-        'und tasso.net, geprüft am 05.11. und 25.11.2026. In Deutschland gibt es keine bundesweite Pflicht.',
+        'und tasso.net, geprüft am 05.11. und 25.11.2026, dazu identitas.ch und der österreichische ' +
+        'Tierschutzbericht 2025, geprüft am 29.12.2026. In Deutschland gibt es keine bundesweite Pflicht.',
     },
     frageAnbieter: 'Welche Haustierregister gibt es im DACH-Raum?',
     frageBegriff: 'Was ist ein Heimtierregister?',

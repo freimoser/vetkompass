@@ -10,12 +10,12 @@
     "geaendert": "2026-12-23"
   },
   "/digitale-sichtbarkeit.html": {
-    "hash": "7c5b005377c97799",
+    "hash": "1fe2451e47e22656",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-28"
+    "geaendert": "2026-12-29"
   },
   "/entwicklung.html": {
-    "hash": "8a7d1621f61b669e",
+    "hash": "5ee11eab1f0680fe",
     "veroeffentlicht": "2026-10-14",
     "geaendert": "2026-12-29"
   },
@@ -24,10 +24,15 @@
     "veroeffentlicht": "2026-11-05",
     "geaendert": "2026-12-23"
   },
+  "/haustierregister-zahlen.html": {
+    "hash": "47f28bccbdd8e2a4",
+    "veroeffentlicht": "2026-12-29",
+    "geaendert": "2026-12-29"
+  },
   "/heimtierregister.html": {
-    "hash": "2f366912f56b7e69",
+    "hash": "0006bde42c149026",
     "veroeffentlicht": "2026-10-14",
-    "geaendert": "2026-12-23"
+    "geaendert": "2026-12-29"
   },
   "/intake-self-checkin.html": {
     "hash": "3a58cdefdc21555e",
@@ -90,7 +95,7 @@
     "geaendert": "2026-12-23"
   },
   "/tierhalter-app.html": {
-    "hash": "1fbaac25a623bce0",
+    "hash": "0edfdf9a192f3afa",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-29"
   },
@@ -100,7 +105,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "1cd8db2f4eaed3f1",
+    "hash": "9742062202f27cff",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-29"
   }

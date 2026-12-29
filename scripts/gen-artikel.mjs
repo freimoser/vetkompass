@@ -29,7 +29,7 @@ import { providers } from '../src/data/providers.ts';
 import { AUFNAHME_STANDARD, PHASEN, categories, feldNr } from '../src/data/categories.ts';
 import { HAUPTARTIKEL_DEFINITION } from '../src/data/articles.ts';
 import { ZAHLEN_BRUECKE } from '../src/data/zahlenBruecke.ts';
-import { ALLE_ARTIKEL, ARTIKEL_NACH_KATEGORIE, ENTWICKLUNG, HAUPTARTIKEL, METHODIK, RATGEBER_SEITEN, UEBER, ZAHLEN, meilensteinAnker } from './seiten.mjs';
+import { ALLE_ARTIKEL, ARTIKEL_NACH_KATEGORIE, ENTWICKLUNG, HAUPTARTIKEL, METHODIK, RATGEBER_SEITEN, THEMEN_SEITEN, UEBER, ZAHLEN, meilensteinAnker } from './seiten.mjs';
 import { AUS_HINWEISEN, BETEILIGUNG, FASSUNGEN, MEILENSTEINE } from '../src/data/historie.ts';
 import { GRUPPEN, STATISTIKEN, VIDEO } from '../src/data/statistiken.ts';
 import { zahlwort } from '../src/lib/zahlwort.ts';
@@ -306,6 +306,7 @@ ${punkte}
       <h3>Statistiken und Ratgeber</h3>
       <ul class="verweise">
         <li>${aktuellerPfad === ZAHLEN.pfad ? 'Die digitale Tierarztpraxis in Zahlen <span class="muted">(Sie sind hier)</span>' : `<a href="${ZAHLEN.datei}">Die digitale Tierarztpraxis in Zahlen</a>`}</li>
+${THEMEN_SEITEN.map((t) => `        <li>${t.pfad === aktuellerPfad ? `${esc(t.inhalt.h1)} <span class="muted">(Sie sind hier)</span>` : `<a href="${t.datei}">${esc(t.inhalt.h1)}</a>`}</li>`).join('\n')}
 ${RATGEBER_SEITEN.map((r) =>
   r.pfad === aktuellerPfad
     ? `        <li>${esc(r.inhalt.h1)} <span class="muted">(Sie sind hier)</span></li>`
@@ -638,7 +639,7 @@ function zahlenAbschnitt(kategorie) {
           eigene.length
             ? `
         <ul>
-${eigene.map((s) => `          <li>${esc(s.kern)} <a href="${ZAHLEN.datei}#${s.id}">Diagramm und Quelle</a></li>`).join('\n')}
+${eigene.map((s) => `          <li>${esc(s.kern)} <a href="${statistikLink(s)}">Diagramm und Quelle</a></li>`).join('\n')}
         </ul>`
             : ''
         }
@@ -1996,6 +1997,74 @@ ${offenlegung(null)}`;
 /* Statistiken                                                        */
 /* ================================================================== */
 
+function statistikLink(s) {
+  return `${s.thema ? THEMEN_SEITEN.find((t) => t.inhalt.slug === s.thema).datei : ZAHLEN.datei}#${s.id}`;
+}
+const wertText = (s) => (n) =>
+  s.einheit === 'mindestens' ? `${tausender(n)}+` : s.einheit === 'tiere' ? tausender(n) : prozent(n);
+
+/** Balken für einzelne Werte. */
+const balken = (werte, text, max) => `          <ul class="balken">
+${werte.map((w) => `            <li><span>${esc(w.name)}</span> <b>${text(w.wert)}</b><i aria-hidden="true" style="--w: ${((100 * w.wert) / max).toFixed(1)}%"></i></li>`).join('\n')}
+          </ul>`;
+
+/** Liniendiagramm für Monatsreihen; die Werte je Dezember stehen darunter als Tabelle. */
+function linienDiagramm(s) {
+  const { beginn, reihen } = s.linie;
+  const n = reihen[0].werte.length;
+  const B = 720, H = 340, L = 96, R = 20, O = 34, U = 40;
+  const oben = Math.ceil(Math.max(...reihen.flatMap((r) => r.werte)) / 200000) * 200000;
+  const x = (i) => L + (i / (n - 1)) * (B - L - R);
+  const y = (v) => O + (1 - v / oben) * (H - O - U);
+  const yTicks = Array.from({ length: oben / 200000 + 1 }, (_, i) => i * 200000);
+  const jahre = Array.from({ length: n }, (_, i) => i).filter((i) => (beginn.monat - 1 + i) % 24 === 0);
+  return `          <div class="diagramm"><svg class="wachstum" viewBox="0 0 ${B} ${H}" role="img" aria-label="${esc(s.kern)}" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Segoe UI', Roboto, Arial, sans-serif">
+${yTicks.map((v) => `            <line x1="${L}" x2="${B - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="#dceffa"/><text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" font-size="13" fill="#5b6874">${v >= 1e6 ? `${v / 1e6} Mio.` : v ? `${v / 1000} Tsd.` : 0}</text>`).join('\n')}
+${jahre.map((i) => `            <text x="${x(i).toFixed(1)}" y="${H - U + 24}" text-anchor="${i ? 'middle' : 'start'}" font-size="13" fill="#5b6874">${beginn.jahr + Math.floor((beginn.monat - 1 + i) / 12)}</text>`).join('\n')}
+${reihen.map((r) => {
+  const ende = r.werte[n - 1];
+  return `            <polyline points="${r.werte.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${r.farbe}" stroke-width="3" stroke-linejoin="round"/><circle cx="${x(n - 1).toFixed(1)}" cy="${y(ende).toFixed(1)}" r="5" fill="${r.farbe}"/><text x="${B - R}" y="${(y(ende) - 14).toFixed(1)}" text-anchor="end" font-size="14" font-weight="700" fill="${r.farbe}">${esc(r.name)}: ${tausender(ende)}</text>`;
+}).join('\n')}
+          </svg></div>
+          <details class="m-frage"><summary>Werte je Jahr als Tabelle</summary>
+            <table><thead><tr><th scope="col">Stand</th>${reihen.map((r) => `<th scope="col">${esc(r.name)}</th>`).join('')}</tr></thead><tbody>
+${Array.from({ length: n }, (_, i) => i).filter((i) => (beginn.monat - 1 + i) % 12 === 11 || i === n - 1).map((i) => `              <tr><th scope="row">${String(((beginn.monat - 1 + i) % 12) + 1).padStart(2, '0')}/${beginn.jahr + Math.floor((beginn.monat - 1 + i) / 12)}</th>${reihen.map((r) => `<td><span class="nur-mobil">${esc(r.name)}: </span>${tausender(r.werte[i])}</td>`).join('')}</tr>`).join('\n')}
+            </tbody></table></details>`;
+}
+
+function statistikKarte(s) {
+  const max = s.einheit ? Math.max(...s.werte.map((w) => w.wert)) : 100;
+  return `        <article class="statistik" id="${s.id}">
+          <h3>${esc(s.titel)}</h3>
+          <p class="kern">${esc(s.kern)}</p>
+${s.linie ? linienDiagramm(s) : balken(s.werte, wertText(s), max)}
+          <p class="angaben">${esc(s.land)} · ${esc(s.zeitraum)} · ${esc(s.befragte)}</p>
+          <p class="angaben">${esc(s.hinweis)}</p>
+          <p class="angaben">Quelle: <a href="${esc(s.quelle.url)}" rel="noopener external">${esc(s.quelle.titel)}</a>, gelesen am ${datumDe(s.quelle.geprueft)}</p>
+        </article>`;
+}
+const statistikVerweis = (s) => `        <article class="statistik" id="${s.id}">
+          <h3><a href="${statistikLink(s)}">${esc(s.titel)}</a></h3>
+          <p class="kern">${esc(s.kern)}</p>
+        </article>`;
+
+const videoFigur = (v) => `      <figure>
+        <video class="statistik-video" controls muted playsinline preload="none" width="1920" height="1080" poster="${v.poster}" aria-describedby="video-text">
+          <source src="${v.datei}" type="video/mp4" />
+        </video>
+        <figcaption id="video-text">${esc(v.beschreibung)} Alle Werte stehen auch im Text. Herunterladen: <a href="${v.datei}" download>16:9</a>${v.hochformat ? ` · <a href="${v.hochformat}" download>4:5 für soziale Netzwerke</a>` : ''}</figcaption>
+      </figure>`;
+const videoSchema = (v) => ({
+  '@type': 'VideoObject',
+  name: v.titel,
+  description: v.beschreibung,
+  thumbnailUrl: absolut(`/${v.poster}`),
+  contentUrl: absolut(`/${v.datei}`),
+  uploadDate: `${v.veroeffentlicht}T12:00:00+01:00`,
+  duration: `PT${v.sekunden}S`,
+  inLanguage: 'de',
+});
+
 const prozent = (n) => `${n.toLocaleString('de-DE')} %`;
 const csvFeld = (v) => (/[";\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 const csvZahl = (n) => String(n).replace('.', ',');
@@ -2011,7 +2080,7 @@ function statistikCsv() {
   const kopf = ['Statistik', 'Merkmal', 'Wert', 'Einheit', 'Land', 'Zeitraum', 'Befragte', 'Quelle', 'Quelladresse'];
   const zeilenCsv = [
     ...STATISTIKEN.flatMap((s) =>
-      s.werte.map((w) => [s.titel, w.name, csvZahl(w.wert), 'Prozent', s.land, s.zeitraum, s.befragte, s.quelle.titel, s.quelle.url]),
+      s.werte.map((w) => [s.titel, w.name, csvZahl(w.wert), { tiere: 'Tiere', mindestens: 'Downloads, mindestens' }[s.einheit] ?? 'Prozent', s.land, s.zeitraum, s.befragte, s.quelle.titel, s.quelle.url]),
     ),
     ...FELD_ZAHLEN.map((f) => ['Anbieter je Lösungsfeld', f.name, f.wert, 'Anbieter', 'DACH', datumDe(STAND), '', `${MARKE}, eigene Auszählung`, absolut(ZAHLEN.pfad).replace(/\.html$/, '')]),
   ];
@@ -2024,17 +2093,6 @@ function zahlenSeite() {
   const h1 = 'Die digitale Tierarztpraxis in Zahlen';
   const description =
     'Wie viele Tierarztpraxen KI nutzen, was Tierhalter von Telemedizin halten und was Tierärzte bremst: Statistiken mit Quelle, Diagramm und CSV.';
-  const balken = (werte, text, max) => `          <ul class="balken">
-${werte.map((w) => `            <li><span>${esc(w.name)}</span> <b>${text(w.wert)}</b><i aria-hidden="true" style="--w: ${((100 * w.wert) / max).toFixed(1)}%"></i></li>`).join('\n')}
-          </ul>`;
-  const karte = (s) => `        <article class="statistik" id="${s.id}">
-          <h3>${esc(s.titel)}</h3>
-          <p class="kern">${esc(s.kern)}</p>
-${balken(s.werte, prozent, 100)}
-          <p class="angaben">${esc(s.land)} · ${esc(s.zeitraum)} · ${esc(s.befragte)}</p>
-          <p class="angaben">${esc(s.hinweis)}</p>
-          <p class="angaben">Quelle: <a href="${esc(s.quelle.url)}" rel="noopener external">${esc(s.quelle.titel)}</a>, gelesen am ${datumDe(s.quelle.geprueft)}</p>
-        </article>`;
   const nach = (id) => STATISTIKEN.find((s) => s.id === id);
   const kennzahl = (id, i, text) => `        <li><strong>${prozent(nach(id).werte[i].wert)}</strong><span>${text}</span></li>`;
 
@@ -2044,7 +2102,7 @@ ${balken(s.werte, prozent, 100)}
       <div class="lead">
         <p class="definition">
           Diese Seite sammelt Statistiken zur Digitalisierung von Tierarztpraxen: künstliche
-          Intelligenz, Telemedizin, digitale Kontaktwege und das Angebot an Software.
+          Intelligenz, Telemedizin, Apps, Heimtierregister und das Angebot an Software.
         </p>
         <p>
           Bei jeder Zahl stehen Land, Zeitraum, Befragte und Quelle. Für Deutschland gibt es bisher
@@ -2061,18 +2119,13 @@ ${kennzahl('telemedizin-recht-tieraerzte', 0, 'der befragten Tierärzte in Deuts
         <li><strong>${providers.length}</strong><span>Anbieter digitaler Lösungen in dieser Übersicht</span></li>
       </ul>
 
-      <figure>
-        <video class="statistik-video" controls muted playsinline preload="none" width="1920" height="1080" poster="${VIDEO.poster}" aria-describedby="video-text">
-          <source src="${VIDEO.datei}" type="video/mp4" />
-        </video>
-        <figcaption id="video-text">${esc(VIDEO.beschreibung)} Alle Werte stehen auch unten im Text. <a href="${VIDEO.datei}" download>Video herunterladen (MP4)</a></figcaption>
-      </figure>
+${videoFigur(VIDEO)}
 
       <p><a href="${CSV_DATEI}" download>Alle Werte dieser Seite als CSV herunterladen</a></p>
 ${GRUPPEN.map((g) => `
       <section aria-labelledby="gruppe-${g.id}">
         <h2 id="gruppe-${g.id}">${esc(g.titel)}</h2>
-${STATISTIKEN.filter((s) => s.gruppe === g.id).map(karte).join('\n')}
+${STATISTIKEN.filter((s) => s.gruppe === g.id).map((s) => (s.thema ? statistikVerweis(s) : statistikKarte(s))).join('\n')}
       </section>`).join('\n')}
 
       <section aria-labelledby="gruppe-angebot">
@@ -2125,18 +2178,61 @@ ${offenlegung(null)}`;
               variableMeasured: [...STATISTIKEN.map((s) => s.titel), 'Anbieter je Lösungsfeld'],
               distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolut(`/${CSV_DATEI}`) }],
             },
-            {
-              '@type': 'VideoObject',
-              name: VIDEO.titel,
-              description: VIDEO.beschreibung,
-              thumbnailUrl: absolut(`/${VIDEO.poster}`),
-              contentUrl: absolut(`/${VIDEO.datei}`),
-              uploadDate: `${VIDEO.veroeffentlicht}T12:00:00+01:00`,
-              duration: `PT${VIDEO.sekunden}S`,
-              inLanguage: 'de',
-            },
+            videoSchema(VIDEO),
           ]
         : []),
+    ],
+    koerper,
+  });
+}
+
+function themenSeite(seiteInfo) {
+  const t = seiteInfo.inhalt;
+  const stats = t.statistiken.map((id) => STATISTIKEN.find((s) => s.id === id));
+  const quellen = stats.map((s) => s.quelle);
+  const koerper = `
+      <h1>${esc(t.h1)}</h1>
+
+      <div class="lead">
+        <p class="definition">${esc(t.definition)}</p>
+        <p>${esc(t.lead)}</p>
+      </div>
+      <p class="meta">Statistik von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · ${geaendertAm(seiteInfo.pfad)} ·
+        gehört zu <a href="${ZAHLEN.datei}">Die digitale Tierarztpraxis in Zahlen</a></p>
+
+${videoFigur(t.video)}
+
+${stats.map(statistikKarte).join('\n')}
+      <p><a href="${CSV_DATEI}" download>Alle Werte als CSV herunterladen</a></p>
+${t.abschnitte.map((a) => `
+      <h2>${esc(a.h2)}</h2>
+${a.absaetze.map((p) => `      <p>${esc(p)}</p>`).join('\n')}`).join('\n')}
+
+      <h2 id="fragen">Häufige Fragen</h2>
+${t.fragen.map((f) => `      <div class="frage">
+        <h3>${esc(f.frage)}</h3>
+        <p>${esc(f.antwort)}</p>
+      </div>`).join('\n')}
+
+      <p>Welche Anbieter es gibt und wie sie arbeiten, steht im Artikel
+        <a href="${ARTIKEL_NACH_KATEGORIE.get(t.kategorie).datei}">${esc(kategorieVon(t.kategorie).title)}</a>.</p>
+
+${weiterlesen(seiteInfo.pfad)}
+
+${offenlegung(null)}`;
+  return seite({
+    pfad: seiteInfo.pfad,
+    kategorie: t.kategorie,
+    krume: t.kurzTitel,
+    titleTag: t.titleTag,
+    description: t.description,
+    schema: [
+      {
+        ...artikelSchema(seiteInfo.pfad, t.h1, t.description),
+        citation: quellen.map((q) => ({ '@type': 'CreativeWork', name: q.titel, url: q.url })),
+      },
+      { '@type': 'FAQPage', mainEntity: t.fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) },
+      ...(hatDomain ? [videoSchema(t.video)] : []),
     ],
     koerper,
   });
@@ -2265,6 +2361,13 @@ mkdirSync(join(OUT, 'daten'), { recursive: true });
 writeFileSync(join(OUT, CSV_DATEI), statistikCsv(), 'utf8');
 gesamt += woerter(zahlen);
 zeilen.push(`  ${ZAHLEN.datei.padEnd(36)} ${woerter(zahlen)} Wörter`);
+
+for (const s of THEMEN_SEITEN) {
+  const html = themenSeite(s);
+  writeFileSync(join(OUT, s.datei), html, 'utf8');
+  gesamt += woerter(html);
+  zeilen.push(`  ${s.datei.padEnd(36)} ${woerter(html)} Wörter`);
+}
 
 const entwicklung = entwicklungsSeite();
 writeFileSync(join(OUT, ENTWICKLUNG.datei), entwicklung, 'utf8');
@@ -2396,10 +2499,15 @@ function volltext() {
   }
   teile.push('---', '', '## Die digitale Tierarztpraxis in Zahlen', '', `Quelle: ${absolut(ZAHLEN.pfad)}`, '');
   for (const s of STATISTIKEN) {
-    teile.push(`### ${s.titel}`, '', md(s.kern), '', s.werte.map((w) => `- ${w.name}: ${prozent(w.wert)}`).join('\n'), '');
+    teile.push(`### ${s.titel}`, '', md(s.kern), '', s.werte.map((w) => `- ${w.name}: ${wertText(s)(w.wert)}`).join('\n'), '');
     teile.push(`${s.land}, ${s.zeitraum}, ${s.befragte}. ${md(s.hinweis)} Quelle: [${s.quelle.titel}](${s.quelle.url})`, '');
   }
   teile.push('### Anbieter je Lösungsfeld (eigene Auszählung)', '', FELD_ZAHLEN.map((f) => `- ${f.name}: ${f.wert}`).join('\n'), '');
+  for (const { pfad, inhalt: t } of THEMEN_SEITEN) {
+    teile.push('---', '', `## ${t.h1}`, '', `Quelle: ${absolut(pfad)}`, '', md(t.definition), '', md(t.lead), '');
+    for (const a of t.abschnitte) teile.push(`### ${a.h2}`, '', ...a.absaetze.flatMap((p) => [md(p), '']));
+    for (const f of t.fragen) teile.push(`**${f.frage}** ${md(f.antwort)}`, '');
+  }
   teile.push('---', '', '## Methodik: So entstehen die Einträge', '', `Quelle: ${absolut(METHODIK.pfad)}`, '');
   teile.push(
     'Alphabetisch, ohne Rangfolge, ohne Bewertung, ohne Preise. Die Aufnahme ist kostenfrei und nicht ' +

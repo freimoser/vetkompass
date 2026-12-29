@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { providers } from '../src/data/providers.ts';
 import { categories } from '../src/data/categories.ts';
-import { ALLE_ARTIKEL, ZUSATZSEITEN, ENTWICKLUNG, METHODIK, RATGEBER_SEITEN, ZAHLEN, meilensteinAnker } from './seiten.mjs';
+import { ALLE_ARTIKEL, ZUSATZSEITEN, ENTWICKLUNG, METHODIK, RATGEBER_SEITEN, THEMEN_SEITEN, ZAHLEN, meilensteinAnker } from './seiten.mjs';
 import { MEILENSTEINE } from '../src/data/historie.ts';
 import { zahlwort } from '../src/lib/zahlwort.ts';
 import { MARKE, SCHWESTER, VERBUND } from '../src/config/verbund.ts';
@@ -149,6 +149,7 @@ Dokumentation bis zu Telemedizin und Tierhalter-Apps. Stand: ${EDITION}.
 - [Die digitale Tierarztpraxis in Zahlen](${base}${ZAHLEN.pfad}): Statistiken zu KI,
   Telemedizin und digitalen Kontaktwegen in Tierarztpraxen, je Zahl mit Land,
   Zeitraum, Befragten und Quelle, dazu alle Werte als CSV.
+${THEMEN_SEITEN.map((t) => `- [${t.inhalt.h1}](${base}${t.pfad}): ${t.inhalt.description}`).join('\n')}
 - [So entstehen die Einträge](${base}${METHODIK.pfad}): Methodik der Übersicht mit
   Grundsätzen, Aufnahmekriterien je Lösungsfeld, Abgrenzungen zwischen
   ähnlichen Feldern, Prüfung und Offenlegung.

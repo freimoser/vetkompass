@@ -1,0 +1,29 @@
+# Änderungsliste: Statistik-Ausbau
+
+Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
+
+## Durchgang 2 (29.12.2026)
+
+- Neue Seite `/haustierregister-zahlen`: registrierte Hunde und Katzen in der Schweiz (Monatswerte seit 2016), Hunde in Österreich (2020 bis 2024), TASSO
+- Neues Video, 16 Sekunden: Katzen überholen im November 2020 die Hunde. Quer (16:9) und hochkant (4:5)
+- Neue Statistik auf `/zahlen`: Google-Play-Downloads von 11 Tierhalter-Apps
+- 3 Artikel mit neuen Zahlen: Heimtierregister, Tierhalter-App, Sichtbarkeit
+- Heimtierregister-Vergleich berichtigt: ANIS ist freiwillig, Österreich führt auch Zuchtkatzen
+- CSV um alle neuen Werte erweitert
+
+## Durchgang 1 (29.12.2026)
+
+- Neue Seite `/zahlen` mit 8 Statistiken: 3 zu KI, 1 zu Telemedizin aus Sicht der Tierärzte, 3 zu Tierhaltern, 1 eigene Auszählung
+- Neues Video, 26 Sekunden, 4 animierte Diagramme
+- Alle Werte als CSV
+- 4 Artikel mit neuen Zahlen: KI-Dokumentation, praxiseigene Videosprechstunde, Online-Videosprechstunde, Tierhalter-App
+- „Statistiken“ im Menü, auch auf dem Handy
+
+## Ideen für die nächsten Runden
+
+- Eigene Auszählung: welche Merkmale die Anbieter nennen, welche Länder belegt sind
+- FINDEFIX: keine Gesamtzahl gefunden, beim Tierschutzbund anfragen
+- Hunde- und Katzenrassen in der Schweiz (Identitas, CSV vorhanden)
+- China-Umfrage zu KI (455 Befragte, Frontiers 2026), Originalzahlen noch nicht gelesen
+- BVA-Umfrage im Original statt über Vet Times
+- Hochformat-Video auch für das erste Video
