@@ -2006,7 +2006,7 @@ function statistikLink(s) {
   return `${s.thema ? THEMEN_SEITEN.find((t) => t.inhalt.slug === s.thema).datei : ZAHLEN.datei}#${s.id}`;
 }
 const wertText = (s) => (n) =>
-  s.einheit === 'mindestens' ? `${tausender(n)}+` : s.einheit === 'tiere' || s.einheit === 'artikel' ? tausender(n) : prozent(n);
+  s.einheit === 'mindestens' ? `${tausender(n)}+` : s.einheit ? tausender(n) : prozent(n);
 
 /** Balken für einzelne Werte. */
 const balken = (werte, text, max) => `          <ul class="balken">
@@ -2085,7 +2085,7 @@ function statistikCsv() {
   const kopf = ['Statistik', 'Merkmal', 'Wert', 'Einheit', 'Land', 'Zeitraum', 'Befragte', 'Quelle', 'Quelladresse'];
   const zeilenCsv = [
     ...STATISTIKEN.flatMap((s) =>
-      s.werte.map((w) => [s.titel, w.name, csvZahl(w.wert), { tiere: 'Tiere', mindestens: 'Downloads, mindestens', artikel: 'Fachartikel' }[s.einheit] ?? 'Prozent', s.land, s.zeitraum, s.befragte, quellenVon(s).map((q) => q.titel).join(' | '), quellenVon(s).map((q) => q.url).join(' | ')]),
+      s.werte.map((w) => [s.titel, w.name, csvZahl(w.wert), { tiere: 'Tiere', mindestens: 'Downloads, mindestens', artikel: 'Fachartikel', videosprechstunden: 'Videosprechstunden' }[s.einheit] ?? 'Prozent', s.land, s.zeitraum, s.befragte, quellenVon(s).map((q) => q.titel).join(' | '), quellenVon(s).map((q) => q.url).join(' | ')]),
     ),
     ...FELD_ZAHLEN.map((f) => ['Anbieter je Lösungsfeld', f.name, f.wert, 'Anbieter', 'DACH', datumDe(STAND), '', `${MARKE}, eigene Auszählung`, absolut(ZAHLEN.pfad).replace(/\.html$/, '')]),
   ];

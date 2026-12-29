@@ -38,7 +38,7 @@ export interface Statistik {
   zeitraum: string;
   werte: StatistikWert[];
   /** Ohne Angabe Prozent. `mindestens`: Stufen wie „100.000+“ im Play Store. */
-  einheit?: 'tiere' | 'mindestens' | 'artikel';
+  einheit?: 'tiere' | 'mindestens' | 'artikel' | 'videosprechstunden';
   /** Ende der Balkenskala bei Prozentwerten, sonst 100. */
   skala?: number;
   /** Zeitreihe als Liniendiagramm, ein Wert je Monat ab `beginn`. */
@@ -59,7 +59,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'websites', titel: 'Websites von Tierarztpraxen in Deutschland' },
   { id: 'ki', titel: 'Künstliche Intelligenz in Tierarztpraxen' },
   { id: 'software', titel: 'Praxissoftware' },
-  { id: 'telemedizin', titel: 'Telemedizin aus Sicht der Tierärzte' },
+  { id: 'telemedizin', titel: 'Telemedizin und Videosprechstunde' },
   { id: 'tierhalter', titel: 'Tierhalter und digitale Kontaktwege' },
   { id: 'termine', titel: 'Termine und Online-Buchung' },
   { id: 'apps', titel: 'Apps für Tierhalter' },
@@ -77,6 +77,22 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const TELEMEDIZIN = 'telemedizin-tierarzt-zahlen';
+const SPRINGER = {
+  titel: 'Springer, Lund, Corr, Sandøe: Dog and cat owners’ beliefs about veterinary telemedicine. Veterinary Record 194(5), 2024',
+  url: 'https://doi.org/10.1002/vetr.3312',
+  geprueft: '2026-12-30',
+};
+const UNGARN = {
+  titel: 'Varga, Máté, Ózsvári: Veterinary telemedicine in Hungary. BMC Veterinary Research 2026',
+  url: 'https://doi.org/10.1186/s12917-026-06142-y',
+  geprueft: '2026-12-30',
+};
+const ZI = {
+  titel: 'Zentralinstitut für die kassenärztliche Versorgung: Zi-Trendreport 2025, Tabelle 24 (PDF)',
+  url: 'https://zi.de/fileadmin/Downloads/Service/Publikationen/Zi_TrendReport_2025.pdf',
+  geprueft: '2026-12-30',
+};
 const KI_EUROPA = 'ki-tieraerzte-europa-zahlen';
 const FVE = {
   titel: 'Federation of Veterinarians of Europe: Survey of the Veterinary Profession in Europe 2026 (PDF)',
@@ -482,8 +498,150 @@ export const STATISTIKEN: Statistik[] = [
     felder: [],
   },
   {
+    id: 'telemedizin-oesterreich',
+    gruppe: 'telemedizin',
+    thema: TELEMEDIZIN,
+    titel: 'Wie viele Tierhalter in Österreich haben Telemedizin genutzt?',
+    kern:
+      'In Österreich hatten 12,7 Prozent der Hundehalter und 7,2 Prozent der Katzenhalter schon einmal tierärztlichen Rat per Telemedizin eingeholt (März 2022).',
+    land: 'Österreich, Dänemark, Großbritannien',
+    befragte: '2.086 Hunde- und Katzenhalter, davon 787 in Österreich, 622 in Dänemark und 677 in Großbritannien',
+    zeitraum: 'März 2022',
+    skala: 50,
+    werte: [
+      { name: 'Großbritannien, Hund', wert: 16.8 },
+      { name: 'Österreich, Hund', wert: 12.7 },
+      { name: 'Österreich, Katze', wert: 7.2 },
+      { name: 'Großbritannien, Katze', wert: 7.2 },
+      { name: 'Dänemark, Hund', wert: 5.7 },
+      { name: 'Dänemark, Katze', wert: 4.3 },
+    ],
+    hinweis:
+      'Befragt wurden Mitglieder von Online-Panels. Gemeint waren kostenpflichtige Beratungen aus der Ferne, also auch per Telefon. Die Balken enden bei 50 Prozent.',
+    quelle: SPRINGER,
+    felder: [7],
+  },
+  {
+    id: 'telemedizin-bereitschaft-oesterreich',
+    gruppe: 'telemedizin',
+    thema: TELEMEDIZIN,
+    titel: 'Würden Tierhalter statt in die Praxis zu gehen eine Telemedizin-Beratung nehmen?',
+    kern:
+      'Von den Hundehaltern in Österreich ohne Telemedizin-Erfahrung würden 26,9 Prozent ein solches Angebot ihrer Praxis statt eines Besuchs annehmen, von den Katzenhaltern 28,7 Prozent (März 2022).',
+    land: 'Österreich',
+    befragte: '706 Hunde- und Katzenhalter, die Telemedizin noch nicht genutzt hatten',
+    zeitraum: 'März 2022',
+    werte: [
+      { name: 'Hund: ja', wert: 26.9 },
+      { name: 'Hund: nein', wert: 45.5 },
+      { name: 'Hund: weiß nicht', wert: 27.6 },
+      { name: 'Katze: ja', wert: 28.7 },
+      { name: 'Katze: nein', wert: 49.6 },
+      { name: 'Katze: weiß nicht', wert: 21.7 },
+    ],
+    hinweis:
+      'Gefragt wurde nach einer Beratung anstelle des Praxisbesuchs. Zu Telemedizin als Ergänzung sagt die Zahl nichts.',
+    quelle: SPRINGER,
+    felder: [8],
+  },
+  {
+    id: 'telemedizin-meinung-oesterreich',
+    gruppe: 'telemedizin',
+    thema: TELEMEDIZIN,
+    titel: 'Was denken Tierhalter in Österreich über Telemedizin?',
+    kern:
+      '65 Prozent der Hunde- und Katzenhalter in Österreich finden, dass Telemedizin weniger kosten sollte als ein normaler Termin. 62,5 Prozent halten sie für Nachkontrollen für nützlich (März 2022).',
+    land: 'Österreich',
+    befragte: '800 Hunde- und Katzenhalter',
+    zeitraum: 'März 2022',
+    werte: [
+      { name: 'sollte weniger kosten als ein normaler Termin', wert: 65 },
+      { name: 'hilft zu entscheiden, ob das Tier in die Praxis muss', wert: 63.4 },
+      { name: 'nützlich für Nachkontrollen', wert: 62.5 },
+      { name: 'gut in Notfällen', wert: 62.2 },
+      { name: 'erspart dem Tier eine stressige Fahrt', wert: 60.4 },
+      { name: 'Gefahr, dass etwas übersehen wird', wert: 59.8 },
+      { name: 'besserer Zugang zu Spezialisten', wert: 58.3 },
+      { name: 'bequemer als der Besuch vor Ort', wert: 35.9 },
+      { name: 'schwächt die Bindung zur Praxis', wert: 34.8 },
+    ],
+    hinweis:
+      'Anteil der Befragten, die der Aussage zustimmen. Bei der Bindung sind die Halter geteilter Meinung: 34,1 Prozent meinen, Telemedizin stärke sie.',
+    quelle: SPRINGER,
+    felder: [],
+  },
+  {
+    id: 'telemedizin-ungarn-angebot',
+    gruppe: 'telemedizin',
+    thema: TELEMEDIZIN,
+    titel: 'Wie oft bieten Tierärzte Online-Beratung an?',
+    kern:
+      'In Ungarn bieten 53,4 Prozent von 204 befragten Tierärzten zumindest gelegentlich Leistungen online an, 9,8 Prozent täglich (Frühjahr 2025).',
+    land: 'Ungarn',
+    befragte: '204 Tierärzte',
+    zeitraum: '25. April bis 30. Juni 2025',
+    werte: [
+      { name: 'täglich', wert: 9.8 },
+      { name: 'wöchentlich', wert: 14.7 },
+      { name: 'monatlich', wert: 6.9 },
+      { name: 'selten', wert: 22.1 },
+      { name: 'gar nicht', wert: 46.6 },
+    ],
+    hinweis:
+      'Geworben wurde in Facebook-Gruppen und über eine Mailingliste, die Umfrage ist nicht repräsentativ. Als online zählen auch E-Mail und Telefon. Die Anteile je Häufigkeit haben wir aus den Fallzahlen der Studie berechnet.',
+    quelle: UNGARN,
+    felder: [8],
+  },
+  {
+    id: 'telemedizin-ungarn-huerden',
+    gruppe: 'telemedizin',
+    thema: TELEMEDIZIN,
+    titel: 'Warum bieten Tierärzte keine Telemedizin an?',
+    kern:
+      'Von den Tierärzten in Ungarn ohne Online-Angebot nennen 66,3 Prozent fehlende Kapazität als Grund, 33,7 Prozent fachliche Bedenken und 28,4 Prozent rechtliche Hürden (Frühjahr 2025).',
+    land: 'Ungarn',
+    befragte: '95 Tierärzte ohne Online-Angebot',
+    zeitraum: '25. April bis 30. Juni 2025',
+    werte: [
+      { name: 'fehlende Kapazität', wert: 66.3 },
+      { name: 'fachliche Bedenken', wert: 33.7 },
+      { name: 'rechtliche Hürden', wert: 28.4 },
+      { name: 'technische Probleme', wert: 20 },
+      { name: 'Sorge vor Kritik aus dem Beruf', wert: 18.9 },
+      { name: 'fehlendes Vertrauen der Tierhalter', wert: 8.4 },
+    ],
+    hinweis:
+      'Kleine, nicht repräsentative Stichprobe. Mehrere Antworten waren möglich.',
+    quelle: UNGARN,
+    felder: [],
+  },
+  {
+    id: 'videosprechstunden-arztpraxen',
+    gruppe: 'telemedizin',
+    thema: TELEMEDIZIN,
+    titel: 'Wie viele Videosprechstunden gibt es beim Arzt in Deutschland?',
+    kern:
+      'Arztpraxen in Deutschland haben 2025 rund 3,24 Millionen Videosprechstunden mit den gesetzlichen Kassen abgerechnet, 17,9 Prozent mehr als 2024.',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, Abrechnungsdaten der Kassenärztlichen Vereinigungen',
+    zeitraum: '2021 bis 2025',
+    einheit: 'videosprechstunden',
+    werte: [
+      { name: '2021', wert: 3524197 },
+      { name: '2022', wert: 2679452 },
+      { name: '2023', wert: 2200909 },
+      { name: '2024', wert: 2749734 },
+      { name: '2025', wert: 3243270 },
+    ],
+    hinweis:
+      'Die Zahlen gelten für die Humanmedizin. Für Tierarztpraxen haben wir keine vergleichbare Statistik gefunden.',
+    quelle: ZI,
+    felder: [7],
+  },
+  {
     id: 'telemedizin-recht-tieraerzte',
     gruppe: 'telemedizin',
+    thema: TELEMEDIZIN,
     titel: 'Wie sehen Tierärzte in Deutschland die Regeln zur Telemedizin?',
     kern:
       '93,5 Prozent von 169 befragten Tierärzten in Deutschland fanden Telemedizin im Berufsrecht nicht ' +
@@ -525,6 +683,7 @@ export const STATISTIKEN: Statistik[] = [
   {
     id: 'zahlungsbereitschaft-telemedizin',
     gruppe: 'tierhalter',
+    thema: TELEMEDIZIN,
     titel: 'Würden Tierhalter für Telemedizin bezahlen?',
     kern:
       '93,4 Prozent der befragten Tierhalter in Deutschland würden für eine Videosprechstunde bezahlen, ' +
@@ -545,6 +704,7 @@ export const STATISTIKEN: Statistik[] = [
   {
     id: 'vorteile-nachteile-telemedizin',
     gruppe: 'tierhalter',
+    thema: TELEMEDIZIN,
     titel: 'Was spricht für Tierhalter für und gegen Telemedizin?',
     kern:
       '79 Prozent der befragten Tierhalter in Deutschland sehen weniger Stress für das Tier als Vorteil der ' +
@@ -1161,6 +1321,7 @@ export const STATISTIKEN: Statistik[] = [
   {
     id: 'telemedizin-erfahrung-tierhalter',
     gruppe: 'tierhalter',
+    thema: TELEMEDIZIN,
     titel: 'Wie viele Tierhalter hatten 2021 schon eine Online-Beratung?',
     kern:
       '11 Prozent der Befragten in Deutschland hatten sich 2021 schon einmal telemedizinisch von einem Tierarzt beraten lassen. ' +
@@ -1258,6 +1419,7 @@ export const STATISTIKEN: Statistik[] = [
   {
     id: 'telemedizin-usa-rueckgang',
     gruppe: 'telemedizin',
+    thema: TELEMEDIZIN,
     titel: 'Wie viele Praxen in den USA bieten Telemedizin an?',
     kern: 'In den USA nutzten 2024 laut Tierärzteverband AVMA 29,2 Prozent der Praxen Telemedizin, 2023 waren es 38 Prozent.',
     land: 'USA',
@@ -1474,6 +1636,77 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: TELEMEDIZIN,
+    kategorie: 7,
+    kurzTitel: 'Telemedizin beim Tierarzt in Zahlen',
+    h1: 'Wie viele Tierhalter und Tierärzte nutzen Telemedizin?',
+    titleTag: 'Telemedizin beim Tierarzt: Zahlen zur Nutzung',
+    description:
+      'Online-Tierarzt und Videosprechstunde in Zahlen: Nutzung in Deutschland, Österreich, Ungarn, Großbritannien und den USA. Mit Diagramm und CSV.',
+    definition:
+      'In Deutschland hatten 2021 erst 11 Prozent der Befragten eine tierärztliche Online-Beratung genutzt. In Österreich hatten im März 2022 ' +
+      '12,7 Prozent der Hundehalter und 7,2 Prozent der Katzenhalter Erfahrung mit Telemedizin.',
+    lead:
+      'Zum Vergleich: Beim Arzt gab es 2025 in Deutschland rund 3,24 Millionen Videosprechstunden. Für die Tiermedizin haben wir keine ' +
+      'solche Zählung gefunden, deshalb stehen hier Umfragen aus sechs Ländern nebeneinander.',
+    statistiken: [
+      'telemedizin-oesterreich',
+      'telemedizin-erfahrung-tierhalter',
+      'telemedizin-bereitschaft-oesterreich',
+      'telemedizin-meinung-oesterreich',
+      'zahlungsbereitschaft-telemedizin',
+      'vorteile-nachteile-telemedizin',
+      'telemedizin-ungarn-angebot',
+      'telemedizin-ungarn-huerden',
+      'telemedizin-recht-tieraerzte',
+      'telemedizin-usa-rueckgang',
+      'videosprechstunden-arztpraxen',
+    ],
+    abschnitte: [
+      {
+        h2: 'Viele finden Telemedizin nützlich, wenige nutzen sie',
+        absaetze: [
+          'In der deutschen Umfrage von 2021 hielten 70,7 Prozent Telemedizin für nützlich, 11 Prozent hatten sie beim Tierarzt genutzt. ' +
+            'In Österreich stimmen gut 60 Prozent mehreren Vorteilen zu. Einen Praxisbesuch durch eine Beratung aus der Ferne ersetzen würde ' +
+            'nur gut jeder vierte Halter ohne Erfahrung damit.',
+        ],
+      },
+      {
+        h2: 'Was die Praxen bremst',
+        absaetze: [
+          'In Ungarn nennen Tierärzte ohne Online-Angebot vor allem fehlende Kapazität. In Deutschland hielten 93,5 Prozent der befragten ' +
+            'Tierärzte die Regeln für unzureichend.',
+          'Von den Praxen mit Website in Deutschland erwähnen dort 2,2 Prozent eine Videosprechstunde oder Telemedizin ' +
+            '(eigene Auszählung, Dezember 2026).',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Tierhalter nutzen einen Online-Tierarzt?',
+        antwort:
+          'Eine aktuelle repräsentative Zahl für Deutschland haben wir nicht gefunden. 2021 hatten 11 Prozent der Befragten schon einmal ' +
+          'eine tierärztliche Online-Beratung genutzt. In Österreich waren es im März 2022 bei Hundehaltern 12,7 Prozent, bei Katzenhaltern 7,2 Prozent.',
+      },
+      {
+        frage: 'Würden Tierhalter für eine Videosprechstunde bezahlen?',
+        antwort:
+          '93,4 Prozent der befragten Tierhalter in Deutschland würden dafür bezahlen (TiHo Hannover, 2023/24). In Österreich finden ' +
+          '65 Prozent, dass Telemedizin weniger kosten sollte als ein normaler Termin (2022).',
+      },
+    ],
+    video: {
+      datei: 'videos/telemedizin-tierarzt.mp4',
+      hochformat: 'videos/telemedizin-tierarzt-4x5.mp4',
+      poster: 'videos/telemedizin-tierarzt.png',
+      titel: 'Telemedizin beim Tierarzt in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Nutzung in drei Ländern, Meinungen in Österreich, Hürden für Tierärzte in Ungarn, Videosprechstunden beim Arzt in Deutschland. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 29,
+    },
+  },
   {
     slug: KI_EUROPA,
     kategorie: 4,

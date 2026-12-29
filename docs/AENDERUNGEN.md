@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 12 (30.12.2026)
+
+- Neue Seite `/telemedizin-tierarzt-zahlen`: wer Telemedizin nutzt, was dafür spricht und was Praxen bremst, mit 11 Statistiken aus sechs Ländern
+- Neues Video, 29 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- 6 neue Statistiken: Nutzung, Bereitschaft und Meinung in Österreich, Angebot und Hürden in Ungarn, Videosprechstunden beim Arzt
+- 5 vorhandene Statistiken von `/zahlen` auf die neue Seite umgezogen, auf `/zahlen` steht weiter der Kernsatz mit Link
+- 2 Artikel mit neuen Zahlen: Online-Videosprechstunde, praxiseigene Videosprechstunde
+
 ## Durchgang 11 (30.12.2026)
 
 - Berichtigt: Auf den zwei Seiten zu KI stand, es gebe keine Umfrage zur KI-Nutzung in Deutschland, Österreich und der Schweiz. Es gibt eine, vom europäischen Tierärzteverband FVE

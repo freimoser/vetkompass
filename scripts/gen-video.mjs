@@ -121,12 +121,18 @@ function balkenSzenen(szenen, W, HO, sek) {
     const v = w.wert * sanft((t - 0.4 - k * 0.3) / 1.2), yy = y + k * zeile, by = breit ? yy + 40 : yy + 6;
     g += text(breit ? L : x0 - 24, breit ? yy + 28 : by + dick - 10, namen[w.name] ?? w.name, gross ? (hoch ? 36 : 42) : 34, '#333c45', breit ? '' : 'text-anchor="end"');
     g += `<rect x="${x0}" y="${by}" width="${voll}" height="${dick}" rx="6" fill="#dceffa"/><rect x="${x0}" y="${by}" width="${Math.max(1, (voll * v) / skala)}" height="${dick}" rx="6" fill="#176595"/>`;
-    g += text(x0 + voll + 20, by + dick / 2 + (gross ? 17 : 14), `${v.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })}${s.einheit ? '' : ' %'}`, gross ? 48 : 40, '#0f1419', 'font-weight="700"');
+    g += text(x0 + voll + 20, by + dick / 2 + (gross ? 17 : 14), s.einheit === 'videosprechstunden' ? `${(v / 1e6).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Mio.` : `${v.toLocaleString('de-DE', { minimumFractionDigits: stellen, maximumFractionDigits: stellen })}${s.einheit ? '' : ' %'}`, gross ? 48 : 40, '#0f1419', 'font-weight="700"');
   });
   g += text(L, HO - 40, `Quelle: ${quelle} · tiermedizin-in-digital.org`, hoch ? 25 : 30, '#5b6874');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'telemedizin-tierarzt-zahlen': [
+    { id: 'telemedizin-oesterreich', dauer: 7, titel: 'Wie viele Tierhalter haben Telemedizin genutzt?', unter: 'März 2022, Skala bis 50 Prozent', quelle: 'Springer u. a., Veterinary Record 2024' },
+    { id: 'telemedizin-meinung-oesterreich', dauer: 9, titel: 'Was Tierhalter in Österreich über Telemedizin denken', unter: 'Zustimmung, 800 Hunde- und Katzenhalter, 2022', quelle: 'Springer u. a., Veterinary Record 2024', namen: { 'sollte weniger kosten als ein normaler Termin': 'sollte weniger kosten', 'hilft zu entscheiden, ob das Tier in die Praxis muss': 'hilft bei der Einschätzung', 'erspart dem Tier eine stressige Fahrt': 'erspart eine stressige Fahrt', 'Gefahr, dass etwas übersehen wird': 'Risiko, etwas zu übersehen', 'besserer Zugang zu Spezialisten': 'Zugang zu Spezialisten', 'bequemer als der Besuch vor Ort': 'bequemer als vor Ort', 'schwächt die Bindung zur Praxis': 'schwächt die Bindung' } },
+    { id: 'telemedizin-ungarn-huerden', dauer: 6, titel: 'Warum Tierärzte keine Telemedizin anbieten', unter: 'Ungarn, 95 Tierärzte ohne Online-Angebot, 2025', quelle: 'Varga u. a., BMC Veterinary Research 2026', namen: { 'Sorge vor Kritik aus dem Beruf': 'Sorge vor Kritik', 'fehlendes Vertrauen der Tierhalter': 'fehlendes Vertrauen' } },
+    { id: 'videosprechstunden-arztpraxen', dauer: 7, titel: 'Zum Vergleich: Videosprechstunden beim Arzt', unter: 'Humanmedizin, Deutschland, mit Kassen abgerechnet', quelle: 'Zi-Trendreport 2025' },
+  ],
   'ki-tieraerzte-europa-zahlen': [
     { id: 'ki-sprachmodelle-dach', dauer: 7, titel: 'Wie viele Tierärzte nutzen ChatGPT und Co.?', unter: 'Offene Sprachmodelle im Beruf, Anfang 2026', quelle: 'FVE VetSurvey 2026' },
     { id: 'ki-werkzeuge-dach', dauer: 7, titel: 'Welche KI nutzen Tierärzte in Deutschland?', unter: 'Mehrere Antworten möglich, Anfang 2026', quelle: 'FVE VetSurvey 2026', namen: { 'offene Sprachmodelle wie ChatGPT oder Gemini': 'Sprachmodelle wie ChatGPT', 'Auswertung von Sensoren, etwa Halsbänder': 'Sensoren, etwa Halsbänder', 'KI in der Diagnostik, etwa für Röntgenbilder': 'KI in der Diagnostik' } },

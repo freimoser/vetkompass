@@ -85,7 +85,7 @@
     "geaendert": "2026-12-29"
   },
   "/online-videosprechstunde.html": {
-    "hash": "03ee8c85704870fa",
+    "hash": "205881aaf5631f64",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-30"
   },
@@ -95,9 +95,9 @@
     "geaendert": "2026-12-29"
   },
   "/praxiseigene-videosprechstunde.html": {
-    "hash": "7b4b74641a7bc577",
+    "hash": "fd8bdc894ad49e63",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-29"
+    "geaendert": "2026-12-30"
   },
   "/praxismarketing.html": {
     "hash": "a401cf8197376a67",
@@ -113,6 +113,11 @@
     "hash": "48dc2387456d463c",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-29"
+  },
+  "/telemedizin-tierarzt-zahlen.html": {
+    "hash": "4787860118087745",
+    "veroeffentlicht": "2026-12-30",
+    "geaendert": "2026-12-30"
   },
   "/tieraerzte-suchmaschinen.html": {
     "hash": "480badcf91f254ca",
@@ -150,7 +155,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "9fb560de8c7bede2",
+    "hash": "e53cb3f7e2c19811",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-30"
   }
