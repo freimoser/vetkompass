@@ -35,6 +35,7 @@ public/feed.xml
 public/CNAME
 public/downloads/
 public/og/
+public/daten/
 
 # Lokale Werte, z. B. ein Analytics-Token. Vorlage: .env.example.
 # Das Repository ist öffentlich – was hier landet, wäre es auch.

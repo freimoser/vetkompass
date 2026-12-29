@@ -15,9 +15,9 @@
     "geaendert": "2026-12-28"
   },
   "/entwicklung.html": {
-    "hash": "7698fa584f174aff",
+    "hash": "8a7d1621f61b669e",
     "veroeffentlicht": "2026-10-14",
-    "geaendert": "2026-12-28"
+    "geaendert": "2026-12-29"
   },
   "/got-praxissoftware.html": {
     "hash": "fbe0477854edc062",
@@ -35,9 +35,9 @@
     "geaendert": "2026-12-23"
   },
   "/ki-dokumentation.html": {
-    "hash": "585885089c371472",
+    "hash": "6568ff3d02177f66",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-23"
+    "geaendert": "2026-12-29"
   },
   "/klinisches-wissen.html": {
     "hash": "e9f6f6a60b0419dd",
@@ -60,14 +60,14 @@
     "geaendert": "2026-12-23"
   },
   "/online-videosprechstunde.html": {
-    "hash": "4482cd86fc353495",
+    "hash": "7092edbad47c38d8",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-23"
+    "geaendert": "2026-12-29"
   },
   "/praxiseigene-videosprechstunde.html": {
-    "hash": "f4879fe7a4638211",
+    "hash": "813943d1d6bd0e0e",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-23"
+    "geaendert": "2026-12-29"
   },
   "/praxismarketing.html": {
     "hash": "f2c3b172180dda99",
@@ -90,13 +90,18 @@
     "geaendert": "2026-12-23"
   },
   "/tierhalter-app.html": {
-    "hash": "6743a169487f763f",
+    "hash": "1fbaac25a623bce0",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-23"
+    "geaendert": "2026-12-29"
   },
   "/ueber.html": {
     "hash": "84c6a408a8806718",
     "veroeffentlicht": "2026-11-25",
     "geaendert": "2026-12-23"
+  },
+  "/zahlen.html": {
+    "hash": "1cd8db2f4eaed3f1",
+    "veroeffentlicht": "2026-12-29",
+    "geaendert": "2026-12-29"
   }
 }

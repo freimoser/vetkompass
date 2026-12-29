@@ -42,7 +42,8 @@ export const KOPFLEISTE_CSS = `
 export const kopfleisteHtml = () => `    <header class="kopfleiste" data-seitenstand="aus"><div class="innen">
         <a class="marke" href="./">${STETHOSKOP}${MARKE}</a>
         <nav aria-label="Hauptnavigation">
-          <a href="./#marktuebersicht">Marktübersicht</a>
+          <a class="weg-mobil" href="./#marktuebersicht">Marktübersicht</a>
+          <a href="zahlen.html">Statistiken</a>
           <a class="weg-mobil" href="./#artikel">Artikel</a>
           <a class="weg-mobil" href="./#anbieter-vorschlagen">Anbieter ergänzen</a>
         </nav>

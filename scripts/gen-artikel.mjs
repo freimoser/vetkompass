@@ -22,15 +22,16 @@
  * Aufruf: node scripts/gen-artikel.mjs
  */
 import { KOPFLEISTE_CSS, kopfleisteHtml } from './kopfleiste.mjs';
-import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { providers } from '../src/data/providers.ts';
 import { AUFNAHME_STANDARD, PHASEN, categories, feldNr } from '../src/data/categories.ts';
 import { HAUPTARTIKEL_DEFINITION } from '../src/data/articles.ts';
 import { ZAHLEN_BRUECKE } from '../src/data/zahlenBruecke.ts';
-import { ALLE_ARTIKEL, ARTIKEL_NACH_KATEGORIE, ENTWICKLUNG, HAUPTARTIKEL, METHODIK, RATGEBER_SEITEN, UEBER, meilensteinAnker } from './seiten.mjs';
+import { ALLE_ARTIKEL, ARTIKEL_NACH_KATEGORIE, ENTWICKLUNG, HAUPTARTIKEL, METHODIK, RATGEBER_SEITEN, UEBER, ZAHLEN, meilensteinAnker } from './seiten.mjs';
 import { AUS_HINWEISEN, BETEILIGUNG, FASSUNGEN, MEILENSTEINE } from '../src/data/historie.ts';
+import { GRUPPEN, STATISTIKEN, VIDEO } from '../src/data/statistiken.ts';
 import { zahlwort } from '../src/lib/zahlwort.ts';
 import { HERAUSGEBER, MARKE, SCHWESTER, VERBUND } from '../src/config/verbund.ts';
 import { EDITION } from '../src/config/edition.ts';
@@ -302,8 +303,9 @@ ${punkte}
       </ol>${
         RATGEBER_SEITEN.length
           ? `
-      <h3>Ratgeber</h3>
+      <h3>Statistiken und Ratgeber</h3>
       <ul class="verweise">
+        <li>${aktuellerPfad === ZAHLEN.pfad ? 'Die digitale Tierarztpraxis in Zahlen <span class="muted">(Sie sind hier)</span>' : `<a href="${ZAHLEN.datei}">Die digitale Tierarztpraxis in Zahlen</a>`}</li>
 ${RATGEBER_SEITEN.map((r) =>
   r.pfad === aktuellerPfad
     ? `        <li>${esc(r.inhalt.h1)} <span class="muted">(Sie sind hier)</span></li>`
@@ -516,6 +518,18 @@ const STIL = `      :root {
       .m-frage summary { cursor: pointer; font-weight: 600; color: var(--ink); min-height: 24px; }
       .m-frage p { margin: 0.6rem 0 0.25rem; }
       #offenlegung { margin-top: 3rem; }
+      /* Statistikseite */
+      .statistik { border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.25rem 1.4rem; margin: 0 0 1.5rem; background: #fff; }
+      .statistik h3 { font-size: 1.1rem; line-height: 1.35; }
+      .statistik .kern { color: var(--ink); }
+      .balken { list-style: none; padding: 0; margin: 1.25rem 0; }
+      .balken li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.75rem; margin: 0 0 0.85rem; font-size: 0.9375rem; line-height: 1.4; }
+      .balken b { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .balken i { grid-column: 1 / -1; display: block; height: 0.8rem; border-radius: 0.25rem; background: var(--line-soft); overflow: hidden; }
+      .balken i::before { content: ''; display: block; height: 100%; width: var(--w); background: var(--brand); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .statistik .angaben { font-size: 0.8125rem; line-height: 1.5; color: var(--muted); margin: 0; }
+      .statistik .angaben + .angaben { margin-top: 0.4rem; }
+      .statistik-video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.75rem; background: #f7fbfe; }
       .kennzahlen {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
@@ -616,10 +630,18 @@ function vorschau(kategorie) {
 */
 function zahlenAbschnitt(kategorie) {
   const verweise = ZAHLEN_BRUECKE[kategorie] ?? [];
-  if (!verweise.length) return '';
+  const eigene = STATISTIKEN.filter((s) => s.felder.includes(kategorie));
+  if (!verweise.length && !eigene.length) return '';
   return `
       <section class="zahlen" aria-labelledby="zahlen-titel">
-        <h2 id="zahlen-titel">Was die Zahlen sagen</h2>
+        <h2 id="zahlen-titel">Was die Zahlen sagen</h2>${
+          eigene.length
+            ? `
+        <ul>
+${eigene.map((s) => `          <li>${esc(s.kern)} <a href="${ZAHLEN.datei}#${s.id}">Diagramm und Quelle</a></li>`).join('\n')}
+        </ul>`
+            : ''
+        }
         <p>
           Statistiken aus <a href="${esc(SCHWESTER.url)}">${esc(SCHWESTER.name)}</a>, der Schwesterseite
           vom selben Herausgeber. Dort steht jede Zahl mit Quelle und Jahr.
@@ -1971,6 +1993,156 @@ ${offenlegung(null)}`;
 }
 
 /* ================================================================== */
+/* Statistiken                                                        */
+/* ================================================================== */
+
+const prozent = (n) => `${n.toLocaleString('de-DE')} %`;
+const csvFeld = (v) => (/[";\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+const csvZahl = (n) => String(n).replace('.', ',');
+
+/** Eigene Auszählung der Marktübersicht: entsteht aus den Daten, nie von Hand. */
+const FELD_ZAHLEN = [...categories]
+  .map((k) => ({ name: k.title, wert: anbieterVon(k.id).length }))
+  .sort((a, b) => b.wert - a.wert || a.name.localeCompare(b.name, 'de'));
+const MEHRFACH = providers.filter((p) => p.categories.length > 1).length;
+
+/** Eine Datei mit allen Werten: Semikolon und Dezimalkomma, damit Excel sie auf Deutsch öffnet. */
+function statistikCsv() {
+  const kopf = ['Statistik', 'Merkmal', 'Wert', 'Einheit', 'Land', 'Zeitraum', 'Befragte', 'Quelle', 'Quelladresse'];
+  const zeilenCsv = [
+    ...STATISTIKEN.flatMap((s) =>
+      s.werte.map((w) => [s.titel, w.name, csvZahl(w.wert), 'Prozent', s.land, s.zeitraum, s.befragte, s.quelle.titel, s.quelle.url]),
+    ),
+    ...FELD_ZAHLEN.map((f) => ['Anbieter je Lösungsfeld', f.name, f.wert, 'Anbieter', 'DACH', datumDe(STAND), '', `${MARKE}, eigene Auszählung`, absolut(ZAHLEN.pfad).replace(/\.html$/, '')]),
+  ];
+  return `\uFEFF${[kopf, ...zeilenCsv].map((z) => z.map(csvFeld).join(';')).join('\r\n')}\r\n`;
+}
+const CSV_DATEI = 'daten/digitale-tierarztpraxis-statistiken.csv';
+
+function zahlenSeite() {
+  const titleTag = 'Statistiken: KI und Telemedizin in der Tierarztpraxis';
+  const h1 = 'Die digitale Tierarztpraxis in Zahlen';
+  const description =
+    'Wie viele Tierarztpraxen KI nutzen, was Tierhalter von Telemedizin halten und was Tierärzte bremst: Statistiken mit Quelle, Diagramm und CSV.';
+  const balken = (werte, text, max) => `          <ul class="balken">
+${werte.map((w) => `            <li><span>${esc(w.name)}</span> <b>${text(w.wert)}</b><i aria-hidden="true" style="--w: ${((100 * w.wert) / max).toFixed(1)}%"></i></li>`).join('\n')}
+          </ul>`;
+  const karte = (s) => `        <article class="statistik" id="${s.id}">
+          <h3>${esc(s.titel)}</h3>
+          <p class="kern">${esc(s.kern)}</p>
+${balken(s.werte, prozent, 100)}
+          <p class="angaben">${esc(s.land)} · ${esc(s.zeitraum)} · ${esc(s.befragte)}</p>
+          <p class="angaben">${esc(s.hinweis)}</p>
+          <p class="angaben">Quelle: <a href="${esc(s.quelle.url)}" rel="noopener external">${esc(s.quelle.titel)}</a>, gelesen am ${datumDe(s.quelle.geprueft)}</p>
+        </article>`;
+  const nach = (id) => STATISTIKEN.find((s) => s.id === id);
+  const kennzahl = (id, i, text) => `        <li><strong>${prozent(nach(id).werte[i].wert)}</strong><span>${text}</span></li>`;
+
+  const koerper = `
+      <h1>${h1}</h1>
+
+      <div class="lead">
+        <p class="definition">
+          Diese Seite sammelt Statistiken zur Digitalisierung von Tierarztpraxen: künstliche
+          Intelligenz, Telemedizin, digitale Kontaktwege und das Angebot an Software.
+        </p>
+        <p>
+          Bei jeder Zahl stehen Land, Zeitraum, Befragte und Quelle. Für Deutschland gibt es bisher
+          wenige Erhebungen, deshalb stehen hier auch Zahlen aus Nordamerika und Großbritannien.
+          Auf Deutschland übertragen lassen sie sich nicht ohne Weiteres.
+        </p>
+      </div>
+      <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · ${geaendertAm(ZAHLEN.pfad)}</p>
+
+      <ul class="kennzahlen">
+${kennzahl('ki-nutzung-nordamerika', 1, 'nutzen KI in Praxen in den USA und Kanada (2026)')}
+${kennzahl('digitaler-kontakt-tierhalter', 0, 'der befragten Tierhalter in Deutschland haben ihre Praxis digital kontaktiert')}
+${kennzahl('telemedizin-recht-tieraerzte', 0, 'der befragten Tierärzte in Deutschland finden Telemedizin unzureichend geregelt')}
+        <li><strong>${providers.length}</strong><span>Anbieter digitaler Lösungen in dieser Übersicht</span></li>
+      </ul>
+
+      <figure>
+        <video class="statistik-video" controls muted playsinline preload="none" width="1920" height="1080" poster="${VIDEO.poster}" aria-describedby="video-text">
+          <source src="${VIDEO.datei}" type="video/mp4" />
+        </video>
+        <figcaption id="video-text">${esc(VIDEO.beschreibung)} Alle Werte stehen auch unten im Text. <a href="${VIDEO.datei}" download>Video herunterladen (MP4)</a></figcaption>
+      </figure>
+
+      <p><a href="${CSV_DATEI}" download>Alle Werte dieser Seite als CSV herunterladen</a></p>
+${GRUPPEN.map((g) => `
+      <section aria-labelledby="gruppe-${g.id}">
+        <h2 id="gruppe-${g.id}">${esc(g.titel)}</h2>
+${STATISTIKEN.filter((s) => s.gruppe === g.id).map(karte).join('\n')}
+      </section>`).join('\n')}
+
+      <section aria-labelledby="gruppe-angebot">
+        <h2 id="gruppe-angebot">Das Angebot im deutschsprachigen Raum</h2>
+        <article class="statistik" id="anbieter-je-loesungsfeld">
+          <h3>Wie viele Anbieter gibt es je Lösungsfeld?</h3>
+          <p class="kern">Die Marktübersicht führt ${providers.length} Anbieter in ${categories.length} Lösungsfeldern, die meisten bei ${esc(FELD_ZAHLEN[0].name)} (${FELD_ZAHLEN[0].wert}). ${MEHRFACH} Anbieter stehen in mehr als einem Feld.</p>
+${balken(FELD_ZAHLEN, (n) => String(n), FELD_ZAHLEN[0].wert)}
+          <p class="angaben">Deutschland, Österreich und Schweiz · Stand ${datumDe(STAND)} · eigene Auszählung</p>
+          <p class="angaben">Gezählt sind die aufgenommenen Anbieter, nicht alle am Markt und nicht ihre Verbreitung in den Praxen. Die Regeln stehen unter <a href="${METHODIK.datei}">Methodik</a>.</p>
+        </article>
+      </section>
+
+      <h2 id="zitieren">Zahlen verwenden</h2>
+      <p>
+        Bitte nenne bei Umfragen die Originalquelle, sie steht unter jedem Diagramm. Die Auszählung der
+        Anbieter und das Video dürfen mit Link auf diese Seite verwendet werden. Zahlen zu Tierärzten,
+        Praxen und Haustieren stehen auf <a href="${esc(SCHWESTER.url)}">${esc(SCHWESTER.name)}</a>.
+      </p>
+      <p>
+        Du kennst eine Erhebung, die hier fehlt? Schreib über den <a href="impressum.html#kontakt">Kontakt</a>.
+      </p>
+
+${weiterlesen(ZAHLEN.pfad)}
+${offenlegung(null)}`;
+
+  const quellen = [...new Map(STATISTIKEN.map((s) => [s.quelle.url, s.quelle])).values()];
+  return seite({
+    pfad: ZAHLEN.pfad,
+    titleTag,
+    description,
+    krume: ZAHLEN.kurzTitel,
+    schema: [
+      {
+        ...artikelSchema(ZAHLEN.pfad, h1, description),
+        citation: quellen.map((q) => ({ '@type': 'CreativeWork', name: q.titel, url: q.url })),
+      },
+      ...(hatDomain
+        ? [
+            {
+              '@type': 'Dataset',
+              '@id': `${absolut(ZAHLEN.pfad)}#daten`,
+              name: `${h1}: Statistiken`,
+              description: `${description} Zusammengestellt aus veröffentlichten Erhebungen und einer eigenen Auszählung der Marktübersicht.`,
+              url: absolut(ZAHLEN.pfad),
+              inLanguage: 'de',
+              isAccessibleForFree: true,
+              creator: { '@id': `${siteUrl}/#herausgeber` },
+              isBasedOn: quellen.map((q) => q.url),
+              variableMeasured: [...STATISTIKEN.map((s) => s.titel), 'Anbieter je Lösungsfeld'],
+              distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: absolut(`/${CSV_DATEI}`) }],
+            },
+            {
+              '@type': 'VideoObject',
+              name: VIDEO.titel,
+              description: VIDEO.beschreibung,
+              thumbnailUrl: absolut(`/${VIDEO.poster}`),
+              contentUrl: absolut(`/${VIDEO.datei}`),
+              uploadDate: `${VIDEO.veroeffentlicht}T12:00:00+01:00`,
+              duration: `PT${VIDEO.sekunden}S`,
+              inLanguage: 'de',
+            },
+          ]
+        : []),
+    ],
+    koerper,
+  });
+}
+
+/* ================================================================== */
 /* Ratgeber                                                           */
 /* ================================================================== */
 
@@ -2086,6 +2258,13 @@ const methodik = methodikSeite();
 writeFileSync(join(OUT, METHODIK.datei), methodik, 'utf8');
 gesamt += woerter(methodik);
 zeilen.push(`  ${METHODIK.datei.padEnd(36)} ${woerter(methodik)} Wörter`);
+
+const zahlen = zahlenSeite();
+writeFileSync(join(OUT, ZAHLEN.datei), zahlen, 'utf8');
+mkdirSync(join(OUT, 'daten'), { recursive: true });
+writeFileSync(join(OUT, CSV_DATEI), statistikCsv(), 'utf8');
+gesamt += woerter(zahlen);
+zeilen.push(`  ${ZAHLEN.datei.padEnd(36)} ${woerter(zahlen)} Wörter`);
 
 const entwicklung = entwicklungsSeite();
 writeFileSync(join(OUT, ENTWICKLUNG.datei), entwicklung, 'utf8');
@@ -2215,6 +2394,12 @@ function volltext() {
     teile.push('### Was dieser Ratgeber nicht leistet', '', md(g.grenzen), '');
     teile.push('### Quellen', '', g.quellen.map((q) => `- ${q.titel}: ${q.url} (abgerufen ${datumDe(q.abgerufen)})`).join('\n'), '');
   }
+  teile.push('---', '', '## Die digitale Tierarztpraxis in Zahlen', '', `Quelle: ${absolut(ZAHLEN.pfad)}`, '');
+  for (const s of STATISTIKEN) {
+    teile.push(`### ${s.titel}`, '', md(s.kern), '', s.werte.map((w) => `- ${w.name}: ${prozent(w.wert)}`).join('\n'), '');
+    teile.push(`${s.land}, ${s.zeitraum}, ${s.befragte}. ${md(s.hinweis)} Quelle: [${s.quelle.titel}](${s.quelle.url})`, '');
+  }
+  teile.push('### Anbieter je Lösungsfeld (eigene Auszählung)', '', FELD_ZAHLEN.map((f) => `- ${f.name}: ${f.wert}`).join('\n'), '');
   teile.push('---', '', '## Methodik: So entstehen die Einträge', '', `Quelle: ${absolut(METHODIK.pfad)}`, '');
   teile.push(
     'Alphabetisch, ohne Rangfolge, ohne Bewertung, ohne Preise. Die Aufnahme ist kostenfrei und nicht ' +

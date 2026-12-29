@@ -1,5 +1,5 @@
 import { Stethoscope } from 'lucide-react';
-import { anchors } from '../config/site';
+import { anchors, resolveLink } from '../config/site';
 import { MARKE } from '../config/verbund';
 
 /**
@@ -17,7 +17,8 @@ export function TopBar() {
           {MARKE}
         </a>
         <nav aria-label="Hauptnavigation" className="flex gap-5 text-sm font-medium text-ink-700">
-          <a href={`#${anchors.marketMap}`} className="inline-flex min-h-6 items-center hover:text-brand-700">Marktübersicht</a>
+          <a href={`#${anchors.marketMap}`} className="hidden min-h-6 items-center hover:text-brand-700 sm:inline-flex">Marktübersicht</a>
+          <a href={resolveLink('zahlen.html')} className="inline-flex min-h-6 items-center hover:text-brand-700">Statistiken</a>
           <a href={`#${anchors.articles}`} className="hidden min-h-6 items-center hover:text-brand-700 sm:inline-flex">Artikel</a>
           <a href={`#${anchors.submit}`} className="hidden min-h-6 items-center hover:text-brand-700 sm:inline-flex">Anbieter ergänzen</a>
         </nav>

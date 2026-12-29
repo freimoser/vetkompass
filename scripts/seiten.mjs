@@ -122,7 +122,14 @@ export const METHODIK = {
   kurzTitel: 'So entstehen die Einträge',
   prioritaet: '0.6',
 };
-export const ZUSATZSEITEN = [ENTWICKLUNG, METHODIK, ...RATGEBER_SEITEN, UEBER];
+/** Statistiken zur Digitalisierung (seit 29.12.2026), Daten in src/data/statistiken.ts. */
+export const ZAHLEN = {
+  datei: 'zahlen.html',
+  pfad: '/zahlen.html',
+  kurzTitel: 'Statistiken',
+  prioritaet: '0.9',
+};
+export const ZUSATZSEITEN = [ZAHLEN, ENTWICKLUNG, METHODIK, ...RATGEBER_SEITEN, UEBER];
 
 /**
  * Anker eines Meilensteins auf der Entwicklungsseite. Der Atom-Feed

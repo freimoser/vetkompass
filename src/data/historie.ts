@@ -225,6 +225,15 @@ export const MEILENSTEINE: Meilenstein[] = [
       'Beide erfüllen das veröffentlichte Kriterium für das Feld (mindestens 100.000 Downloads ' +
       'bei Google Play, erneut geprüft am 28.12.2026) und sind deshalb wieder aufgeführt.',
   },
+  {
+    datum: '2026-12-29',
+    anbieter: 91,
+    kategorien: 14,
+    titel: 'Neue Seite mit Statistiken',
+    text:
+      'Zahlen zu KI, Telemedizin und digitalen Kontaktwegen in Tierarztpraxen, je Zahl mit Land, ' +
+      'Befragten und Quelle. Dazu ein Video und alle Werte als CSV.',
+  },
 ];
 
 /**

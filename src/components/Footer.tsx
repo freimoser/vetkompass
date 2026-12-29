@@ -16,6 +16,7 @@ export function Footer() {
   const links = [
     { label: 'Über die Marktübersicht', href: `#${anchors.methodology}` },
     { label: 'Artikel zu allen Lösungsfeldern', href: `#${anchors.articles}` },
+    { label: 'Statistiken', href: resolveLink('zahlen.html') },
     { label: 'Methodik', href: resolveLink('methodik.html') },
     { label: 'Transparenz', href: `#${anchors.transparency}` },
     { label: 'Entwicklung & alle Fassungen', href: resolveLink('entwicklung.html') },
