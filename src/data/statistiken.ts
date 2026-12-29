@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -55,6 +55,7 @@ export interface Statistik {
 }
 
 export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
+  { id: 'websites', titel: 'Websites von Tierarztpraxen in Deutschland' },
   { id: 'ki', titel: 'Künstliche Intelligenz in Tierarztpraxen' },
   { id: 'software', titel: 'Praxissoftware' },
   { id: 'telemedizin', titel: 'Telemedizin aus Sicht der Tierärzte' },
@@ -129,6 +130,14 @@ const VETSTORIA = {
   geprueft: '2026-12-29',
 };
 const VETSTORIA_BEFRAGTE = '2.000 Tierhalter, je 1.000 in Großbritannien und Australien';
+const WEBSITES = 'tierarztpraxen-websites-zahlen';
+/** Eigene Erhebung, Ablauf und Skripte unter scripts/erhebung/. */
+const AUSZAEHLUNG = {
+  titel: 'Eigene Auszählung vom 29.12.2026. Praxisliste: © OpenStreetMap-Mitwirkende (ODbL)',
+  url: 'https://www.openstreetmap.org/copyright',
+  geprueft: '2026-12-29',
+};
+const AUSZAEHLUNG_BASIS = 'keine Befragung, 2.062 Websites von Tierarztpraxen automatisch ausgewertet';
 const jeDezember = (reihe: number[]) =>
   reihe.flatMap((wert, i) => (i % 12 === 11 ? [{ name: `Dezember ${REIHE_BEGINN.jahr + Math.floor(i / 12)}`, wert }] : []));
 
@@ -413,6 +422,84 @@ export const STATISTIKEN: Statistik[] = [
     felder: [4],
   },
   {
+    id: 'praxis-websites-online-termine',
+    gruppe: 'websites',
+    thema: WEBSITES,
+    titel: 'Wie viele Tierarztpraxen in Deutschland bieten Online-Termine an?',
+    kern:
+      'Mindestens 26,8 Prozent der Tierarztpraxen mit Website in Deutschland bieten dort eine Online-Terminbuchung an: ' +
+      '552 von 2.062 ausgewerteten Praxen (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '29.12.2026',
+    werte: [
+      { name: 'Buchungssystem erkannt', wert: 26.8 },
+      { name: 'Online-Termine nur im Text erwähnt', wert: 4.1 },
+      { name: 'nichts gefunden', wert: 69.1 },
+    ],
+    hinweis:
+      'Der Wert ist eine Untergrenze: Gezählt sind bekannte Buchungssysteme auf der Startseite und bis zu zwei Unterseiten. ' +
+      'Unter den Texterwähnungen sind auch Praxen, die Online-Termine ausdrücklich nicht anbieten. Der Herausgeber ist an Petleo ' +
+      'beteiligt, einem der erkannten Systeme.',
+    quelle: AUSZAEHLUNG,
+    felder: [2],
+  },
+  {
+    id: 'praxis-websites-kanaele',
+    gruppe: 'websites',
+    thema: WEBSITES,
+    titel: 'Welche Kanäle verlinken Tierarztpraxen auf ihrer Website?',
+    kern:
+      '26,5 Prozent der Tierarztpraxen mit Website in Deutschland verlinken dort Facebook, 21,7 Prozent Instagram und ' +
+      '2,3 Prozent einen WhatsApp-Kontakt (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Facebook', wert: 26.5 },
+      { name: 'Instagram', wert: 21.7 },
+      { name: 'WhatsApp', wert: 2.3 },
+      { name: 'YouTube', wert: 1.8 },
+      { name: 'TikTok', wert: 0.9 },
+    ],
+    hinweis:
+      'Gezählt sind Links. Eine Praxis kann einen Kanal nutzen, ohne ihn auf der Website zu verlinken. Bei Ketten führt der Link ' +
+      'oft zum Konto der Kette. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG,
+    felder: [1],
+  },
+  {
+    id: 'praxis-websites-bundeslaender',
+    gruppe: 'websites',
+    thema: WEBSITES,
+    titel: 'Online-Termine beim Tierarzt nach Bundesland',
+    kern:
+      'In Berlin bieten 35,1 Prozent der Tierarztpraxen mit Website eine Online-Terminbuchung an, in Hessen 23,2 Prozent ' +
+      '(Dezember 2026).',
+    land: 'Deutschland, Länder mit mindestens 75 ausgewerteten Praxen',
+    befragte: 'je Land 78 (Rheinland-Pfalz) bis 413 (Nordrhein-Westfalen) Praxis-Websites',
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Berlin', wert: 35.1 },
+      { name: 'Rheinland-Pfalz', wert: 30.8 },
+      { name: 'Nordrhein-Westfalen', wert: 29.5 },
+      { name: 'Sachsen', wert: 27.9 },
+      { name: 'Baden-Württemberg', wert: 26.7 },
+      { name: 'Schleswig-Holstein', wert: 25.9 },
+      { name: 'Brandenburg', wert: 25.3 },
+      { name: 'Niedersachsen', wert: 25.2 },
+      { name: 'Bayern', wert: 25.1 },
+      { name: 'Hessen', wert: 23.2 },
+    ],
+    hinweis:
+      'Unterschiede von wenigen Prozentpunkten können Zufall sein, weil je Land nur ein Teil der Praxen erfasst ist. Bremen, Hamburg, ' +
+      'Mecklenburg-Vorpommern, das Saarland, Sachsen-Anhalt und Thüringen fehlen wegen zu weniger Praxen. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG,
+    felder: [],
+  },
+  {
     id: 'testanrufe-tierarztpraxen',
     gruppe: 'termine',
     thema: TERMINE,
@@ -606,7 +693,7 @@ export const STATISTIKEN: Statistik[] = [
       url: 'https://www.bitkom.org/Presse/Presseinformation/Zwei-Drittel-vereinbaren-Arzttermine-online',
       geprueft: '2026-12-29',
     },
-    felder: [2],
+    felder: [],
   },
   {
     id: 'online-termine-arztpraxen',
@@ -920,6 +1007,69 @@ export const THEMEN: Themenseite[] = [
     },
   },
   {
+    slug: WEBSITES,
+    kategorie: 1,
+    kurzTitel: 'Websites von Tierarztpraxen in Zahlen',
+    h1: 'Was bieten Tierarztpraxen auf ihrer Website an?',
+    titleTag: '2.062 Websites von Tierarztpraxen ausgewertet (2026)',
+    description:
+      'Eigene Auszählung: Wie viele Tierarztpraxen in Deutschland Online-Termine, WhatsApp, Facebook oder Instagram anbieten. Mit Ländervergleich und CSV.',
+    definition:
+      'Mindestens 26,8 Prozent der Tierarztpraxen mit Website in Deutschland bieten dort eine Online-Terminbuchung an. ' +
+      'Facebook verlinken 26,5 Prozent, Instagram 21,7 Prozent und WhatsApp 2,3 Prozent (Dezember 2026).',
+    lead:
+      'Wir haben dafür am 29.12.2026 die Websites von 2.062 Tierarztpraxen automatisch ausgewertet. Eine andere Erhebung zu ' +
+      'Online-Terminen in deutschen Tierarztpraxen haben wir nicht gefunden.',
+    statistiken: ['praxis-websites-online-termine', 'praxis-websites-bundeslaender', 'praxis-websites-kanaele'],
+    abschnitte: [
+      {
+        h2: 'So haben wir gezählt',
+        absaetze: [
+          'Die Praxisliste stammt aus OpenStreetMap. Von 5.438 Einträgen hatten 2.677 eine Website. Ohne Dubletten, ' +
+            'Tierheilpraktiker, Physiotherapie und Tierheime blieben 2.570 Adressen. Davon waren 2.062 lesbar und gehörten noch zu ' +
+            'einer Praxis.',
+          'Je Praxis haben wir die Startseite und bis zu zwei eigene Unterseiten zu Terminen gelesen. Als Online-Buchung zählt ein ' +
+            'Link oder ein eingebautes Fenster eines bekannten Buchungssystems. Kontaktformulare und reine Check-in-Links zählen nicht. ' +
+            'Von 25 zufällig gezogenen Treffern führten alle zu einem Buchungssystem.',
+          'Praxen ohne Website oder ohne Eintrag bei OpenStreetMap fehlen. Der Anteil unter allen Tierarztpraxen in Deutschland kann ' +
+            'deshalb niedriger liegen.',
+        ],
+      },
+      {
+        h2: 'Vergleich mit Arztpraxen',
+        absaetze: [
+          'In der Humanmedizin gaben 40 Prozent der befragten Arztpraxen an, Online-Termine anzubieten (2025). Dort wurden Praxen ' +
+            'befragt, hier haben wir Websites gelesen. Die beiden Werte sind deshalb nur grob vergleichbar.',
+          'Mindestens drei Tierarztpraxen schreiben auf ihrer Website, dass sie die Online-Terminvergabe beendet oder ausgesetzt haben.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Tierarztpraxen haben WhatsApp auf der Website?',
+        antwort:
+          '48 von 2.062 ausgewerteten Praxen in Deutschland verlinken einen WhatsApp-Kontakt, das sind 2,3 Prozent (Dezember 2026). ' +
+          'Reine Teilen-Knöpfe sind nicht mitgezählt.',
+      },
+      {
+        frage: 'Darf ich die Zahlen verwenden?',
+        antwort:
+          'Ja, mit Link auf diese Seite als Quelle. Die Werte stehen auch in der CSV-Datei. Welche Praxis was anbietet, ' +
+          'veröffentlichen wir nicht.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarztpraxen-websites.mp4',
+      hochformat: 'videos/tierarztpraxen-websites-4x5.mp4',
+      poster: 'videos/tierarztpraxen-websites.png',
+      titel: '2.062 Websites von Tierarztpraxen ausgewertet',
+      beschreibung:
+        'Animierte Balken: Online-Terminbuchung auf Websites deutscher Tierarztpraxen, Vergleich der Bundesländer und verlinkte Kanäle. Ohne Ton.',
+      veroeffentlicht: '2026-12-29',
+      sekunden: 22,
+    },
+  },
+  {
     slug: TERMINE,
     kategorie: 2,
     kurzTitel: 'Tierarzttermine in Zahlen',
@@ -967,8 +1117,8 @@ export const THEMEN: Themenseite[] = [
       {
         frage: 'Wie viele Tierarztpraxen in Deutschland bieten Online-Termine an?',
         antwort:
-          'Dazu haben wir bei einer Suche am 29.12.2026 keine Erhebung gefunden. In der Humanmedizin sind es 40 Prozent der ' +
-          'Arztpraxen (2025).',
+          'Mindestens 26,8 Prozent der Praxen mit Website. Das ergab unsere eigene Auszählung von 2.062 Praxis-Websites im ' +
+          'Dezember 2026. In der Humanmedizin gaben 40 Prozent der Arztpraxen an, Online-Termine anzubieten (2025).',
       },
       {
         frage: 'Buchen Tierhalter lieber online oder am Telefon?',

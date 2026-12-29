@@ -2,6 +2,16 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 6 (29.12.2026)
+
+- Erste eigene Erhebung: 2.062 Websites von Tierarztpraxen in Deutschland ausgewertet
+- Neue Seite `/tierarztpraxen-websites-zahlen`: Online-Termine, Vergleich der Bundesländer, verlinkte Kanäle
+- Neues Video, 22 Sekunden, 3 Szenen, quer (16:9) und hochkant (4:5)
+- 3 neue Statistiken: Online-Termine (mindestens 26,8 Prozent), Bundesländer, Facebook/Instagram/WhatsApp
+- 2 Artikel mit neuen Zahlen: Online-Terminvereinbarung, digitale Sichtbarkeit
+- Seite `/tierarzttermine-zahlen` ergänzt: Die Frage nach Online-Terminen in Deutschland hat jetzt eine Antwort
+- Skripte und Anleitung unter `scripts/erhebung/`, damit die Zählung jedes Jahr wiederholt werden kann
+
 ## Durchgang 5 (29.12.2026)
 
 - Neue Seite `/tierarzttermine-zahlen`: Testanrufe bei 5.053 US-Praxen, Online-Buchung in Deutschland, Buchungswege in Großbritannien und Australien
@@ -48,6 +58,6 @@ Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 - Eigene Auszählung: welche Merkmale die Anbieter nennen, welche Länder belegt sind
 - FINDEFIX: keine Gesamtzahl gefunden, beim Tierschutzbund anfragen
 - Marktanteile von Praxissoftware für Deutschland, Österreich und die Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
-- Online-Termine: Anteil der Tierarztpraxen in Deutschland ist nicht erhoben, eigene Auszählung von Praxis-Websites möglich
+- Praxis-Websites: dieselbe Auszählung für Österreich und die Schweiz, dann echter DACH-Vergleich
 - KI-Nutzung unter Tierärzten in Deutschland, Österreich und der Schweiz: keine Umfrage gefunden, wäre eine eigene Erhebung wert
 - Hochformat-Video auch für das erste Video

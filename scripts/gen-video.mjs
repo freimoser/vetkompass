@@ -127,6 +127,11 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarztpraxen-websites-zahlen': [
+    { id: 'praxis-websites-online-termine', dauer: 7, titel: 'Wie viele Tierarztpraxen bieten Online-Termine an?', unter: 'Deutschland, 2.062 Praxis-Websites, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'praxis-websites-bundeslaender', dauer: 8, titel: 'Online-Termine beim Tierarzt nach Bundesland', unter: 'Anteil der Praxen mit Website, Skala bis 50 Prozent', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'praxis-websites-kanaele', dauer: 7, titel: 'Welche Kanäle verlinken Tierarztpraxen?', unter: 'Anteil der Praxen mit Website, Skala bis 50 Prozent', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+  ],
   'tierarzttermine-zahlen': [
     { id: 'testanrufe-tierarztpraxen', dauer: 7, titel: '5.053 Testanrufe bei Tierarztpraxen', unter: 'Sechs US-Bundesstaaten, Februar bis April 2025', quelle: 'Aggarwal u. a., JAVMA 264(1)', namen: { 'keine freien Termine oder keine neuen Kunden': 'keine Plätze für Neukunden' } },
     { id: 'online-buchbar-tierhalter', dauer: 7, titel: 'Welche Termine wollen Tierhalter online buchen?', unter: 'Deutschland, 362 Befragte, 2021', quelle: 'Diez u. a., Acta Veterinaria Eurasia 2023' },
