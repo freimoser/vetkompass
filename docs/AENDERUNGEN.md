@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 21 (30.12.2026)
+
+- Neue Seite `/tierarzt-bezahlen-zahlen`: Welche Zahlungswege Praxen nennen, wie oft Raten möglich sind und wie Kunden zahlen
+- Neues Video, 28 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- 8 neue Statistiken, neue Gruppe „Bezahlen und Kosten“ in der Übersicht
+- Eigene Auszählung: Zahlungswege auf 2.488 Praxis-Websites aus Deutschland, Österreich und der Schweiz
+- Artikel Digitale Sichtbarkeit und Tierhalter-App mit je einer neuen Frage
+
 ## Durchgang 20 (30.12.2026)
 
 - Neue Seite `/tierhalter-ki-zahlen`: Wie viele Tierhalter ChatGPT befragen, was sie fragen und wem sie vertrauen

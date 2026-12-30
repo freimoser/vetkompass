@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -69,6 +69,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'sicherheit', titel: 'Datenschutz und IT-Sicherheit' },
   { id: 'wissen', titel: 'Fachwissen und Studien' },
   { id: 'tierhalter-ki', titel: 'Tierhalter und KI' },
+  { id: 'bezahlen', titel: 'Bezahlen und Kosten' },
 ];
 
 const DIGITAIL = {
@@ -82,6 +83,37 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const BEZAHLEN = 'tierarzt-bezahlen-zahlen';
+const BUNDESBANK = {
+  titel: 'Deutsche Bundesbank: Zahlungsverhalten in Deutschland 2025, Juli 2026',
+  url: 'https://www.bundesbank.de/de/presse/pressemitteilungen/zahlungsverhalten-in-deutschland-2025-964736',
+  geprueft: '2026-12-30',
+};
+const YOUGOV_KOSTEN = {
+  titel: 'YouGov: Umfrage zu Tierversicherung und Tierarztkosten, Juli 2026',
+  url: 'https://yougov.com/de-de/artikel/55305-die-mehrheit-deutscher-hunde-und-katzenbesitzer-hat-keine-tierversicherung',
+  geprueft: '2026-12-30',
+};
+const GALLUP_TIERAERZTE = {
+  titel: 'Gallup und PetSmart Charities: Tierärzte zu abgelehnten Behandlungen, 2025',
+  url: 'https://news.gallup.com/poll/700115/veterinarians-say-cost-main-driver-declined-care.aspx',
+  geprueft: '2026-12-30',
+};
+const GALLUP_TIERHALTER = {
+  titel: 'Gallup und PetSmart Charities: Tierhalter zu Verzicht und Kosten, 2025',
+  url: 'https://news.gallup.com/poll/659057/pet-owners-skipped-declined-veterinary-care.aspx',
+  geprueft: '2026-12-30',
+};
+const HELPMYPET = {
+  titel: 'Help My Pet: Zahlungsangebote auf Websites von Tierarztpraxen, 17.11.2026',
+  url: 'https://helpmypet.us/research/clinic-payment-websites/',
+  geprueft: '2026-12-30',
+};
+const CMA_ABSCHLUSS = {
+  titel: 'Competition and Markets Authority: Abschluss der Marktuntersuchung zu Tierarztpraxen, 24.03.2026',
+  url: 'https://www.gov.uk/government/news/cma-concludes-market-investigation-with-major-reforms-to-veterinary-sector',
+  geprueft: '2026-12-30',
+};
 const TIERHALTER_KI = 'tierhalter-ki-zahlen';
 const WEENECT = {
   titel: 'Weenect: Umfrage zu KI und Haustieren, September 2026',
@@ -532,6 +564,179 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'zahlungswege-praxen-dach',
+    gruppe: 'bezahlen',
+    thema: BEZAHLEN,
+    titel: 'Wie viele Praxis-Websites sagen, wie man bezahlen kann?',
+    kern:
+      '22,8 Prozent der Praxis-Websites in Deutschland nennen Karte oder Bargeld als Zahlungsweg. In der Schweiz sind es 31,2 und in Österreich 11,8 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '30.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Schweiz', wert: 31.2 },
+      { name: 'Deutschland', wert: 22.8 },
+      { name: 'Österreich', wert: 11.8 },
+    ],
+    hinweis:
+      'Gelesen sind die Startseite und bis zu drei Unterseiten zu Kosten, Zahlung oder Praxis. Angaben an anderer Stelle fehlen, die Werte sind also Untergrenzen. Für die Schweiz beträgt die statistische Unsicherheit rund 7 Prozentpunkte. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [1],
+  },
+  {
+    id: 'zahlungswege-praxen-deutschland',
+    gruppe: 'bezahlen',
+    thema: BEZAHLEN,
+    titel: 'Welche Zahlungswege nennen Tierarztpraxen auf ihrer Website?',
+    kern:
+      '20,7 Prozent der Praxis-Websites in Deutschland nennen Kartenzahlung, 18,6 Prozent Bargeld und 3,6 Prozent Raten oder eine Finanzierung (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '30.12.2026',
+    werte: [
+      { name: 'Karte', wert: 20.7 },
+      { name: 'Bargeld', wert: 18.6 },
+      { name: 'Raten oder Finanzierung', wert: 3.6 },
+      { name: 'Raten ausdrücklich ausgeschlossen', wert: 0.7 },
+      { name: 'weder Karte noch Bargeld gefunden', wert: 77.2 },
+    ],
+    hinweis:
+      'Mehrere Zahlungswege je Website sind möglich. Gezählt ist, was die Website nennt. Am Empfang kann mehr möglich sein. Die Treffer zu Raten haben wir einzeln gelesen, viele gelten nur für höhere Beträge oder in Ausnahmefällen.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [],
+  },
+  {
+    id: 'bargeld-anteil-deutschland',
+    gruppe: 'bezahlen',
+    thema: BEZAHLEN,
+    titel: 'Wie oft zahlen Menschen in Deutschland noch bar?',
+    kern:
+      '45 Prozent aller Zahlungen im Alltag liefen 2025 in Deutschland mit Bargeld. 2008 waren es 83 Prozent (Deutsche Bundesbank).',
+    land: 'Deutschland',
+    befragte: '6.070 Personen ab 18 Jahren mit Zahlungstagebuch über drei Tage (2025)',
+    zeitraum: '2008 bis 2025, zuletzt September bis Dezember 2025',
+    werte: [
+      { name: '2008', wert: 83 },
+      { name: '2011', wert: 82 },
+      { name: '2014', wert: 79 },
+      { name: '2017', wert: 74 },
+      { name: '2020', wert: 60 },
+      { name: '2021', wert: 58 },
+      { name: '2023', wert: 51 },
+      { name: '2025', wert: 45 },
+    ],
+    hinweis:
+      'Die Studie zählt alle Einkäufe im Alltag, auch im Internet. Eigene Werte für Tierarztpraxen enthält sie nicht.',
+    quelle: BUNDESBANK,
+    felder: [],
+  },
+  {
+    id: 'zahlungsmittel-100-bis-500-euro',
+    gruppe: 'bezahlen',
+    thema: BEZAHLEN,
+    titel: 'Womit zahlen Menschen Beträge von 100 bis 500 Euro?',
+    kern:
+      'In Geschäften und an Tankstellen in Deutschland zahlten Kunden Beträge von 100 bis unter 500 Euro 2025 zu 57 Prozent mit Debitkarte, zu 20 Prozent bar und zu 13 Prozent mit Handy oder Uhr (Deutsche Bundesbank).',
+    land: 'Deutschland',
+    befragte: '6.070 Personen ab 18 Jahren mit Zahlungstagebuch über drei Tage',
+    zeitraum: 'September bis Dezember 2025',
+    werte: [
+      { name: 'Debitkarte', wert: 57 },
+      { name: 'Bargeld', wert: 20 },
+      { name: 'Handy oder Uhr', wert: 13 },
+      { name: 'Kreditkarte', wert: 7 },
+      { name: 'Lastschrift oder Überweisung', wert: 2 },
+      { name: 'Sonstiges', wert: 1 },
+    ],
+    hinweis:
+      'Tierarztpraxen sind nicht eigens ausgewiesen. Der Vergleich passt nur grob, weil die Beträge ähnlich sind.',
+    quelle: BUNDESBANK,
+    felder: [],
+  },
+  {
+    id: 'tierarztkosten-sorgen-deutschland',
+    gruppe: 'bezahlen',
+    thema: BEZAHLEN,
+    titel: 'Sorgen sich Tierhalter wegen der Tierarztkosten?',
+    kern:
+      '56 Prozent der Hunde- und Katzenhalter in Deutschland sorgen sich, ob sie die beste Behandlung für ihr Tier bezahlen könnten. 81 Prozent finden die Tierarztkosten deutlich gestiegen und zu teuer (YouGov, Juli 2026).',
+    land: 'Deutschland',
+    befragte: 'Hundehalter (480) und Katzenhalter (521) unter 2.170 Erwachsenen',
+    zeitraum: '10. bis 13. Juli 2026',
+    werte: [
+      { name: 'will auf hohe Kosten vorbereitet sein', wert: 85 },
+      { name: 'Kosten gestiegen und zu teuer', wert: 81 },
+      { name: 'Sorge, die beste Behandlung zahlen zu können', wert: 56 },
+    ],
+    hinweis:
+      'Gefragt war die Zustimmung zu Aussagen. Wie viele Tierhalter eine Behandlung tatsächlich nicht bezahlen konnten, zeigt die Umfrage nicht.',
+    quelle: YOUGOV_KOSTEN,
+    felder: [],
+  },
+  {
+    id: 'ratenzahlung-tieraerzte-usa',
+    gruppe: 'bezahlen',
+    thema: BEZAHLEN,
+    titel: 'Was bieten Tierärzte an, wenn das Geld nicht reicht?',
+    kern:
+      '81 Prozent der Tierärzte in den USA schlagen immer oder oft eine andere Behandlung vor, wenn Tierhalter wegen der Kosten ablehnen. 41 Prozent bieten immer oder oft Ratenzahlung an (Gallup, Herbst 2025).',
+    land: 'USA',
+    befragte: '933 praktizierende Kleintierärzte',
+    zeitraum: '9. September bis 5. Oktober 2025',
+    werte: [
+      { name: 'andere Behandlung, immer oder oft', wert: 81 },
+      { name: 'Ratenzahlung, immer oder oft', wert: 41 },
+    ],
+    hinweis:
+      'Auftraggeber ist die Stiftung PetSmart Charities. In den USA zahlen Tierhalter andere Preise als in Deutschland, eine Gebührenordnung gibt es dort nicht.',
+    quelle: GALLUP_TIERAERZTE,
+    felder: [],
+  },
+  {
+    id: 'ratenzahlung-tierhalter-usa',
+    gruppe: 'bezahlen',
+    thema: BEZAHLEN,
+    titel: 'Wie vielen Tierhaltern wurde schon eine Ratenzahlung angeboten?',
+    kern:
+      '23 Prozent der Hunde- und Katzenhalter in den USA wurde schon einmal eine Ratenzahlung beim Tierarzt angeboten. 64 Prozent könnten mit zinslosen Raten über ein Jahr mindestens das Doppelte bezahlen (Gallup, 2024/25).',
+    land: 'USA',
+    befragte: '2.498 Hunde- und Katzenhalter',
+    zeitraum: '13. November 2024 bis 9. Januar 2025',
+    werte: [
+      { name: 'hat schon auf eine Behandlung verzichtet', wert: 52 },
+      { name: 'Ratenzahlung schon angeboten bekommen', wert: 23 },
+      { name: 'könnte mit Raten das Doppelte zahlen', wert: 64 },
+    ],
+    hinweis:
+      'Auftraggeber ist die Stiftung PetSmart Charities. Beim Verzicht waren in 71 Prozent der Fälle die Kosten ein Grund.',
+    quelle: GALLUP_TIERHALTER,
+    felder: [],
+  },
+  {
+    id: 'ratenzahlung-websites-usa',
+    gruppe: 'bezahlen',
+    thema: BEZAHLEN,
+    titel: 'Wie oft stehen Raten auf Praxis-Websites in den USA?',
+    kern:
+      '51 Prozent der Websites von Tierarztpraxen mit vollem Angebot in den USA nennen eine Möglichkeit, später oder in Raten zu zahlen. Bei Notfallkliniken sind es 65 Prozent (Help My Pet, November 2026).',
+    land: 'USA',
+    befragte: '1.206 Websites, darunter 293 Praxen mit vollem Angebot und 210 Notfallkliniken',
+    zeitraum: 'veröffentlicht am 17. November 2026',
+    werte: [
+      { name: 'Notfallkliniken', wert: 65 },
+      { name: 'Kliniken von Universitäten', wert: 56 },
+      { name: 'Praxen mit vollem Angebot', wert: 51 },
+      { name: 'Praxen mit niedrigen Preisen', wert: 18 },
+      { name: 'Kastrationspraxen', wert: 11 },
+    ],
+    hinweis:
+      'Die Auswahl enthält viele Notfallkliniken und günstige Praxen, sie steht nicht für alle Praxen der USA. Mitgezählt sind auch Kreditkarten für Behandlungskosten. Der Wert für Deutschland ist deshalb nur grob vergleichbar. In Großbritannien nennen weniger als 40 Prozent der Praxen Preise auf ihrer Website (Wettbewerbsbehörde CMA, März 2026).',
+    quelle: HELPMYPET,
+    weitereQuellen: [CMA_ABSCHLUSS],
+    felder: [],
   },
   {
     id: 'ki-nutzung-tierhalter-dach',
@@ -3147,6 +3352,86 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: BEZAHLEN,
+    kategorie: 1,
+    kurzTitel: 'Bezahlen beim Tierarzt in Zahlen',
+    h1: 'Bezahlen beim Tierarzt: Karte, bar oder in Raten?',
+    titleTag: 'Tierarzt bezahlen: Karte, bar oder Raten? Die Zahlen',
+    description:
+      'Welche Zahlungswege Tierarztpraxen auf ihrer Website nennen, wie oft Raten möglich sind und wie Kunden zahlen. Acht Statistiken mit Quellen und CSV.',
+    definition:
+      '22,8 Prozent der Tierarztpraxen mit Website in Deutschland nennen dort Karte oder Bargeld als Zahlungsweg. 3,6 Prozent bieten Raten ' +
+      'oder eine Finanzierung an (eigene Auszählung von 2.062 Websites, Dezember 2026).',
+    lead:
+      'Bei den übrigen Websites haben wir auf der Startseite und den Seiten zu Kosten oder Praxis nichts dazu gefunden. Dort hilft nur ' +
+      'die Frage am Telefon. Die Zahlen zu Raten im Gespräch stammen aus den USA, für Deutschland haben wir keine gefunden.',
+    statistiken: [
+      'zahlungswege-praxen-deutschland',
+      'zahlungswege-praxen-dach',
+      'zahlungsmittel-100-bis-500-euro',
+      'bargeld-anteil-deutschland',
+      'tierarztkosten-sorgen-deutschland',
+      'ratenzahlung-tieraerzte-usa',
+      'ratenzahlung-tierhalter-usa',
+      'ratenzahlung-websites-usa',
+    ],
+    abschnitte: [
+      {
+        h2: 'Manche Praxen nehmen kein Bargeld mehr',
+        absaetze: [
+          '29 der 2.062 deutschen Websites schließen Barzahlung aus. 10 davon gehören zu zwei Ketten. Bei weiteren Praxen steht das ' +
+            'Gegenteil: nur bar oder mit Girocard, keine Kreditkarte.',
+          'Wer mit einer Debitkarte von Visa oder Mastercard zahlt, sollte vorher fragen. Einzelne Praxen nehmen nur die Girocard und ' +
+            'schreiben das ausdrücklich dazu.',
+        ],
+      },
+      {
+        h2: 'Raten laufen oft über einen Dienstleister',
+        absaetze: [
+          'Auf 75 deutschen Websites stehen Raten oder eine Finanzierung, 14 schließen Raten aus. Häufig rechnet dann ein ' +
+            'Abrechnungsdienst ab, der vorher die Bonität prüft. Viele Praxen wollen vor der Behandlung gefragt werden.',
+        ],
+      },
+      {
+        h2: 'Großbritannien verlangt Preislisten im Internet',
+        absaetze: [
+          'Die britische Wettbewerbsbehörde CMA fand auf weniger als 40 Prozent der Praxis-Websites Preise. Seit dem 23. Dezember 2026 ' +
+            'müssen große Praxisgruppen eine Preisliste auf ihre Website stellen, kleinere folgen im März 2027.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Kann man beim Tierarzt mit Karte zahlen?',
+        antwort:
+          'In vielen Praxen ja. Auf 427 von 2.062 Praxis-Websites in Deutschland steht Kartenzahlung, meist mit Girocard. Nicht jede ' +
+          'dieser Praxen nimmt auch Kreditkarten. Steht nichts auf der Website, hilft ein Anruf vor dem Termin.',
+      },
+      {
+        frage: 'Kann man die Tierarztrechnung in Raten zahlen?',
+        antwort:
+          'In manchen Praxen. 75 von 2.062 deutschen Praxis-Websites nennen Raten oder eine Finanzierung, oft über einen ' +
+          'Abrechnungsdienst und nach einer Bonitätsprüfung. Gefragt werden sollte vor der Behandlung.',
+      },
+      {
+        frage: 'Was gehört zum Thema Bezahlen auf die Website einer Praxis?',
+        antwort:
+          'Welche Karten die Praxis nimmt, ob Bargeld geht, wann die Rechnung fällig ist und ob es Raten gibt. Ein kurzer Absatz unter ' +
+          'den häufigen Fragen reicht. Auch ein Nein zu Raten hilft Tierhaltern vor dem Termin.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarzt-bezahlen.mp4',
+      hochformat: 'videos/tierarzt-bezahlen-4x5.mp4',
+      poster: 'videos/tierarzt-bezahlen.png',
+      titel: 'Bezahlen beim Tierarzt: Karte, bar oder Raten?',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Zahlungswege auf Praxis-Websites, Vergleich von Deutschland, Österreich und der Schweiz, Bargeldanteil seit 2008, Zahlungsmittel bei 100 bis 500 Euro. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
   {
     slug: TIERHALTER_KI,
     kategorie: 4,

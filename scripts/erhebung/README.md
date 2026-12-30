@@ -14,6 +14,7 @@ Netzwerke anbieten. Grundlage der Statistiken `praxis-websites-*` und `*-dach` i
 9. `ki_crawler.py k.json robots.json`: zählen, welche Websites KI-Crawler per `robots.txt` aussperren.
 10. `marketing.py k.json`: soziale Netzwerke je Praxis und Links zu Stellenangeboten zählen, `--belege` listet die Links zum Nachlesen.
 11. `datenschutz.py k.json voll`: Google-Dienste, andere Zählwerkzeuge und Datenschutz-Links der Startseiten zählen, `--belege` zieht Stichproben.
+12. `zahlung.py k.json voll ausgabe.json`: genannte Zahlungswege zählen, liest bis zu drei Unterseiten je Praxis nach. Treffer zu Raten und „kein Bargeld“ danach einzeln lesen (2026: 93 Treffer zu Raten, 75 Angebote, 14 Absagen, 4 unklar).
 
 Unabhängig von der Praxisliste: `fortbildung.py <Ordner>` zählt Online- und Präsenztermine in drei Fortbildungskalendern.
 

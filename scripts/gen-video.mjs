@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarzt-bezahlen-zahlen': [
+    { id: 'zahlungswege-praxen-deutschland', dauer: 7, anzahl: 4, titel: 'Zahlungswege auf Praxis-Websites', unter: '2.062 Websites aus Deutschland, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende', namen: { 'Raten ausdrücklich ausgeschlossen': 'Raten ausgeschlossen' } },
+    { id: 'zahlungswege-praxen-dach', dauer: 6, titel: 'Karte oder Bargeld auf der Website genannt', unter: 'Startseite und bis zu drei Unterseiten, 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'bargeld-anteil-deutschland', dauer: 8, titel: 'So oft wird in Deutschland bar gezahlt', unter: 'Anteil an allen Zahlungen im Alltag', quelle: 'Deutsche Bundesbank, Juli 2026' },
+    { id: 'zahlungsmittel-100-bis-500-euro', dauer: 7, titel: 'Womit Kunden 100 bis 500 Euro zahlen', unter: 'Geschäfte und Tankstellen, Deutschland 2025', quelle: 'Deutsche Bundesbank, Juli 2026', namen: { 'Lastschrift oder Überweisung': 'Lastschrift, Überweisung' } },
+  ],
   'tierhalter-ki-zahlen': [
     { id: 'ki-nutzung-tierhalter-dach', dauer: 6, titel: 'Schon eine KI zum eigenen Tier befragt', unter: '1.824 Kunden eines Tracker-Herstellers, 2026', quelle: 'Weenect, September 2026, nicht repräsentativ', namen: { 'Deutschland, Österreich, Schweiz': 'D, A, CH', 'Europa, regelmäßige Nutzung': 'Europa, regelmäßig' } },
     { id: 'ki-themen-tierhalter', dauer: 7, titel: 'Das fragen Tierhalter die KI', unter: 'Europa, 941 Tierhalter, die KI nutzen, 2026', quelle: 'Weenect, September 2026, nicht repräsentativ' },

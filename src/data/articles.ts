@@ -144,6 +144,12 @@ export const artikel: Artikel[] = [
           'Version, die Google 2024 abgeschaltet hat. Ein Blick in den eigenen Quelltext lohnt sich.',
       },
       {
+        frage: 'Sollten Zahlungswege auf der Praxis-Website stehen?',
+        antwort:
+          'Ja, das spart Rückfragen am Empfang. Bisher nennen 22,8 Prozent der Praxis-Websites in Deutschland Karte oder ' +
+          'Bargeld, 3,6 Prozent Raten oder eine Finanzierung (eigene Auszählung von 2.062 Websites, Dezember 2026).',
+      },
+      {
         frage: 'Kann ChatGPT die Website einer Tierarztpraxis lesen?',
         antwort:
           'In der Regel ja. Nur 2 von 2.046 geprüften Praxis-Websites in Deutschland sperren den Crawler ' +
@@ -1091,6 +1097,14 @@ export const artikel: Artikel[] = [
           'Nicht unbedingt. Ein auffälliger Wert, den ein Tierhalter abends allein liest, erzeugt ' +
           'Sorge und Anrufe. Gangbar sind eine Freigabe durch die Tierärztin oder eine Freischaltung ' +
           'nach dem Befundgespräch; das System sollte beides zulassen.',
+      },
+      {
+        frage: 'Wollen Tierhalter am Handy bezahlen?',
+        antwort:
+          'In Großbritannien und Australien finden 70 Prozent der Tierhalter das wichtig (Vetstoria, Oktober 2025, ' +
+          'Anbieter von Online-Buchung). Zahlen für Tierarztpraxen in Deutschland haben wir nicht gefunden. Über alle ' +
+          'Einkäufe hinweg liefen hier 2025 zehn Prozent der Zahlungen mit Handy oder Uhr, 2023 waren es sechs ' +
+          '(Deutsche Bundesbank).',
       },
       {
         frage: 'Was ist mit Tierhaltern, die kein Smartphone nutzen?',
