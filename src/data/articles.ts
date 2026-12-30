@@ -357,6 +357,13 @@ export const artikel: Artikel[] = [
     frageBegriff: 'Was versteht man unter Intake und Self-Check-in?',
     fragen: [
       {
+        frage: 'Wie viele Tierarztpraxen bieten eine digitale Anmeldung an?',
+        antwort:
+          'Mindestens 5,8 Prozent der Praxen mit Website in Deutschland. Weitere 5,1 Prozent stellen ein ' +
+          'Formular als Datei bereit. Das ergab eine eigene Auszählung von 2.062 Praxis-Websites im ' +
+          'Dezember 2026. Links, die Praxen erst nach der Buchung verschicken, sind darin nicht enthalten.',
+      },
+      {
         frage: 'Link vorab oder Tablet im Wartebereich?',
         antwort:
           'Der Link vor dem Termin bringt mehr, weil zu Hause in Ruhe ausgefüllt wird. Das Tablet ' +

@@ -77,6 +77,32 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const KOMMUNIKATION = 'tierarzt-kommunikation-zahlen';
+const AUSZAEHLUNG_FORMULARE = {
+  titel: 'Eigene Auszählung vom 29. und 30.12.2026. Praxisliste: © OpenStreetMap-Mitwirkende (ODbL)',
+  url: 'https://www.openstreetmap.org/copyright',
+  geprueft: '2026-12-30',
+};
+const PETDESK = {
+  titel: 'PetDesk: Closing Gaps In Convenience, Zahlen aus dem Pet Parent Research Report 2025, 18.04.2025',
+  url: 'https://petdesk.com/blog/close-gaps-in-convenience-retain-veterinary-clients',
+  geprueft: '2026-12-30',
+};
+const KOGAN = {
+  titel: 'Kogan, Schoenfeld, Santi: Medical Updates and Appointment Confirmations. Frontiers in Veterinary Science 6:80, 2019',
+  url: 'https://doi.org/10.3389/fvets.2019.00080',
+  geprueft: '2026-12-30',
+};
+const AVMA_BERICHT = {
+  titel: 'AVMA: Economic State of the Veterinary Profession 2025, Seite 52 und 53 (PDF)',
+  url: 'https://ebusiness.avma.org/files/productdownloads/002_AVMA_SotPReport25_NoPasswordPRO.pdf',
+  geprueft: '2026-12-30',
+};
+const COCHRANE = {
+  titel: 'Gurol-Urganci u. a.: Mobile phone messaging reminders for attendance at healthcare appointments. Cochrane, 2013',
+  url: 'https://www.cochrane.org/evidence/CD007458_mobile-phone-messaging-reminders-attendance-healthcare-appointments',
+  geprueft: '2026-12-30',
+};
 const SMART = 'smarte-haustiere-zahlen';
 const BITKOM = {
   titel: 'Bitkom: Auch Haustierhaltung wird smart, 23.10.2026',
@@ -686,8 +712,163 @@ export const STATISTIKEN: Statistik[] = [
     felder: [8],
   },
   {
+    id: 'praxis-anmeldeformulare',
+    gruppe: 'websites',
+    thema: KOMMUNIKATION,
+    titel: 'Wie viele Tierarztpraxen bieten eine digitale Anmeldung an?',
+    kern:
+      'Mindestens 5,8 Prozent der Tierarztpraxen mit Website in Deutschland bieten dort eine digitale Anmeldung für neue Kunden oder Patienten an: 120 von 2.062. Weitere 5,1 Prozent stellen ein Formular als Datei bereit (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '29. und 30.12.2026',
+    werte: [
+      { name: 'digital ausfüllen', wert: 5.8 },
+      { name: 'Formular als Datei', wert: 5.1 },
+      { name: 'nicht eindeutig', wert: 1.1 },
+      { name: 'nichts gefunden', wert: 88 },
+    ],
+    hinweis:
+      'Der Wert ist eine Untergrenze: Gezählt sind Formulare, die von der Startseite oder einer Terminseite verlinkt sind, und bekannte Anmeldesysteme. Links, die eine Praxis erst nach der Terminbuchung verschickt, sieht die Auszählung nicht. Der Herausgeber ist an Petleo beteiligt, einem der erkannten Systeme.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [3],
+  },
+  {
+    id: 'digitale-wuensche-tierhalter',
+    gruppe: 'tierhalter',
+    thema: KOMMUNIKATION,
+    titel: 'Welche digitalen Angebote ihrer Praxis sind Tierhaltern wichtig?',
+    kern:
+      '75 Prozent von 1.000 befragten Tierhaltern in Nordamerika finden es wichtig, Formulare vor dem Termin auf jedem Gerät ausfüllen zu können. Bei Erinnerungen an Termine und Impfungen sind es 87 Prozent (PetDesk, 2025).',
+    land: 'Nordamerika',
+    befragte: '1.000 Tierhalter in Nordamerika',
+    zeitraum: 'veröffentlicht im April 2025',
+    werte: [
+      { name: 'Erinnerung an Termin und Impfung', wert: 87 },
+      { name: 'Zugriff auf die Tierakte', wert: 83 },
+      { name: 'jederzeit Termine buchen', wert: 78 },
+      { name: 'Textnachricht oder Chat', wert: 77 },
+      { name: 'Formulare vorab ausfüllen', wert: 75 },
+      { name: 'mobil bezahlen', wert: 66 },
+    ],
+    hinweis:
+      'Auftraggeber ist PetDesk, ein Anbieter von Software für die Kommunikation mit Tierhaltern. Der genaue Zeitraum der Befragung steht nicht im Text.',
+    quelle: PETDESK,
+    felder: [3],
+  },
+  {
+    id: 'digitale-nutzung-tierhalter',
+    gruppe: 'tierhalter',
+    thema: KOMMUNIKATION,
+    titel: 'Was haben Tierhalter davon schon genutzt?',
+    kern:
+      '38 Prozent von 1.000 befragten Tierhaltern in Nordamerika haben ihrer Praxis schon per Textnachricht oder Chat geschrieben. 42 Prozent bekommen nach eigener Angabe keine Erinnerungen (PetDesk, 2025).',
+    land: 'Nordamerika',
+    befragte: '1.000 Tierhalter in Nordamerika',
+    zeitraum: 'veröffentlicht im April 2025',
+    werte: [
+      { name: 'Termin am Mobilgerät gebucht', wert: 51 },
+      { name: 'per Textnachricht oder Chat', wert: 38 },
+      { name: 'Tierakte abgerufen oder geteilt', wert: 36 },
+    ],
+    hinweis:
+      'Auftraggeber ist PetDesk, ein Anbieter von Software für die Kommunikation mit Tierhaltern. Die Umfrage zeigt nicht, ob die Praxen den Weg gar nicht anbieten oder die Halter ihn nicht nutzen.',
+    quelle: PETDESK,
+    felder: [],
+  },
+  {
+    id: 'terminerinnerung-wunsch',
+    gruppe: 'tierhalter',
+    thema: KOMMUNIKATION,
+    titel: 'Wie möchten Tierhalter an Termine erinnert werden?',
+    kern:
+      '51,5 Prozent von 1.021 befragten Tierhaltern in den USA möchten Terminbestätigungen als Textnachricht bekommen, 14,6 Prozent per E-Mail (Colorado State University, Oktober 2018).',
+    land: 'USA',
+    befragte: '1.021 Hunde- und Katzenhalter, online befragt, deren Tier schon einmal mindestens vier Stunden stationär in der Praxis war',
+    zeitraum: '9. bis 29. Oktober 2018',
+    werte: [
+      { name: 'Textnachricht', wert: 51.5 },
+      { name: 'Telefonnachricht privat', wert: 29.4 },
+      { name: 'E-Mail', wert: 14.6 },
+      { name: 'keine Bestätigung', wert: 2.3 },
+      { name: 'Telefonnachricht bei der Arbeit', wert: 1.3 },
+      { name: 'Brief', wert: 1 },
+    ],
+    hinweis:
+      'Die Befragten kamen über die Plattform Amazon Mechanical Turk und stehen laut Studie nicht für alle Tierhalter in den USA. Messenger wie WhatsApp kommen in den Antworten nicht vor.',
+    quelle: KOGAN,
+    felder: [],
+  },
+  {
+    id: 'terminerinnerung-heute',
+    gruppe: 'tierhalter',
+    thema: KOMMUNIKATION,
+    titel: 'Wie werden Tierhalter an Termine erinnert?',
+    kern:
+      '56,5 Prozent von 1.031 befragten Tierhaltern in den USA bekamen Terminbestätigungen per Telefonnachricht, 25,2 Prozent als Textnachricht (Colorado State University, Oktober 2018).',
+    land: 'USA',
+    befragte: '1.031 Hunde- und Katzenhalter, online befragt, deren Tier schon einmal mindestens vier Stunden stationär in der Praxis war',
+    zeitraum: '9. bis 29. Oktober 2018',
+    werte: [
+      { name: 'Telefonnachricht privat', wert: 56.5 },
+      { name: 'Textnachricht', wert: 25.2 },
+      { name: 'E-Mail', wert: 23 },
+      { name: 'keine Bestätigung', wert: 13.9 },
+      { name: 'Brief', wert: 6.1 },
+      { name: 'Telefonnachricht bei der Arbeit', wert: 3 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich. Die Umfrage ist von 2018, seither dürften mehr Praxen Textnachrichten verschicken.',
+    quelle: KOGAN,
+    felder: [],
+  },
+  {
+    id: 'technik-praxen-usa',
+    gruppe: 'software',
+    thema: KOMMUNIKATION,
+    titel: 'Welche Software nutzen Tierarztpraxen in den USA?',
+    kern:
+      '59,9 Prozent der befragten Tierarztpraxen in den USA nutzen Kommunikationssoftware, die direkt mit der Praxissoftware verbunden ist, etwa für Terminerinnerungen (AVMA, 2024).',
+    land: 'USA',
+    befragte: '524 Tierarztpraxen, Angaben der Inhaber, 93,9 Prozent unabhängig geführt',
+    zeitraum: '2024',
+    werte: [
+      { name: 'Praxissoftware', wert: 76.5 },
+      { name: 'elektronische Patientenakte', wert: 66.8 },
+      { name: 'Online-Apotheke', wert: 64.1 },
+      { name: 'Kommunikation mit Anbindung', wert: 59.9 },
+      { name: 'digitale Lagerverwaltung', wert: 43.5 },
+      { name: 'Online-Terminbuchung', wert: 33.4 },
+      { name: 'Telemedizin', wert: 29.2 },
+    ],
+    hinweis:
+      'Die Zahlen beschreiben laut Verband die befragten Praxen und nicht alle Praxen in den USA. 8,8 Prozent der angeschriebenen Inhaber haben geantwortet.',
+    quelle: AVMA_BERICHT,
+    felder: [3, 6],
+  },
+  {
+    id: 'erinnerung-wirkung-arzt',
+    gruppe: 'termine',
+    thema: KOMMUNIKATION,
+    titel: 'Wie stark wirken Terminerinnerungen?',
+    kern:
+      'Beim Arzt erschienen 78,6 Prozent der Patienten zum Termin, wenn sie eine Erinnerung aufs Handy bekamen, ohne Erinnerung waren es 67,8 Prozent (Cochrane, 2013, Humanmedizin).',
+    land: 'mehrere Länder',
+    befragte: 'keine Befragung, Auswertung von acht kontrollierten Studien aus der Humanmedizin',
+    zeitraum: 'Studien bis August 2012',
+    werte: [
+      { name: 'ohne Erinnerung', wert: 67.8 },
+      { name: 'Textnachricht aufs Handy', wert: 78.6 },
+      { name: 'Anruf', wert: 80.3 },
+    ],
+    hinweis:
+      'Die Studien stammen aus der Humanmedizin, Tierarztpraxen waren nicht dabei. Die Autoren stufen die Belege als niedrig bis mittel verlässlich ein.',
+    quelle: COCHRANE,
+    felder: [],
+  },
+  {
     id: 'digitaler-kontakt-tierhalter',
     gruppe: 'tierhalter',
+    thema: KOMMUNIKATION,
     titel: 'Wie viele Tierhalter kontaktieren ihre Praxis digital?',
     kern:
       '48,8 Prozent von 404 befragten Tierhaltern in Deutschland haben ihre Praxis schon digital ' +
@@ -1825,6 +2006,72 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: KOMMUNIKATION,
+    kategorie: 3,
+    kurzTitel: 'Digitale Anmeldung und Kommunikation in Zahlen',
+    h1: 'Wie digital kommunizieren Tierarztpraxen mit Tierhaltern?',
+    titleTag: 'Digitale Kommunikation in Tierarztpraxen: Zahlen',
+    description:
+      'Digitale Anmeldung, Terminerinnerung, Textnachricht: was Tierarztpraxen anbieten und was Tierhalter wollen. Mit eigener Auszählung und CSV.',
+    definition:
+      'Mindestens 5,8 Prozent der Tierarztpraxen mit Website in Deutschland bieten dort eine digitale Anmeldung für neue Kunden oder ' +
+      'Patienten an, 5,1 Prozent ein Formular als Datei (eigene Auszählung von 2.062 Websites, Dezember 2026).',
+    lead:
+      'In Nordamerika finden es 75 Prozent der befragten Tierhalter wichtig, Formulare vor dem Termin ausfüllen zu können. ' +
+      'Dazu kommen Zahlen zu Terminerinnerungen und zur Technik in Praxen in den USA.',
+    statistiken: [
+      'praxis-anmeldeformulare',
+      'digitaler-kontakt-tierhalter',
+      'digitale-wuensche-tierhalter',
+      'digitale-nutzung-tierhalter',
+      'terminerinnerung-wunsch',
+      'terminerinnerung-heute',
+      'technik-praxen-usa',
+      'erinnerung-wirkung-arzt',
+    ],
+    abschnitte: [
+      {
+        h2: 'Fast die Hälfte der Formulare ist eine Datei',
+        absaetze: [
+          'Von 225 Praxen mit eindeutigem Anmeldeformular auf der Website bieten 105 es nur als Datei an, meist als PDF. ' +
+            'Die Angaben daraus muss jemand in die Praxissoftware übertragen.',
+        ],
+      },
+      {
+        h2: 'Was für Deutschland fehlt',
+        absaetze: [
+          'Wie viele Praxen in Deutschland Terminerinnerungen verschicken und wie viele Termine ohne Absage ausfallen, haben wir bei der ' +
+            'Suche am 30.12.2026 nicht gefunden. Auch eine kontrollierte Studie zu Erinnerungen in Tierarztpraxen war nicht zu finden, ' +
+            'deshalb steht hier eine Auswertung aus der Humanmedizin.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Tierarztpraxen sind per WhatsApp erreichbar?',
+        antwort:
+          '2,3 Prozent der Tierarztpraxen mit Website in Deutschland verlinken dort einen WhatsApp-Kontakt (eigene Auszählung von ' +
+          '2.062 Websites, Dezember 2026). Praxen, die WhatsApp nutzen, ohne es zu verlinken, sind nicht mitgezählt.',
+      },
+      {
+        frage: 'Wollen Tierhalter lieber eine Textnachricht oder einen Anruf?',
+        antwort:
+          'Bei Terminbestätigungen bevorzugten in den USA 51,5 Prozent eine Textnachricht und 29,4 Prozent eine Telefonnachricht ' +
+          '(Colorado State University, 2018). Für Deutschland haben wir keine vergleichbare Umfrage gefunden.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarzt-kommunikation.mp4',
+      hochformat: 'videos/tierarzt-kommunikation-4x5.mp4',
+      poster: 'videos/tierarzt-kommunikation.png',
+      titel: 'Digitale Kommunikation in Tierarztpraxen in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: digitale Anmeldung in Deutschland, Wünsche von Tierhaltern in Nordamerika, Terminerinnerungen und Software in Praxen in den USA. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 29,
+    },
+  },
   {
     slug: SMART,
     kategorie: 9,

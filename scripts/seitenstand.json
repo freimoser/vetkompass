@@ -35,9 +35,9 @@
     "geaendert": "2026-12-29"
   },
   "/intake-self-checkin.html": {
-    "hash": "0b789cfc51a15586",
+    "hash": "91d8c4fd834b3cf1",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-29"
+    "geaendert": "2026-12-30"
   },
   "/ki-dokumentation.html": {
     "hash": "04ba508f113a481c",
@@ -129,10 +129,15 @@
     "veroeffentlicht": "2026-09-27",
     "geaendert": "2026-12-30"
   },
+  "/tierarzt-kommunikation-zahlen.html": {
+    "hash": "b90ad06e74316ca4",
+    "veroeffentlicht": "2026-12-30",
+    "geaendert": "2026-12-30"
+  },
   "/tierarzt-software.html": {
-    "hash": "a46b94bd6661dff6",
+    "hash": "270da8287e6f7ab6",
     "veroeffentlicht": "2026-09-23",
-    "geaendert": "2026-12-29"
+    "geaendert": "2026-12-30"
   },
   "/tierarztpraxen-websites-zahlen.html": {
     "hash": "765ce368b89d7a40",
@@ -160,7 +165,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "b45e95ad487f5f11",
+    "hash": "db02063eb7b463ef",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-30"
   }

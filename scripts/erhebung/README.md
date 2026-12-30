@@ -10,6 +10,7 @@ Netzwerke anbieten. Grundlage der Statistiken `praxis-websites-*` und `*-dach` i
 5. `kompakt.py voll k.json`: Adressen, Links und Text verdichten.
 6. `auswerten.py k.json`: zählen.
 7. `technik.py k.json voll`: Website-System, Handy-Ansicht und strukturierte Daten der Startseiten zählen.
+8. `formulare.py k.json`: Anmeldeformulare zählen, digital oder als Datei. Lädt die verlinkten Formularseiten nach.
 
 Videosprechstunde und Telefonassistent werden per Suchwort gefunden und dann einzeln gelesen (2026: 53 Treffer, 46 gezählt).
 

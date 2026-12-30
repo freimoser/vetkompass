@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 14 (30.12.2026)
+
+- Neue Seite `/tierarzt-kommunikation-zahlen`: digitale Anmeldung, Terminerinnerungen und Nachrichten zwischen Praxis und Tierhalter
+- Neues Video, 29 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- Eigene Auszählung: 5,8 Prozent von 2.062 Praxis-Websites in Deutschland bieten eine digitale Anmeldung an, 5,1 Prozent ein Formular als Datei
+- 7 neue Statistiken, dazu der digitale Kontakt zur Praxis von `/zahlen`
+- Artikel Intake und Self-Check-in mit den ersten Statistiken und einer neuen Frage, Artikel Praxissoftware mit einer neuen Zahl
+
 ## Durchgang 13 (30.12.2026)
 
 - Neue Seite `/smarte-haustiere-zahlen`: GPS-Tracker, Gesundheits-Apps und Kameras bei Tierhaltern in Deutschland und Großbritannien

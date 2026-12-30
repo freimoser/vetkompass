@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarzt-kommunikation-zahlen': [
+    { id: 'praxis-anmeldeformulare', dauer: 7, titel: 'Anmeldeformulare auf Praxis-Websites', unter: 'Deutschland, Dezember 2026, mindestens', quelle: 'eigene Auszählung, 2.062 Websites' },
+    { id: 'digitale-wuensche-tierhalter', dauer: 8, titel: 'Was Tierhaltern wichtig ist', unter: 'Nordamerika, 1.000 Tierhalter, 2025', quelle: 'PetDesk', namen: { 'Erinnerung an Termin und Impfung': 'Erinnerungen' } },
+    { id: 'terminerinnerung-wunsch', dauer: 7, anzahl: 4, titel: 'Wie sie an Termine erinnert werden wollen', unter: 'USA, 1.021 Tierhalter, Oktober 2018', quelle: 'Colorado State University' },
+    { id: 'technik-praxen-usa', dauer: 7, titel: 'Welche Software Praxen nutzen', unter: 'USA, 524 Praxen, 2024', quelle: 'Tierärzteverband AVMA' },
+  ],
   'smarte-haustiere-zahlen': [
     { id: 'smarte-geraete-nutzung', dauer: 8, titel: 'Welche smarten Geräte Tierhalter nutzen', unter: 'Deutschland, Sommer 2026, Skala bis 50 Prozent', quelle: 'Bitkom, 436 Haustierhalter' },
     { id: 'smarte-geraete-interesse', dauer: 7, titel: 'Was sich Tierhalter vorstellen können', unter: 'Deutschland, Sommer 2026, Skala bis 50 Prozent', quelle: 'Bitkom, 436 Haustierhalter' },
