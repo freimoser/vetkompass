@@ -17,6 +17,7 @@ Netzwerke anbieten. Grundlage der Statistiken `praxis-websites-*` und `*-dach` i
 12. `zahlung.py k.json voll ausgabe.json`: genannte Zahlungswege zählen, liest bis zu drei Unterseiten je Praxis nach. Treffer zu Raten und „kein Bargeld“ danach einzeln lesen (2026: 93 Treffer zu Raten, 75 Angebote, 14 Absagen, 4 unklar).
 13. `shop.py k.json voll ausnahmen.txt`: Links zu Shops und Bestellseiten auf der Startseite zählen. Erst mit `--liste` laufen lassen, Treffer lesen, falsche Domains (Bücher, Kurse, leere Warenkörbe) in `ausnahmen.txt` eintragen.
 14. `notdienst.py k.json voll ausnahmen.txt`: Hinweise auf Notfall und Notdienst auf der Startseite zählen, dazu Links zu fremden Notdiensten. Erst mit `--liste` laufen lassen, Domains der eigenen Praxis und Datei-Server in `ausnahmen.txt` eintragen.
+15. `telefon.py k.json voll`: Telefonnummern auf der Startseite zählen, getrennt nach Link zum Antippen und reinem Text. Treffer bei den Telefonzeiten von Hand prüfen, denn etwa jeder fünfte nennt keine Zeiten.
 
 Unabhängig von der Praxisliste: `fortbildung.py <Ordner>` zählt Online- und Präsenztermine in drei Fortbildungskalendern.
 

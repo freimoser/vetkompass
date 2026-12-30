@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarztpraxis-telefon-zahlen': [
+    { id: 'anrufgruende-tierarztpraxis-usa', dauer: 8, titel: 'Warum Tierhalter in der Praxis anrufen', unter: 'Anrufe zu den Sprechzeiten, USA, 2026', quelle: 'PupPilot Research, 2026 (CC BY 4.0)' },
+    { id: 'anrufe-termin-ergebnis-usa', dauer: 6, titel: 'Was aus 100 Anrufen wird', unter: '568.309 Anrufe bei Tierarztpraxen, USA, 2025', quelle: 'Patient Prism, Veterinary Practice News, 2026' },
+    { id: 'telefonnummer-antippen-dach', dauer: 6, titel: 'Telefonnummer zum Antippen', unter: 'Startseiten von Praxis-Websites, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'ki-telefon-arztpraxen', dauer: 8, titel: 'Wofür Arztpraxen KI nutzen', unter: 'Humanmedizin, Deutschland, 2026', quelle: 'KBV, PraxisBarometer Digitalisierung 2026' },
+  ],
   'tierarzt-notdienst-zahlen': [
     { id: 'notdienst-dringlichkeit-berlin', dauer: 8, titel: 'Wie dringend Fälle im Notdienst sind', unter: '4.579 Besuche, eine Praxis in Berlin, 2021', quelle: 'Wizenty und Doherr, Veterinary Sciences, 2026' },
     { id: 'notdienst-hunde-katzen', dauer: 7, titel: 'Katzen sind öfter in Lebensgefahr', unter: 'Notdienst einer Praxis in Berlin, 2021', quelle: 'Wizenty und Doherr, Veterinary Sciences, 2026' },

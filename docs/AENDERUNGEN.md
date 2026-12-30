@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 24 (30.12.2026)
+
+- Neue Seite `/tierarztpraxis-telefon-zahlen`: Warum Tierhalter anrufen, wann niemand abnimmt und wie verbreitet KI am Telefon ist
+- Neues Video, 28 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- 8 neue Statistiken, neue Gruppe „Telefon und Erreichbarkeit“ in der Übersicht
+- Eigene Auszählung: Telefonnummern auf 2.488 Praxis-Websites aus Deutschland, Österreich und der Schweiz
+- Artikel Online-Terminvereinbarung und KI-Dokumentation mit je einer neuen Frage
+
 ## Durchgang 23 (30.12.2026)
 
 - Neue Seite `/tierarzt-notdienst-zahlen`: Wie dringend Notdienstfälle sind, welche Länder eine zentrale Nummer haben und wie Praxen darauf hinweisen

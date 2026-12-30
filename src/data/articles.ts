@@ -273,6 +273,13 @@ export const artikel: Artikel[] = [
     frageBegriff: 'Was ist Online-Terminvereinbarung in der Tierarztpraxis?',
     fragen: [
       {
+        frage: 'Wann ist am Praxistelefon am meisten los?',
+        antwort:
+          'In den USA montags und in der Stunde ab 11 Uhr. Am seltensten nahm das Team um 13 Uhr ab, dann blieben 35,2 Prozent der ' +
+          'weitergeleiteten Anrufe liegen (PupPilot, 2026). Gut ein Drittel der Anrufe drehte sich um Termine, und die kann eine ' +
+          'Online-Buchung abnehmen.',
+      },
+      {
         frage: 'Ersetzt die Online-Buchung das Telefon am Empfang?',
         antwort:
           'Nein, sie verschiebt nur einen Teil der Anrufe. Planbare Anlässe wandern ins Netz, ' +
@@ -523,6 +530,12 @@ export const artikel: Artikel[] = [
           'In den USA sagen das 65 Prozent von 2.008 Hunde- und Katzenhaltern (HABRI und Chewy Health, ' +
           '2026). Gefragt wurde nach KI allgemein, nicht nach der Tierarztpraxis. Eine Umfrage aus ' +
           'Deutschland dazu haben wir nicht gefunden.',
+      },
+      {
+        frage: 'Muss sich eine KI am Telefon zu erkennen geben?',
+        antwort:
+          'Ja, seit dem 2. August 2026 gilt das in der EU. Anrufer müssen spätestens zu Beginn erfahren, dass sie mit einer KI sprechen, wenn das ' +
+          'nicht offensichtlich ist (Artikel 50 der KI-Verordnung). Fragen Sie den Anbieter, wie die Ansage in seinem System lautet.',
       },
       {
         frage: 'Fragen Tierhalter vor dem Termin schon eine KI?',

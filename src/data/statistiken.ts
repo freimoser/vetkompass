@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf' | 'notdienst';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf' | 'notdienst' | 'telefon';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -72,6 +72,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'bezahlen', titel: 'Bezahlen und Kosten' },
   { id: 'onlinekauf', titel: 'Onlinekauf und Shops' },
   { id: 'notdienst', titel: 'Notdienst und Notfälle' },
+  { id: 'telefon', titel: 'Telefon und Erreichbarkeit' },
 ];
 
 const DIGITAIL = {
@@ -85,6 +86,27 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const TELEFON = 'tierarztpraxis-telefon-zahlen';
+const PATIENT_PRISM = {
+  titel: 'Nirgudkar (Patient Prism): Clients expect Amazon-level convenience, Veterinary Practice News, 26.11.2026',
+  url: 'https://www.veterinarypracticenews.com/clients-expect-amazon-level-convenience/',
+  geprueft: '2026-12-30',
+};
+const GKV_TELEFON = {
+  titel: 'GKV-Spitzenverband: Versichertenbefragung 2024, Pressemitteilung vom 03.02.2025',
+  url: 'https://www.gkv-spitzenverband.de/presse/2025/news-id-648.html',
+  geprueft: '2026-12-30',
+};
+const KBV_2026 = {
+  titel: 'KBV: PraxisBarometer Digitalisierung 2026, Praxisnachricht vom 12.11.2026',
+  url: 'https://www.kbv.de/praxis/tools-und-services/praxisnachrichten/2026/11-12/praxisbarometer-2026-kommunikation-im-ambulanten-sektor-laeuft-bereits-ueberwiegend-digital',
+  geprueft: '2026-12-30',
+};
+const VOICEBOT_AT = {
+  titel: 'Leadersnet zur Umfrage von TQS Research & Consulting für Tietoevry Austria, 07.05.2025',
+  url: 'https://www.leadersnet.at/news/89312,haelfte-der-oesterreicher-lehnt-ki-voicebots-im-kundenservice-ab.html',
+  geprueft: '2026-12-30',
+};
 const NOTDIENST = 'tierarzt-notdienst-zahlen';
 const NOTDIENST_BERLIN = {
   titel: 'Wizenty und Doherr: Notdienst einer Kleintierpraxis in Berlin, Veterinary Sciences, September 2026',
@@ -628,6 +650,180 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'telefonnummer-antippen-dach',
+    gruppe: 'telefon',
+    thema: TELEFON,
+    titel: 'Auf wie vielen Praxis-Websites lässt sich die Telefonnummer antippen?',
+    kern:
+      '51,9 Prozent der Praxis-Websites in Deutschland haben auf der Startseite eine Telefonnummer, die man am Handy antippen kann. In Österreich sind es 64,3 und in der Schweiz 72,1 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '30.12.2026',
+    werte: [
+      { name: 'Schweiz', wert: 72.1 },
+      { name: 'Österreich', wert: 64.3 },
+      { name: 'Deutschland', wert: 51.9 },
+    ],
+    hinweis:
+      'Gezählt sind Startseiten mit einem Telefon-Link im Quelltext. Manche Handys machen auch Nummern im normalen Text antippbar, das zählt hier nicht mit. Unterseiten sind nicht berücksichtigt.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [],
+  },
+  {
+    id: 'telefonnummer-startseite-deutschland',
+    gruppe: 'telefon',
+    thema: TELEFON,
+    titel: 'Steht die Telefonnummer auf der Startseite der Tierarztpraxis?',
+    kern:
+      'Bei 93,3 Prozent der Praxis-Websites in Deutschland steht eine Telefonnummer auf der Startseite. Bei 41,4 Prozent steht sie nur als Text da, ohne Link zum Antippen (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '30.12.2026',
+    werte: [
+      { name: 'mit Link zum Antippen', wert: 51.9 },
+      { name: 'nur als Text', wert: 41.4 },
+      { name: 'keine Nummer gefunden', wert: 6.7 },
+    ],
+    hinweis:
+      'Nummern in Bildern erkennt die Auszählung nicht, der Anteil ohne Nummer ist also eher zu hoch. Ob die Nummer zur Praxis oder zu einem Notdienst gehört, haben wir nicht unterschieden.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [],
+  },
+  {
+    id: 'anrufgruende-tierarztpraxis-usa',
+    gruppe: 'telefon',
+    thema: TELEFON,
+    titel: 'Warum rufen Tierhalter in der Tierarztpraxis an?',
+    kern:
+      '35,6 Prozent der Anrufe zu den Sprechzeiten drehen sich um Termine, 12,2 Prozent um Rezepte und Medikamente. Das zeigen Anrufe bei Tierarztpraxen in den USA (PupPilot, 2026).',
+    land: 'USA',
+    befragte: 'keine Befragung, Anrufe bei Praxen mit dem KI-Telefonassistenten von PupPilot',
+    zeitraum: 'März bis September 2026',
+    skala: 50,
+    werte: [
+      { name: 'Termine', wert: 35.6 },
+      { name: 'Rezepte', wert: 12.2 },
+      { name: 'einfache Fragen', wert: 10 },
+      { name: 'Krankheit oder Verletzung', wert: 9.6 },
+      { name: 'Rechnung', wert: 4.5 },
+      { name: 'Unterlagen', wert: 3.9 },
+      { name: 'Notfall', wert: 2.6 },
+    ],
+    hinweis:
+      'Ein Anruf kann mehrere Gründe haben, und nicht alle Gründe sind aufgeführt. Die Praxen sind Kunden von PupPilot und keine Zufallsauswahl. PupPilot verkauft den Telefonassistenten. Die Balken enden bei 50 Prozent.',
+    quelle: PUPPILOT,
+    felder: [],
+  },
+  {
+    id: 'anrufe-uhrzeit-weitergabe-usa',
+    gruppe: 'telefon',
+    thema: TELEFON,
+    titel: 'Wann geht in der Tierarztpraxis niemand ans Telefon?',
+    kern:
+      'Um 13 Uhr nahm bei 35,2 Prozent der weitergeleiteten Anrufe niemand aus dem Team ab, um 8 Uhr bei 19,7 Prozent. Das zeigen Anrufe bei Tierarztpraxen in den USA (PupPilot, 2026).',
+    land: 'USA',
+    befragte: 'keine Befragung, Anrufe bei Praxen mit dem KI-Telefonassistenten von PupPilot',
+    zeitraum: 'März bis September 2026',
+    skala: 50,
+    werte: [
+      { name: '8 Uhr', wert: 19.7 },
+      { name: '9 Uhr', wert: 23.1 },
+      { name: '10 Uhr', wert: 21.3 },
+      { name: '11 Uhr', wert: 27.4 },
+      { name: '12 Uhr', wert: 32.9 },
+      { name: '13 Uhr', wert: 35.2 },
+      { name: '14 Uhr', wert: 30 },
+      { name: '15 Uhr', wert: 28.2 },
+      { name: '16 Uhr', wert: 27.4 },
+      { name: '17 Uhr', wert: 29.4 },
+    ],
+    hinweis:
+      'Gemessen sind nur Anrufe, die der KI-Assistent schon angenommen hatte und dann an das Team weitergab. Es sind also keine verpassten Anrufe im üblichen Sinn. PupPilot verkauft den Telefonassistenten. Die Balken enden bei 50 Prozent.',
+    quelle: PUPPILOT,
+    felder: [],
+  },
+  {
+    id: 'anrufe-termin-ergebnis-usa',
+    gruppe: 'telefon',
+    thema: TELEFON,
+    titel: 'Wie viele Anrufe in der Tierarztpraxis enden mit einem Termin?',
+    kern:
+      'Von 100 Anrufen bei Tierarztpraxen in den USA erreichten 74 einen Menschen, bei 34 ging es um einen möglichen Termin und 22 endeten mit einer Buchung (Patient Prism, 2025).',
+    land: 'USA',
+    befragte: 'keine Befragung, 568.309 Anrufe bei 384 Standorten',
+    zeitraum: '2025',
+    werte: [
+      { name: 'einen Menschen erreicht', wert: 74 },
+      { name: 'Termin möglich', wert: 34 },
+      { name: 'Termin gebucht', wert: 22 },
+    ],
+    hinweis:
+      'Die Zahlen stammen von Patient Prism, einem Anbieter für die Auswertung von Telefonaten, und stehen in einem Fachbeitrag des Firmenchefs. Wie die Standorte ausgewählt wurden, steht dort nicht.',
+    quelle: PATIENT_PRISM,
+    felder: [2],
+  },
+  {
+    id: 'arztpraxen-telefon-unzufrieden',
+    gruppe: 'telefon',
+    thema: TELEFON,
+    titel: 'Wie zufrieden sind Patienten mit der Erreichbarkeit von Arztpraxen?',
+    kern:
+      '44 Prozent der gesetzlich Versicherten in Deutschland sind mit der telefonischen Erreichbarkeit von Arztpraxen unzufrieden (GKV-Spitzenverband, 2024, Humanmedizin).',
+    land: 'Deutschland',
+    befragte: '3.512 gesetzlich Versicherte von 18 bis 80 Jahren, online befragt',
+    zeitraum: '5. März bis 29. April 2024',
+    werte: [
+      { name: 'unzufrieden mit der Erreichbarkeit', wert: 44 },
+      { name: 'in fünf Jahren schlechter geworden', wert: 42 },
+    ],
+    hinweis:
+      'Die Umfrage betrifft Arztpraxen und keine Tierarztpraxen. Eine vergleichbare Umfrage unter Tierhaltern in Deutschland haben wir nicht gefunden. Auftraggeber ist der Verband der gesetzlichen Krankenkassen.',
+    quelle: GKV_TELEFON,
+    felder: [],
+  },
+  {
+    id: 'ki-telefon-arztpraxen',
+    gruppe: 'telefon',
+    thema: TELEFON,
+    titel: 'Wie viele Arztpraxen setzen KI am Telefon ein?',
+    kern:
+      '12 Prozent der Arztpraxen in Deutschland nutzen KI als Telefonassistenz, 48 Prozent nutzen KI für irgendeine Aufgabe (PraxisBarometer der KBV, 2026, Humanmedizin).',
+    land: 'Deutschland',
+    befragte: 'rund 2.300 ärztliche und psychotherapeutische Praxen, der Wert gilt für Arztpraxen',
+    zeitraum: '2026',
+    werte: [
+      { name: 'KI insgesamt', wert: 48 },
+      { name: 'Recherche', wert: 30 },
+      { name: 'Übersetzung', wert: 16 },
+      { name: 'Dokumentation', wert: 13 },
+      { name: 'Telefonassistenz', wert: 12 },
+    ],
+    hinweis:
+      'Die Umfrage betrifft Arztpraxen und keine Tierarztpraxen. Mehrere Antworten waren möglich. Psychotherapeutische Praxen setzen KI seltener ein und sind in diesen Werten nicht enthalten.',
+    quelle: KBV_2026,
+    felder: [4],
+  },
+  {
+    id: 'ki-stimme-akzeptanz-oesterreich',
+    gruppe: 'telefon',
+    thema: TELEFON,
+    titel: 'Wollen Menschen mit einer KI telefonieren?',
+    kern:
+      '50 Prozent der Befragten in Österreich lehnen KI-Stimmen im Kundenservice ab, 40 Prozent finden sie akzeptabel (Tietoevry, 2025).',
+    land: 'Österreich',
+    befragte: '1.000 Personen von 16 bis 65 Jahren, online befragt',
+    zeitraum: '14. bis 21. März 2025',
+    werte: [
+      { name: 'lehnen sie ab', wert: 50 },
+      { name: 'finden sie akzeptabel', wert: 40 },
+      { name: 'unentschieden', wert: 10 },
+    ],
+    hinweis:
+      'Gefragt wurde nach Hotlines von Unternehmen und nicht nach Tierarztpraxen. Auftraggeber ist Tietoevry, ein IT-Dienstleister, der solche Systeme baut.',
+    quelle: VOICEBOT_AT,
+    felder: [],
   },
   {
     id: 'notdienst-hinweis-dach',
@@ -3753,6 +3949,98 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: TELEFON,
+    kategorie: 2,
+    kurzTitel: 'Telefon in der Tierarztpraxis in Zahlen',
+    h1: 'Telefon in der Tierarztpraxis: Was sagen die Zahlen?',
+    titleTag: 'Telefon in der Tierarztpraxis: Anrufe und KI in Zahlen',
+    description:
+      'Warum Tierhalter anrufen, wann niemand abnimmt und wie viele Praxen KI am Telefon nutzen. Acht Statistiken mit Quellen und eigener Auszählung.',
+    definition:
+      'In gut einem Drittel der Anrufe bei Tierarztpraxen geht es um Termine (35,6 Prozent, USA, 2026). Auf 51,9 Prozent der ' +
+      'Praxis-Websites in Deutschland lässt sich die Telefonnummer am Handy antippen (eigene Auszählung, Dezember 2026).',
+    lead:
+      'Gemessene Zahlen zu Anrufen in deutschen Tierarztpraxen haben wir nicht gefunden. Die Anrufdaten auf dieser Seite kommen deshalb aus ' +
+      'den USA, zwei Umfragen betreffen deutsche Arztpraxen. Das steht jeweils dabei.',
+    statistiken: [
+      'anrufgruende-tierarztpraxis-usa',
+      'anrufe-uhrzeit-weitergabe-usa',
+      'anrufe-termin-ergebnis-usa',
+      'telefonnummer-antippen-dach',
+      'telefonnummer-startseite-deutschland',
+      'arztpraxen-telefon-unzufrieden',
+      'ki-telefon-arztpraxen',
+      'ki-stimme-akzeptanz-oesterreich',
+    ],
+    abschnitte: [
+      {
+        h2: 'Montags und gegen 11 Uhr klingelt es am häufigsten',
+        absaetze: [
+          'Auf den Montag entfielen 21,3 Prozent der Anrufe einer Woche, auf den Sonntag 1,4 Prozent. Die Stunde ab 11 Uhr war mit 13,0 Prozent ' +
+            'die stärkste des Tages. Eine mittlere Praxis bekam 35 Anrufe je Werktag, an jedem zehnten Praxistag waren es über 162. Die ' +
+            'Zahlen stammen von PupPilot aus den USA.',
+          'Am schlechtesten erreichbar war das Team aber erst um 13 Uhr. Den Grund nennt die Auswertung nicht.',
+        ],
+      },
+      {
+        h2: 'Neue Kunden bekommen seltener einen Termin',
+        absaetze: [
+          'Bestandskunden buchten in rund 80 Prozent der passenden Anrufe einen Termin, neue Kunden in weniger als der Hälfte. ' +
+            '69.227 Anrufer wollten 2025 einen Termin und bekamen keinen. Weniger als zwei Prozent von ihnen wurden zurückgerufen, schreibt ' +
+            'Patient Prism.',
+        ],
+      },
+      {
+        h2: 'Für „30 bis 50 Prozent verlorene Anrufe“ fehlt der Beleg',
+        absaetze: [
+          'Anbieter von Telefonassistenten schreiben, in deutschen Tierarztpraxen gingen 30 bis 50 Prozent der Anrufe verloren. Sie berufen sich ' +
+            'auf Branchenerhebungen, nennen aber keine. Wir haben keine Messung gefunden, die das belegt, und führen die Zahl ' +
+            'deshalb nicht.',
+          'Die eigene Quote steht in der Anrufliste der Telefonanlage. Vier Wochen reichen für einen ersten Eindruck.',
+        ],
+      },
+      {
+        h2: 'Eine KI am Telefon muss sich vorstellen',
+        absaetze: [
+          'Seit dem 2. August 2026 müssen Anrufer in der EU spätestens zu Beginn des Gesprächs erfahren, dass sie mit einer KI sprechen. ' +
+            'Das steht in Artikel 50 der KI-Verordnung und gilt, wenn es nicht ohnehin offensichtlich ist.',
+          'In der Umfrage aus Österreich war das 83 Prozent der Befragten wichtig. 78 Prozent würden sich von einer KI-Stimme helfen lassen, wenn ' +
+            'sie rund um die Uhr und ohne Warten erreichbar ist. Für 67 Prozent zählt, dass sie zu einem Menschen wechseln können.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Anrufe bekommt eine Tierarztpraxis am Tag?',
+        antwort:
+          'In den USA waren es 2026 im Mittel 35 Anrufe je Werktag (Median, Praxen mit dem Telefonassistenten von PupPilot). Die Spanne ist ' +
+          'groß: Die mittlere Hälfte der Praxistage lag zwischen 14 und 106 Anrufen. Für Deutschland haben wir keine gemessene Zahl gefunden.',
+      },
+      {
+        frage: 'Legen Tierhalter auf, wenn eine KI abnimmt?',
+        antwort:
+          'Selten, jedenfalls bei Praxen in den USA. Dort legten 1,06 Prozent der Anrufer wortlos auf, 98,9 Prozent sprachen mit dem Assistenten. Ob sie ' +
+          'damit zufrieden waren, wurde nicht gefragt. Die Zahlen kommen vom Anbieter PupPilot.',
+      },
+      {
+        frage: 'Wie viele Tierarztpraxen nennen eigene Telefonzeiten?',
+        antwort:
+          'Rund 3 Prozent der deutschen Praxis-Websites nennen auf der Startseite eigene Zeiten für Anrufe (eigene Auszählung, Dezember 2026). Zeiten auf ' +
+          'Unterseiten sind nicht mitgezählt.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarztpraxis-telefon.mp4',
+      hochformat: 'videos/tierarztpraxis-telefon-4x5.mp4',
+      poster: 'videos/tierarztpraxis-telefon.png',
+      titel: 'Telefon in der Tierarztpraxis in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Gründe für Anrufe, Ergebnis von 100 Anrufen, Telefonnummern zum Antippen auf Praxis-Websites in Deutschland, Österreich und der Schweiz, KI in deutschen Arztpraxen. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
   {
     slug: NOTDIENST,
     kategorie: 10,
