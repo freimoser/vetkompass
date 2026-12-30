@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 27 (30.12.2026)
+
+- Neue Seite `/tierarztpraxis-stellenanzeigen-zahlen`: Wie viele Praxen ein Gehalt nennen, womit sie werben und worauf Bewerber achten
+- Neues Video, 28 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- 8 neue Statistiken, neue Gruppe „Personalsuche im Internet“ in der Übersicht
+- Eigene Auszählung: 495 Stellenseiten deutscher Tierarztpraxen gelesen, dazu 22 aus Österreich
+- Artikel Digitale Sichtbarkeit und Praxismarketing mit je einer neuen Frage
+
 ## Durchgang 26 (30.12.2026)
 
 - Neue Seite `/tierarztpraxis-preise-online-zahlen`: Wie viele Praxen online Preise nennen und wonach Tierhalter fragen

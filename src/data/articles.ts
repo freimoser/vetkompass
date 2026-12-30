@@ -144,6 +144,13 @@ export const artikel: Artikel[] = [
           'Version, die Google 2024 abgeschaltet hat. Ein Blick in den eigenen Quelltext lohnt sich.',
       },
       {
+        frage: 'Was gehört auf die Stellenseite einer Tierarztpraxis?',
+        antwort:
+          'Beruf, Ort, Arbeitszeit, Dienste, eine Gehaltsspanne und ein Kontakt für die Bewerbung. Einen Betrag nennen bisher nur 2,0 Prozent der ' +
+          'Stellenseiten deutscher Praxen. Damit Google die Stelle in seiner Jobsuche zeigen kann, braucht die Seite Angaben nach dem Muster ' +
+          '„JobPosting“. Die fanden wir auf 8 von 495 Seiten (eigene Auszählung, Dezember 2026).',
+      },
+      {
         frage: 'Sollte eine Tierarztpraxis Preise auf ihre Website stellen?',
         antwort:
           'Für häufige Leistungen lohnt es sich, eine Spanne zu nennen. In Großbritannien fragten 72 Prozent der Tierhalter, die sich vorab nach Preisen ' +
@@ -1723,6 +1730,13 @@ export const artikel: Artikel[] = [
           'Dann geht es meist um Personal: Arbeitgebermarke und Karriereseite richten sich an ' +
           'Bewerberinnen und Bewerber. Für Tierhalter genügt oft ein gepflegter Eintrag mit ' +
           'Öffnungszeiten und Leistungen.',
+      },
+      {
+        frage: 'Hilft eine Gehaltsangabe bei der Personalsuche?',
+        antwort:
+          'Sie kann dafür sorgen, dass mehr Menschen die Anzeige lesen. In einer britischen Umfrage lasen 61,5 Prozent der Tierärzte Anzeigen mit ' +
+          'Gehalt zuerst, 21,9 Prozent beachteten Anzeigen ohne Gehalt gar nicht (VetSurgeon.org, 2019, Betreiber einer Stellenbörse). ' +
+          'Eine deutsche Umfrage dazu haben wir nicht gefunden.',
       },
       {
         frage: 'Schrecken Preise auf der Website neue Kunden ab?',

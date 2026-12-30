@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarztpraxis-stellenanzeigen-zahlen': [
+    { id: 'personal-gehalt-stellenseiten', dauer: 7, titel: 'Gehalt auf Stellenseiten', unter: '495 Stellenseiten, Deutschland, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'personal-inhalt-stellenseiten', dauer: 7, titel: 'Was auf den Stellenseiten steht', unter: '495 Stellenseiten, Deutschland, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'personal-gehalt-reaktion', dauer: 7, titel: 'Stellenanzeigen ohne Gehalt', unter: '524 Tierärzte, 622 Fachkräfte, Großbritannien, 2019', quelle: 'VetSurgeon.org und VetNurse.co.uk' },
+    { id: 'personal-besetzungswege', dauer: 7, titel: 'Was bei Neueinstellungen entscheidet', unter: 'Betriebe aller Branchen, Deutschland, 2025', quelle: 'IAB-Stellenerhebung' },
+  ],
   'tierarztpraxis-preise-online-zahlen': [
     { id: 'preise-praxis-startseiten', dauer: 8, titel: 'Preise auf Praxis-Websites', unter: '2.062 Websites, Deutschland, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
     { id: 'preise-seiten-inhalt', dauer: 6, titel: 'Was auf den Preisseiten steht', unter: '215 Preisseiten, Deutschland, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },

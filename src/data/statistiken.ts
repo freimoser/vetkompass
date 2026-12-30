@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf' | 'notdienst' | 'telefon' | 'barrierefreiheit' | 'preise';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf' | 'notdienst' | 'telefon' | 'barrierefreiheit' | 'preise' | 'personal';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -75,6 +75,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'telefon', titel: 'Telefon und Erreichbarkeit' },
   { id: 'barrierefreiheit', titel: 'Barrierefreiheit' },
   { id: 'preise', titel: 'Preise im Internet' },
+  { id: 'personal', titel: 'Personalsuche im Internet' },
 ];
 
 const DIGITAIL = {
@@ -88,6 +89,37 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const PERSONAL = 'tierarztpraxis-stellenanzeigen-zahlen';
+const IAB_SUCHWEGE = {
+  titel: 'Kubis, IAB-Stellenerhebung 1/2026: Online-Medien sind bei der Personalsuche auf dem Vormarsch, 08.06.2026',
+  url: 'https://iab-forum.de/online-medien-sind-bei-der-personalsuche-auf-dem-vormarsch/',
+  geprueft: '2026-12-30',
+};
+const VETSURGEON_GEHALT = {
+  titel: 'VetSurgeon.org: Umfrage unter Tierärzten zu Gehaltsangaben in Stellenanzeigen, 22.07.2019',
+  url: 'https://www.vetsurgeon.org/b/veterinary-news/posts/52-of-vets-39-very-annoyed-39-by-adverts-which-describe-the-salary-as-39-competitive-39',
+  geprueft: '2026-12-30',
+};
+const VETNURSE_GEHALT = {
+  titel: 'VetNurse.co.uk: Umfrage unter Fachkräften zu Gehaltsangaben in Stellenanzeigen, 22.07.2019',
+  url: 'https://www.vetnurse.co.uk/b/veterinary-nursing-news/posts/67-of-vet-nurses-39-very-annoyed-39-by-adverts-which-describe-the-salary-as-39-competitive-39',
+  geprueft: '2026-12-30',
+};
+const VETRECRUITER = {
+  titel: 'The VET Recruiter: 2026 Workforce Survey, 11.08.2026',
+  url: 'https://thevetrecruiter.com/the-vet-recruiters-2026-workforce-survey-reveals-a-satisfied-but-highly-movable-workforce/',
+  geprueft: '2026-12-30',
+};
+const HAGBARD = {
+  titel: 'Hagbard: What vet tech jobs really advertise, November 2026',
+  url: 'https://www.hagbard.studio/en/insights/vet-technicians',
+  geprueft: '2026-12-30',
+};
+const GOOGLE_JOBS = {
+  titel: 'Google Search Central: Strukturierte Daten für Stellenanzeigen (JobPosting)',
+  url: 'https://developers.google.com/search/docs/appearance/structured-data/job-posting',
+  geprueft: '2026-12-30',
+};
 const PREISE = 'tierarztpraxis-preise-online-zahlen';
 const PREISE_USA = {
   titel: 'Adams u. a.: Lack of online price transparency of small animal veterinary clinics in the United States, Frontiers in Veterinary Science, 2026',
@@ -709,6 +741,181 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'personal-gehalt-stellenseiten',
+    gruppe: 'personal',
+    thema: PERSONAL,
+    titel: 'Wie viele Tierarztpraxen nennen auf ihrer Stellenseite ein Gehalt?',
+    kern:
+      'Zehn von 495 Stellenseiten deutscher Tierarztpraxen nennen einen Betrag für Gehalt oder Vergütung, das sind 2,0 Prozent. 25,3 Prozent werben ohne Zahl mit fairer, übertariflicher oder attraktiver Bezahlung (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, 495 Stellenseiten, verlinkt auf den Startseiten von Praxis-Websites',
+    zeitraum: '30.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Bezahlung nur mit Worten beschrieben', wert: 25.3 },
+      { name: 'Betrag für Gehalt oder Vergütung', wert: 2 },
+      { name: 'Start- oder Wechselprämie mit Betrag', wert: 2 },
+    ],
+    hinweis:
+      'Gelesen ist jeweils nur die eine verlinkte Seite. Beträge auf Unterseiten, in PDF-Dateien oder in Bildern fehlen. Alle Treffer mit Eurobetrag haben wir von Hand geprüft. Mehrere Praxen einer Gruppe werben mit derselben Prämie. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [13],
+  },
+  {
+    id: 'personal-inhalt-stellenseiten',
+    gruppe: 'personal',
+    thema: PERSONAL,
+    titel: 'Was steht auf den Stellenseiten von Tierarztpraxen?',
+    kern:
+      '10,1 Prozent der Stellenseiten deutscher Tierarztpraxen werben damit, dass Nacht-, Not- oder Wochenenddienste ganz oder teilweise entfallen. 3,4 Prozent bieten eine Vier-Tage-Woche an (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, 495 Stellenseiten, verlinkt auf den Startseiten von Praxis-Websites',
+    zeitraum: '30.12.2026',
+    skala: 20,
+    werte: [
+      { name: 'ohne Nacht-, Not- oder Wochenenddienst', wert: 10.1 },
+      { name: 'derzeit keine Stelle frei', wert: 6.7 },
+      { name: 'Vier-Tage-Woche', wert: 3.4 },
+    ],
+    hinweis:
+      'Gezählt sind Formulierungen auf der verlinkten Seite, die Treffer haben wir einzeln gelesen. Andere Schreibweisen können fehlen. Die Balken enden bei 20 Prozent.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [13],
+  },
+  {
+    id: 'personal-bewerbung-stellenseiten',
+    gruppe: 'personal',
+    thema: PERSONAL,
+    titel: 'Wie bewirbt man sich online bei einer Tierarztpraxis?',
+    kern:
+      'Auf 83,2 Prozent der Stellenseiten deutscher Tierarztpraxen steht eine E-Mail-Adresse. Ein Formular, das Unterlagen annimmt, fanden wir auf 4,4 Prozent der Seiten (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, 495 Stellenseiten, verlinkt auf den Startseiten von Praxis-Websites',
+    zeitraum: '30.12.2026',
+    werte: [
+      { name: 'E-Mail-Adresse auf der Seite', wert: 83.2 },
+      { name: 'Formular mit Datei-Upload', wert: 4.4 },
+      { name: 'Stellenangaben für Google ausgezeichnet', wert: 1.6 },
+    ],
+    hinweis:
+      'Die E-Mail-Adresse kann auch die allgemeine Adresse der Praxis im Seitenfuß sein. Formulare, die erst nach einem Klick laden, erkennt die Auszählung nicht. Ausgezeichnet heißt: Im Quelltext stehen Angaben nach dem Muster „JobPosting“.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    weitereQuellen: [GOOGLE_JOBS],
+    felder: [1, 13],
+  },
+  {
+    id: 'personal-besetzungswege',
+    gruppe: 'personal',
+    thema: PERSONAL,
+    titel: 'Über welchen Weg finden Betriebe in Deutschland neue Mitarbeiter?',
+    kern:
+      'Bei 20 Prozent der Neueinstellungen in Deutschland war 2025 die eigene Website entscheidend. Persönliche Kontakte gaben bei 27 Prozent den Ausschlag, Jobbörsen im Internet bei 21 Prozent (IAB, alle Branchen).',
+    land: 'Deutschland',
+    befragte: 'Betriebe aller Branchen, IAB-Stellenerhebung, sozialversicherungspflichtige Neueinstellungen',
+    zeitraum: '2025, veröffentlicht am 08.06.2026',
+    skala: 50,
+    werte: [
+      { name: 'eigene Mitarbeiter und persönliche Kontakte', wert: 27 },
+      { name: 'Jobbörsen im Internet', wert: 21 },
+      { name: 'eigene Website', wert: 20 },
+    ],
+    hinweis:
+      'Die Zahlen gelten für alle Branchen, Tierarztpraxen weist das IAB nicht getrennt aus. Die Jobsuche der Arbeitsagentur ist bei den Jobbörsen nicht mitgezählt. Ausbildungsplätze und Minijobs fehlen. Die Balken enden bei 50 Prozent.',
+    quelle: IAB_SUCHWEGE,
+    felder: [13],
+  },
+  {
+    id: 'personal-gehalt-reaktion',
+    gruppe: 'personal',
+    thema: PERSONAL,
+    titel: 'Wie reagieren Tierärzte auf Stellenanzeigen ohne Gehalt?',
+    kern:
+      '21,9 Prozent der befragten britischen Tierärzte beachten Stellenanzeigen ohne Gehaltsangabe nicht, bei den tiermedizinischen Fachkräften sind es 28,8 Prozent. Die meisten lesen Anzeigen mit Gehalt zuerst (2019).',
+    land: 'Großbritannien',
+    befragte: '524 Tierärzte und 622 tiermedizinische Fachkräfte (veterinary nurses), Umfrage von VetSurgeon.org und VetNurse.co.uk',
+    zeitraum: 'veröffentlicht am 22.07.2019',
+    werte: [
+      { name: 'Fachkräfte: lesen Anzeigen mit Gehalt zuerst', wert: 75.7 },
+      { name: 'Tierärzte: lesen Anzeigen mit Gehalt zuerst', wert: 61.5 },
+      { name: 'Fachkräfte: ignorieren Anzeigen ohne Gehalt', wert: 28.8 },
+      { name: 'Tierärzte: ignorieren Anzeigen ohne Gehalt', wert: 21.9 },
+    ],
+    hinweis:
+      'Beide Portale verkaufen Stellenanzeigen. Teilgenommen haben ihre Nutzer, die Umfrage ist älter und stammt nicht aus Deutschland.',
+    quelle: VETSURGEON_GEHALT,
+    weitereQuellen: [VETNURSE_GEHALT],
+    felder: [13],
+  },
+  {
+    id: 'personal-anzeige-kriterien',
+    gruppe: 'personal',
+    thema: PERSONAL,
+    titel: 'Worauf achten Bewerber in der Tiermedizin bei einer Stellenanzeige?',
+    kern:
+      '52 Prozent der befragten Beschäftigten aus Tiermedizin und Tiergesundheit in den USA achten bei einer Stellenanzeige auf Gehalt und Gehaltsangabe, 33,2 Prozent auf Arbeitszeit und Flexibilität (August 2026).',
+    land: 'USA',
+    befragte: 'Beschäftigte aus Tiermedizin und Tiergesundheit, Umfrage der Personalvermittlung The VET Recruiter, Zahl der Teilnehmer nicht genannt',
+    zeitraum: 'veröffentlicht am 11.08.2026',
+    werte: [
+      { name: 'Gehalt und Gehaltsangabe', wert: 52 },
+      { name: 'Arbeitszeit und Flexibilität', wert: 33.2 },
+      { name: 'Ort', wert: 19.7 },
+      { name: 'Zusatzleistungen', wert: 18.5 },
+      { name: 'Aufgabe', wert: 17.2 },
+      { name: 'Kultur und Team', wert: 16.3 },
+    ],
+    hinweis:
+      'The VET Recruiter vermittelt Personal und nennt auf den Ergebnisseiten nicht, wie viele Menschen geantwortet haben. Auf deutsche Praxen lässt sich das nicht übertragen.',
+    quelle: VETRECRUITER,
+    felder: [13],
+  },
+  {
+    id: 'personal-suchorte',
+    gruppe: 'personal',
+    thema: PERSONAL,
+    titel: 'Wo suchen Beschäftigte in der Tiermedizin nach Stellen?',
+    kern:
+      '60,4 Prozent der befragten Beschäftigten aus Tiermedizin und Tiergesundheit in den USA suchen auf Jobbörsen, je 53,4 Prozent in sozialen Medien und über persönliche Kontakte (August 2026).',
+    land: 'USA',
+    befragte: 'Beschäftigte aus Tiermedizin und Tiergesundheit, Umfrage der Personalvermittlung The VET Recruiter, Zahl der Teilnehmer nicht genannt',
+    zeitraum: 'veröffentlicht am 11.08.2026',
+    werte: [
+      { name: 'Jobbörsen', wert: 60.4 },
+      { name: 'soziale Medien', wert: 53.4 },
+      { name: 'persönliche Kontakte', wert: 53.4 },
+      { name: 'Personalvermittler', wert: 26.8 },
+      { name: 'Kongresse', wert: 24.4 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich. Die Umfrage kommt von einer Personalvermittlung, die an der Stellensuche verdient. Wie viele Menschen geantwortet haben, steht nicht auf den Ergebnisseiten.',
+    quelle: VETRECRUITER,
+    felder: [13],
+  },
+  {
+    id: 'personal-stellenseiten-usa',
+    gruppe: 'personal',
+    thema: PERSONAL,
+    titel: 'Was steht auf den Stellenseiten von Tierarztpraxen in den USA?',
+    kern:
+      '69 Prozent der US-Tierarztpraxen, die tiermedizinische Fachkräfte suchen, nennen auf ihrer Stellenseite kein Gehalt. 45 Prozent erwähnen Fortbildung, 28 Prozent flexible Arbeitszeiten (November 2026).',
+    land: 'USA',
+    befragte: 'keine Befragung, Stellenseiten von 147 Praxen, die tiermedizinische Fachkräfte suchen',
+    zeitraum: 'November 2026',
+    werte: [
+      { name: 'kein Gehalt genannt', wert: 69 },
+      { name: 'Krankenversicherung', wert: 59 },
+      { name: 'bezahlter Urlaub', wert: 56 },
+      { name: 'Altersvorsorge', wert: 53 },
+      { name: 'Fortbildung', wert: 45 },
+      { name: 'flexible Arbeitszeiten', wert: 28 },
+      { name: 'Startprämie', wert: 20 },
+    ],
+    hinweis:
+      'Ausgewertet hat die Seiten Hagbard, ein Anbieter von Vertriebssoftware, der auch bei der Personalsuche berät. Bezahlter Urlaub und Krankenversicherung sind in den USA nicht überall selbstverständlich und stehen deshalb eher in der Anzeige.',
+    quelle: HAGBARD,
+    felder: [13],
   },
   {
     id: 'preise-praxis-startseiten',
@@ -4348,6 +4555,101 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: PERSONAL,
+    kategorie: 13,
+    kurzTitel: 'Stellenanzeigen von Tierarztpraxen in Zahlen',
+    h1: 'Stellenanzeigen von Tierarztpraxen: Was sagen die Zahlen?',
+    titleTag: 'Stellenanzeigen von Tierarztpraxen: Zahlen 2026',
+    description:
+      'Wie viele Tierarztpraxen ein Gehalt nennen, womit sie um Personal werben und wo Bewerber suchen. Acht Statistiken mit Quellen.',
+    definition:
+      'Zehn von 495 Stellenseiten deutscher Tierarztpraxen nennen einen Betrag für Gehalt oder Vergütung, das sind 2,0 Prozent. Jede vierte ' +
+      'beschreibt die Bezahlung nur mit Worten (eigene Auszählung, Dezember 2026).',
+    lead:
+      'Was erfährt jemand, der auf der Website einer Praxis nach einer Stelle sucht? Wir haben die verlinkten Stellenseiten gelesen und ' +
+      'danebengestellt, worauf Bewerber achten.',
+    statistiken: [
+      'personal-gehalt-stellenseiten',
+      'personal-inhalt-stellenseiten',
+      'personal-bewerbung-stellenseiten',
+      'personal-besetzungswege',
+      'personal-gehalt-reaktion',
+      'personal-anzeige-kriterien',
+      'personal-suchorte',
+      'personal-stellenseiten-usa',
+    ],
+    abschnitte: [
+      {
+        h2: 'Mehr als jede vierte Praxis verlinkt eine Stellenseite',
+        absaetze: [
+          '27,6 Prozent der Praxis-Websites in Deutschland verlinken auf der Startseite Stellenangebote. Von diesen 569 Links führen einige zu ' +
+            'PDF-Dateien, E-Mail-Adressen oder zur selben Seite einer Praxisgruppe. Übrig blieben 495 Seiten, die wir lesen konnten.',
+          'Welche Berufe gesucht werden, haben wir nicht gezählt. Auf vielen Stellenseiten steht auch die Teamliste, und eine Auszählung nach ' +
+            'Wörtern kann beides nicht trennen.',
+        ],
+      },
+      {
+        h2: 'Österreich verlangt ein Mindestgehalt in der Anzeige',
+        absaetze: [
+          'In Österreich müssen Arbeitgeber in Stellenanzeigen das Mindestentgelt nennen, so steht es in § 9 des Gleichbehandlungsgesetzes. Auf ' +
+            '5 von 22 österreichischen Stellenseiten fanden wir einen Betrag. Viele dieser Seiten schreiben allerdings keine konkrete Stelle aus, ' +
+            'und die Zahl ist klein.',
+          'Deutschland hätte die EU-Richtlinie zur Entgelttransparenz bis zum 7. Juni 2026 umsetzen müssen. Anfang Dezember 2026 gab es noch ' +
+            'kein Gesetz. Die Richtlinie sieht vor, dass Bewerber das Einstiegsgehalt oder eine Spanne vor dem Gespräch erfahren, zum Beispiel ' +
+            'aus der Anzeige.',
+        ],
+      },
+      {
+        h2: 'Eine Spanne sagt mehr als „attraktive Vergütung“',
+        absaetze: [
+          'In der britischen Umfrage von 2019 bekamen 57 Prozent der Tierärzte einen schlechten Eindruck von Anzeigen ohne Gehalt. Das Wort ' +
+            '„competitive“, vergleichbar mit „attraktiv“, fanden 52,7 Prozent sehr ärgerlich.',
+          'Wer kein festes Gehalt nennen will, kann eine Spanne angeben und dazuschreiben, wovon sie abhängt. Einige deutsche Praxen verweisen auf ' +
+            'eine Gehaltstabelle oder den Tarifvertrag für Tiermedizinische Fachangestellte. Der Einstiegsbetrag steht selten dabei.',
+        ],
+      },
+      {
+        h2: 'Kaum eine Praxis zeichnet ihre Stellen für Google aus',
+        absaetze: [
+          'Google zeigt Stellenanzeigen in einem eigenen Bereich der Suche. Dafür braucht die Seite Angaben im Quelltext, die Google unter dem ' +
+            'Namen „JobPosting“ beschreibt: Beruf, Ort, Datum und wenn möglich das Gehalt. Wir fanden sie auf 8 von 495 Stellenseiten.',
+          'Fragen Sie Ihre Agentur oder das Stellenportal, ob diese Angaben auf der Seite stehen, bevor Sie eine Anzeige veröffentlichen, und ' +
+            'nehmen Sie besetzte Stellen wieder von der Seite.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Muss eine Tierarztpraxis in Deutschland das Gehalt in die Stellenanzeige schreiben?',
+        antwort:
+          'Eine allgemeine Pflicht gab es für private Arbeitgeber Anfang Dezember 2026 nicht. Das Gesetz zur EU-Richtlinie über ' +
+          'Entgelttransparenz stand noch aus. Den aktuellen Stand kennt eine Beratung im Arbeitsrecht.',
+      },
+      {
+        frage: 'Lohnt sich eine eigene Stellenseite, wenn es Jobbörsen gibt?',
+        antwort:
+          'Beides wird genutzt. Bei 70 Prozent der Neueinstellungen 2025 suchten Betriebe über die eigene Website, bei 57 Prozent über ' +
+          'Jobbörsen im Internet. Entscheidend waren sie fast gleich oft, nämlich bei 20 und 21 Prozent (IAB, alle Branchen).',
+      },
+      {
+        frage: 'Gibt es solche Zahlen auch für Bewerber in deutschen Tierarztpraxen?',
+        antwort:
+          'Eine deutsche Umfrage dazu, worauf Tierärzte oder Tiermedizinische Fachangestellte in Stellenanzeigen achten, haben wir nicht ' +
+          'gefunden. Die Angaben auf dieser Seite stammen aus Großbritannien und den USA.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarztpraxis-stellenanzeigen.mp4',
+      hochformat: 'videos/tierarztpraxis-stellenanzeigen-4x5.mp4',
+      poster: 'videos/tierarztpraxis-stellenanzeigen.png',
+      titel: 'Stellenanzeigen von Tierarztpraxen in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Gehalt auf Stellenseiten deutscher Tierarztpraxen, Zusagen zur Arbeitszeit, Reaktion auf fehlendes Gehalt in Großbritannien und Wege der Stellenbesetzung in Deutschland. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
   {
     slug: PREISE,
     kategorie: 1,
