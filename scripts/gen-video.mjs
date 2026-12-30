@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierbedarf-online-kaufen-zahlen': [
+    { id: 'einkauf-online-oder-geschaeft', dauer: 6, titel: 'Wo Tierhalter in Deutschland einkaufen', unter: '1.157 Tierhalter, online befragt, 2026', quelle: 'Haustier-Studie 2026/2027, Takefive-Media' },
+    { id: 'shop-verweise-dach', dauer: 7, titel: 'Praxis-Websites mit Link zu einem Shop', unter: 'Links auf der Startseite, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'futterkauf-belgien', dauer: 7, titel: 'Wo Tierhalter in Belgien Futter kaufen', unter: 'mindestens einmal im Jahr, April 2026', quelle: 'Bepefa, Haustierumfrage 2026' },
+    { id: 'medikamente-kaufort-usa', dauer: 8, titel: 'Wo Tierhalter in den USA Medikamente kaufen', unter: '1.495 Hunde- und Katzenhalter, Oktober 2026', quelle: 'Elanco, November 2026', namen: { 'Onlineshop der Praxis mit Lieferung': 'Onlineshop der Praxis' } },
+  ],
   'tierarzt-bezahlen-zahlen': [
     { id: 'zahlungswege-praxen-deutschland', dauer: 7, anzahl: 4, titel: 'Zahlungswege auf Praxis-Websites', unter: '2.062 Websites aus Deutschland, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende', namen: { 'Raten ausdrücklich ausgeschlossen': 'Raten ausgeschlossen' } },
     { id: 'zahlungswege-praxen-dach', dauer: 6, titel: 'Karte oder Bargeld auf der Website genannt', unter: 'Startseite und bis zu drei Unterseiten, 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },

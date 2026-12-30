@@ -1099,6 +1099,13 @@ export const artikel: Artikel[] = [
           'nach dem Befundgespräch; das System sollte beides zulassen.',
       },
       {
+        frage: 'Darf die Praxis bestellte Medikamente verschicken?',
+        antwort:
+          'Verschreibungspflichtige Mittel nur im Einzelfall. Seit dem 1. Januar 2026 erlaubt § 44a TAMG den Versand an Halter von ' +
+          'Tieren, die die Praxis selbst behandelt und die keine Lebensmittel liefern. Erlaubt ist nur die Menge für eine kurzfristige ' +
+          'Weiterbehandlung. Bestellen per App und Abholen in der Praxis ist davon nicht betroffen.',
+      },
+      {
         frage: 'Wollen Tierhalter am Handy bezahlen?',
         antwort:
           'In Großbritannien und Australien finden 70 Prozent der Tierhalter das wichtig (Vetstoria, Oktober 2025, ' +
@@ -1666,6 +1673,12 @@ export const artikel: Artikel[] = [
           'Dann geht es meist um Personal: Arbeitgebermarke und Karriereseite richten sich an ' +
           'Bewerberinnen und Bewerber. Für Tierhalter genügt oft ein gepflegter Eintrag mit ' +
           'Öffnungszeiten und Leistungen.',
+      },
+      {
+        frage: 'Haben andere Tierarztpraxen einen Onlineshop?',
+        antwort:
+          'Wenige. 5,8 Prozent der Praxis-Websites in Deutschland verlinken auf der Startseite einen Shop, meist den eines Händlers ' +
+          'oder Futterherstellers. In der Schweiz sind es 22,7 Prozent (eigene Auszählung, Dezember 2026).',
       },
       {
         frage: 'Wem sollten Social-Media-Konten und Domain gehören?',

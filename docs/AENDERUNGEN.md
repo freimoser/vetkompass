@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 22 (30.12.2026)
+
+- Neue Seite `/tierbedarf-online-kaufen-zahlen`: Wo Tierhalter Futter und Medikamente kaufen, welche Praxen einen Shop verlinken und was beim Versand gilt
+- Neues Video, 28 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- 8 neue Statistiken, neue Gruppe „Onlinekauf und Shops“ in der Übersicht
+- Eigene Auszählung: Shop-Links auf 2.488 Praxis-Websites aus Deutschland, Österreich und der Schweiz
+- Artikel Praxismarketing und Tierhalter-App mit je einer neuen Frage
+
 ## Durchgang 21 (30.12.2026)
 
 - Neue Seite `/tierarzt-bezahlen-zahlen`: Welche Zahlungswege Praxen nennen, wie oft Raten möglich sind und wie Kunden zahlen

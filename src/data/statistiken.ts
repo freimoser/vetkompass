@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -70,6 +70,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'wissen', titel: 'Fachwissen und Studien' },
   { id: 'tierhalter-ki', titel: 'Tierhalter und KI' },
   { id: 'bezahlen', titel: 'Bezahlen und Kosten' },
+  { id: 'onlinekauf', titel: 'Onlinekauf und Shops' },
 ];
 
 const DIGITAIL = {
@@ -83,6 +84,37 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const ONLINEKAUF = 'tierbedarf-online-kaufen-zahlen';
+const HAUSTIERSTUDIE_2026 = {
+  titel: 'Takefive-Media: Haustier-Studie 2026/2027, Bericht der ZZA vom 03.12.2026',
+  url: 'https://www.zza-online.de/panorama/gesundheit-rueckt-in-den-fokus/',
+  geprueft: '2026-12-30',
+};
+const ZZF_MARKT = {
+  titel: 'ZZF und IVH: Der deutsche Heimtiermarkt 2025',
+  url: 'https://www.zzf.de/marktdaten/der-deutsche-heimtiermarkt',
+  geprueft: '2026-12-30',
+};
+const BUTTERNUT = {
+  titel: 'Butternut Box: Umfrage unter Hundehaltern, Bericht der Bild vom 02.02.2025',
+  url: 'https://www.bild.de/leben-wissen/hundefutter-qualitaet-vor-preis-fuer-deutsche-hundebesitzer-67936f7a734d730c5155d04c',
+  geprueft: '2026-12-30',
+};
+const BEPEFA = {
+  titel: 'Bepefa: Haustierumfrage 2026, Bericht von De Molenaar vom 28.09.2026',
+  url: 'https://www.demolenaar.nl/en/pet-food-a/Online-pet-food-purchases-are-growing-in-Belgium/64355/',
+  geprueft: '2026-12-30',
+};
+const ELANCO = {
+  titel: 'Elanco: Umfrage zu Ausgaben für die Tiergesundheit, 06.11.2026',
+  url: 'https://www.elanco.com/us/newsroom/press-releases/oct-pet-health-spend-research',
+  geprueft: '2026-12-30',
+};
+const WOLTERS = {
+  titel: 'Wolters Kluwer: Umfrage zu Tierarzt-Rezepten in Apotheken, 27.08.2026',
+  url: 'https://www.wolterskluwer.com/en/expert-insights/consumers-are-open-to-pet-care-at-retail-pharmacies',
+  geprueft: '2026-12-30',
+};
 const BEZAHLEN = 'tierarzt-bezahlen-zahlen';
 const BUNDESBANK = {
   titel: 'Deutsche Bundesbank: Zahlungsverhalten in Deutschland 2025, Juli 2026',
@@ -564,6 +596,173 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'shop-verweise-dach',
+    gruppe: 'onlinekauf',
+    thema: ONLINEKAUF,
+    titel: 'Wie viele Tierarztpraxen verweisen auf einen Onlineshop?',
+    kern:
+      '22,7 Prozent der Praxis-Websites in der Schweiz verweisen auf der Startseite auf einen Shop. In Österreich sind es 7,4 und in Deutschland 5,8 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '30.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Schweiz', wert: 22.7 },
+      { name: 'Österreich', wert: 7.4 },
+      { name: 'Deutschland', wert: 5.8 },
+    ],
+    hinweis:
+      'Gezählt sind Links auf der Startseite, zum eigenen Shop oder zu dem eines Händlers oder Herstellers. Ob man dort alles online bestellen kann, haben wir nicht geprüft. Für die Schweiz beträgt die statistische Unsicherheit rund 7 Prozentpunkte. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [13],
+  },
+  {
+    id: 'shop-verweise-deutschland',
+    gruppe: 'onlinekauf',
+    thema: ONLINEKAUF,
+    titel: 'Wohin führen die Shop-Links deutscher Tierarztpraxen?',
+    kern:
+      '4,0 Prozent der Praxis-Websites in Deutschland verlinken den Shop eines bekannten Händlers oder Futterherstellers, 1,8 Prozent nur einen eigenen oder anderen Shop (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '30.12.2026',
+    skala: 10,
+    werte: [
+      { name: 'Shop von Händler oder Hersteller', wert: 4.0 },
+      { name: 'davon Tierarzt24', wert: 2.8 },
+      { name: 'nur eigener oder anderer Shop', wert: 1.8 },
+      { name: 'Bestellseite für Medikamente oder Futter', wert: 1.6 },
+    ],
+    hinweis:
+      'Gezählt sind Links auf der Startseite, die Werte sind also Untergrenzen. Eine Website kann in mehreren Balken vorkommen. Die Balken enden bei 10 Prozent.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [],
+  },
+  {
+    id: 'einkauf-online-oder-geschaeft',
+    gruppe: 'onlinekauf',
+    thema: ONLINEKAUF,
+    titel: 'Kaufen Tierhalter eher online oder im Geschäft?',
+    kern:
+      '45 Prozent der befragten Tierhalter in Deutschland kaufen überwiegend im Geschäft, 41 Prozent überwiegend online (Haustier-Studie 2026/2027).',
+    land: 'Deutschland',
+    befragte: '1.157 Tierhalter, online befragt',
+    zeitraum: 'veröffentlicht am 3. Dezember 2026',
+    weitereQuellen: [ZZF_MARKT],
+    werte: [
+      { name: 'überwiegend im Geschäft', wert: 45 },
+      { name: 'überwiegend online', wert: 41 },
+    ],
+    hinweis:
+      'Zu den übrigen 14 Prozent steht im Bericht nichts. Wer online befragt wird, kauft vermutlich auch häufiger online. Firmen der Heimtierbranche haben die Studie unterstützt. Laut Verbänden der Branche kauften 2025 61 Prozent der Tierhalter auf beiden Wegen und rund ein Drittel nur im Geschäft.',
+    quelle: HAUSTIERSTUDIE_2026,
+    felder: [],
+  },
+  {
+    id: 'wuensche-zoofachmarkt',
+    gruppe: 'onlinekauf',
+    thema: ONLINEKAUF,
+    titel: 'Was wünschen sich Kunden vom Zoofachmarkt?',
+    kern:
+      '42 Prozent der befragten Tierhalter in Deutschland wünschen sich vom Zoofachmarkt zusätzlich einen Onlineshop, 35 Prozent wollen online bestellen und im Markt abholen (Haustier-Studie 2026/2027).',
+    land: 'Deutschland',
+    befragte: '1.157 Tierhalter, online befragt',
+    zeitraum: 'veröffentlicht am 3. Dezember 2026',
+    werte: [
+      { name: 'Kunden- oder Treuekarte', wert: 43 },
+      { name: 'Onlineshop', wert: 42 },
+      { name: 'online bestellen, im Markt abholen', wert: 35 },
+    ],
+    hinweis:
+      'Gefragt war nach Zoofachmärkten. Ob Tierhalter dasselbe von ihrer Tierarztpraxis erwarten, zeigt die Studie nicht.',
+    quelle: HAUSTIERSTUDIE_2026,
+    felder: [],
+  },
+  {
+    id: 'ki-beim-einkauf',
+    gruppe: 'onlinekauf',
+    thema: ONLINEKAUF,
+    titel: 'Kaufen Tierhalter mit Hilfe von KI ein?',
+    kern:
+      '32 Prozent der befragten Tierhalter in Deutschland können sich vorstellen, KI beim Einkauf für ihr Tier einzusetzen. 28 Prozent nutzen KI schon, um sich über Ernährung, Haltung oder Pflege zu informieren (Haustier-Studie 2026/2027).',
+    land: 'Deutschland',
+    befragte: '1.157 Tierhalter, online befragt',
+    zeitraum: 'veröffentlicht am 3. Dezember 2026',
+    werte: [
+      { name: 'kann sich KI beim Einkauf vorstellen', wert: 32 },
+      { name: 'nutzt KI, um sich zu informieren', wert: 28 },
+    ],
+    hinweis:
+      'Rund ein Viertel nutzt KI laut Bericht auch als Entscheidungshilfe, eine genaue Zahl steht dort nicht. Etwas für möglich zu halten heißt noch nicht, es zu tun.',
+    quelle: HAUSTIERSTUDIE_2026,
+    felder: [],
+  },
+  {
+    id: 'futterkauf-belgien',
+    gruppe: 'onlinekauf',
+    thema: ONLINEKAUF,
+    titel: 'Wo kaufen Tierhalter in Belgien Futter?',
+    kern:
+      '58 Prozent der Tierhalter in Belgien kaufen mindestens einmal im Jahr Futter im Internet, 2025 waren es 52 Prozent. 40 Prozent kaufen mindestens einmal im Jahr Futter beim Tierarzt (Bepefa, April 2026).',
+    land: 'Belgien',
+    befragte: 'Tierhalter unter 1.500 Befragten',
+    zeitraum: 'April 2026',
+    werte: [
+      { name: 'Tierfachgeschäft', wert: 72 },
+      { name: 'Supermarkt', wert: 68 },
+      { name: 'Internet', wert: 58 },
+      { name: 'Tierarzt', wert: 40 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich. Auftraggeber ist der belgische Verband der Tierfutterhersteller. Wie viel die Tierhalter auf jedem Weg ausgeben, steht nicht dabei. In Deutschland nannten Anfang 2025 nur 1 Prozent der Hundehalter den Tierarzt als Ort des Futterkaufs. Dort zählte offenbar nur eine Antwort, und Auftraggeber war ein Futterhersteller (Butternut Box).',
+    quelle: BEPEFA,
+    weitereQuellen: [BUTTERNUT],
+    felder: [],
+  },
+  {
+    id: 'medikamente-kaufort-usa',
+    gruppe: 'onlinekauf',
+    thema: ONLINEKAUF,
+    titel: 'Wo kaufen Tierhalter in den USA Medikamente?',
+    kern:
+      '37 Prozent der Hunde- und Katzenhalter in den USA kaufen Medikamente für ihr Tier in der Praxis, 31 Prozent bei einer Online-Apotheke für Tiere und 17 Prozent im Onlineshop ihrer Praxis mit Lieferung (Elanco, Oktober 2026).',
+    land: 'USA',
+    befragte: '1.495 Hunde- und Katzenhalter unter 2.018 Erwachsenen',
+    zeitraum: '16. bis 21. Oktober 2026',
+    werte: [
+      { name: 'in der Tierarztpraxis', wert: 37 },
+      { name: 'Online-Apotheke für Tiere', wert: 31 },
+      { name: 'Supermarkt oder Warenhaus', wert: 28 },
+      { name: 'Tierfachgeschäft', wert: 27 },
+      { name: 'allgemeiner Onlinehandel', wert: 25 },
+      { name: 'Onlineshop der Praxis mit Lieferung', wert: 17 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich. Elanco stellt Tierarzneimittel her und verkauft sie über mehrere dieser Wege. In Deutschland gelten strengere Regeln für den Versand, die Werte lassen sich nicht übertragen.',
+    quelle: ELANCO,
+    felder: [],
+  },
+  {
+    id: 'rezept-apotheke-usa',
+    gruppe: 'onlinekauf',
+    thema: ONLINEKAUF,
+    titel: 'Würden Tierhalter ein Tierarzt-Rezept in der Apotheke einlösen?',
+    kern:
+      '79 Prozent der Tierhalter in den USA hätten kein Problem damit, ein Rezept vom Tierarzt in einer Apotheke vor Ort oder im Internet einzulösen (Wolters Kluwer, Juli 2026).',
+    land: 'USA',
+    befragte: '1.336 Tierhalter',
+    zeitraum: 'Juli 2026',
+    werte: [
+      { name: 'würden sehr wahrscheinlich ihre Stammapotheke nutzen', wert: 83 },
+      { name: 'hätten kein Problem mit einer Apotheke', wert: 79 },
+      { name: 'wollen eigene und Tier-Rezepte an einem Ort', wert: 75 },
+    ],
+    hinweis:
+      'Wolters Kluwer verkauft Apotheken Software zur Prüfung von Tierarzneimitteln. Die 83 Prozent gelten unter der Bedingung, dass die Apotheke Rezepte für Tiere sicher und bequem abwickeln kann.',
+    quelle: WOLTERS,
+    felder: [],
   },
   {
     id: 'zahlungswege-praxen-dach',
@@ -3352,6 +3551,91 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: ONLINEKAUF,
+    kategorie: 13,
+    kurzTitel: 'Futter und Medikamente online kaufen in Zahlen',
+    h1: 'Futter und Medikamente fürs Tier online kaufen: Was sagen die Zahlen?',
+    titleTag: 'Tierbedarf online kaufen: Futter und Medikamente',
+    description:
+      'Wie viele Tierhalter online kaufen, welche Tierarztpraxen einen Shop verlinken und was beim Versand von Medikamenten gilt. Acht Statistiken mit Quellen.',
+    definition:
+      '41 Prozent der befragten Tierhalter in Deutschland kaufen überwiegend online ein, 45 Prozent überwiegend im Geschäft (Haustier-Studie ' +
+      '2026/2027). 5,8 Prozent der Tierarztpraxen mit Website verlinken auf der Startseite einen Shop (eigene Auszählung, Dezember 2026).',
+    lead:
+      'In der Schweiz verlinken fast viermal so viele Praxen einen Shop wie in Deutschland. Zum Kauf von Tiermedikamenten im Internet ' +
+      'haben wir für Deutschland keine Umfrage gefunden. Die Zahlen dazu stammen aus den USA, wo andere Regeln gelten.',
+    statistiken: [
+      'einkauf-online-oder-geschaeft',
+      'shop-verweise-dach',
+      'shop-verweise-deutschland',
+      'wuensche-zoofachmarkt',
+      'ki-beim-einkauf',
+      'futterkauf-belgien',
+      'medikamente-kaufort-usa',
+      'rezept-apotheke-usa',
+    ],
+    abschnitte: [
+      {
+        h2: 'Seit 2026 dürfen Praxen Medikamente im Einzelfall verschicken',
+        absaetze: [
+          'Der Versand verschreibungspflichtiger Tierarzneimittel ist in Deutschland grundsätzlich verboten. Seit dem 1. Januar 2026 ' +
+            'nennt § 44a des Tierarzneimittelgesetzes Ausnahmen. Apotheken mit Versanderlaubnis dürfen Mittel verschicken, die nur für ' +
+            'Tiere zugelassen sind, die nicht der Gewinnung von Lebensmitteln dienen.',
+          'Tierärzte dürfen im Einzelfall an Halter von Tieren versenden, die sie selbst behandeln. Erlaubt ist nur die Menge für eine ' +
+            'kurzfristige Weiterbehandlung. Das Rezept müssen sie vorher selbst ausgestellt haben. Auch hier gilt: keine Tiere, die ' +
+            'Lebensmittel liefern.',
+        ],
+      },
+      {
+        h2: '698 Händler stehen im amtlichen Register',
+        absaetze: [
+          'Tierarzneimittel ohne Rezept dürfen gemeldete Händler und Apotheken online verkaufen. Das Bundesamt für Verbraucherschutz und ' +
+            'Lebensmittelsicherheit (BVL) führt sie in einem Register, am 30. Dezember 2026 waren es 698.',
+          'Zu erkennen sind sie am EU-Logo auf der Website. Ein Klick darauf muss zum Eintrag beim BVL führen. Fehlt das Logo, rät das ' +
+            'Amt vom Kauf ab.',
+        ],
+      },
+      {
+        h2: 'Britische Praxen müssen künftig auf das Rezept hinweisen',
+        absaetze: [
+          'Über 70 Prozent der britischen Tierhalter kaufen Dauermedikamente in der Praxis, obwohl viele online 200 Pfund und mehr im Jahr ' +
+            'sparen könnten. Das schreibt die Wettbewerbsbehörde CMA im März 2026. Praxen müssen Tierhaltern künftig sagen, dass sie ein ' +
+            'Rezept bekommen können. Die Gebühr dafür ist auf 21 Pfund für das erste Medikament begrenzt.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Darf man Medikamente für Hund und Katze online kaufen?',
+        antwort:
+          'Mittel ohne Rezept ja, bei Händlern und Apotheken im Register des BVL. Verschreibungspflichtige Mittel dürfen nur Apotheken mit ' +
+          'Versanderlaubnis verschicken und im Einzelfall die behandelnde Tierarztpraxis (§ 44a TAMG, seit 1. Januar 2026).',
+      },
+      {
+        frage: 'Woran erkennt man eine zugelassene Online-Apotheke für Tiere?',
+        antwort:
+          'Am EU-Logo auf der Website. Es muss beim Anklicken zum Eintrag im Händlerregister des BVL führen, und die Adresse dort sollte zum ' +
+          'Shop passen.',
+      },
+      {
+        frage: 'Haben Tierarztpraxen einen eigenen Onlineshop?',
+        antwort:
+          'Wenige. 120 von 2.062 Praxis-Websites in Deutschland verlinken auf der Startseite einen Shop, 82 davon den eines bekannten ' +
+          'Händlers oder Futterherstellers. In der Schweiz sind es 35 von 154 Websites.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierbedarf-online.mp4',
+      hochformat: 'videos/tierbedarf-online-4x5.mp4',
+      poster: 'videos/tierbedarf-online.png',
+      titel: 'Futter und Medikamente fürs Tier online kaufen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Einkauf online oder im Geschäft, Shop-Links auf Praxis-Websites in Deutschland, Österreich und der Schweiz, Futterkauf in Belgien, Medikamentenkauf in den USA. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
   {
     slug: BEZAHLEN,
     kategorie: 1,
