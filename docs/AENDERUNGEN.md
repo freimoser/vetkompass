@@ -2,6 +2,15 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 18 (30.12.2026)
+
+- Neue Seite `/tierarztpraxis-datenschutz-zahlen`: Google-Dienste, Datenschutz-Links, IT-Ausfall, Austausch von Patientendaten
+- Neues Video, 28 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- Eigene Auszählung: 15,4 Prozent der Praxis-Websites in Deutschland nutzen Google Analytics oder den Tag Manager, in der Schweiz 39,0 Prozent
+- Eigener Fund: 60 von 318 dieser Websites tragen nur die Kennung der abgeschalteten Analytics-Version
+- 8 neue Statistiken, neue Gruppe „Datenschutz und IT-Sicherheit“ in der Übersicht
+- Artikel Digitale Sichtbarkeit und KI-Dokumentation mit je einer neuen Frage
+
 ## Durchgang 17 (30.12.2026)
 
 - Neue Seite `/tierarztpraxis-marketing-zahlen`: Social Media, Stellenangebote, Werbewege, Beschwerden im Internet

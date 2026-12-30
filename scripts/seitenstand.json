@@ -10,7 +10,7 @@
     "geaendert": "2026-12-30"
   },
   "/digitale-sichtbarkeit.html": {
-    "hash": "ddfc4d3b07532669",
+    "hash": "2bec8a43b64f7813",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-30"
   },
@@ -40,7 +40,7 @@
     "geaendert": "2026-12-30"
   },
   "/ki-dokumentation.html": {
-    "hash": "fd95c1f3347d8837",
+    "hash": "55bd9a15921f24c6",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-30"
   },
@@ -145,7 +145,7 @@
     "geaendert": "2026-12-30"
   },
   "/tierarzt-software.html": {
-    "hash": "270da8287e6f7ab6",
+    "hash": "824c8ae2cb2191da",
     "veroeffentlicht": "2026-09-23",
     "geaendert": "2026-12-30"
   },
@@ -156,6 +156,11 @@
   },
   "/tierarztpraxis-auswahl-zahlen.html": {
     "hash": "e8f29fae0cd74b53",
+    "veroeffentlicht": "2026-12-30",
+    "geaendert": "2026-12-30"
+  },
+  "/tierarztpraxis-datenschutz-zahlen.html": {
+    "hash": "c958994bbca388c7",
     "veroeffentlicht": "2026-12-30",
     "geaendert": "2026-12-30"
   },
@@ -180,7 +185,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "dcc990c221067c6b",
+    "hash": "1ae63095f6eca805",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-30"
   }

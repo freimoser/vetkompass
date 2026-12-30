@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarztpraxis-datenschutz-zahlen': [
+    { id: 'google-analytics-praxen-dach', dauer: 6, titel: 'Praxis-Websites mit Google Analytics', unter: 'oder Tag Manager, 2.488 Websites, Dezember 2026', quelle: 'eigene Auszählung, Praxisliste © OpenStreetMap' },
+    { id: 'datenschutz-link-praxen-dach', dauer: 6, titel: 'Praxis-Websites mit Link zum Datenschutz', unter: '2.488 Praxis-Websites, Dezember 2026', quelle: 'eigene Auszählung, Praxisliste © OpenStreetMap' },
+    { id: 'it-ausfall-arztpraxen', dauer: 8, titel: 'Wenn die IT mehrere Tage ausfällt', unter: 'Deutschland, 200 Arztpraxen, 2018', quelle: 'Forsa im Auftrag des GDV', namen: { 'eher stark': 'eher stark eingeschränkt', 'nicht so stark': 'nicht so stark eingeschränkt', 'nur wenig': 'nur wenig eingeschränkt', 'gar nicht': 'gar nicht eingeschränkt' } },
+    { id: 'patientendaten-austausch-arztpraxen', dauer: 8, anzahl: 6, titel: 'So verschicken Arztpraxen Patientendaten', unter: 'Deutschland, 1.591 Arztpraxen, 2023', quelle: 'BSI, Studie SiRiPrax', namen: { 'USB-Stick oder andere Datenträger': 'USB-Stick o. Ä.', 'Portal zum Hoch- und Herunterladen': 'Online-Portal' } },
+  ],
   'tierarztpraxis-marketing-zahlen': [
     { id: 'soziale-netzwerke-praxen', dauer: 6, titel: 'Praxen mit Link zu Social Media', unter: '2.488 Praxis-Websites, Dezember 2026', quelle: 'eigene Auszählung, Praxisliste © OpenStreetMap' },
     { id: 'stellenangebote-praxis-websites', dauer: 6, titel: 'Praxen mit Link zu Stellenangeboten', unter: '2.488 Praxis-Websites, Dezember 2026', quelle: 'eigene Auszählung, Praxisliste © OpenStreetMap' },

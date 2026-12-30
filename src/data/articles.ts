@@ -137,6 +137,13 @@ export const artikel: Artikel[] = [
           'direkten Gespräch zu klären.',
       },
       {
+        frage: 'Wie viele Praxis-Websites nutzen Google Analytics?',
+        antwort:
+          '15,4 Prozent in Deutschland, 29,8 Prozent in Österreich und 39,0 Prozent in der Schweiz (eigene ' +
+          'Auszählung, Dezember 2026). 60 der 318 deutschen Websites tragen nur noch die Kennung einer ' +
+          'Version, die Google 2024 abgeschaltet hat. Ein Blick in den eigenen Quelltext lohnt sich.',
+      },
+      {
         frage: 'Kann ChatGPT die Website einer Tierarztpraxis lesen?',
         antwort:
           'In der Regel ja. Nur 2 von 2.046 geprüften Praxis-Websites in Deutschland sperren den Crawler ' +
@@ -496,6 +503,13 @@ export const artikel: Artikel[] = [
           'Das sollten sie vorher erfahren, etwa über einen Hinweis bei der Anmeldung. Praktisch ' +
           'braucht es außerdem einen Weg, die Aufnahme auf Wunsch auszuschalten. Die rechtliche ' +
           'Bewertung gehört in eine Datenschutzberatung.',
+      },
+      {
+        frage: 'Sorgen sich Tierhalter um ihre Daten, wenn KI im Spiel ist?',
+        antwort:
+          'In den USA sagen das 65 Prozent von 2.008 Hunde- und Katzenhaltern (HABRI und Chewy Health, ' +
+          '2026). Gefragt wurde nach KI allgemein, nicht nach der Tierarztpraxis. Eine Umfrage aus ' +
+          'Deutschland dazu haben wir nicht gefunden.',
       },
       {
         frage: 'Spart KI-Dokumentation vom ersten Tag an Zeit?',

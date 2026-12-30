@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -66,6 +66,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'register', titel: 'Heimtierregister' },
   { id: 'fortbildung', titel: 'Fortbildung und Fachinformation' },
   { id: 'marketing', titel: 'Marketing und soziale Netzwerke' },
+  { id: 'sicherheit', titel: 'Datenschutz und IT-Sicherheit' },
 ];
 
 const DIGITAIL = {
@@ -79,6 +80,22 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const DATENSCHUTZ = 'tierarztpraxis-datenschutz-zahlen';
+const GDV_CYBER = {
+  titel: 'GDV: Branchenreport Cyberrisiken bei Ärzten und Apotheken, 2019',
+  url: 'https://www.gdv.de/resource/blob/48328/ae262d6702e2d9f5446c780a22450d23/branchenreport-cyberrisiken-bei-aerzten-und-apothekern-data.pdf',
+  geprueft: '2026-12-30',
+};
+const BSI_SIRIPRAX = {
+  titel: 'BSI: Evaluierung der IT-Sicherheitsrichtlinie in Arztpraxen (SiRiPrax), 2024',
+  url: 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Publikationen/Studien/SiRiPrax/SiRiPrax_2024.html',
+  geprueft: '2026-12-30',
+};
+const HABRI_KI = {
+  titel: 'HABRI und Chewy Health: The bond factor II, 2026',
+  url: 'https://image.chewy.com/catalog/catalog/content/06ad8d3a-3266-71eb-8000-95eb50b70bd8.pdf',
+  geprueft: '2026-12-30',
+};
 const MARKETING = 'tierarztpraxis-marketing-zahlen';
 const FACEBOOK_STUDIE = {
   titel: 'Digital opportunities to connect and complain, Veterinary Record Open 9 (2022), e29',
@@ -461,6 +478,179 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'google-dienste-praxis-websites',
+    gruppe: 'sicherheit',
+    thema: DATENSCHUTZ,
+    titel: 'Welche Google-Dienste stecken in Praxis-Websites?',
+    kern:
+      '15,4 Prozent der Tierarztpraxen mit Website in Deutschland binden Google Analytics oder den Google Tag Manager ein. 9,3 Prozent laden Schriften direkt von Google (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Google Analytics oder Tag Manager', wert: 15.4 },
+      { name: 'Schriften von Google-Servern', wert: 9.3 },
+      { name: 'Google Maps', wert: 6.9 },
+      { name: 'Google reCAPTCHA', wert: 3.2 },
+      { name: 'Matomo (Alternative zu Analytics)', wert: 1.6 },
+      { name: 'Pixel von Meta (Facebook)', wert: 0.9 },
+    ],
+    hinweis:
+      'Gezählt ist nur die Startseite. Dienste, die erst ein weiteres Skript nachlädt, fehlen. Ob Analytics auf eine Einwilligung wartet, haben wir nicht geprüft. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG,
+    felder: [1],
+  },
+  {
+    id: 'google-analytics-praxen-dach',
+    gruppe: 'sicherheit',
+    thema: DATENSCHUTZ,
+    titel: 'Wie viele Praxis-Websites nutzen Google Analytics?',
+    kern:
+      '39,0 Prozent der Praxis-Websites in der Schweiz binden Google Analytics oder den Google Tag Manager ein. In Österreich sind es 29,8 und in Deutschland 15,4 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Schweiz', wert: 39.0 },
+      { name: 'Österreich', wert: 29.8 },
+      { name: 'Deutschland', wert: 15.4 },
+    ],
+    hinweis:
+      'Der Tag Manager kann auch andere Werkzeuge laden. Für die Schweiz beträgt die statistische Unsicherheit rund 8 Prozentpunkte. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG,
+    felder: [],
+  },
+  {
+    id: 'google-schriften-praxen-dach',
+    gruppe: 'sicherheit',
+    thema: DATENSCHUTZ,
+    titel: 'Wie viele Praxis-Websites laden Schriften von Google?',
+    kern:
+      '9,3 Prozent der Praxis-Websites in Deutschland laden Schriften direkt von Google-Servern. In Österreich sind es 11,0 und in der Schweiz 26,0 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Schweiz', wert: 26.0 },
+      { name: 'Österreich', wert: 11.0 },
+      { name: 'Deutschland', wert: 9.3 },
+    ],
+    hinweis:
+      'Gezählt ist, was der Browser schon beim Öffnen der Startseite von Google holt. Für die Schweiz beträgt die statistische Unsicherheit rund 7 Prozentpunkte. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG,
+    felder: [],
+  },
+  {
+    id: 'datenschutz-link-praxen-dach',
+    gruppe: 'sicherheit',
+    thema: DATENSCHUTZ,
+    titel: 'Wie viele Praxis-Websites verlinken Datenschutzhinweise?',
+    kern:
+      '89,5 Prozent der Praxis-Websites in Deutschland haben auf der Startseite einen Link zum Datenschutz. In Österreich sind es 83,1 und in der Schweiz 63,0 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '29.12.2026',
+    werte: [
+      { name: 'Deutschland', wert: 89.5 },
+      { name: 'Österreich', wert: 83.1 },
+      { name: 'Schweiz', wert: 63.0 },
+    ],
+    hinweis:
+      'Manche Praxen führen den Datenschutz im Impressum, ohne ihn auf der Startseite zu nennen. Sie fehlen hier. In der Schweiz gilt ein eigenes Datenschutzgesetz. Den Inhalt der Hinweise haben wir nicht geprüft.',
+    quelle: AUSZAEHLUNG,
+    felder: [],
+  },
+  {
+    id: 'it-ausfall-arztpraxen',
+    gruppe: 'sicherheit',
+    thema: DATENSCHUTZ,
+    titel: 'Was passiert, wenn die Praxis-IT ausfällt?',
+    kern:
+      '78 Prozent der Arztpraxen in Deutschland wären bei einem mehrtägigen Ausfall der IT eher stark oder sehr stark eingeschränkt (Forsa für den GDV, 2018).',
+    land: 'Deutschland',
+    befragte: 'für Internetsicherheit zuständige Mitarbeiter von 200 Arztpraxen (Humanmedizin)',
+    zeitraum: '11. Juni bis 6. Juli 2018',
+    werte: [
+      { name: 'sehr stark eingeschränkt', wert: 55 },
+      { name: 'eher stark', wert: 23 },
+      { name: 'nicht so stark', wert: 9 },
+      { name: 'nur wenig', wert: 5 },
+      { name: 'gar nicht', wert: 7 },
+    ],
+    hinweis:
+      'Befragt wurden Arztpraxen, keine Tierarztpraxen. Die Umfrage ist von 2018. Auftraggeber ist der Verband der Versicherer, dessen Mitglieder Cyberversicherungen verkaufen.',
+    quelle: GDV_CYBER,
+    felder: [6],
+  },
+  {
+    id: 'it-sicherheitsrichtlinie-arztpraxen',
+    gruppe: 'sicherheit',
+    thema: DATENSCHUTZ,
+    titel: 'Setzen Arztpraxen die IT-Sicherheitsrichtlinie um?',
+    kern:
+      '34 Prozent der befragten Arztpraxen in Deutschland haben die vorgeschriebene IT-Sicherheitsrichtlinie vollständig umgesetzt, 45 Prozent teilweise (BSI, Frühjahr 2023).',
+    land: 'Deutschland',
+    befragte: '1.591 Arzt- und Zahnarztpraxen, einen Teil der Fragen beantworteten 957',
+    zeitraum: 'März bis Mai 2023',
+    werte: [
+      { name: 'vollständig', wert: 34 },
+      { name: 'teilweise', wert: 45 },
+      { name: 'nicht', wert: 5 },
+      { name: 'weiß nicht, keine Angabe', wert: 16 },
+    ],
+    hinweis:
+      'Die Richtlinie gilt für Praxen mit Kassenzulassung, nicht für Tierarztpraxen. 12.000 Praxen wurden angeschrieben. Wer sich für das Thema interessiert, hat vermutlich eher geantwortet.',
+    quelle: BSI_SIRIPRAX,
+    felder: [],
+  },
+  {
+    id: 'patientendaten-austausch-arztpraxen',
+    gruppe: 'sicherheit',
+    thema: DATENSCHUTZ,
+    titel: 'Wie tauschen Arztpraxen Patientendaten aus?',
+    kern:
+      '58 Prozent der befragten Arztpraxen in Deutschland schicken Patientendaten per Briefpost an andere Praxen, 49 Prozent per Fax und 41 Prozent per E-Mail (BSI, Frühjahr 2023).',
+    land: 'Deutschland',
+    befragte: '1.591 Arzt- und Zahnarztpraxen',
+    zeitraum: 'März bis Mai 2023',
+    werte: [
+      { name: 'Briefpost', wert: 58 },
+      { name: 'Fax', wert: 49 },
+      { name: 'Telefon', wert: 48 },
+      { name: 'E-Mail', wert: 41 },
+      { name: 'USB-Stick oder andere Datenträger', wert: 16 },
+      { name: 'Portal zum Hoch- und Herunterladen', wert: 13 },
+      { name: 'KIM, der Maildienst im Medizinwesen', wert: 11.3 },
+      { name: 'Messenger', wert: 4 },
+    ],
+    hinweis:
+      'Befragt wurden Arzt- und Zahnarztpraxen, keine Tierarztpraxen. Mehrere Antworten waren möglich. Eine solche Umfrage unter Tierarztpraxen haben wir nicht gefunden.',
+    quelle: BSI_SIRIPRAX,
+    felder: [6],
+  },
+  {
+    id: 'ki-datensorge-tierhalter-usa',
+    gruppe: 'sicherheit',
+    thema: DATENSCHUTZ,
+    titel: 'Sorgen sich Tierhalter um ihre Daten bei KI?',
+    kern:
+      '65 Prozent der Hunde- und Katzenhalter in den USA machen sich Sorgen, wie KI ihre persönlichen Daten nutzt (HABRI und Chewy Health, 2026).',
+    land: 'USA',
+    befragte: '2.008 Hunde- und Katzenhalter von 18 bis 70 Jahren, repräsentativ laut Bericht',
+    zeitraum: '2026',
+    werte: [
+      { name: 'besorgt über die Nutzung ihrer Daten', wert: 65 },
+      { name: 'nicht besorgt', wert: 35 },
+    ],
+    hinweis:
+      'Die Frage galt KI allgemein, nicht der Tierarztpraxis. Beteiligt ist Chewy, ein Händler für Tierbedarf mit eigenen Tierarztpraxen.',
+    quelle: HABRI_KI,
+    felder: [4],
   },
   {
     id: 'soziale-netzwerke-praxen',
@@ -2554,6 +2744,80 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: DATENSCHUTZ,
+    kategorie: 6,
+    kurzTitel: 'Datenschutz und IT-Sicherheit in Zahlen',
+    h1: 'Datenschutz und IT-Sicherheit in Tierarztpraxen: die Zahlen',
+    titleTag: 'Datenschutz und IT-Sicherheit in Tierarztpraxen: Zahlen',
+    description:
+      'Wie viele Praxis-Websites Google Analytics und Google-Schriften nutzen und was Arztpraxen über IT-Ausfall und Sicherheit sagen. Mit Quellen und CSV.',
+    definition:
+      '15,4 Prozent der Tierarztpraxen mit Website in Deutschland binden Google Analytics oder den Google Tag Manager ein, 89,5 Prozent ' +
+      'verlinken auf der Startseite Hinweise zum Datenschutz (eigene Auszählung von 2.062 Websites, Dezember 2026).',
+    lead:
+      'Die Websites von Tierarztpraxen haben wir selbst ausgezählt. Zur IT-Sicherheit in Tierarztpraxen fanden wir keine Umfrage aus ' +
+      'Deutschland. Als Vergleich stehen hier zwei Umfragen unter Arztpraxen.',
+    statistiken: [
+      'google-dienste-praxis-websites',
+      'google-analytics-praxen-dach',
+      'google-schriften-praxen-dach',
+      'datenschutz-link-praxen-dach',
+      'it-ausfall-arztpraxen',
+      'it-sicherheitsrichtlinie-arztpraxen',
+      'patientendaten-austausch-arztpraxen',
+      'ki-datensorge-tierhalter-usa',
+    ],
+    abschnitte: [
+      {
+        h2: 'Fast jede fünfte Praxis mit Analytics nutzt nur die alte Kennung',
+        absaetze: [
+          'Google hat Universal Analytics, den Vorgänger von Google Analytics 4, im Juli 2024 endgültig abgeschaltet. Die alten Kennungen ' +
+            'beginnen mit „UA-“. Von den 318 deutschen Praxis-Websites mit Analytics oder Tag Manager tragen 60 nur eine solche Kennung.',
+          'Diese Praxen sehen in ihrer Statistik vermutlich keine neuen Besuche mehr, der Browser der Besucher lädt das Skript aber ' +
+            'weiter. In Einzelfällen kann eine alte Kennung bei Google mit einer neuen verbunden sein, das ist von außen nicht zu sehen.',
+        ],
+      },
+      {
+        h2: 'Was ein Test in 25 Arztpraxen ergab',
+        absaetze: [
+          'Der Verband der Versicherer ließ im Herbst 2018 die IT von 25 Arztpraxen prüfen, die sich freiwillig gemeldet hatten. In 22 waren Passwörter leicht zu erraten oder ' +
+            'fehlten. Alle sicherten ihre Daten mindestens wöchentlich, aber nur vier probierten aus, ob sich die Sicherung ' +
+            'wiederherstellen lässt. Eine Praxis hatte ein schriftliches Notfallkonzept.',
+          '25 Praxen sind zu wenig, um daraus einen Anteil für alle zu errechnen. Tierarztpraxen waren nicht dabei.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Tierarztpraxen werden Opfer eines Cyberangriffs?',
+        antwort:
+          'Für Deutschland haben wir keine Zahl gefunden. Der US-Verband AVMA nennt rund 11.000 Praxen im Jahr, ohne die Rechnung ' +
+          'offenzulegen. Bekannt ist die Zahl aus Vorträgen eines Anbieters für Datensicherheit.',
+      },
+      {
+        frage: 'Wie viele Arztpraxen hatten schon einen IT-Sicherheitsvorfall?',
+        antwort:
+          'In der Umfrage des BSI von 2023 war jede zehnte der rund 1.600 Arztpraxen schon mindestens einmal betroffen.',
+      },
+      {
+        frage: 'Wie viele Tierarztpraxen haben ein Cookie-Banner?',
+        antwort:
+          'Das lässt sich mit unserer Methode nicht sicher zählen. Viele Website-Baukästen erzeugen das Banner erst im Browser, im ' +
+          'Quelltext der Seite steht es dann nicht.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarztpraxis-datenschutz.mp4',
+      hochformat: 'videos/tierarztpraxis-datenschutz-4x5.mp4',
+      poster: 'videos/tierarztpraxis-datenschutz.png',
+      titel: 'Datenschutz und IT-Sicherheit in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Google Analytics auf Praxis-Websites, Links zum Datenschutz, Folgen eines IT-Ausfalls in Arztpraxen, Austausch von Patientendaten zwischen Arztpraxen. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
   {
     slug: MARKETING,
     kategorie: 13,
