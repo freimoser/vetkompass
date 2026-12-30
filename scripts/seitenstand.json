@@ -10,7 +10,7 @@
     "geaendert": "2026-12-23"
   },
   "/digitale-sichtbarkeit.html": {
-    "hash": "3058e446c87483e0",
+    "hash": "eab4e50d42a2a352",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-30"
   },
@@ -40,7 +40,7 @@
     "geaendert": "2026-12-30"
   },
   "/ki-dokumentation.html": {
-    "hash": "04ba508f113a481c",
+    "hash": "fd95c1f3347d8837",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-30"
   },
@@ -125,12 +125,17 @@
     "geaendert": "2026-12-30"
   },
   "/tieraerzte-suchmaschinen.html": {
-    "hash": "480badcf91f254ca",
+    "hash": "81d90d804de6633d",
     "veroeffentlicht": "2026-09-27",
     "geaendert": "2026-12-30"
   },
   "/tierarzt-kommunikation-zahlen.html": {
     "hash": "b90ad06e74316ca4",
+    "veroeffentlicht": "2026-12-30",
+    "geaendert": "2026-12-30"
+  },
+  "/tierarzt-online-suche-zahlen.html": {
+    "hash": "947eda31e3ff841a",
     "veroeffentlicht": "2026-12-30",
     "geaendert": "2026-12-30"
   },
@@ -165,7 +170,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "db02063eb7b463ef",
+    "hash": "69125da7f7e0eb69",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-30"
   }

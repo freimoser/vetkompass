@@ -130,6 +130,13 @@ export const artikel: Artikel[] = [
           'direkten Gespräch zu klären.',
       },
       {
+        frage: 'Kann ChatGPT die Website einer Tierarztpraxis lesen?',
+        antwort:
+          'In der Regel ja. Nur 2 von 2.046 geprüften Praxis-Websites in Deutschland sperren den Crawler ' +
+          'für die Suche in ChatGPT in ihrer robots.txt (eigene Auszählung, Dezember 2026). Ob ChatGPT ' +
+          'die Praxis dann auch nennt, ist damit nicht gesagt.',
+      },
+      {
         frage: 'Kann sich ein Eintrag im Kartendienst ohne Zutun der Praxis ändern?',
         antwort:
           'Ja. Kartendienste nehmen auch Änderungsvorschläge von Nutzern an. Wer den Eintrag nicht ' +
@@ -1120,6 +1127,13 @@ export const artikel: Artikel[] = [
     frageAnbieter: 'Welche Portale gibt es, um einen Tierarzt zu finden?',
     frageBegriff: 'Was sind Tierärzte-Suchmaschinen?',
     fragen: [
+      {
+        frage: 'Wie vollständig sind Tierarztpraxen in Online-Karten eingetragen?',
+        antwort:
+          'In der freien Karte OpenStreetMap haben 50,6 Prozent der 5.353 Einträge von Tierarztpraxen in ' +
+          'Deutschland Öffnungszeiten und 52,8 Prozent eine Telefonnummer (eigene Auszählung, Dezember ' +
+          '2026). Für Google Maps haben wir keine solche Auswertung gefunden.',
+      },
       {
         frage: 'Kann eine Praxis ihren Eintrag in einem Portal löschen lassen?',
         antwort:

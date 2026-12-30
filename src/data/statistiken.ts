@@ -77,6 +77,32 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const SUCHE = 'tierarzt-online-suche-zahlen';
+const AUSZAEHLUNG_CRAWLER = {
+  titel: 'Eigene Auszählung vom 30.12.2026. Praxisliste: © OpenStreetMap-Mitwirkende (ODbL)',
+  url: 'https://www.openstreetmap.org/copyright',
+  geprueft: '2026-12-30',
+};
+const YEXT = {
+  titel: 'Yext: Consumer Search Behaviors Report 2026, Bericht bei t3n vom 04.08.2026',
+  url: 'https://t3n.de/news/chatgpt-statt-google-so-veraendert-ki-die-suche-nach-restaurants-und-geschaeften-1756169/',
+  geprueft: '2026-12-30',
+};
+const BITKOM_SUCHE = {
+  titel: 'Bitkom: Internet-Suche im Wandel, Pressemitteilung vom 20.11.2025',
+  url: 'https://www.bitkom.org/Presse/Presseinformation/Internet-Suche-Wandel-Haelfte-nutzt-KI-Chats',
+  geprueft: '2026-12-30',
+};
+const BITKOM_GESUNDHEIT = {
+  titel: 'Bitkom: 8 von 10 suchen bei Krankheit oder Beschwerden Rat im Netz, Pressemitteilung vom 18.11.2026',
+  url: 'https://www.bitkom.org/Presse/Presseinformation/8-von-10-suchen-Krankheit-Beschwerden-Rat-im-Netz',
+  geprueft: '2026-12-30',
+};
+const BITKOM_BEWERTUNG = {
+  titel: 'Bitkom: Mehr als die Hälfte liest Arzt-Bewertungen im Internet, Pressemitteilung vom 06.02.2023',
+  url: 'https://www.bitkom.org/Presse/Presseinformation/Haelfte-liest-Arzt-Bewertungen-Internet',
+  geprueft: '2026-12-30',
+};
 const KOMMUNIKATION = 'tierarzt-kommunikation-zahlen';
 const AUSZAEHLUNG_FORMULARE = {
   titel: 'Eigene Auszählung vom 29. und 30.12.2026. Praxisliste: © OpenStreetMap-Mitwirkende (ODbL)',
@@ -930,8 +956,144 @@ export const STATISTIKEN: Statistik[] = [
     felder: [7],
   },
   {
+    id: 'praxis-karteneintraege',
+    gruppe: 'websites',
+    thema: SUCHE,
+    titel: 'Wie vollständig sind Tierarztpraxen in OpenStreetMap eingetragen?',
+    kern:
+      'Bei 50,6 Prozent der 5.353 Tierarztpraxen in Deutschland, die in der freien Karte OpenStreetMap stehen, sind Öffnungszeiten hinterlegt. Eine Telefonnummer haben 52,8 Prozent der Einträge, eine Website 49,1 Prozent (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, 5.353 Einträge von Tierarztpraxen in OpenStreetMap ausgewertet',
+    zeitraum: '29.12.2026',
+    werte: [
+      { name: 'Name', wert: 91.8 },
+      { name: 'Straße oder Ort', wert: 66.7 },
+      { name: 'Telefonnummer', wert: 52.8 },
+      { name: 'Öffnungszeiten', wert: 50.6 },
+      { name: 'Website', wert: 49.1 },
+      { name: 'Angabe für Rollstuhlfahrer', wert: 22.5 },
+      { name: 'E-Mail', wert: 19.3 },
+    ],
+    hinweis:
+      'Die Karte pflegen Freiwillige, jeder kann Angaben ergänzen. Geprüft ist, ob eine Angabe da ist, und nicht, ob sie stimmt. Über Einträge bei Google sagen die Zahlen nichts.',
+    quelle: AUSZAEHLUNG,
+    felder: [10],
+  },
+  {
+    id: 'praxis-ki-crawler',
+    gruppe: 'websites',
+    thema: SUCHE,
+    titel: 'Wie viele Praxis-Websites sperren die Crawler von KI-Diensten aus?',
+    kern:
+      '1,0 Prozent der Tierarztpraxen mit Website in Deutschland sperren in ihrer robots.txt mindestens einen Crawler von KI-Diensten aus: 21 von 2.046. Den Crawler für die Suche in ChatGPT sperren 2 (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, robots.txt von 2.046 Praxis-Websites automatisch ausgewertet',
+    zeitraum: '30.12.2026',
+    skala: 5,
+    werte: [
+      { name: 'GPTBot (OpenAI, Training)', wert: 1.0 },
+      { name: 'Google-Extended (Google, KI)', wert: 0.5 },
+      { name: 'CCBot (Common Crawl)', wert: 0.5 },
+      { name: 'ClaudeBot (Anthropic, Training)', wert: 0.4 },
+      { name: 'OAI-SearchBot (Suche in ChatGPT)', wert: 0.1 },
+      { name: 'PerplexityBot (Perplexity)', wert: 0.1 },
+      { name: 'Googlebot (Google-Suche)', wert: 0 },
+    ],
+    hinweis:
+      'Geprüft ist nur die Datei robots.txt. Sperren durch Firewall oder Hoster sieht die Auszählung nicht. Mehrere Websites nutzen wortgleiche Vorlagen, die Sperre ist dort also vermutlich nicht einzeln entschieden.',
+    quelle: AUSZAEHLUNG_CRAWLER,
+    felder: [1, 4],
+  },
+  {
+    id: 'lokale-suche-wege',
+    gruppe: 'tierhalter',
+    thema: SUCHE,
+    titel: 'Womit suchen Menschen in Deutschland nach Betrieben in ihrer Nähe?',
+    kern:
+      '77 Prozent der Befragten in Deutschland suchen Betriebe in ihrer Nähe über Suchmaschinen, 41 Prozent über KI-Werkzeuge und 39 Prozent über soziale Netzwerke (Yext, 2026).',
+    land: 'Deutschland',
+    befragte: 'Verbraucher, Zahl der Befragten in Deutschland nicht genannt',
+    zeitraum: 'veröffentlicht im August 2026',
+    werte: [
+      { name: 'Suchmaschine', wert: 77 },
+      { name: 'KI-Werkzeug', wert: 41 },
+      { name: 'soziales Netzwerk', wert: 39 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich. Auftraggeber ist Yext, ein Anbieter von Software für Firmeneinträge. Gelesen haben wir den Bericht bei t3n, den Originalbericht gibt es nur gegen Anmeldung. Gefragt war nach Betrieben aller Art, nicht nach Tierarztpraxen.',
+    quelle: YEXT,
+    felder: [1],
+  },
+  {
+    id: 'ki-statt-suchmaschine',
+    gruppe: 'tierhalter',
+    thema: SUCHE,
+    titel: 'Wie viele Menschen fragen eine KI statt einer Suchmaschine?',
+    kern:
+      '50 Prozent der Internetnutzer in Deutschland verwenden zumindest manchmal einen KI-Chat statt einer Suchmaschine, 47 Prozent suchen nur mit der Suchmaschine (Bitkom, 2025).',
+    land: 'Deutschland',
+    befragte: '1.030 Internetnutzer ab 16 Jahren, telefonisch befragt',
+    zeitraum: 'KW 39 bis 43 2025',
+    werte: [
+      { name: 'nur Suchmaschine', wert: 47 },
+      { name: 'überwiegend Suchmaschine', wert: 25 },
+      { name: 'etwa gleich häufig', wert: 13 },
+      { name: 'überwiegend KI', wert: 7 },
+      { name: 'nur KI', wert: 5 },
+    ],
+    hinweis:
+      'Repräsentative Umfrage. Gefragt war nach der Suche nach Informationen allgemein, nicht nach Tieren oder Tierarztpraxen.',
+    quelle: BITKOM_SUCHE,
+    felder: [10],
+  },
+  {
+    id: 'gesundheitssuche-internet',
+    gruppe: 'tierhalter',
+    thema: SUCHE,
+    titel: 'Wie oft suchen Menschen online nach Gesundheitsthemen?',
+    kern:
+      '80 Prozent der Menschen in Deutschland suchen bei Symptomen und Gesundheitsfragen im Internet. 70 Prozent von ihnen fragen dabei auch einen KI-Chatbot (Bitkom, 2026, Humanmedizin).',
+    land: 'Deutschland',
+    befragte: '1.132 Personen ab 16 Jahren, telefonisch befragt',
+    zeitraum: 'KW 35 bis 39 2026',
+    werte: [
+      { name: 'häufig', wert: 27 },
+      { name: 'manchmal', wert: 39 },
+      { name: 'selten', wert: 14 },
+      { name: 'noch nie', wert: 17 },
+      { name: 'keine Angabe', wert: 3 },
+    ],
+    hinweis:
+      'Repräsentative Umfrage zur eigenen Gesundheit, nicht zu der von Tieren.',
+    quelle: BITKOM_GESUNDHEIT,
+    felder: [],
+  },
+  {
+    id: 'arztbewertungen-lesen',
+    gruppe: 'tierhalter',
+    thema: SUCHE,
+    titel: 'Wer liest Online-Bewertungen vor der Arztwahl?',
+    kern:
+      '55 Prozent der Internetnutzer in Deutschland lesen zumindest hin und wieder Online-Bewertungen, bevor sie eine Arztpraxis, Klinik oder andere medizinische Einrichtung auswählen (Bitkom, 2023, Humanmedizin).',
+    land: 'Deutschland',
+    befragte: '1.144 Personen ab 16 Jahren, telefonisch befragt',
+    zeitraum: 'veröffentlicht im Februar 2023',
+    werte: [
+      { name: 'Arztpraxis', wert: 34 },
+      { name: 'Krankenhaus', wert: 34 },
+      { name: 'Physiotherapie, Heilpraktiker und andere', wert: 22 },
+      { name: 'Reha-Klinik', wert: 17 },
+      { name: 'Pflegeeinrichtung', wert: 13 },
+    ],
+    hinweis:
+      'Repräsentative Umfrage. Mehrere Antworten waren möglich. 42 Prozent der Internetnutzer vertrauen solchen Bewertungen nach eigener Angabe grundsätzlich nicht. Tierarztpraxen kamen nicht vor.',
+    quelle: BITKOM_BEWERTUNG,
+    felder: [],
+  },
+  {
     id: 'erste-anlaufstelle-tierhalter',
     gruppe: 'tierhalter',
+    thema: SUCHE,
     titel: 'Wen fragen Tierhalter zuerst, wenn ihr Tier krank wirkt?',
     kern:
       'In Deutschland wenden sich 61 Prozent der Hunde- und Katzenhalter bei Krankheitssymptomen zuerst an eine Tierarztpraxis. ' +
@@ -953,6 +1115,7 @@ export const STATISTIKEN: Statistik[] = [
   {
     id: 'ki-vertrauen-tierhalter',
     gruppe: 'tierhalter',
+    thema: SUCHE,
     titel: 'Wie sehr vertrauen Tierhalter der KI bei der Gesundheit ihres Tieres?',
     kern:
       'In Deutschland vertrauen 66 Prozent der Hunde- und Katzenhalter Auskünften von KI-Werkzeugen zur Gesundheit ihres Tieres ' +
@@ -2006,6 +2169,81 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: SUCHE,
+    kategorie: 10,
+    kurzTitel: 'Tierarzt-Suche im Internet in Zahlen',
+    h1: 'Tierarzt-Suche im Internet: Suchmaschine, KI und Karteneinträge in Zahlen',
+    titleTag: 'Tierarzt-Suche im Internet: Google, KI, Karten in Zahlen',
+    description:
+      'Wo Tierhalter zuerst nachsehen, wie viele Menschen KI statt Google fragen und wie vollständig Tierarztpraxen eingetragen sind. Mit CSV.',
+    definition:
+      'In Deutschland wenden sich 61 Prozent der Hunde- und Katzenhalter bei Krankheitssymptomen zuerst an eine Tierarztpraxis, ' +
+      '22 Prozent suchen zuerst im Internet und 6 Prozent fragen zuerst ein KI-Werkzeug (Uelzener, 2026).',
+    lead:
+      'Nach Betrieben in der Nähe suchen 77 Prozent über Suchmaschinen und 41 Prozent über KI-Werkzeuge. Zwei eigene Auszählungen zeigen, ' +
+      'wie vollständig Tierarztpraxen in OpenStreetMap stehen und wie viele Praxis-Websites KI-Dienste aussperren.',
+    statistiken: [
+      'erste-anlaufstelle-tierhalter',
+      'praxis-karteneintraege',
+      'praxis-ki-crawler',
+      'lokale-suche-wege',
+      'ki-statt-suchmaschine',
+      'ki-vertrauen-tierhalter',
+      'gesundheitssuche-internet',
+      'arztbewertungen-lesen',
+    ],
+    abschnitte: [
+      {
+        h2: 'Was in der Karte oft fehlt',
+        absaetze: [
+          'Telefonnummer, Website und Öffnungszeiten stehen zusammen nur bei 28,8 Prozent der Einträge in Deutschland. Bei 27,1 Prozent ' +
+            'fehlen alle drei. In Österreich haben 42,7 Prozent von 782 Einträgen Öffnungszeiten, in der Schweiz 37,8 Prozent von 413.',
+          'Eine Praxis kann ihren Eintrag bei OpenStreetMap mit einem kostenlosen Konto selbst ergänzen.',
+        ],
+      },
+      {
+        h2: 'Welcher Crawler wofür da ist',
+        absaetze: [
+          'OpenAI nutzt mehrere Crawler. OAI-SearchBot ist für die Suche in ChatGPT da, GPTBot sammelt Inhalte für das Training. ' +
+            'Wer nur GPTBot sperrt, kann laut OpenAI weiter in den Suchantworten von ChatGPT stehen. Wer OAI-SearchBot sperrt, ' +
+            'erscheint dort höchstens noch als Link.',
+        ],
+      },
+      {
+        h2: 'Was für Tierarztpraxen fehlt',
+        absaetze: [
+          'Wie viele Tierhalter in Deutschland ihre Praxis über eine Suchmaschine oder eine KI gefunden haben, haben wir bei der Suche am ' +
+            '30.12.2026 nicht gefunden. Die Zahlen zu Suchwegen und Bewertungen stammen deshalb aus Umfragen zu Betrieben allgemein ' +
+            'und zur Humanmedizin.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Muss eine Praxis etwas freischalten, damit ChatGPT ihre Website findet?',
+        antwort:
+          'Meist nicht. Von 2.046 geprüften Praxis-Websites in Deutschland sperren nur 2 den Crawler für die Suche in ChatGPT per ' +
+          'robots.txt. Ob Firewall oder Hoster ihn blockieren, zeigt diese Prüfung nicht. Eine Garantie, genannt zu werden, gibt es nicht.',
+      },
+      {
+        frage: 'Wie viele Menschen prüfen die Antworten einer KI?',
+        antwort:
+          'Von denen, die in Deutschland mit KI suchen, prüfen 57 Prozent die Antworten, bevor sie sie verwenden. 42 Prozent haben schon ' +
+          'falsche oder erfundene Informationen bekommen (Bitkom, 2025).',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarzt-online-suche.mp4',
+      hochformat: 'videos/tierarzt-online-suche-4x5.mp4',
+      poster: 'videos/tierarzt-online-suche.png',
+      titel: 'Tierarzt-Suche im Internet in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: erste Anlaufstelle bei Krankheitssymptomen, Suche nach Betrieben in der Nähe, KI statt Suchmaschine und Angaben zu Tierarztpraxen in OpenStreetMap. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 27,
+    },
+  },
   {
     slug: KOMMUNIKATION,
     kategorie: 3,

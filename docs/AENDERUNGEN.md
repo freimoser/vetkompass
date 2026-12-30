@@ -2,6 +2,15 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 15 (30.12.2026)
+
+- Neue Seite `/tierarzt-online-suche-zahlen`: wo Tierhalter zuerst nachsehen, KI oder Suchmaschine, Einträge in Online-Karten
+- Neues Video, 27 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- Eigene Auszählung 1: Öffnungszeiten stehen nur bei 50,6 Prozent der 5.353 Tierarztpraxen in OpenStreetMap
+- Eigene Auszählung 2: 21 von 2.046 Praxis-Websites sperren KI-Crawler aus, 2 davon die Suche von ChatGPT
+- 6 neue Statistiken, 2 vorhandene von `/zahlen` umgezogen
+- Artikel Tierärzte-Suchmaschinen und digitale Sichtbarkeit mit je einer neuen Frage und neuen Zahlen, Artikel KI-Assistenten mit einer neuen Zahl
+
 ## Durchgang 14 (30.12.2026)
 
 - Neue Seite `/tierarzt-kommunikation-zahlen`: digitale Anmeldung, Terminerinnerungen und Nachrichten zwischen Praxis und Tierhalter

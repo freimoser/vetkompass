@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarzt-online-suche-zahlen': [
+    { id: 'erste-anlaufstelle-tierhalter', dauer: 6, titel: 'Wen Tierhalter bei Symptomen zuerst fragen', unter: 'Deutschland, Hunde- und Katzenhalter, 2026', quelle: 'Uelzener Haustier-Studie' },
+    { id: 'lokale-suche-wege', dauer: 6, titel: 'Womit Menschen Betriebe in der Nähe suchen', unter: 'Deutschland, alle Branchen, 2026', quelle: 'Yext, Bericht bei t3n' },
+    { id: 'ki-statt-suchmaschine', dauer: 7, titel: 'KI-Chat oder Suchmaschine?', unter: 'Deutschland, 1.030 Internetnutzer, 2025', quelle: 'Bitkom' },
+    { id: 'praxis-karteneintraege', dauer: 8, titel: 'Was über Praxen in OpenStreetMap steht', unter: 'Deutschland, 5.353 Einträge, Dezember 2026', quelle: 'eigene Auszählung, © OpenStreetMap-Mitwirkende', namen: { 'Angabe für Rollstuhlfahrer': 'Rollstuhl-Angabe' } },
+  ],
   'tierarzt-kommunikation-zahlen': [
     { id: 'praxis-anmeldeformulare', dauer: 7, titel: 'Anmeldeformulare auf Praxis-Websites', unter: 'Deutschland, Dezember 2026, mindestens', quelle: 'eigene Auszählung, 2.062 Websites' },
     { id: 'digitale-wuensche-tierhalter', dauer: 8, titel: 'Was Tierhaltern wichtig ist', unter: 'Nordamerika, 1.000 Tierhalter, 2025', quelle: 'PetDesk', namen: { 'Erinnerung an Termin und Impfung': 'Erinnerungen' } },
