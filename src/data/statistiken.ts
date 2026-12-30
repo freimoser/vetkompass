@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -68,6 +68,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'marketing', titel: 'Marketing und soziale Netzwerke' },
   { id: 'sicherheit', titel: 'Datenschutz und IT-Sicherheit' },
   { id: 'wissen', titel: 'Fachwissen und Studien' },
+  { id: 'tierhalter-ki', titel: 'Tierhalter und KI' },
 ];
 
 const DIGITAIL = {
@@ -81,6 +82,27 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const TIERHALTER_KI = 'tierhalter-ki-zahlen';
+const WEENECT = {
+  titel: 'Weenect: Umfrage zu KI und Haustieren, September 2026',
+  url: 'https://www.weenect.com/de/de/lab/haustier-ki-nutzung/',
+  geprueft: '2026-12-30',
+};
+const WEENECT_PRESSE = {
+  titel: 'Weenect: Pressemitteilung zur KI-Umfrage, 19.11.2026',
+  url: 'https://www.weenect.com/at/de/presse/pressemeldung-ki-umfrage/',
+  geprueft: '2026-12-30',
+};
+const RSPCA = {
+  titel: 'RSPCA: Animal Kindness Index 2026, Umfrage von YouGov',
+  url: 'https://www.rspca.org.uk/whatwedo/latest/kindnessindex/2026',
+  geprueft: '2026-12-30',
+};
+const GRIOT = {
+  titel: 'Griot, Ward: ChatGPT und Tierarzt im Vergleich, Frontiers in Veterinary Science, 2026',
+  url: 'https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2026.1939644/full',
+  geprueft: '2026-12-30',
+};
 const FACHWISSEN = 'tierarzt-fachwissen-zahlen';
 const PUBMED_VET = {
   titel: 'PubMed, eigene Abfrage nach dem Schlagwort „veterinary“',
@@ -510,6 +532,179 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'ki-nutzung-tierhalter-dach',
+    gruppe: 'tierhalter-ki',
+    thema: TIERHALTER_KI,
+    titel: 'Wie viele Tierhalter haben schon eine KI zu ihrem Tier befragt?',
+    kern:
+      '58 Prozent der befragten Tierhalter in Deutschland, Österreich und der Schweiz haben schon ein KI-Werkzeug wie ChatGPT zu ihrem Tier befragt. Europaweit sind es 52 Prozent (Weenect, September 2026).',
+    land: 'Deutschland, Österreich, Schweiz und weitere Länder Europas',
+    befragte: '1.824 Kunden des GPS-Tracker-Herstellers Weenect aus Europa, nicht repräsentativ',
+    zeitraum: 'September 2026',
+    weitereQuellen: [WEENECT],
+    werte: [
+      { name: 'Deutschland, Österreich, Schweiz', wert: 58 },
+      { name: 'Europa insgesamt', wert: 52 },
+      { name: 'Europa, regelmäßige Nutzung', wert: 21 },
+    ],
+    hinweis:
+      'Befragt wurden nur Kunden eines Herstellers von GPS-Trackern. Sie haben schon Technik für ihr Tier gekauft, bei allen Tierhaltern dürfte der Anteil niedriger liegen.',
+    quelle: WEENECT_PRESSE,
+    felder: [4],
+  },
+  {
+    id: 'ki-nutzung-tierhalter-alter',
+    gruppe: 'tierhalter-ki',
+    thema: TIERHALTER_KI,
+    titel: 'Nutzen auch ältere Tierhalter KI?',
+    kern:
+      '40 Prozent der befragten Tierhalter ab 65 Jahren haben schon eine KI zu ihrem Tier befragt. In den jüngeren Altersgruppen sind es 54 bis 57 Prozent (Weenect, September 2026).',
+    land: 'Europa',
+    befragte: '1.824 Kunden des GPS-Tracker-Herstellers Weenect aus Europa, nicht repräsentativ',
+    zeitraum: 'September 2026',
+    werte: [
+      { name: 'unter 35 Jahre', wert: 55 },
+      { name: '35 bis 49 Jahre', wert: 57 },
+      { name: '50 bis 64 Jahre', wert: 54 },
+      { name: 'ab 65 Jahre', wert: 40 },
+    ],
+    hinweis:
+      'Die Hälfte der Befragten ist 54 Jahre oder älter. Wie viele Personen in jeder Altersgruppe geantwortet haben, steht nicht in der Quelle.',
+    quelle: WEENECT,
+    felder: [],
+  },
+  {
+    id: 'ki-themen-tierhalter',
+    gruppe: 'tierhalter-ki',
+    thema: TIERHALTER_KI,
+    titel: 'Was fragen Tierhalter die KI?',
+    kern:
+      '72 Prozent der Tierhalter, die KI nutzen, fragen nach Gesundheit und Symptomen. 28 Prozent haben die KI in einem Notfall gefragt (Weenect, September 2026).',
+    land: 'Europa',
+    befragte: '941 Kunden des GPS-Tracker-Herstellers Weenect aus Europa, die KI schon für ihr Tier genutzt haben',
+    zeitraum: 'September 2026',
+    werte: [
+      { name: 'Gesundheit und Symptome', wert: 72 },
+      { name: 'Ernährung', wert: 39 },
+      { name: 'Produkte vergleichen', wert: 39 },
+      { name: 'Verhalten und Erziehung', wert: 28 },
+      { name: 'Hilfe im Notfall', wert: 28 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich, gezeigt sind die fünf häufigsten im Text der Quelle. Halter von Katzen fragen öfter nach Gesundheit (76 Prozent) als Halter von Hunden (68 Prozent).',
+    quelle: WEENECT,
+    felder: [7],
+  },
+  {
+    id: 'ki-vertrauen-quellen-tierhalter',
+    gruppe: 'tierhalter-ki',
+    thema: TIERHALTER_KI,
+    titel: 'Wem vertrauen Tierhalter mehr: Tierarzt, KI oder Google?',
+    kern:
+      'Bei 95 Prozent der Tierhalter, die KI nutzen, gehört der Tierarzt zu den drei wichtigsten Quellen. Die KI kommt auf 41 Prozent, Google auf 32 Prozent (Weenect, September 2026).',
+    land: 'Europa',
+    befragte: '941 Kunden des GPS-Tracker-Herstellers Weenect aus Europa, die KI schon für ihr Tier genutzt haben',
+    zeitraum: 'September 2026',
+    werte: [
+      { name: 'Tierarzt', wert: 95 },
+      { name: 'eigene Erfahrung', wert: 81 },
+      { name: 'KI', wert: 41 },
+      { name: 'Google', wert: 32 },
+      { name: 'Fachhandel', wert: 25 },
+      { name: 'Freunde und Familie', wert: 20 },
+      { name: 'soziale Netzwerke', wert: 7 },
+    ],
+    hinweis:
+      'Jeder konnte drei Quellen nennen. Wer KI nie nutzt, wurde hier nicht gefragt. 82 Prozent setzten den Tierarzt auf Platz eins, 2 Prozent die KI.',
+    quelle: WEENECT,
+    felder: [1],
+  },
+  {
+    id: 'ki-bedenken-tierhalter',
+    gruppe: 'tierhalter-ki',
+    thema: TIERHALTER_KI,
+    titel: 'Welche Bedenken haben Tierhalter bei KI?',
+    kern:
+      '56 Prozent der Tierhalter, die KI nutzen, sorgen sich wegen falscher medizinischer Ratschläge. In Deutschland, Österreich und der Schweiz sind es 65 Prozent (Weenect, September 2026).',
+    land: 'Europa',
+    befragte: '941 Kunden des GPS-Tracker-Herstellers Weenect aus Europa, die KI schon für ihr Tier genutzt haben',
+    zeitraum: 'September 2026',
+    weitereQuellen: [WEENECT_PRESSE],
+    werte: [
+      { name: 'falsche medizinische Ratschläge', wert: 56 },
+      { name: 'unzuverlässige oder alte Informationen', wert: 38 },
+      { name: 'Antwort passt nicht zum eigenen Tier', wert: 37 },
+      { name: 'widersprüchliche Antworten', wert: 34 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich, die Balken zeigen die Werte für ganz Europa. Gefragt wurden nur Tierhalter, die KI schon für ihr Tier nutzen.',
+    quelle: WEENECT,
+    felder: [],
+  },
+  {
+    id: 'ki-ratquelle-grossbritannien',
+    gruppe: 'tierhalter-ki',
+    thema: TIERHALTER_KI,
+    titel: 'Holen sich Tierhalter Rat bei der KI?',
+    kern:
+      '10 Prozent der Tierhalter in Großbritannien holen sich Rat zur Haltung ihres Tieres bei KI-Werkzeugen wie ChatGPT oder Gemini, 64 Prozent beim Tierarzt (YouGov für die RSPCA, März 2026).',
+    land: 'Großbritannien',
+    befragte: 'Tierhalter unter 5.619 Erwachsenen, die Umfrage ist repräsentativ gewichtet',
+    zeitraum: '11. bis 31. März 2026',
+    werte: [
+      { name: 'Tierarzt', wert: 64 },
+      { name: 'KI-Werkzeug', wert: 10 },
+    ],
+    hinweis:
+      'Weitere Ratgeber nennt die Zusammenfassung nicht. Wie viele der 5.619 Befragten ein Tier halten, steht dort auch nicht. Auftraggeber sind drei Tierschutzorganisationen.',
+    quelle: RSPCA,
+    felder: [],
+  },
+  {
+    id: 'ki-gegen-praxis-usa',
+    gruppe: 'tierhalter-ki',
+    thema: TIERHALTER_KI,
+    titel: 'Wo finden Tierhalter die KI besser als die Praxis?',
+    kern:
+      '75 Prozent der Tierhalter in den USA halten Auskünfte der Tierarztpraxis für vertrauenswürdiger als die einer KI, 10 Prozent sehen es umgekehrt. Beim Tempo liegen beide fast gleichauf (HABRI und Chewy Health, 2026).',
+    land: 'USA',
+    befragte: '2.008 Hunde- und Katzenhalter von 18 bis 70 Jahren, repräsentativ nach Alter und Geschlecht',
+    zeitraum: '12. bis 20. Mai 2026',
+    werte: [
+      { name: 'vertrauenswürdig: Praxis', wert: 75 },
+      { name: 'vertrauenswürdig: KI', wert: 10 },
+      { name: 'genau: Praxis', wert: 72 },
+      { name: 'genau: KI', wert: 11 },
+      { name: 'schnell: Praxis', wert: 44 },
+      { name: 'schnell: KI', wert: 40 },
+    ],
+    hinweis:
+      'Gezeigt sind drei von zwölf Eigenschaften. Was die übrigen Befragten antworteten, steht nicht im Bericht. Beteiligt ist Chewy, ein Händler für Tierbedarf mit eigenen Tierarztpraxen.',
+    quelle: HABRI_KI,
+    felder: [],
+  },
+  {
+    id: 'chatgpt-gegen-tierarzt-blindtest',
+    gruppe: 'tierhalter-ki',
+    thema: TIERHALTER_KI,
+    titel: 'Wie schneidet ChatGPT im Blindtest gegen einen Tierarzt ab?',
+    kern:
+      '88 Prozent der Testpersonen vertrauten den Antworten von ChatGPT, 80 Prozent denen eines Tierarztes. Ob die Antworten fachlich stimmten, wurde nicht geprüft (Universität Edinburgh, 2026).',
+    land: 'Großbritannien',
+    befragte: '201 Personen, davon 58 ohne beruflichen Bezug, die übrigen vor allem Tierärzte und Studierende der Tiermedizin',
+    zeitraum: 'veröffentlicht im Oktober 2026',
+    werte: [
+      { name: 'Vertrauen: ChatGPT', wert: 88 },
+      { name: 'Vertrauen: Tierarzt', wert: 80 },
+      { name: 'einfühlsam: ChatGPT', wert: 93.6 },
+      { name: 'einfühlsam: Tierarzt', wert: 45.8 },
+    ],
+    hinweis:
+      'Verglichen wurden zwei Fälle aus einem Internetforum und nur ein einziger Tierarzt. Die Testpersonen wussten nicht, von wem die Antwort kam. ChatGPT lief in einer Version von Mai 2024.',
+    quelle: GRIOT,
+    felder: [4],
   },
   {
     id: 'studien-frei-lesbar',
@@ -2952,6 +3147,83 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: TIERHALTER_KI,
+    kategorie: 4,
+    kurzTitel: 'Tierhalter und KI in Zahlen',
+    h1: 'Wie viele Tierhalter fragen zuerst ChatGPT?',
+    titleTag: 'Tierhalter und KI: ChatGPT oder Tierarzt? Die Zahlen',
+    description:
+      'Wie viele Tierhalter ChatGPT zu ihrem Tier befragen, was sie fragen und wem sie vertrauen. Acht Statistiken von 2026 mit Quellen und CSV.',
+    definition:
+      'In Deutschland fragen 6 Prozent der Hunde- und Katzenhalter bei Krankheitssymptomen zuerst eine KI wie ChatGPT, 61 Prozent ' +
+      'zuerst die Tierarztpraxis (Uelzener, Oktober 2026).',
+    lead:
+      'Schon einmal eine KI zu ihrem Tier befragt haben deutlich mehr. Alle Umfragen auf dieser Seite sind 2026 erschienen. Sie kommen aus ' +
+      'Deutschland, Europa, Großbritannien und den USA und stellen verschiedene Fragen.',
+    statistiken: [
+      'ki-nutzung-tierhalter-dach',
+      'ki-themen-tierhalter',
+      'ki-vertrauen-quellen-tierhalter',
+      'chatgpt-gegen-tierarzt-blindtest',
+      'ki-bedenken-tierhalter',
+      'ki-nutzung-tierhalter-alter',
+      'ki-gegen-praxis-usa',
+      'ki-ratquelle-grossbritannien',
+    ],
+    abschnitte: [
+      {
+        h2: 'Warum die Umfragen zwischen 6 und 58 Prozent liegen',
+        absaetze: [
+          'Die 6 Prozent aus Deutschland gelten für die erste Anlaufstelle, wenn das Tier krank wirkt. Die 10 Prozent aus Großbritannien ' +
+            'nennen KI als Quelle für Rat zur Haltung. In den USA haben 36 Prozent der Hunde- und Katzenhalter KI schon für ihr Tier ' +
+            'genutzt. Diagramm und Quelle zu den 6 Prozent stehen auf unserer Seite zur Tierarzt-Suche im Internet.',
+          'Die 58 Prozent aus Deutschland, Österreich und der Schweiz zählen jeden, der es mindestens einmal ausprobiert hat. Befragt ' +
+            'wurden dort Kunden eines Herstellers von GPS-Trackern, also Menschen, die ohnehin Technik für ihr Tier kaufen.',
+        ],
+      },
+      {
+        h2: 'Wer keine KI fragt, hat meist schon eine andere Quelle',
+        absaetze: [
+          '48 Prozent der von Weenect Befragten haben noch nie eine KI zu ihrem Tier gefragt. 42 Prozent von ihnen bevorzugen andere ' +
+            'Quellen wie den Tierarzt oder Google. 37 Prozent vertrauen der KI nicht, 18 Prozent haben Bedenken beim Datenschutz.',
+          'Unter 35-Jährige ohne KI-Nutzung sind besonders skeptisch: 59 Prozent von ihnen vertrauen der KI nicht. Ab 65 Jahren sind es ' +
+            '32 Prozent.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Kann ChatGPT den Tierarzt ersetzen?',
+        antwort:
+          'Nein. Eine KI kann das Tier nicht untersuchen. In der Studie der Universität Edinburgh würden 94 Prozent der Teilnehmer einer KI ' +
+          'keine Diagnose ohne Tierarzt anvertrauen. Ein Notfall gehört sofort in eine Praxis oder Klinik.',
+      },
+      {
+        frage: 'Welche KI nutzen Tierhalter am häufigsten?',
+        antwort:
+          'ChatGPT. 55 Prozent der Tierhalter, die KI für ihr Tier nutzen, verwenden es. Gemini kommt auf 34 Prozent und Claude auf 14 ' +
+          'Prozent (Weenect, September 2026, Kunden aus Europa).',
+      },
+      {
+        frage: 'Schadet es dem Verhältnis zur Praxis, wenn Tierhalter KI nutzen?',
+        antwort:
+          'Eine US-Umfrage von 2026 spricht dagegen: 69 Prozent der KI-Nutzer mit Tierarzt sagten, KI habe das Verhältnis verbessert. ' +
+          'Das ist ihre eigene Einschätzung, und mit Chewy war ein Unternehmen beteiligt, das selbst Tierarztpraxen betreibt. Zahlen aus ' +
+          'Deutschland dazu haben wir nicht gefunden.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierhalter-ki.mp4',
+      hochformat: 'videos/tierhalter-ki-4x5.mp4',
+      poster: 'videos/tierhalter-ki.png',
+      titel: 'Tierhalter und KI: ChatGPT oder Tierarzt?',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Nutzung von KI durch Tierhalter, häufigste Themen, wichtigste Quellen, Blindtest zwischen ChatGPT und einem Tierarzt. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
   {
     slug: FACHWISSEN,
     kategorie: 11,

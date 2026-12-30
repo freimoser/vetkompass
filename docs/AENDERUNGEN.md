@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 20 (30.12.2026)
+
+- Neue Seite `/tierhalter-ki-zahlen`: Wie viele Tierhalter ChatGPT befragen, was sie fragen und wem sie vertrauen
+- Neues Video, 28 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- 8 neue Statistiken, alle von 2026, neue Gruppe „Tierhalter und KI“ in der Übersicht
+- Eigene Einordnung: warum die Umfragen zwischen 6 und 58 Prozent liegen
+- Artikel KI-Dokumentation und Online-Videosprechstunde mit je einer neuen Frage
+
 ## Durchgang 19 (30.12.2026)
 
 - Neue Seite `/tierarzt-fachwissen-zahlen`: Bücher, Studien, Leitlinien und Google als Quellen von Tierärzten

@@ -512,6 +512,13 @@ export const artikel: Artikel[] = [
           'Deutschland dazu haben wir nicht gefunden.',
       },
       {
+        frage: 'Fragen Tierhalter vor dem Termin schon eine KI?',
+        antwort:
+          'Manche. 6 Prozent der Hunde- und Katzenhalter in Deutschland fragen bei Krankheitssymptomen zuerst ein ' +
+          'KI-Werkzeug, 61 Prozent zuerst die Praxis (Uelzener, Oktober 2026). In einer europäischen Umfrage unter ' +
+          'Kunden eines Tracker-Herstellers hatten 52 Prozent schon einmal eine KI zu ihrem Tier befragt.',
+      },
+      {
         frage: 'Spart KI-Dokumentation vom ersten Tag an Zeit?',
         antwort:
           'Selten. In den ersten Wochen liest das Team die Entwürfe genauer und passt Vorlagen an. ' +
@@ -785,6 +792,13 @@ export const artikel: Artikel[] = [
           'Gewicht, aktuelle Medikamente, Impfstatus und, wenn vorhanden, die letzten Befunde. Die ' +
           'Plattform kennt die Akte nicht; was nicht genannt wird, fließt nicht in die ' +
           'Einschätzung ein.',
+      },
+      {
+        frage: 'Reicht statt der Videosprechstunde auch ChatGPT?',
+        antwort:
+          'Für eine Diagnose nicht. Eine KI trägt keine Verantwortung und kann das Tier nicht untersuchen. Verständlich ' +
+          'schreiben kann sie: In einem Blindtest mit 201 Personen vertrauten 88 Prozent den Antworten von ChatGPT und ' +
+          '80 Prozent denen eines Tierarztes. Ob die Antworten stimmten, wurde nicht geprüft (Universität Edinburgh, 2026).',
       },
       {
         frage: 'Können Tierärztinnen aus einer Praxis für eine Plattform beraten?',

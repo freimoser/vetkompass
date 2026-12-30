@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierhalter-ki-zahlen': [
+    { id: 'ki-nutzung-tierhalter-dach', dauer: 6, titel: 'Schon eine KI zum eigenen Tier befragt', unter: '1.824 Kunden eines Tracker-Herstellers, 2026', quelle: 'Weenect, September 2026, nicht repräsentativ', namen: { 'Deutschland, Österreich, Schweiz': 'D, A, CH', 'Europa, regelmäßige Nutzung': 'Europa, regelmäßig' } },
+    { id: 'ki-themen-tierhalter', dauer: 7, titel: 'Das fragen Tierhalter die KI', unter: 'Europa, 941 Tierhalter, die KI nutzen, 2026', quelle: 'Weenect, September 2026, nicht repräsentativ' },
+    { id: 'ki-vertrauen-quellen-tierhalter', dauer: 8, titel: 'Die drei wichtigsten Quellen der KI-Nutzer', unter: 'Europa, 941 Tierhalter, die KI nutzen, 2026', quelle: 'Weenect, September 2026, nicht repräsentativ' },
+    { id: 'chatgpt-gegen-tierarzt-blindtest', dauer: 7, titel: 'Blindtest: ChatGPT gegen einen Tierarzt', unter: '201 Personen, zwei Fälle, Richtigkeit nicht geprüft', quelle: 'Universität Edinburgh, Oktober 2026' },
+  ],
   'tierarzt-fachwissen-zahlen': [
     { id: 'studien-frei-lesbar', dauer: 8, titel: 'Frei lesbare Fachartikel zur Tiermedizin', unter: 'weltweit, nach Erscheinungsjahr', quelle: 'eigene Abfrage in PubMed, 30.12.2026' },
     { id: 'nachschlagen-pferdepraxis', dauer: 6, titel: 'Wo Pferdetierärzte nachschlagen', unter: 'Antibiotika, Deutschland, 111 Tierärzte, 2023/24', quelle: 'Online-Umfrage zum Off-Label-Use, PMC12956439' },
