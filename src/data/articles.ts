@@ -631,6 +631,13 @@ export const artikel: Artikel[] = [
     frageBegriff: 'Was sind Branchen-Newsletter und Fachmedien?',
     fragen: [
       {
+        frage: 'Lesen Tierärzte regelmäßig Fachzeitschriften?',
+        antwort:
+          'Die meisten. In einer Umfrage unter 293 Tierärzten in Deutschland sagten 10,4 Prozent, dass sie ' +
+          'keine Fachzeitschriften regelmäßig lesen. 20,8 Prozent lasen regelmäßig englische. Die Zahlen ' +
+          'stammen von 2010 und 2011, neuere haben wir nicht gefunden.',
+      },
+      {
         frage: 'Woran erkennt man einen bezahlten Beitrag?',
         antwort:
           'An Kennzeichnungen wie „Anzeige“, „Advertorial“ oder „gesponsert“ sowie daran, dass ein ' +
@@ -1300,6 +1307,19 @@ export const artikel: Artikel[] = [
     frageAnbieter: 'Welche Nachschlagewerke zu Tierarzneimitteln gibt es?',
     frageBegriff: 'Was sind klinische Wissens- und Arzneimitteldienste?',
     fragen: [
+      {
+        frage: 'Wo schlagen Tierärzte Dosierungen nach?',
+        antwort:
+          'Meist in Fachbüchern. 82 Prozent von 111 Pferdetierärzten in Deutschland nutzen sie, wenn sie Antibiotika ' +
+          'außerhalb der Zulassung einsetzen, 76,6 Prozent die Packungsbeilage und 34,2 Prozent Leitlinien ' +
+          '(Umfrage 2023/24).',
+      },
+      {
+        frage: 'Kommt man ohne Abo an tiermedizinische Studien?',
+        antwort:
+          'Oft ja. Von den Fachartikeln aus dem Jahr 2025 sind 63,3 Prozent kostenlos im Volltext lesbar ' +
+          '(eigene Abfrage in PubMed). Der Filter „Free full text“ in der PubMed-Suche zeigt nur diese Artikel.',
+      },
       {
         frage: 'Reicht die Packungsbeilage nicht aus?',
         antwort:

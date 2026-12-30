@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 19 (30.12.2026)
+
+- Neue Seite `/tierarzt-fachwissen-zahlen`: Bücher, Studien, Leitlinien und Google als Quellen von Tierärzten
+- Neues Video, 28 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- Eigene Abfrage in PubMed: 63,3 Prozent der Fachartikel von 2025 sind frei lesbar, bei Artikeln von 2005 sind es 23,5 Prozent
+- 8 neue Statistiken, neue Gruppe „Fachwissen und Studien“ in der Übersicht
+- Artikel Klinisches Wissen mit zwei neuen Fragen, Artikel Branchen-Newsletter mit einer
+
 ## Durchgang 18 (30.12.2026)
 
 - Neue Seite `/tierarztpraxis-datenschutz-zahlen`: Google-Dienste, Datenschutz-Links, IT-Ausfall, Austausch von Patientendaten

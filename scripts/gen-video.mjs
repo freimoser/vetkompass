@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarzt-fachwissen-zahlen': [
+    { id: 'studien-frei-lesbar', dauer: 8, titel: 'Frei lesbare Fachartikel zur Tiermedizin', unter: 'weltweit, nach Erscheinungsjahr', quelle: 'eigene Abfrage in PubMed, 30.12.2026' },
+    { id: 'nachschlagen-pferdepraxis', dauer: 6, titel: 'Wo Pferdetierärzte nachschlagen', unter: 'Antibiotika, Deutschland, 111 Tierärzte, 2023/24', quelle: 'Online-Umfrage zum Off-Label-Use, PMC12956439' },
+    { id: 'fachwissen-quellen-niederlande', dauer: 8, titel: 'So bleiben Tierärzte in der Kardiologie aktuell', unter: 'Niederlande und Belgien, 363 Tierärzte, 2021', quelle: 'Universität Utrecht', namen: { 'Außendienst der Pharmafirmen': 'Pharma-Außendienst', 'Anruf oder E-Mail an Spezialisten': 'Spezialisten fragen', 'Leitlinien des Verbands ACVIM': 'Leitlinien (ACVIM)' } },
+    { id: 'leitlinie-nutzung-niederlande', dauer: 6, titel: 'Nutzen Tierärzte die Herz-Leitlinie?', unter: 'Niederlande und Belgien, 363 Tierärzte, 2021', quelle: 'Universität Utrecht' },
+  ],
   'tierarztpraxis-datenschutz-zahlen': [
     { id: 'google-analytics-praxen-dach', dauer: 6, titel: 'Praxis-Websites mit Google Analytics', unter: 'oder Tag Manager, 2.488 Websites, Dezember 2026', quelle: 'eigene Auszählung, Praxisliste © OpenStreetMap' },
     { id: 'datenschutz-link-praxen-dach', dauer: 6, titel: 'Praxis-Websites mit Link zum Datenschutz', unter: '2.488 Praxis-Websites, Dezember 2026', quelle: 'eigene Auszählung, Praxisliste © OpenStreetMap' },

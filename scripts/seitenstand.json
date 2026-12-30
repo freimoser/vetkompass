@@ -5,7 +5,7 @@
     "geaendert": "2026-12-29"
   },
   "/branchen-newsletter.html": {
-    "hash": "525d3536ccc8a30c",
+    "hash": "0210005996f5db9b",
     "veroeffentlicht": "2026-09-24",
     "geaendert": "2026-12-30"
   },
@@ -60,7 +60,7 @@
     "geaendert": "2026-12-30"
   },
   "/klinisches-wissen.html": {
-    "hash": "02e4caf85183a814",
+    "hash": "ef03605688cebd24",
     "veroeffentlicht": "2026-10-14",
     "geaendert": "2026-12-30"
   },
@@ -70,7 +70,7 @@
     "geaendert": "2026-12-29"
   },
   "/online-fortbildung.html": {
-    "hash": "427af2d34082895a",
+    "hash": "38ad067bb9901b98",
     "veroeffentlicht": "2026-11-25",
     "geaendert": "2026-12-30"
   },
@@ -134,6 +134,11 @@
     "veroeffentlicht": "2026-09-27",
     "geaendert": "2026-12-30"
   },
+  "/tierarzt-fachwissen-zahlen.html": {
+    "hash": "05954afe2c2a8b52",
+    "veroeffentlicht": "2026-12-30",
+    "geaendert": "2026-12-30"
+  },
   "/tierarzt-kommunikation-zahlen.html": {
     "hash": "b90ad06e74316ca4",
     "veroeffentlicht": "2026-12-30",
@@ -185,7 +190,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "1ae63095f6eca805",
+    "hash": "d9b2f646705fb80a",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-30"
   }

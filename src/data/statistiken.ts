@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -67,6 +67,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'fortbildung', titel: 'Fortbildung und Fachinformation' },
   { id: 'marketing', titel: 'Marketing und soziale Netzwerke' },
   { id: 'sicherheit', titel: 'Datenschutz und IT-Sicherheit' },
+  { id: 'wissen', titel: 'Fachwissen und Studien' },
 ];
 
 const DIGITAIL = {
@@ -80,6 +81,37 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const FACHWISSEN = 'tierarzt-fachwissen-zahlen';
+const PUBMED_VET = {
+  titel: 'PubMed, eigene Abfrage nach dem Schlagwort „veterinary“',
+  url: 'https://pubmed.ncbi.nlm.nih.gov/?term=veterinary%5Bsh%5D%20AND%202025%5Bdp%5D',
+  geprueft: '2026-12-30',
+};
+const TARILLION = {
+  titel: 'Off-Label-Use von Antibiotika in der Pferdemedizin, deutschlandweite Online-Umfrage',
+  url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12956439/',
+  geprueft: '2026-12-30',
+};
+const HAIMERL = {
+  titel: 'Haimerl, Arlt, Heuwieser: Entscheidungsfindung in der tierärztlichen Praxis, FU Berlin, 2013',
+  url: 'https://pubmed.ncbi.nlm.nih.gov/23958706/',
+  geprueft: '2026-12-30',
+};
+const STAVEREN = {
+  titel: 'van Staveren, Muis, Szatmári: Umfrage zu Leitlinien in der Kardiologie, Veterinary Sciences, 2023',
+  url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10747438/',
+  geprueft: '2026-12-30',
+};
+const NIELSEN = {
+  titel: 'Nielsen u. a.: Survey of the UK veterinary profession 2, Veterinary Record, 2015',
+  url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4552931/',
+  geprueft: '2026-12-30',
+};
+const GIROLAMO = {
+  titel: 'Di Girolamo u. a.: Dosierungsquellen bei Exoten, JAVMA, 2022',
+  url: 'https://pubmed.ncbi.nlm.nih.gov/35201996/',
+  geprueft: '2026-12-30',
+};
 const DATENSCHUTZ = 'tierarztpraxis-datenschutz-zahlen';
 const GDV_CYBER = {
   titel: 'GDV: Branchenreport Cyberrisiken bei Ärzten und Apotheken, 2019',
@@ -478,6 +510,182 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'studien-frei-lesbar',
+    gruppe: 'wissen',
+    thema: FACHWISSEN,
+    titel: 'Wie viele tiermedizinische Fachartikel sind frei lesbar?',
+    kern:
+      '63,3 Prozent der Fachartikel zur Tiermedizin aus dem Jahr 2025 lassen sich kostenlos im Volltext lesen. Bei Artikeln aus dem Jahr 2005 sind es 23,5 Prozent (eigene Abfrage in PubMed).',
+    land: 'weltweit',
+    befragte: 'Fachartikel in PubMed mit dem Schlagwort „veterinary“, 2025 waren es 18.045',
+    zeitraum: 'Erscheinungsjahre 2005 bis 2025, Abfrage am 30.12.2026',
+    werte: [
+      { name: 'erschienen 2005', wert: 23.5 },
+      { name: 'erschienen 2009', wert: 28.1 },
+      { name: 'erschienen 2013', wert: 34.5 },
+      { name: 'erschienen 2017', wert: 39.8 },
+      { name: 'erschienen 2021', wert: 48.7 },
+      { name: 'erschienen 2025', wert: 63.3 },
+    ],
+    hinweis:
+      'Gezählt ist, was PubMed heute als frei zugänglich führt. Manche Artikel wurden erst Jahre nach dem Erscheinen frei. Die meisten sind auf Englisch.',
+    quelle: PUBMED_VET,
+    felder: [11],
+  },
+  {
+    id: 'fachartikel-tiermedizin-jahr',
+    gruppe: 'wissen',
+    thema: FACHWISSEN,
+    titel: 'Wie viele Fachartikel zur Tiermedizin erscheinen im Jahr?',
+    kern:
+      '18.045 Fachartikel zur Tiermedizin aus dem Jahr 2025 stehen in der Datenbank PubMed. Aus dem Jahr 2005 sind es 9.074, also rund halb so viele (eigene Abfrage).',
+    land: 'weltweit',
+    befragte: 'Fachartikel in PubMed mit dem Schlagwort „veterinary“',
+    zeitraum: 'Erscheinungsjahre 2005 bis 2025, Abfrage am 30.12.2026',
+    einheit: 'artikel',
+    werte: [
+      { name: '2005', wert: 9074 },
+      { name: '2009', wert: 11689 },
+      { name: '2013', wert: 15076 },
+      { name: '2017', wert: 15141 },
+      { name: '2021', wert: 15103 },
+      { name: '2025', wert: 18045 },
+    ],
+    hinweis:
+      'Das Schlagwort vergibt die US-Bibliothek für Medizin. Artikel ohne dieses Schlagwort fehlen.',
+    quelle: PUBMED_VET,
+    felder: [11],
+  },
+  {
+    id: 'nachschlagen-pferdepraxis',
+    gruppe: 'wissen',
+    thema: FACHWISSEN,
+    titel: 'Wo schlagen Pferdetierärzte Dosierungen nach?',
+    kern:
+      '82 Prozent der befragten Pferdetierärzte in Deutschland nutzen Fachbücher, wenn sie Antibiotika außerhalb der Zulassung einsetzen. 34,2 Prozent nutzen Leitlinien (Umfrage 2023/24).',
+    land: 'Deutschland',
+    befragte: '111 Tierärzte mit Pferdepraxis, die den Fragebogen vollständig ausgefüllt haben',
+    zeitraum: 'März 2023 bis Januar 2024',
+    werte: [
+      { name: 'Fachbücher', wert: 82 },
+      { name: 'Packungsbeilage', wert: 76.6 },
+      { name: 'Leitlinien', wert: 34.2 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich, genannt sind die drei häufigsten. 143 von 254 Teilnehmern brachen den Fragebogen vorzeitig ab.',
+    quelle: TARILLION,
+    felder: [11],
+  },
+  {
+    id: 'fachliteratur-deutschland',
+    gruppe: 'wissen',
+    thema: FACHWISSEN,
+    titel: 'Wie gut kommen Tierärzte mit Fachliteratur zurecht?',
+    kern:
+      '92,6 Prozent der befragten Tierärzte in Deutschland schlagen in Fachbüchern nach. 52,1 Prozent trauen sich zu, die Qualität gefundener Literatur gut zu beurteilen (Umfrage 2010/11).',
+    land: 'Deutschland',
+    befragte: '293 praktizierende Tierärzte in fünf Fortbildungskursen',
+    zeitraum: 'Mai 2010 bis November 2011',
+    werte: [
+      { name: 'schlagen in Fachbüchern nach', wert: 92.6 },
+      { name: 'finden passende Literatur gut oder sehr gut', wert: 68.6 },
+      { name: 'können die Qualität gut beurteilen', wert: 52.1 },
+      { name: 'lesen regelmäßig englische Fachzeitschriften', wert: 20.8 },
+      { name: 'lesen nicht regelmäßig Fachzeitschriften', wert: 10.4 },
+    ],
+    hinweis:
+      'Die Umfrage ist rund 15 Jahre alt, eine neuere aus Deutschland mit diesen Fragen haben wir nicht gefunden. Die Teilnehmer schätzten sich selbst ein.',
+    quelle: HAIMERL,
+    felder: [11, 14],
+  },
+  {
+    id: 'fachwissen-quellen-niederlande',
+    gruppe: 'wissen',
+    thema: FACHWISSEN,
+    titel: 'Wie bleiben Tierärzte in der Kardiologie auf dem Stand?',
+    kern:
+      '66 Prozent der befragten Tierärzte in den Niederlanden und Belgien lernen in der Kardiologie von Kollegen, 31 Prozent lesen Fachartikel und 27 Prozent nutzen Google (Universität Utrecht, 2021).',
+    land: 'Niederlande, Belgien',
+    befragte: '363 Tierärzte, fast alle aus den Niederlanden',
+    zeitraum: '1. Juli bis 15. August 2021',
+    werte: [
+      { name: 'Austausch mit Kollegen', wert: 66 },
+      { name: 'Auffrischungskurse', wert: 47 },
+      { name: 'Außendienst der Pharmafirmen', wert: 42 },
+      { name: 'Fachbücher', wert: 36 },
+      { name: 'Anruf oder E-Mail an Spezialisten', wert: 36 },
+      { name: 'Leitlinien des Verbands ACVIM', wert: 36 },
+      { name: 'Fachartikel', wert: 31 },
+      { name: 'Google', wert: 27 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich, gezeigt ist eine Auswahl. Den Fragebogen verteilten auch zwei Pharmafirmen und eine Praxiskette.',
+    quelle: STAVEREN,
+    felder: [11, 14],
+  },
+  {
+    id: 'leitlinie-nutzung-niederlande',
+    gruppe: 'wissen',
+    thema: FACHWISSEN,
+    titel: 'Nutzen Tierärzte internationale Leitlinien?',
+    kern:
+      '60 Prozent der befragten Tierärzte in den Niederlanden und Belgien nutzen die Leitlinie zur häufigsten Herzkrankheit des Hundes. 9 Prozent kannten sie nicht (Universität Utrecht, 2021).',
+    land: 'Niederlande, Belgien',
+    befragte: '363 Tierärzte, fast alle aus den Niederlanden',
+    zeitraum: '1. Juli bis 15. August 2021',
+    werte: [
+      { name: 'nutzen die Leitlinie', wert: 60 },
+      { name: 'nutzen sie nicht', wert: 40 },
+      { name: 'darunter: kannten sie nicht', wert: 9 },
+    ],
+    hinweis:
+      'Es geht um die Einteilung der Mitralklappenerkrankung in Stadien. Die erste Fassung der Leitlinie erschien 2009. Häufigster Grund, sie nicht zu nutzen, war die schwierige Einteilung.',
+    quelle: STAVEREN,
+    felder: [11],
+  },
+  {
+    id: 'online-quellen-grossbritannien',
+    gruppe: 'wissen',
+    thema: FACHWISSEN,
+    titel: 'Welche Online-Quellen nutzen Tierärzte?',
+    kern:
+      '71 Prozent der befragten Tierärzte in Großbritannien nannten Google als Online-Quelle für tiermedizinische Informationen, 54 Prozent die Website ihrer Kammer (Universität Nottingham, 2015).',
+    land: 'Großbritannien',
+    befragte: '4.340 Tierärzte mit Antwort auf diese Frage',
+    zeitraum: 'veröffentlicht 2015',
+    werte: [
+      { name: 'Google', wert: 71 },
+      { name: 'Website der Kammer RCVS', wert: 54 },
+      { name: 'Website des Agrarministeriums', wert: 39 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich, gezeigt sind die drei häufigsten. Die Befragung ist älter als ChatGPT. Das Institut wird von der Universität und dem Tierarzneimittelhersteller Elanco finanziert.',
+    quelle: NIELSEN,
+    felder: [5, 11],
+  },
+  {
+    id: 'dosierung-quellen-exoten',
+    gruppe: 'wissen',
+    thema: FACHWISSEN,
+    titel: 'Woher kommt die Dosierung bei Exoten?',
+    kern:
+      '72,9 Prozent der befragten Tierärzte schlagen Dosierungen für exotische Tiere meist in einem Arzneimittelverzeichnis nach. 10,3 Prozent nutzen dafür vor allem Fachzeitschriften (2022).',
+    land: 'weltweit',
+    befragte: '936 Tierärzte aus Europa, Asien, Australien, Afrika und Amerika, die Exoten behandeln',
+    zeitraum: 'veröffentlicht 2022',
+    werte: [
+      { name: 'Arzneimittelverzeichnis', wert: 72.9 },
+      { name: 'Fachzeitschriften', wert: 10.3 },
+      { name: 'andere Fachbücher', wert: 7.3 },
+      { name: 'Kollegen', wert: 5.0 },
+      { name: 'Unterlagen aus Fortbildungen', wert: 4.1 },
+    ],
+    hinweis:
+      'Gefragt war nach der einen häufigsten Quelle. 43,5 Prozent prüfen nur manchmal oder nie, woher die Angabe im Buch stammt.',
+    quelle: GIROLAMO,
+    felder: [11],
   },
   {
     id: 'google-dienste-praxis-websites',
@@ -2744,6 +2952,79 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: FACHWISSEN,
+    kategorie: 11,
+    kurzTitel: 'Fachwissen von Tierärzten in Zahlen',
+    h1: 'Wo Tierärzte nachschlagen: Fachwissen in Zahlen',
+    titleTag: 'Wo Tierärzte nachschlagen: Bücher, Studien, Google',
+    description:
+      'Welche Quellen Tierärzte nutzen, wie bekannt Leitlinien sind und wie viele Studien frei lesbar sind. Acht Statistiken mit Quellen und CSV.',
+    definition:
+      '63,3 Prozent der tiermedizinischen Fachartikel aus dem Jahr 2025 sind kostenlos im Volltext lesbar (eigene Abfrage in PubMed). ' +
+      '82 Prozent der befragten Pferdetierärzte in Deutschland schlagen in Fachbüchern nach, wenn sie Antibiotika außerhalb der Zulassung einsetzen (2023/24).',
+    lead:
+      'Die Umfragen stammen aus Deutschland, den Niederlanden, Belgien und Großbritannien, eine lief weltweit. Einige sind älter als ' +
+      'zehn Jahre, das Jahr steht deshalb bei jeder Zahl. Die Zahl der Fachartikel haben wir selbst in PubMed abgefragt.',
+    statistiken: [
+      'studien-frei-lesbar',
+      'fachartikel-tiermedizin-jahr',
+      'nachschlagen-pferdepraxis',
+      'fachliteratur-deutschland',
+      'fachwissen-quellen-niederlande',
+      'leitlinie-nutzung-niederlande',
+      'online-quellen-grossbritannien',
+      'dosierung-quellen-exoten',
+    ],
+    abschnitte: [
+      {
+        h2: 'Zwei von drei Artikeln über Hunde und Katzen sind frei lesbar',
+        absaetze: [
+          'Aus dem Jahr 2025 verzeichnet PubMed 4.309 tiermedizinische Artikel über Hunde oder Katzen. 2.862 davon, also 66,4 Prozent, ' +
+            'sind ohne Abo oder Bezahlung lesbar. Bei den Artikeln aus dem Jahr 2005 sind es 29,9 Prozent.',
+          'In der PubMed-Suche gibt es dafür den Filter „Free full text“. Er zeigt nur Artikel, deren Volltext kostenlos ist.',
+        ],
+      },
+      {
+        h2: 'Gelesen werden vor allem Zusammenfassung und Fazit',
+        absaetze: [
+          'In der britischen Umfrage lasen mehr als 85 Prozent der Befragten die Zusammenfassung und das Fazit eines Fachartikels. Den ' +
+            'Methodenteil lasen 29 Prozent der Tierärzte mit Patienten. Dort steht, wie viele Tiere untersucht wurden und ob es eine ' +
+            'Vergleichsgruppe gab.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wen fragen Tierärzte bei schwierigen Fällen?',
+        antwort:
+          'Am liebsten Kollegen. Das ergab die Umfrage unter Tierärzten in Großbritannien (2015), Fachbücher standen dort an zweiter ' +
+          'Stelle. Auch in der deutschen Umfrage von 2010 und 2011 holte sich die Mehrheit Rat bei Kollegen oder Vorgesetzten.',
+      },
+      {
+        frage: 'Was ist evidenzbasierte Tiermedizin?',
+        antwort:
+          'Entscheidungen stützen sich dabei auf die besten verfügbaren Studien und auf die eigene klinische Erfahrung. In einer ' +
+          'europäischen Umfrage unter 108 Schweinetierärzten (2023/24) kannten 68 Prozent den Begriff.',
+      },
+      {
+        frage: 'Wie viele Tierärzte schlagen mit KI nach?',
+        antwort:
+          'Eine Umfrage, die KI direkt mit Fachbüchern und Leitlinien vergleicht, haben wir nicht gefunden. Zahlen dazu, wie Tierärzte ' +
+          'KI insgesamt nutzen, stehen auf unserer Seite zu KI in der Tiermedizin.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarzt-fachwissen.mp4',
+      hochformat: 'videos/tierarzt-fachwissen-4x5.mp4',
+      poster: 'videos/tierarzt-fachwissen.png',
+      titel: 'Wo Tierärzte nachschlagen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Anteil frei lesbarer Fachartikel seit 2005, Quellen für Dosierungen in der Pferdepraxis, Quellen für Neues in der Kardiologie, Nutzung einer Leitlinie. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
   {
     slug: DATENSCHUTZ,
     kategorie: 6,
