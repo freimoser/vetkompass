@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 26 (30.12.2026)
+
+- Neue Seite `/tierarztpraxis-preise-online-zahlen`: Wie viele Praxen online Preise nennen und wonach Tierhalter fragen
+- Neues Video, 28 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- 8 neue Statistiken, neue Gruppe „Preise im Internet“ in der Übersicht
+- Eigene Auszählung: Links zu Preisen auf 2.488 Praxis-Websites, dazu 215 deutsche Preisseiten gelesen
+- Artikel Digitale Sichtbarkeit und Praxismarketing mit je einer neuen Frage
+
 ## Durchgang 25 (30.12.2026)
 
 - Neue Seite `/barrierefreie-praxis-website-zahlen`: Welche Barrieren Praxis-Websites haben und für wen das Barrierefreiheitsgesetz gilt

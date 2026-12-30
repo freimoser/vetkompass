@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf' | 'notdienst' | 'telefon' | 'barrierefreiheit';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf' | 'notdienst' | 'telefon' | 'barrierefreiheit' | 'preise';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -74,6 +74,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'notdienst', titel: 'Notdienst und Notfälle' },
   { id: 'telefon', titel: 'Telefon und Erreichbarkeit' },
   { id: 'barrierefreiheit', titel: 'Barrierefreiheit' },
+  { id: 'preise', titel: 'Preise im Internet' },
 ];
 
 const DIGITAIL = {
@@ -87,6 +88,27 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const PREISE = 'tierarztpraxis-preise-online-zahlen';
+const PREISE_USA = {
+  titel: 'Adams u. a.: Lack of online price transparency of small animal veterinary clinics in the United States, Frontiers in Veterinary Science, 2026',
+  url: 'https://doi.org/10.3389/fvets.2026.1788878',
+  geprueft: '2026-12-30',
+};
+const CMA_REDE = {
+  titel: 'Competition and Markets Authority: Rede des Leiters der Marktuntersuchung, 21.03.2025',
+  url: 'https://www.gov.uk/government/speeches/vets-market-investigation-an-update-from-the-inquiry-chair',
+  geprueft: '2026-12-30',
+};
+const CMA_UMFRAGE = {
+  titel: 'Accent für die Competition and Markets Authority: Vet Users Survey, Januar 2025 (PDF)',
+  url: 'https://assets.publishing.service.gov.uk/media/67a3aae008d82b458c553ce8/Quant_Market_Research_Report___Accent.pdf',
+  geprueft: '2026-12-30',
+};
+const GOT_UMFRAGE = {
+  titel: 'ZZA: Umfrage zur neuen GOT, 06.12.2023',
+  url: 'https://www.zza-online.de/panorama/umfrage-zur-neuen-got-verstaendnis-ja-aber-preissteigerung-zu-extrem/',
+  geprueft: '2026-12-30',
+};
 const BARRIEREN = 'barrierefreie-praxis-website-zahlen';
 const CLIKITI = {
   titel: 'Clikiti: The State of Independent Vet Clinic Websites 2026, 15.10.2026 (CC BY 4.0)',
@@ -687,6 +709,175 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'preise-praxis-startseiten',
+    gruppe: 'preise',
+    thema: PREISE,
+    titel: 'Wie viele Tierarztpraxen nennen Preise auf ihrer Website?',
+    kern:
+      '12,0 Prozent der Praxis-Websites in Deutschland verlinken auf der Startseite eine Seite zu Preisen oder Gebühren. Preise für eigene Behandlungen fanden wir dort nur bei 14 von 2.062 Websites, das sind 0,7 Prozent (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '30.12.2026',
+    skala: 20,
+    werte: [
+      { name: 'Startseite erwähnt die Gebührenordnung', wert: 13.8 },
+      { name: 'Startseite verlinkt Preise oder Gebühren', wert: 12 },
+      { name: 'verlinkte Seite nennt eigene Preise', wert: 0.7 },
+    ],
+    hinweis:
+      'Geprüft sind die Startseite und die erste verlinkte Preisseite. Preise, die tiefer auf der Website oder nur in einem Bild stehen, fehlen in der Zählung. Die Balken enden bei 20 Prozent.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [],
+  },
+  {
+    id: 'preise-seiten-inhalt',
+    gruppe: 'preise',
+    thema: PREISE,
+    titel: 'Was steht auf den Preisseiten von Tierarztpraxen?',
+    kern:
+      'Zwei von drei Preisseiten deutscher Praxen nennen keinen einzigen Betrag. 6,5 Prozent zeigen Preise für eigene Behandlungen (eigene Auszählung, Dezember 2026).',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, 215 Seiten zu Preisen oder Gebühren, verlinkt auf den Startseiten von Praxis-Websites',
+    zeitraum: '30.12.2026',
+    werte: [
+      { name: 'kein Betrag', wert: 66 },
+      { name: 'nur Zuschläge, Anfahrt oder Beispiele', wert: 27.4 },
+      { name: 'Preise für eigene Behandlungen', wert: 6.5 },
+    ],
+    hinweis:
+      'Nicht dabei sind 26 Links, die nur zum Gesetzestext oder zu Kammer und Verband führen, und sechs nicht abrufbare Seiten. Die Seiten mit Beträgen haben wir von Hand zugeordnet. Etwa jeder zehnte Link führt zur selben Seite einer Praxisgruppe. Unter den 14 Websites mit eigenen Preisen sind sieben, die dort nur Physiotherapie, Ernährungsberatung, Verhaltens- oder Naturheilbehandlungen aufführen. Preise in Bildern erkennt die Auszählung nicht.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [],
+  },
+  {
+    id: 'preise-praxis-startseiten-dach',
+    gruppe: 'preise',
+    thema: PREISE,
+    titel: 'In welchem Land verlinken Tierarztpraxen am häufigsten ihre Preise?',
+    kern:
+      'In der Schweiz verlinken 14,3 Prozent der Praxis-Websites auf der Startseite eine Seite zu Preisen, in Deutschland 12,0 und in Österreich 2,6 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '30.12.2026',
+    skala: 20,
+    werte: [
+      { name: 'Schweiz', wert: 14.3 },
+      { name: 'Deutschland', wert: 12 },
+      { name: 'Österreich', wert: 2.6 },
+    ],
+    hinweis:
+      'In der Schweiz sind das 22 Websites, in Österreich sieben. Mindestens zehn der 22 Schweizer Seiten nennen Preise für Behandlungen. In Deutschland geht es meist um die Gebührenordnung. Die Balken enden bei 20 Prozent.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [],
+  },
+  {
+    id: 'preise-websites-usa',
+    gruppe: 'preise',
+    thema: PREISE,
+    titel: 'Wie viele Tierarztpraxen in den USA zeigen Preise online?',
+    kern:
+      'Drei von 157 Praxis-Websites in den USA nannten Preise, das sind 1,9 Prozent. Rabatte wie eine günstigere erste Untersuchung bewarben 8,9 Prozent (Frontiers in Veterinary Science, Mai 2026).',
+    land: 'USA',
+    befragte: 'keine Befragung, 157 Websites von Kleintierpraxen in acht Bundesstaaten',
+    zeitraum: 'veröffentlicht im Mai 2026',
+    skala: 20,
+    werte: [
+      { name: 'Rabatte', wert: 8.9 },
+      { name: 'Zahlungsmöglichkeiten', wert: 8.3 },
+      { name: 'Vorsorgepläne', wert: 4.5 },
+      { name: 'Preise', wert: 1.9 },
+      { name: 'Hinweis auf Versicherungen', wert: 1.3 },
+    ],
+    hinweis:
+      'Ausgewählt wurden die ersten Treffer bei Google Maps in 40 Postleitzahlgebieten, die Stichprobe ist klein. Die Balken enden bei 20 Prozent.',
+    quelle: PREISE_USA,
+    felder: [],
+  },
+  {
+    id: 'preise-websites-grossbritannien',
+    gruppe: 'preise',
+    thema: PREISE,
+    titel: 'Wie viele britische Praxis-Websites kamen ohne Preise aus?',
+    kern:
+      '84 Prozent der Praxis-Websites in Großbritannien nannten zu Beginn der Untersuchung der Wettbewerbsbehörde CMA keine Preise. Im März 2026 hatten weiter weniger als 40 Prozent Preise auf der Website.',
+    land: 'Großbritannien',
+    befragte: 'keine Befragung, Praxis-Websites, geprüft von der Wettbewerbsbehörde CMA',
+    zeitraum: 'Beginn der Untersuchung, genannt im März 2025',
+    werte: [
+      { name: 'keine Preise', wert: 84 },
+      { name: 'Preise vorhanden', wert: 16 },
+    ],
+    hinweis:
+      'Den zweiten Balken haben wir als Rest berechnet. Laut CMA waren vorhandene Preise oft schwer zu finden und deckten wenige Leistungen ab.',
+    quelle: CMA_REDE,
+    weitereQuellen: [CMA_ABSCHLUSS],
+    felder: [],
+  },
+  {
+    id: 'preise-gesuchte-leistungen',
+    gruppe: 'preise',
+    thema: PREISE,
+    titel: 'Nach welchen Preisen erkundigen sich Tierhalter?',
+    kern:
+      '72 Prozent der britischen Tierhalter, die sich vor der Wahl einer Praxis nach Preisen erkundigten, fragten nach Impfungen. 63 Prozent wollten den Preis einer normalen Untersuchung wissen (CMA, 2025).',
+    land: 'Großbritannien',
+    befragte: '701 Tierhalter, die sich vor der Wahl ihrer Praxis über Preise informiert haben, befragt für die Wettbewerbsbehörde CMA',
+    zeitraum: 'veröffentlicht im Januar 2025',
+    werte: [
+      { name: 'Impfungen', wert: 72 },
+      { name: 'normale Untersuchung', wert: 63 },
+      { name: 'Floh- und Wurmmittel', wert: 49 },
+      { name: 'Kastration', wert: 38 },
+      { name: 'Notfalltermin', wert: 21 },
+      { name: 'Rezept', wert: 21 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich. In Deutschland gibt die Gebührenordnung einen Rahmen vor, in Großbritannien setzt jede Praxis ihre Preise frei fest.',
+    quelle: CMA_UMFRAGE,
+    felder: [],
+  },
+  {
+    id: 'preise-wege-tierhalter',
+    gruppe: 'preise',
+    thema: PREISE,
+    titel: 'Wo informieren sich Tierhalter über die Preise einer Praxis?',
+    kern:
+      '33 Prozent der britischen Tierhalter, die vor der Anmeldung Preise kannten, fanden sie auf der Website der Praxis. 27 Prozent riefen an, 22 Prozent gingen hin (CMA, 2025).',
+    land: 'Großbritannien',
+    befragte: '267 Tierhalter, die vor der Anmeldung Preise ihrer Praxis kannten, befragt für die Wettbewerbsbehörde CMA',
+    zeitraum: 'veröffentlicht im Januar 2025',
+    werte: [
+      { name: 'Website der Praxis', wert: 33 },
+      { name: 'Anruf in der Praxis', wert: 27 },
+      { name: 'Besuch in der Praxis', wert: 22 },
+      { name: 'Empfehlung', wert: 16 },
+    ],
+    hinweis:
+      'Gefragt wurden hier nur Tierhalter, die den Preis nicht als Grund für ihre Wahl genannt hatten. Wer ihn genannt hatte, rief öfter an (31 Prozent) als auf die Website zu sehen (27 Prozent, 444 Befragte).',
+    quelle: CMA_UMFRAGE,
+    felder: [],
+  },
+  {
+    id: 'gebuehrenordnung-bekanntheit',
+    gruppe: 'preise',
+    thema: PREISE,
+    titel: 'Wie gut kennen Tierhalter die Gebührenordnung?',
+    kern:
+      '31 Prozent der befragten Tierhalter in Deutschland wussten nach eigener Angabe genau, welche Gebühren die neue Gebührenordnung enthält. 62 Prozent wussten es grob (Oktober 2023).',
+    land: 'Deutschland',
+    befragte: '5.095 Tierbesitzer, Umfrage von Horse Future Panel und Takefive-Media',
+    zeitraum: 'Oktober 2023',
+    werte: [
+      { name: 'grob bekannt', wert: 62 },
+      { name: 'genau bekannt', wert: 31 },
+      { name: 'davon gehört, Inhalt unbekannt', wert: 7 },
+    ],
+    hinweis:
+      'Die Umfrage lief ein Jahr nach Einführung der neuen Gebührenordnung. Die Teilnehmer hielten zusammen 120.000 Tiere, darunter 13.500 Pferde, und stehen nicht für alle Tierhalter.',
+    quelle: GOT_UMFRAGE,
+    felder: [],
   },
   {
     id: 'barrieren-praxis-startseiten',
@@ -4157,6 +4348,101 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: PREISE,
+    kategorie: 1,
+    kurzTitel: 'Preise von Tierarztpraxen im Internet in Zahlen',
+    h1: 'Preise auf der Praxis-Website: Was sagen die Zahlen?',
+    titleTag: 'Preise auf der Praxis-Website: Zahlen für Tierarztpraxen',
+    description:
+      'Wie viele Tierarztpraxen online Preise nennen, was auf den Preisseiten steht und wonach Tierhalter fragen. Acht Statistiken mit Quellen.',
+    definition:
+      '12,0 Prozent der Praxis-Websites in Deutschland verlinken auf der Startseite eine Seite zu Preisen oder Gebühren. Zwei von drei dieser ' +
+      'Seiten nennen keinen Betrag (eigene Auszählung von 2.062 Websites, Dezember 2026).',
+    lead:
+      'Was kostet eine Impfung, was eine Kastration? Diese Seite zeigt, wie oft Praxis-Websites darauf antworten und welche Preise ' +
+      'Tierhalter suchen.',
+    statistiken: [
+      'preise-praxis-startseiten',
+      'preise-seiten-inhalt',
+      'preise-praxis-startseiten-dach',
+      'preise-gesuchte-leistungen',
+      'preise-wege-tierhalter',
+      'gebuehrenordnung-bekanntheit',
+      'preise-websites-usa',
+      'preise-websites-grossbritannien',
+    ],
+    abschnitte: [
+      {
+        h2: 'Auf deutschen Preisseiten steht meist die Gebührenordnung',
+        absaetze: [
+          'Die Gebührenordnung für Tierärzte (GOT) legt für jede Leistung einen einfachen Satz fest. Praxen rechnen in der Regel zwischen dem ' +
+            'einfachen und dem dreifachen Satz ab. Viele Preisseiten erklären genau das und nennen keine Beispiele in Euro.',
+          'Wenn ein Betrag dasteht, ist es oft die Notdienstgebühr von 50 Euro netto oder das Wegegeld für Hausbesuche. Diese Beträge ' +
+            'stehen fest in der Gebührenordnung.',
+        ],
+      },
+      {
+        h2: 'Impfung und Untersuchung reichen für den Anfang',
+        absaetze: [
+          'Britische Tierhalter fragen am häufigsten nach Impfungen, der normalen Untersuchung und Mitteln gegen Flöhe und Würmer. Eine Praxis kann ' +
+            'mit diesen drei Punkten beginnen und Spannen angeben, dazu, was im Preis enthalten ist und was ihn erhöht.',
+          'Die Preise müssen gepflegt werden. Einige der Seiten, die wir gelesen haben, nannten noch Beträge aus der alten Gebührenordnung, ' +
+            'die bis November 2022 galt.',
+        ],
+      },
+      {
+        h2: 'Mehr Klicks auf die Buchung, aber auch mehr Fragen nach Kosten',
+        absaetze: [
+          'Die US-Agentur Digital Empathy hat 2026 rund 4.400 Besuche auf den Preisseiten von 13 Praxen ausgewertet. Wer Preise gesehen hatte, ' +
+            'klickte etwa doppelt so oft auf Buchen oder Anrufen wie andere Besucher. Anrufe zu Kosten wurden bei diesen Praxen nicht weniger, ' +
+            'sie bekamen sogar mehr davon. Berichtet hat das Today’s Veterinary Business im Dezember 2026.',
+          'Digital Empathy verkauft Praxis-Websites und sagt selbst, dass es kein kontrollierter Versuch war. Wer auf eine Preisseite geht, ' +
+            'sucht vielleicht ohnehin schon eine Praxis.',
+        ],
+      },
+      {
+        h2: 'Großbritannien schreibt Preislisten vor, die Schweiz streitet darüber',
+        absaetze: [
+          'Große britische Praxisgruppen müssen seit dem 23. Dezember 2026 eine Preisliste auf ihrer Website zeigen, kleinere Praxen ab März 2027. ' +
+            'Laut dem Tierärzteverband BVA darf sie höchstens einen Klick von der Startseite entfernt sein.',
+          'In der Schweiz fand die Stiftung für Konsumentenschutz im April 2025 auf keiner von 30 Praxis-Websites Preise für Impfungen, Röntgen ' +
+            'oder Untersuchungen und fordert eine Pflicht. Wir haben im Dezember 2026 auf mindestens zehn von 154 Schweizer Websites ' +
+            'Behandlungspreise gefunden.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Darf eine Tierarztpraxis in Deutschland ihre Preise frei festlegen?',
+        antwort:
+          'Nur im Rahmen der Gebührenordnung. In der Regel liegt der Preis zwischen dem einfachen und dem dreifachen Satz, im Notdienst bis zum ' +
+          'vierfachen. Medikamente, Material und Mehrwertsteuer kommen dazu. Was für die eigene Website gilt, klärt die Tierärztekammer.',
+      },
+      {
+        frage: 'Warum nennen so wenige Praxen Preise?',
+        antwort:
+          'Dazu haben wir keine Umfrage aus Deutschland gefunden. Schweizer Praxen sagten dem Sender SRF im Februar 2025, der Preis hänge vom ' +
+          'einzelnen Tier ab, zum Beispiel von der Narkose, und Vergleiche seien deshalb schwierig.',
+      },
+      {
+        frage: 'Vergleichen Tierhalter Preise, bevor sie eine Praxis wählen?',
+        antwort:
+          'In Großbritannien haben das 18 Prozent getan, so die Wettbewerbsbehörde CMA im März 2025. Von denen, die mehrere Praxen in Betracht ' +
+          'zogen, waren es 73 Prozent. Vergleichbare Zahlen aus Deutschland haben wir nicht gefunden.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarztpraxis-preise-online.mp4',
+      hochformat: 'videos/tierarztpraxis-preise-online-4x5.mp4',
+      poster: 'videos/tierarztpraxis-preise-online.png',
+      titel: 'Preise von Tierarztpraxen im Internet in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Preise auf Praxis-Websites in Deutschland, Inhalt der Preisseiten, gesuchte Preise und Wege der Tierhalter in Großbritannien. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
   {
     slug: BARRIEREN,
     kategorie: 1,

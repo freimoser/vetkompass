@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarztpraxis-preise-online-zahlen': [
+    { id: 'preise-praxis-startseiten', dauer: 8, titel: 'Preise auf Praxis-Websites', unter: '2.062 Websites, Deutschland, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'preise-seiten-inhalt', dauer: 6, titel: 'Was auf den Preisseiten steht', unter: '215 Preisseiten, Deutschland, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'preise-gesuchte-leistungen', dauer: 7, titel: 'Nach diesen Preisen fragen Tierhalter', unter: '701 Tierhalter, Großbritannien, 2025', quelle: 'Accent für die Wettbewerbsbehörde CMA' },
+    { id: 'preise-wege-tierhalter', dauer: 7, titel: 'Wo Tierhalter Preise finden', unter: '267 Tierhalter, Großbritannien, 2025', quelle: 'Accent für die Wettbewerbsbehörde CMA' },
+  ],
   'barrierefreie-praxis-website-zahlen': [
     { id: 'barrieren-praxis-startseiten', dauer: 8, titel: 'Barrieren auf Praxis-Websites', unter: '2.062 Startseiten, Deutschland, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
     { id: 'barrieren-startseiten-weltweit', dauer: 8, titel: 'Häufigste Barrieren weltweit', unter: 'Eine Million Startseiten, Februar 2026', quelle: 'WebAIM Million 2026' },

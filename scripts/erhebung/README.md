@@ -19,6 +19,7 @@ Netzwerke anbieten. Grundlage der Statistiken `praxis-websites-*` und `*-dach` i
 14. `notdienst.py k.json voll ausnahmen.txt`: Hinweise auf Notfall und Notdienst auf der Startseite zählen, dazu Links zu fremden Notdiensten. Erst mit `--liste` laufen lassen, Domains der eigenen Praxis und Datei-Server in `ausnahmen.txt` eintragen.
 15. `telefon.py k.json voll`: Telefonnummern auf der Startseite zählen, getrennt nach Link zum Antippen und reinem Text. Treffer bei den Telefonzeiten von Hand prüfen, denn etwa jeder fünfte nennt keine Zeiten.
 16. `barrierefreiheit.py k.json voll`: messbare Barrieren im Quelltext der Startseiten zählen, dazu Links zu einer Seite über Barrierefreiheit und Zusatzprogramme. Mit `--liste` laufen lassen und die Treffer lesen: „Barrierefreiheit“ meint oft den ebenerdigen Eingang.
+17. `preise.py k.json voll [ordner]`: Links zu Preisen und Gebühren auf Startseiten zählen, mit Ordner die Zieladressen in `ziele.json` ablegen. Die Zielseiten danach einmal abrufen, mit `betraege()` prüfen und alle Seiten mit Beträgen von Hand zuordnen: Notdienstgebühr, Wegegeld und Auszüge aus der GOT sind keine eigenen Preise.
 
 Unabhängig von der Praxisliste: `fortbildung.py <Ordner>` zählt Online- und Präsenztermine in drei Fortbildungskalendern.
 

@@ -144,6 +144,14 @@ export const artikel: Artikel[] = [
           'Version, die Google 2024 abgeschaltet hat. Ein Blick in den eigenen Quelltext lohnt sich.',
       },
       {
+        frage: 'Sollte eine Tierarztpraxis Preise auf ihre Website stellen?',
+        antwort:
+          'Für häufige Leistungen lohnt es sich, eine Spanne zu nennen. In Großbritannien fragten 72 Prozent der Tierhalter, die sich vorab nach Preisen ' +
+          'erkundigten, nach Impfungen und 63 Prozent nach der normalen Untersuchung (CMA, 2025). In Deutschland fanden wir eigene ' +
+          'Behandlungspreise nur bei 14 von 2.062 Praxis-Websites (Dezember 2026). Schreiben Sie dazu, was enthalten ist und dass die ' +
+          'Gebührenordnung gilt.',
+      },
+      {
         frage: 'Muss die Website einer Tierarztpraxis barrierefrei sein?',
         antwort:
           'Das hängt von Größe und Funktionen ab. Das Barrierefreiheitsstärkungsgesetz kann gelten, wenn Tierhalter online Termine buchen ' +
@@ -1715,6 +1723,13 @@ export const artikel: Artikel[] = [
           'Dann geht es meist um Personal: Arbeitgebermarke und Karriereseite richten sich an ' +
           'Bewerberinnen und Bewerber. Für Tierhalter genügt oft ein gepflegter Eintrag mit ' +
           'Öffnungszeiten und Leistungen.',
+      },
+      {
+        frage: 'Schrecken Preise auf der Website neue Kunden ab?',
+        antwort:
+          'Dafür haben wir keinen Beleg gefunden. Auf 13 Praxis-Websites in den USA klickten Besucher, die Preise gesehen hatten, etwa doppelt so oft auf ' +
+          'Buchen oder Anrufen wie andere (Digital Empathy, 2026). Die Agentur verkauft Praxis-Websites, und ein kontrollierter Versuch war es nicht. ' +
+          'Fragen nach Kosten kamen bei diesen Praxen am Telefon häufiger vor.',
       },
       {
         frage: 'Haben andere Tierarztpraxen einen Onlineshop?',
