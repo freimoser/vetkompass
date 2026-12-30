@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf' | 'notdienst';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -38,7 +38,7 @@ export interface Statistik {
   zeitraum: string;
   werte: StatistikWert[];
   /** Ohne Angabe Prozent. `mindestens`: Stufen wie „100.000+“ im Play Store. */
-  einheit?: 'tiere' | 'mindestens' | 'artikel' | 'videosprechstunden';
+  einheit?: 'tiere' | 'mindestens' | 'artikel' | 'videosprechstunden' | 'anrufe';
   /** Ende der Balkenskala bei Prozentwerten, sonst 100. */
   skala?: number;
   /** Zeitreihe als Liniendiagramm, ein Wert je Monat ab `beginn`. */
@@ -71,6 +71,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'tierhalter-ki', titel: 'Tierhalter und KI' },
   { id: 'bezahlen', titel: 'Bezahlen und Kosten' },
   { id: 'onlinekauf', titel: 'Onlinekauf und Shops' },
+  { id: 'notdienst', titel: 'Notdienst und Notfälle' },
 ];
 
 const DIGITAIL = {
@@ -84,6 +85,37 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const NOTDIENST = 'tierarzt-notdienst-zahlen';
+const NOTDIENST_BERLIN = {
+  titel: 'Wizenty und Doherr: Notdienst einer Kleintierpraxis in Berlin, Veterinary Sciences, September 2026',
+  url: 'https://doi.org/10.3390/vetsci13090899',
+  geprueft: '2026-12-30',
+};
+const THUERINGEN_2024 = {
+  titel: 'Thüringer Landtag, Drucksache 7/9794 vom 28.03.2024',
+  url: 'https://parldok.thueringer-landtag.de/ParlDok/dokument/96741/tieraerztlicher_notdienst_in_thueringen_erneut_nachgefragt.pdf',
+  geprueft: '2026-12-30',
+};
+const THUERINGEN_2022 = {
+  titel: 'Thüringer Landtag, Drucksache 7/4731 vom 20.01.2022',
+  url: 'https://parldok.thueringer-landtag.de/ParlDok/dokument/84994/tieraerztlicher_notdienst_in_thueringen.pdf',
+  geprueft: '2026-12-30',
+};
+const VETTRIAGE = {
+  titel: 'Ireifej u. a.: Videoberatung bei Hunden mit Magen-Darm-Beschwerden, Open Veterinary Journal, 2026',
+  url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC13314175/',
+  geprueft: '2026-12-30',
+};
+const PUPPILOT = {
+  titel: 'PupPilot Research: The Veterinary Phone Line, 28.09.2026 (CC BY 4.0)',
+  url: 'https://www.puppilot.co/research/veterinary-phone-line',
+  geprueft: '2026-12-30',
+};
+const GUARDIANVETS = {
+  titel: 'GuardianVets: Would They Really Call Back Later?',
+  url: 'https://guardianvets.com/blogs-resources/would-they-really-call-back-later',
+  geprueft: '2026-12-30',
+};
 const ONLINEKAUF = 'tierbedarf-online-kaufen-zahlen';
 const HAUSTIERSTUDIE_2026 = {
   titel: 'Takefive-Media: Haustier-Studie 2026/2027, Bericht der ZZA vom 03.12.2026',
@@ -596,6 +628,176 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'notdienst-hinweis-dach',
+    gruppe: 'notdienst',
+    thema: NOTDIENST,
+    titel: 'Wie viele Tierarztpraxen nennen den Notdienst auf ihrer Startseite?',
+    kern:
+      '75,3 Prozent der Praxis-Websites in Deutschland nennen auf der Startseite Notfall oder Notdienst. In der Schweiz sind es 87,7 und in Österreich 52,9 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '30.12.2026',
+    werte: [
+      { name: 'Schweiz', wert: 87.7 },
+      { name: 'Deutschland', wert: 75.3 },
+      { name: 'Österreich', wert: 52.9 },
+    ],
+    hinweis:
+      'Gezählt sind Wörter wie Notfall, Notdienst oder Urgence auf der Startseite. Ob die Praxis selbst Notdienst leistet oder nur auf andere verweist, zeigt die Zahl nicht. Manche Praxis nennt den Notdienst erst auf einer Unterseite.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [10],
+  },
+  {
+    id: 'notdienst-verweise-deutschland',
+    gruppe: 'notdienst',
+    thema: NOTDIENST,
+    titel: 'Wie verweisen deutsche Praxis-Websites auf den Notdienst?',
+    kern:
+      '52,0 Prozent der Praxis-Websites in Deutschland haben auf der Startseite einen eigenen Menüpunkt oder Link zum Notfall. 12,0 Prozent verlinken von dort direkt einen Notdienst, eine Tierärztekammer oder eine andere Klinik (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '30.12.2026',
+    werte: [
+      { name: 'Notfall oder Notdienst im Text', wert: 75.3 },
+      { name: 'Menüpunkt oder Link dazu', wert: 52.0 },
+      { name: 'Link zu Notdienst, Kammer oder Klinik', wert: 12.0 },
+    ],
+    hinweis:
+      'Eine Website kann in mehreren Balken vorkommen. Links auf Unterseiten sind nicht mitgezählt, die Werte sind also Untergrenzen. Telefonnummern im Text zählen nicht als Link.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [],
+  },
+  {
+    id: 'notdienst-dringlichkeit-berlin',
+    gruppe: 'notdienst',
+    thema: NOTDIENST,
+    titel: 'Wie dringend sind die Fälle im tierärztlichen Notdienst?',
+    kern:
+      '54,7 Prozent der Hunde und Katzen, die 2021 in den Notdienst einer Berliner Kleintierpraxis kamen, waren nach Einschätzung der Studie keine Notfälle. 22,4 Prozent mussten sofort oder sehr dringend behandelt werden.',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, 4.579 Notdienstbesuche in einer Praxis in Berlin',
+    zeitraum: 'Januar bis Dezember 2021',
+    werte: [
+      { name: 'nicht dringend', wert: 6.9 },
+      { name: 'normal', wert: 47.9 },
+      { name: 'dringend', wert: 22.9 },
+      { name: 'sehr dringend', wert: 9.7 },
+      { name: 'sofort', wert: 12.7 },
+    ],
+    hinweis:
+      'Die Daten stammen aus einer einzigen großen Praxis und lassen sich nicht auf ganz Deutschland übertragen. Die Dringlichkeit wurde nachträglich aus den Akten bestimmt. Tierhalter wussten das beim Anruf nicht.',
+    quelle: NOTDIENST_BERLIN,
+    felder: [],
+  },
+  {
+    id: 'notdienst-hunde-katzen',
+    gruppe: 'notdienst',
+    thema: NOTDIENST,
+    titel: 'Wer ist im Notdienst öfter in Lebensgefahr, Hund oder Katze?',
+    kern:
+      '24,8 Prozent der Katzen im Notdienst einer Berliner Praxis waren in Lebensgefahr, bei den Hunden waren es 7,4 Prozent (4.579 Besuche, 2021).',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, 3.189 Besuche mit Hunden und 1.390 mit Katzen in einer Praxis in Berlin',
+    zeitraum: 'Januar bis Dezember 2021',
+    werte: [
+      { name: 'Katzen: Behandlung sofort nötig', wert: 24.8 },
+      { name: 'Hunde: Behandlung sofort nötig', wert: 7.4 },
+      { name: 'Katzen: kein Notfall', wert: 44.3 },
+      { name: 'Hunde: kein Notfall', wert: 59.2 },
+    ],
+    hinweis:
+      'Warum Katzen häufiger in Lebensgefahr sind, lässt sich aus den Akten nicht ablesen. Es sind Zahlen aus einer einzigen Praxis.',
+    quelle: NOTDIENST_BERLIN,
+    felder: [],
+  },
+  {
+    id: 'notdienst-anrufe-thueringen',
+    gruppe: 'notdienst',
+    thema: NOTDIENST,
+    titel: 'Wie oft rufen Tierhalter eine zentrale Notdienstnummer an?',
+    kern:
+      'Rund 21.500 Anrufe gingen 2023 bei der zentralen Notdienstnummer für Tiere in Thüringen ein, 2020 waren es 6.003.',
+    land: 'Deutschland (Thüringen)',
+    befragte: 'keine Befragung, Anrufe bei der landesweiten Nummer',
+    zeitraum: '2020 bis 2023',
+    einheit: 'anrufe',
+    weitereQuellen: [THUERINGEN_2022],
+    werte: [
+      { name: '2020', wert: 6003 },
+      { name: '2021 bis Ende November', wert: 17753 },
+      { name: '2023, gerundet', wert: 21500 },
+    ],
+    hinweis:
+      'Erst seit Juli 2021 sind alle Kreise für Kleintiere angeschlossen, der Anstieg liegt also auch am Ausbau. Für 2022 nennen die Antworten der Landesregierung keine Zahl. Vergleichbare Zahlen anderer Länder haben wir nicht gefunden.',
+    quelle: THUERINGEN_2024,
+    felder: [],
+  },
+  {
+    id: 'videoberatung-notfall-usa',
+    gruppe: 'notdienst',
+    thema: NOTDIENST,
+    titel: 'Wie oft schickt eine Videoberatung den Hund in die Notfallklinik?',
+    kern:
+      'Bei 23 Prozent der Hunde mit Magen-Darm-Beschwerden empfahlen Tierärzte in einer Videoberatung in den USA, sofort in eine Notfallklinik zu fahren (1.575 Beratungen, 2020 bis 2023).',
+    land: 'USA',
+    befragte: 'keine Befragung, 1.575 Videoberatungen zu Hunden mit Magen-Darm-Beschwerden',
+    zeitraum: 'Auszüge aus 2020, 2021 und Januar 2023',
+    werte: [
+      { name: 'Notfallklinik empfohlen', wert: 23 },
+      { name: 'nicht empfohlen', wert: 77 },
+    ],
+    hinweis:
+      'Ob die Empfehlung richtig war, wurde nicht geprüft. Niemand hat nachgefragt, wie es den Hunden später ging. Der Erstautor arbeitet beim Anbieter der Videoberatung.',
+    quelle: VETTRIAGE,
+    felder: [7],
+  },
+  {
+    id: 'notfallanrufe-tageszeit-usa',
+    gruppe: 'notdienst',
+    thema: NOTDIENST,
+    titel: 'Wann rufen Tierhalter wegen eines Notfalls an?',
+    kern:
+      'Zwischen Mitternacht und 6 Uhr geht es in 29,5 Prozent der Anrufe bei Tierarztpraxen in den USA um einen Notfall, während der Sprechzeiten in 3,9 Prozent (PupPilot, 2026).',
+    land: 'USA',
+    befragte: 'keine Befragung, Anrufe bei Praxen mit dem KI-Telefonassistenten von PupPilot',
+    zeitraum: 'März bis September 2026',
+    skala: 50,
+    werte: [
+      { name: 'Sprechzeiten', wert: 3.9 },
+      { name: 'außerhalb der Sprechzeiten', wert: 13.8 },
+      { name: 'Wochenende außerhalb der Sprechzeiten', wert: 20.6 },
+      { name: 'Mitternacht bis 6 Uhr', wert: 29.5 },
+    ],
+    hinweis:
+      'Gezählt sind nur Anrufe, bei denen die Dringlichkeit genannt wurde. Als Notfall gilt, was der Anrufer so beschreibt. Die Zeiträume überschneiden sich. PupPilot verkauft den Telefonassistenten. Die Balken enden bei 50 Prozent.',
+    quelle: PUPPILOT,
+    felder: [],
+  },
+  {
+    id: 'niemand-geht-ans-telefon-usa',
+    gruppe: 'notdienst',
+    thema: NOTDIENST,
+    titel: 'Was tun Tierhalter, wenn nachts niemand ans Telefon geht?',
+    kern:
+      '32 Prozent der Tierhalter in den USA würden eine andere Praxis oder einen anderen Dienst anrufen, wenn außerhalb der Sprechzeiten niemand abnimmt. 19 Prozent würden es später noch einmal versuchen (GuardianVets, 2026).',
+    land: 'USA',
+    befragte: 'fast 10.000 Antworten von Tierhaltern nach einem Anruf außerhalb der Sprechzeiten',
+    zeitraum: 'nicht angegeben, abgerufen im Dezember 2026',
+    skala: 50,
+    werte: [
+      { name: 'andere Praxis oder anderen Dienst anrufen', wert: 32 },
+      { name: 'direkt in die Notfallklinik', wert: 19 },
+      { name: 'später noch einmal anrufen', wert: 19 },
+      { name: 'das Tier zu Hause beobachten', wert: 13 },
+      { name: 'im Internet suchen', wert: 9 },
+      { name: 'etwas anderes', wert: 8 },
+    ],
+    hinweis:
+      'GuardianVets nimmt für Praxen nachts die Anrufe an und verdient daran. Alle Befragten hatten jemanden erreicht, die Antworten beschreiben also nur, was sie sonst getan hätten. Die Balken enden bei 50 Prozent.',
+    quelle: GUARDIANVETS,
+    felder: [],
   },
   {
     id: 'shop-verweise-dach',
@@ -3551,6 +3753,93 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: NOTDIENST,
+    kategorie: 10,
+    kurzTitel: 'Tierärztlicher Notdienst in Zahlen',
+    h1: 'Tierärztlicher Notdienst: Was sagen die Zahlen?',
+    titleTag: 'Tierärztlicher Notdienst in Zahlen: Fälle und Nummern',
+    description:
+      'Wie dringend Notdienstfälle wirklich sind, welche Bundesländer eine zentrale Nummer haben und wie Praxen darauf hinweisen. Acht Statistiken mit Quellen.',
+    definition:
+      '54,7 Prozent der Hunde und Katzen im Notdienst einer Berliner Praxis waren keine Notfälle (4.579 Besuche, 2021). Drei von vier ' +
+      'Praxis-Websites in Deutschland nennen den Notfall auf der Startseite, 12,0 Prozent verlinken direkt einen Notdienst, eine Kammer ' +
+      'oder eine andere Klinik (eigene Auszählung, Dezember 2026).',
+    lead:
+      'Eine bundesweite Nummer für den tierärztlichen Notdienst gibt es nicht. Sieben Bundesländer haben eine Nummer für das ganze Land, in ' +
+      'den anderen hängt es vom Kreis oder von der Region ab.',
+    statistiken: [
+      'notdienst-dringlichkeit-berlin',
+      'notdienst-hunde-katzen',
+      'notdienst-hinweis-dach',
+      'notdienst-verweise-deutschland',
+      'notdienst-anrufe-thueringen',
+      'notfallanrufe-tageszeit-usa',
+      'niemand-geht-ans-telefon-usa',
+      'videoberatung-notfall-usa',
+    ],
+    abschnitte: [
+      {
+        h2: 'Sieben Bundesländer haben eine zentrale Notdienstnummer',
+        absaetze: [
+          'Brandenburg, Mecklenburg-Vorpommern, Sachsen und das Saarland nutzen dieselbe kostenpflichtige Nummer, 01805 84 37 36. Im Saarland ' +
+            'gilt sie nur am Wochenende und an Feiertagen von 8 bis 22 Uhr. Hamburg, Schleswig-Holstein und Thüringen haben eigene ' +
+            'Nummern. Das zeigt die Übersicht des Thieme Verlags vom März 2026.',
+          'Sachsen-Anhalt zeigt auf einem Portal der Tierärztekammer, welche Praxis Dienst hat. In Bayern, Baden-Württemberg, Hessen, Niedersachsen, ' +
+            'Nordrhein-Westfalen und Rheinland-Pfalz ist der Notdienst je Kreis oder Region geregelt. Berlin und Bremen veröffentlichen ' +
+            'Listen auf den Websites der Kammern.',
+        ],
+      },
+      {
+        h2: 'Weniger Tierkliniken mit Dienst rund um die Uhr',
+        absaetze: [
+          'Wer sich Tierärztliche Klinik nennt, muss einen Notdienst rund um die Uhr anbieten. In zehn Jahren sank ihre Zahl von über 300 ' +
+            'auf knapp 130, schreibt das Deutsche Tierärzteblatt im Februar 2025. Viele Häuser haben nicht geschlossen. Sie tragen ' +
+            'einen anderen Namen und bieten weniger Notdienst an.',
+        ],
+      },
+      {
+        h2: 'An Sonn- und Feiertagen ist am meisten los',
+        absaetze: [
+          'In der Berliner Praxis kamen an Feiertagen im Schnitt 33 Tiere am Tag in den Notdienst, sonntags 27 und samstags 20. Montags bis ' +
+            'freitags waren es 6 bis 8, dann begann der Notdienst aber erst um 19 Uhr.',
+          'Der häufigste Grund waren Magen-Darm-Beschwerden mit 31,2 Prozent. Vergiftungen sowie Beschwerden an Muskeln und Gelenken folgten mit ' +
+            'je 11,4 Prozent.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Welche Nummer hat der tierärztliche Notdienst?',
+        antwort:
+          'Das hängt vom Bundesland ab. In Brandenburg, Mecklenburg-Vorpommern, Sachsen und im Saarland gilt 01805 84 37 36 (kostenpflichtig). Hamburg, ' +
+          'Schleswig-Holstein und Thüringen haben eigene Nummern. In den übrigen Ländern hilft die Ansage der eigenen Praxis oder die Website der ' +
+          'Tierärztekammer weiter.',
+      },
+      {
+        frage: 'Was kostet der tierärztliche Notdienst?',
+        antwort:
+          'Im Notdienst gilt der zweifache bis vierfache Satz der Gebührenordnung, dazu kommt eine Notdienstgebühr von 50 Euro ohne Umsatzsteuer. Das gilt ' +
+          'nachts von 18 bis 8 Uhr, am Wochenende und an Feiertagen (§ 4 GOT).',
+      },
+      {
+        frage: 'Wie viele Fälle im Notdienst sind echte Notfälle?',
+        antwort:
+          'In einer Berliner Praxis waren es 2021 rund 45 Prozent. Bei Katzen lag der Anteil mit 55,6 Prozent höher als bei Hunden mit 40,8 Prozent. ' +
+          'Bundesweite Zahlen haben wir nicht gefunden.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarzt-notdienst.mp4',
+      hochformat: 'videos/tierarzt-notdienst-4x5.mp4',
+      poster: 'videos/tierarzt-notdienst.png',
+      titel: 'Tierärztlicher Notdienst in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Dringlichkeit der Fälle in einer Berliner Praxis, Hunde und Katzen im Vergleich, Hinweise auf Praxis-Websites in Deutschland, Österreich und der Schweiz, Anrufe bei der zentralen Nummer in Thüringen. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
   {
     slug: ONLINEKAUF,
     kategorie: 13,

@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarzt-notdienst-zahlen': [
+    { id: 'notdienst-dringlichkeit-berlin', dauer: 8, titel: 'Wie dringend Fälle im Notdienst sind', unter: '4.579 Besuche, eine Praxis in Berlin, 2021', quelle: 'Wizenty und Doherr, Veterinary Sciences, 2026' },
+    { id: 'notdienst-hunde-katzen', dauer: 7, titel: 'Katzen sind öfter in Lebensgefahr', unter: 'Notdienst einer Praxis in Berlin, 2021', quelle: 'Wizenty und Doherr, Veterinary Sciences, 2026' },
+    { id: 'notdienst-hinweis-dach', dauer: 6, titel: 'Praxis-Websites mit Hinweis auf den Notfall', unter: 'Text der Startseite, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'notdienst-anrufe-thueringen', dauer: 7, titel: 'Anrufe beim Tier-Notdienst in Thüringen', unter: 'landesweite Nummer, seit Juli 2021 in allen Kreisen', quelle: 'Thüringer Landtag, 2022 und 2024' },
+  ],
   'tierbedarf-online-kaufen-zahlen': [
     { id: 'einkauf-online-oder-geschaeft', dauer: 6, titel: 'Wo Tierhalter in Deutschland einkaufen', unter: '1.157 Tierhalter, online befragt, 2026', quelle: 'Haustier-Studie 2026/2027, Takefive-Media' },
     { id: 'shop-verweise-dach', dauer: 7, titel: 'Praxis-Websites mit Link zu einem Shop', unter: 'Links auf der Startseite, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },

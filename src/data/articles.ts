@@ -144,6 +144,13 @@ export const artikel: Artikel[] = [
           'Version, die Google 2024 abgeschaltet hat. Ein Blick in den eigenen Quelltext lohnt sich.',
       },
       {
+        frage: 'Gehört der Notdienst auf die Startseite der Praxis?',
+        antwort:
+          'Ja, denn wer nachts sucht, will nicht erst durch Menüs klicken. Drei von vier Praxis-Websites in Deutschland nennen den Notfall ' +
+          'auf der Startseite, 12,0 Prozent verlinken dort direkt einen Notdienst, eine Kammer oder eine andere Klinik (eigene ' +
+          'Auszählung, Dezember 2026).',
+      },
+      {
         frage: 'Sollten Zahlungswege auf der Praxis-Website stehen?',
         antwort:
           'Ja, das spart Rückfragen am Empfang. Bisher nennen 22,8 Prozent der Praxis-Websites in Deutschland Karte oder ' +
@@ -798,6 +805,13 @@ export const artikel: Artikel[] = [
           'Gewicht, aktuelle Medikamente, Impfstatus und, wenn vorhanden, die letzten Befunde. Die ' +
           'Plattform kennt die Akte nicht; was nicht genannt wird, fließt nicht in die ' +
           'Einschätzung ein.',
+      },
+      {
+        frage: 'Hilft eine Videosprechstunde bei einem Notfall?',
+        antwort:
+          'Behandeln kann sie nicht, aber beim Einschätzen helfen. In einer Studie aus den USA schickten Tierärzte per Video 23 Prozent der ' +
+          'Hunde mit Magen-Darm-Beschwerden in eine Notfallklinik. Ob die Einschätzungen stimmten, wurde nicht geprüft. Bei Atemnot, Krämpfen ' +
+          'oder starker Blutung gehört das Tier sofort in eine Praxis oder Klinik.',
       },
       {
         frage: 'Reicht statt der Videosprechstunde auch ChatGPT?',
