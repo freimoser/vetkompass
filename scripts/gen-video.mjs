@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tierarztpraxis-marketing-zahlen': [
+    { id: 'soziale-netzwerke-praxen', dauer: 6, titel: 'Praxen mit Link zu Social Media', unter: '2.488 Praxis-Websites, Dezember 2026', quelle: 'eigene Auszählung, Praxisliste © OpenStreetMap' },
+    { id: 'stellenangebote-praxis-websites', dauer: 6, titel: 'Praxen mit Link zu Stellenangeboten', unter: '2.488 Praxis-Websites, Dezember 2026', quelle: 'eigene Auszählung, Praxisliste © OpenStreetMap' },
+    { id: 'marketing-wichtigste-wege', dauer: 8, anzahl: 6, titel: 'Das wichtigste Marketing für Praxen', unter: 'Nordamerika, 178 Praxismitarbeiter, 2025', quelle: 'LifeLearn', namen: { 'Suchmaschinenoptimierung': 'Suchmaschinen', 'Beiträge in sozialen Netzwerken': 'Social-Media-Beiträge', 'Anzeigen in sozialen Netzwerken': 'Social-Media-Anzeigen' } },
+    { id: 'beschwerden-online-oesterreich', dauer: 7, titel: 'Worüber sich Tierhalter online beschweren', unter: 'Österreich, 64 betroffene Tierärzte, 2020', quelle: 'Veterinary Record Open 2022' },
+  ],
   'tieraerzte-fortbildung-zahlen': [
     { id: 'fortbildung-online-oesterreich', dauer: 8, titel: 'So viele Fortbildungen sind online', unter: 'Österreich, 3.293 Kalendereinträge', quelle: 'eigene Auszählung, Österreichische Tierärztekammer' },
     { id: 'fortbildungskalender-2027', dauer: 6, titel: 'Online-Anteil der kommenden Termine', unter: '483 Einträge in drei Kalendern, Dezember 2026', quelle: 'eigene Auszählung', namen: { 'Österreichische Tierärztekammer': 'Tierärztekammer (AT)' } },

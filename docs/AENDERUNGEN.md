@@ -2,6 +2,16 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 17 (30.12.2026)
+
+- Neue Seite `/tierarztpraxis-marketing-zahlen`: Social Media, Stellenangebote, Werbewege, Beschwerden im Internet
+- Neues Video, 27 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- Eigene Auszählung: 31,7 Prozent der Praxis-Websites in Deutschland verlinken ein soziales Netzwerk, in der Schweiz 48,1 Prozent
+- Zweite Auszählung: 27,6 Prozent verlinken Stellenangebote, in Österreich 11,0 Prozent
+- 8 neue Statistiken, neue Gruppe „Marketing und soziale Netzwerke“ in der Übersicht
+- Artikel Praxismarketing mit zwei neuen Fragen, eine Aussage ohne Beleg durch eigene Zahlen ersetzt
+- Artikel Digitale Sichtbarkeit mit einer neuen Frage zu Beschwerden im Internet
+
 ## Durchgang 16 (30.12.2026)
 
 - Neue Seite `/tieraerzte-fortbildung-zahlen`: Online-Anteil, Stunden im Jahr, Informationsquellen von Tierärzten

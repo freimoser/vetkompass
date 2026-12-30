@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -65,6 +65,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'apps', titel: 'Apps und smarte Geräte für Tierhalter' },
   { id: 'register', titel: 'Heimtierregister' },
   { id: 'fortbildung', titel: 'Fortbildung und Fachinformation' },
+  { id: 'marketing', titel: 'Marketing und soziale Netzwerke' },
 ];
 
 const DIGITAIL = {
@@ -78,6 +79,27 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const MARKETING = 'tierarztpraxis-marketing-zahlen';
+const FACEBOOK_STUDIE = {
+  titel: 'Digital opportunities to connect and complain, Veterinary Record Open 9 (2022), e29',
+  url: 'https://doi.org/10.1002/vro2.29',
+  geprueft: '2026-12-30',
+};
+const LIFELEARN = {
+  titel: 'LifeLearn: State of Veterinary Marketing Report 2025',
+  url: 'https://www.lifelearn.com/wp-content/uploads/2025/03/LifeLearn-State-of-Marketing-Report-2025.pdf',
+  geprueft: '2026-12-30',
+};
+const UNGARN_MARKETING = {
+  titel: 'Marketing in ungarischen Kleintierpraxen, Magyar Állatorvosok Lapja 147 (2025), Seiten 743 bis 758',
+  url: 'https://huveta.hu/items/ff06a7c6-a601-443e-b4c6-52906b3e5805',
+  geprueft: '2026-12-30',
+};
+const UELZENER_POSTEN = {
+  titel: 'Uelzener Versicherungen: Haustier-Studie 2026, Pressemitteilung vom Juli 2026',
+  url: 'https://www.presseportal.de/pm/174913/6322560',
+  geprueft: '2026-12-30',
+};
 const FORTBILDUNG = 'tieraerzte-fortbildung-zahlen';
 const AUSZAEHLUNG_OETK = {
   titel: 'Eigene Auszählung vom 30.12.2026, Veranstaltungskalender der Österreichischen Tierärztekammer',
@@ -439,6 +461,176 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'soziale-netzwerke-praxen',
+    gruppe: 'marketing',
+    thema: MARKETING,
+    titel: 'Wie viele Tierarztpraxen sind in sozialen Netzwerken?',
+    kern:
+      '31,7 Prozent der Tierarztpraxen mit Website in Deutschland verlinken dort mindestens ein soziales Netzwerk. In Österreich sind es 39,0 und in der Schweiz 48,1 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Schweiz', wert: 48.1 },
+      { name: 'Österreich', wert: 39.0 },
+      { name: 'Deutschland', wert: 31.7 },
+    ],
+    hinweis:
+      'Gezählt sind Links zu Facebook, Instagram, YouTube und TikTok. Konten, auf die die Website nicht verweist, fehlen. Bei Ketten führt der Link oft zum Konto der Kette. Für die Schweiz beträgt die statistische Unsicherheit rund 8 Prozentpunkte. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG,
+    felder: [13],
+  },
+  {
+    id: 'soziale-netzwerke-anzahl',
+    gruppe: 'marketing',
+    thema: MARKETING,
+    titel: 'Wie viele soziale Netzwerke nutzt eine Tierarztpraxis?',
+    kern:
+      '14,6 Prozent der Tierarztpraxen mit Website in Deutschland verlinken dort ein soziales Netzwerk, 15,1 Prozent zwei und 2,0 Prozent drei oder vier. 68,3 Prozent verlinken keines (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '29.12.2026',
+    werte: [
+      { name: 'keines', wert: 68.3 },
+      { name: 'eines', wert: 14.6 },
+      { name: 'zwei', wert: 15.1 },
+      { name: 'drei oder vier', wert: 2.0 },
+    ],
+    hinweis:
+      'Gezählt sind Links zu Facebook, Instagram, YouTube und TikTok. Ob das Konto gepflegt wird, haben wir nicht geprüft.',
+    quelle: AUSZAEHLUNG,
+    felder: [],
+  },
+  {
+    id: 'stellenangebote-praxis-websites',
+    gruppe: 'marketing',
+    thema: MARKETING,
+    titel: 'Wie viele Tierarztpraxen werben auf ihrer Website um Personal?',
+    kern:
+      '27,6 Prozent der Tierarztpraxen mit Website in Deutschland verlinken dort eine Seite oder einen Abschnitt für Stellenangebote und Bewerbungen. In der Schweiz sind es 27,3 und in Österreich 11,0 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '29.12.2026',
+    skala: 50,
+    werte: [
+      { name: 'Deutschland', wert: 27.6 },
+      { name: 'Schweiz', wert: 27.3 },
+      { name: 'Österreich', wert: 11.0 },
+    ],
+    hinweis:
+      'Gezählt sind Links wie „Karriere“ oder „Stellenangebote“. Ob gerade eine Stelle frei ist, haben wir nicht geprüft. Hinweise nur im Text oder als Bild fehlen. Standorte von Ketten zählen mit, wenn sie auf die Stellenseite der Kette verweisen. Die Balken enden bei 50 Prozent.',
+    quelle: AUSZAEHLUNG,
+    felder: [13],
+  },
+  {
+    id: 'facebook-praxen-europa',
+    gruppe: 'marketing',
+    thema: MARKETING,
+    titel: 'Wie viele Tierarztpraxen haben eine Facebook-Seite?',
+    kern:
+      '43,1 Prozent der befragten Kleintierärzte in Österreich arbeiteten im Frühjahr 2020 in einer Praxis mit aktiver Facebook-Seite. In Dänemark waren es 90,6 und in Großbritannien 88,9 Prozent.',
+    land: 'Österreich, Dänemark, Großbritannien',
+    befragte: '643 Kleintierärzte: 102 in Österreich, 171 in Dänemark, 370 in Großbritannien',
+    zeitraum: 'März bis Mai 2020',
+    werte: [
+      { name: 'Dänemark', wert: 90.6 },
+      { name: 'Großbritannien', wert: 88.9 },
+      { name: 'Österreich', wert: 43.1 },
+    ],
+    hinweis:
+      'Befragt wurden Mitglieder tierärztlicher Verbände, 8,5 Prozent der Angeschriebenen füllten den Fragebogen aus. Mehrere Befragte können in derselben Praxis arbeiten.',
+    quelle: FACEBOOK_STUDIE,
+    felder: [13],
+  },
+  {
+    id: 'beschwerden-online-oesterreich',
+    gruppe: 'marketing',
+    thema: MARKETING,
+    titel: 'Worüber beschweren sich Tierhalter im Internet?',
+    kern:
+      'Von den Tierärzten in Österreich, die Beschwerden im Netz über sich fanden, nannten 64,1 Prozent die Behandlungskosten als Grund und 12,5 Prozent lange Wartezeiten (2020).',
+    land: 'Österreich',
+    befragte: '64 Kleintierärzte, die schon Beschwerden im Internet gefunden hatten',
+    zeitraum: 'März und April 2020',
+    werte: [
+      { name: 'Behandlungskosten', wert: 64.1 },
+      { name: 'medizinischer Rat', wert: 25.0 },
+      { name: 'einzelne Mitarbeiter', wert: 20.3 },
+      { name: 'Kommunikation', wert: 18.8 },
+      { name: 'Wartezeit', wert: 12.5 },
+      { name: 'Umgang mit dem Tier', wert: 9.4 },
+    ],
+    hinweis:
+      'Mehrere Antworten waren möglich. Die Gruppe ist klein, und berichtet haben die Tierärzte, nicht die Tierhalter. In Dänemark und Großbritannien standen die Kosten ebenfalls vorn, mit 64,3 und 74,0 Prozent.',
+    quelle: FACEBOOK_STUDIE,
+    felder: [10, 13],
+  },
+  {
+    id: 'marketing-wichtigste-wege',
+    gruppe: 'marketing',
+    thema: MARKETING,
+    titel: 'Welche Werbung ist für Tierarztpraxen am wichtigsten?',
+    kern:
+      '82 Prozent von 178 befragten Praxismitarbeitern in Nordamerika halten Mundpropaganda für einen der wichtigsten Wege im Praxismarketing, 52 Prozent Online-Bewertungen und 49 Prozent die Website (LifeLearn, 2025).',
+    land: 'Nordamerika',
+    befragte: '178 Mitarbeiter von Tierarztpraxen, freiwillige Teilnahme',
+    zeitraum: 'veröffentlicht im März 2025',
+    werte: [
+      { name: 'Mundpropaganda', wert: 82 },
+      { name: 'Online-Bewertungen', wert: 52 },
+      { name: 'eigene Website', wert: 49 },
+      { name: 'Suchmaschinenoptimierung', wert: 41 },
+      { name: 'Beiträge in sozialen Netzwerken', wert: 33 },
+      { name: 'Anzeigen in sozialen Netzwerken', wert: 19 },
+      { name: 'E-Mail-Marketing', wert: 15 },
+      { name: 'Fernsehwerbung', wert: 5 },
+    ],
+    hinweis:
+      'Auftraggeber ist LifeLearn, ein Anbieter von Websites und Marketing für Tierarztpraxen. Mehrere Antworten waren möglich, hier steht eine Auswahl von acht der 15 Antworten.',
+    quelle: LIFELEARN,
+    felder: [13],
+  },
+  {
+    id: 'marketing-huerden-ungarn',
+    gruppe: 'marketing',
+    thema: MARKETING,
+    titel: 'Was hindert Tierarztpraxen am Marketing?',
+    kern:
+      '81,8 Prozent der befragten Kleintierärzte in Ungarn fehlt die Zeit für Marketing. 44,5 Prozent fällt es schwer, gute Inhalte zu erstellen (Januar 2025).',
+    land: 'Ungarn',
+    befragte: '115 Kleintierärzte, online befragt',
+    zeitraum: '9. bis 28. Januar 2025',
+    werte: [
+      { name: 'fehlende Zeit', wert: 81.8 },
+      { name: 'gute Inhalte erstellen', wert: 44.5 },
+      { name: 'Werkzeuge nicht bekannt', wert: 34.5 },
+    ],
+    hinweis:
+      'Gelesen haben wir die Zusammenfassung, der Artikel selbst ist auf Ungarisch. Kunden erreichen die Befragten vor allem über Facebook (86,4 Prozent) und die eigene Website (48,2 Prozent).',
+    quelle: UNGARN_MARKETING,
+    felder: [13],
+  },
+  {
+    id: 'tierhalter-posten-haustier',
+    gruppe: 'marketing',
+    thema: MARKETING,
+    titel: 'Wie viele Tierhalter posten Fotos ihres Haustiers?',
+    kern:
+      'Rund vier von zehn Hunde- und Katzenhaltern in Deutschland posten regelmäßig oder gelegentlich Fotos oder Videos ihres Tiers in sozialen Medien (Uelzener, 2026).',
+    land: 'Deutschland',
+    befragte: 'mehr als 1.000 Hunde- und Katzenhalter',
+    zeitraum: 'veröffentlicht im Juli 2026',
+    werte: [
+      { name: 'posten Fotos oder Videos ihres Tiers, rund', wert: 40 },
+      { name: 'posten mehr Fotos von sich als vom Tier', wert: 10 },
+    ],
+    hinweis:
+      'Auftraggeber sind die Uelzener Versicherungen, ein Anbieter von Tierversicherungen. Die Mitteilung nennt gerundete Werte. Zeitraum und Methode der Befragung stehen nicht darin.',
+    quelle: UELZENER_POSTEN,
+    felder: [],
   },
   {
     id: 'fortbildung-online-oesterreich',
@@ -2362,6 +2554,79 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: MARKETING,
+    kategorie: 13,
+    kurzTitel: 'Marketing von Tierarztpraxen in Zahlen',
+    h1: 'Marketing und Social Media von Tierarztpraxen in Zahlen',
+    titleTag: 'Tierarztpraxis: Marketing und Social Media in Zahlen',
+    description:
+      'Wie viele Tierarztpraxen Social Media nutzen, wie viele auf ihrer Website Personal suchen und welche Werbung sie für wichtig halten. Mit Quellen und CSV.',
+    definition:
+      '31,7 Prozent der Tierarztpraxen mit Website in Deutschland verlinken dort mindestens ein soziales Netzwerk, 27,6 Prozent eine Seite ' +
+      'oder einen Abschnitt für Stellenangebote (eigene Auszählung von 2.062 Websites, Dezember 2026).',
+    lead:
+      'Für Deutschland, Österreich und die Schweiz haben wir Praxis-Websites selbst ausgezählt. Umfragen zum Marketing von ' +
+      'Tierarztpraxen fanden wir nur aus anderen Ländern.',
+    statistiken: [
+      'soziale-netzwerke-praxen',
+      'soziale-netzwerke-anzahl',
+      'stellenangebote-praxis-websites',
+      'marketing-wichtigste-wege',
+      'marketing-huerden-ungarn',
+      'facebook-praxen-europa',
+      'beschwerden-online-oesterreich',
+      'tierhalter-posten-haustier',
+    ],
+    abschnitte: [
+      {
+        h2: 'Warum Umfrage und Auszählung verschiedene Werte liefern',
+        absaetze: [
+          'In der Umfrage von 2020 arbeiteten 43,1 Prozent der Kleintierärzte in Österreich in einer Praxis mit Facebook-Seite. In unserer ' +
+            'Auszählung von 2026 verlinken 36,8 Prozent der österreichischen Praxis-Websites Facebook.',
+          'Ein Rückgang lässt sich daraus nicht ablesen. Die Umfrage zählt Tierärzte, die Auszählung zählt Websites, und nicht jede ' +
+            'Praxis verlinkt ihr Konto.',
+        ],
+      },
+      {
+        h2: 'Stellenangebote: Ketten zählen mit',
+        absaetze: [
+          'Standorte von AniCura verweisen auf die gemeinsame Stellenseite der Gruppe. In Deutschland sind das 42 der 569 Praxen mit einem ' +
+            'solchen Link. Ob am einzelnen Standort eine Stelle frei ist, zeigt der Link nicht.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie reagieren Tierärzte auf Kritik im Internet?',
+        antwort:
+          'In Österreich besprachen 38,5 Prozent sie mit den Tierhaltern, wenn diese wiederkamen. 36,5 Prozent antworteten nach ' +
+          'Möglichkeit auf jeden negativen Kommentar, 26,9 Prozent ignorierten ihn (52 Kleintierärzte, 2020, mehrere Antworten möglich).',
+      },
+      {
+        frage: 'Welche Social-Media-Kanäle nutzen Tierarztpraxen in Deutschland?',
+        antwort:
+          'Auf den Websites am häufigsten verlinkt sind Facebook mit 26,5 Prozent und Instagram mit 21,7 Prozent. TikTok kommt auf ' +
+          '0,9 Prozent (eigene Auszählung, Dezember 2026).',
+      },
+      {
+        frage: 'Gewinnen Tierarztpraxen über Facebook neue Kunden?',
+        antwort:
+          'Eine Messung dazu haben wir nicht gefunden, nur Einschätzungen. In einer Umfrage von 2020 hielten 67,2 Prozent der ' +
+          'Kleintierärzte in Dänemark Facebook für einen sehr wichtigen Weg zu neuen Kunden, in Großbritannien 54,0 und in Österreich 22,6 Prozent.',
+      },
+    ],
+    video: {
+      datei: 'videos/tierarztpraxis-marketing.mp4',
+      hochformat: 'videos/tierarztpraxis-marketing-4x5.mp4',
+      poster: 'videos/tierarztpraxis-marketing.png',
+      titel: 'Marketing von Tierarztpraxen in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: soziale Netzwerke auf Praxis-Websites, Stellenangebote auf Praxis-Websites, wichtigste Werbewege in Nordamerika, Gründe für Beschwerden im Internet. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 27,
+    },
+  },
   {
     slug: FORTBILDUNG,
     kategorie: 14,

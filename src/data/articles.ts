@@ -123,6 +123,13 @@ export const artikel: Artikel[] = [
           'bevor sie am Empfang ankommen.',
       },
       {
+        frage: 'Worüber beschweren sich Tierhalter im Internet?',
+        antwort:
+          'Vor allem über die Kosten. In Österreich nannten 64,1 Prozent der betroffenen Tierärzte die ' +
+          'Behandlungskosten, 25,0 Prozent Kritik am medizinischen Rat und 12,5 Prozent die Wartezeit ' +
+          '(64 Kleintierärzte, 2020).',
+      },
+      {
         frage: 'Wie antwortet eine Praxis öffentlich auf eine Bewertung?',
         antwort:
           'Sachlich, kurz und ohne Behandlungsdetails. Schon die Bestätigung, dass ein Tier in der ' +
@@ -1528,8 +1535,9 @@ export const artikel: Artikel[] = [
     lead: [
       'In diesem Lösungsfeld stehen Dienstleister: Agenturen, die Website und Social Media ' +
         'umsetzen, und Beratungen, die mit der Praxis klären, wofür sie stehen will.',
-      'Viele Praxen suchen heute vor allem Personal. Marketing für eine Tierarztpraxis ' +
-        'richtet sich deshalb oft an zwei Zielgruppen: Tierhalter und Bewerber.',
+      'Marketing für eine Tierarztpraxis richtet sich oft an zwei Zielgruppen, Tierhalter und Bewerber: ' +
+        '27,6 Prozent der Praxis-Websites in Deutschland verlinken Stellenangebote, 31,7 Prozent ein ' +
+        'soziales Netzwerk (eigene Auszählung, Dezember 2026).',
     ],
     abschnitte: [
       {
@@ -1570,6 +1578,19 @@ export const artikel: Artikel[] = [
       },
     ],
     fragen: [
+      {
+        frage: 'Welches Marketing halten Tierarztpraxen für am wichtigsten?',
+        antwort:
+          'In Nordamerika nannten 82 Prozent Mundpropaganda, 52 Prozent Online-Bewertungen und ' +
+          '49 Prozent die eigene Website (LifeLearn, 178 Befragte, 2025, Auftraggeber ist ein ' +
+          'Marketing-Anbieter). Eine Umfrage aus Deutschland haben wir nicht gefunden.',
+      },
+      {
+        frage: 'Was hält Praxen vom Marketing ab?',
+        antwort:
+          'Vor allem die Zeit. In Ungarn nannten sie 81,8 Prozent der 115 befragten Kleintierärzte, ' +
+          '44,5 Prozent fällt es schwer, gute Inhalte zu erstellen (Januar 2025).',
+      },
       {
         frage: 'Kann eine Agentur neue Patienten zusagen?',
         antwort:

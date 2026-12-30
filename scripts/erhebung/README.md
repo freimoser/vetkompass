@@ -12,6 +12,7 @@ Netzwerke anbieten. Grundlage der Statistiken `praxis-websites-*` und `*-dach` i
 7. `technik.py k.json voll`: Website-System, Handy-Ansicht und strukturierte Daten der Startseiten zählen.
 8. `formulare.py k.json`: Anmeldeformulare zählen, digital oder als Datei. Lädt die verlinkten Formularseiten nach.
 9. `ki_crawler.py k.json robots.json`: zählen, welche Websites KI-Crawler per `robots.txt` aussperren.
+10. `marketing.py k.json`: soziale Netzwerke je Praxis und Links zu Stellenangeboten zählen, `--belege` listet die Links zum Nachlesen.
 
 Unabhängig von der Praxisliste: `fortbildung.py <Ordner>` zählt Online- und Präsenztermine in drei Fortbildungskalendern.
 
