@@ -5,9 +5,9 @@
     "geaendert": "2026-12-29"
   },
   "/branchen-newsletter.html": {
-    "hash": "591db3ede1101393",
+    "hash": "525d3536ccc8a30c",
     "veroeffentlicht": "2026-09-24",
-    "geaendert": "2026-12-23"
+    "geaendert": "2026-12-30"
   },
   "/digitale-sichtbarkeit.html": {
     "hash": "eab4e50d42a2a352",
@@ -50,7 +50,7 @@
     "geaendert": "2026-12-30"
   },
   "/ki-tieraerzte-europa-zahlen.html": {
-    "hash": "2b501453e05e74f4",
+    "hash": "f4ed0076e14a08bb",
     "veroeffentlicht": "2026-12-30",
     "geaendert": "2026-12-30"
   },
@@ -60,7 +60,7 @@
     "geaendert": "2026-12-30"
   },
   "/klinisches-wissen.html": {
-    "hash": "7d17361d96f4aaf6",
+    "hash": "02e4caf85183a814",
     "veroeffentlicht": "2026-10-14",
     "geaendert": "2026-12-30"
   },
@@ -70,7 +70,7 @@
     "geaendert": "2026-12-29"
   },
   "/online-fortbildung.html": {
-    "hash": "942d746077b07ddf",
+    "hash": "427af2d34082895a",
     "veroeffentlicht": "2026-11-25",
     "geaendert": "2026-12-30"
   },
@@ -124,6 +124,11 @@
     "veroeffentlicht": "2026-12-30",
     "geaendert": "2026-12-30"
   },
+  "/tieraerzte-fortbildung-zahlen.html": {
+    "hash": "7546f562a5fa2cd0",
+    "veroeffentlicht": "2026-12-30",
+    "geaendert": "2026-12-30"
+  },
   "/tieraerzte-suchmaschinen.html": {
     "hash": "81d90d804de6633d",
     "veroeffentlicht": "2026-09-27",
@@ -170,7 +175,7 @@
     "geaendert": "2026-12-23"
   },
   "/zahlen.html": {
-    "hash": "69125da7f7e0eb69",
+    "hash": "ec2f40ab9396f026",
     "veroeffentlicht": "2026-12-29",
     "geaendert": "2026-12-30"
   }

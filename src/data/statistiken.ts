@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -64,6 +64,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'termine', titel: 'Termine und Online-Buchung' },
   { id: 'apps', titel: 'Apps und smarte Geräte für Tierhalter' },
   { id: 'register', titel: 'Heimtierregister' },
+  { id: 'fortbildung', titel: 'Fortbildung und Fachinformation' },
 ];
 
 const DIGITAIL = {
@@ -77,6 +78,52 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const FORTBILDUNG = 'tieraerzte-fortbildung-zahlen';
+const AUSZAEHLUNG_OETK = {
+  titel: 'Eigene Auszählung vom 30.12.2026, Veranstaltungskalender der Österreichischen Tierärztekammer',
+  url: 'https://www.tieraerztekammer.at/oeffentlicher-bereich/fortbildung/veranstaltungskalender',
+  geprueft: '2026-12-30',
+};
+const KALENDER_GST = {
+  titel: 'Veranstaltungskalender der Gesellschaft Schweizer Tierärztinnen und Tierärzte (GST)',
+  url: 'https://www.gstsvs.ch/de/veranstaltungskalender',
+  geprueft: '2026-12-30',
+};
+const KALENDER_VETSTAGE = {
+  titel: 'Fortbildungskalender von VetStage, Termine für Tierärzte',
+  url: 'https://www.vetstage.de/fortbildungen/fortbildungskalender/berufsgruppe/tieraerzte',
+  geprueft: '2026-12-30',
+};
+const VETPRODUCTION = {
+  titel: 'Health Relations: Wie digital sind Tierärzte? Bericht vom 09.07.2019 über eine Befragung von vetproduction',
+  url: 'https://www.healthrelations.de/allgemein/wie-digital-sind-tieraerzte/',
+  geprueft: '2026-12-30',
+};
+const INFAS_QUO = {
+  titel: 'Health Relations: Veterinäre wünschen sich einen starken Außendienst, Bericht vom 09.03.2020 über eine Studie von infas quo',
+  url: 'https://www.healthrelations.de/allgemein/veterinaere-wuenschen-sich-einen-starken-aussendienst/',
+  geprueft: '2026-12-30',
+};
+const INFAS_QUO_MAFO = {
+  titel: 'marktforschung.de: Zielgruppe Tierärzte, 25.09.2019, mit Angaben zu Befragten und Zeitraum',
+  url: 'https://www.marktforschung.de/marktforschung/a/zielgruppe-tieraerzte-kompetenz-zahlt-sich-aus/',
+  geprueft: '2026-12-30',
+};
+const NUTZTIER_AT = {
+  titel: 'Umfrage zum Fortbildungsverhalten in der Nutztierpraxis, Der Praktische Tierarzt 101 (2020), Seiten 1228 bis 1235',
+  url: 'https://vetline.de/umfrage-zum-fortbildungsverhalten-in-der-nutztierpraxis',
+  geprueft: '2026-12-30',
+};
+const AGILIO = {
+  titel: 'Agilio: Umfrage zu Online-Fortbildung in der Tiermedizin, Mitteilung bei VetClick vom 16.05.2024',
+  url: 'https://www.vetclick.com/news/survey-highlights-veterinary-professions-preference-for-online-learning-p10740.php',
+  geprueft: '2026-12-30',
+};
+const NOTTINGHAM = {
+  titel: 'Huntley und andere: Internationale Umfrage zu evidenzbasierter Tiermedizin, Veterinary Sciences 4 (2017), Artikel 15',
+  url: 'https://doi.org/10.3390/vetsci4010015',
+  geprueft: '2026-12-30',
+};
 const SUCHE = 'tierarzt-online-suche-zahlen';
 const AUSZAEHLUNG_CRAWLER = {
   titel: 'Eigene Auszählung vom 30.12.2026. Praxisliste: © OpenStreetMap-Mitwirkende (ODbL)',
@@ -394,9 +441,155 @@ export const STATISTIKEN: Statistik[] = [
     felder: [14],
   },
   {
+    id: 'fortbildung-online-oesterreich',
+    gruppe: 'fortbildung',
+    thema: FORTBILDUNG,
+    titel: 'Wie viele Fortbildungen für Tierärzte finden online statt?',
+    kern:
+      '46,6 Prozent der 461 Einträge für 2026 im Fortbildungskalender der Österreichischen Tierärztekammer sind reine Online-Angebote. 2025 waren es 39,0 Prozent, im Pandemiejahr 2021 58,7 Prozent (eigene Auszählung).',
+    land: 'Österreich',
+    befragte: 'keine Befragung, 3.293 Einträge im Kalender der Österreichischen Tierärztekammer ausgewertet',
+    zeitraum: 'Kalenderjahre 2020 bis 2026',
+    werte: [
+      { name: '2020', wert: 44.9 },
+      { name: '2021', wert: 58.7 },
+      { name: '2022', wert: 46.5 },
+      { name: '2023', wert: 42.2 },
+      { name: '2024', wert: 41.0 },
+      { name: '2025', wert: 39.0 },
+      { name: '2026', wert: 46.6 },
+    ],
+    hinweis:
+      'Zugeordnet nach Ort und Titel des Eintrags. Hybride Termine zählen nicht als online, das sind je Jahr höchstens 2,7 Prozent. Der Kalender enthält auch Angebote aus Deutschland. Er zeigt das Angebot und nicht, wie viele Tierärzte teilnehmen.',
+    quelle: AUSZAEHLUNG_OETK,
+    felder: [14],
+  },
+  {
+    id: 'fortbildungskalender-2027',
+    gruppe: 'fortbildung',
+    thema: FORTBILDUNG,
+    titel: 'Wie viele der kommenden Fortbildungen sind online?',
+    kern:
+      '53,2 Prozent der 111 kommenden Termine für Tierärzte bei VetStage sind online, 38,7 Prozent der 111 Einträge für 2027 bei der Österreichischen Tierärztekammer und 16,5 Prozent der 261 Einträge bei der Schweizer GST (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: 'keine Befragung, 483 Einträge in drei Fortbildungskalendern ausgewertet',
+    zeitraum: 'Stand 30.12.2026',
+    weitereQuellen: [KALENDER_GST, KALENDER_VETSTAGE],
+    werte: [
+      { name: 'VetStage', wert: 53.2 },
+      { name: 'Österreichische Tierärztekammer', wert: 38.7 },
+      { name: 'GST (Schweiz)', wert: 16.5 },
+    ],
+    hinweis:
+      'Jeder Kalender hat eigene Aufnahmeregeln, und viele Termine für 2027 fehlen noch. Der Vergleich gilt deshalb für die Kalender und nicht für die Länder. Ein Kurs kann in mehreren Kalendern stehen.',
+    quelle: AUSZAEHLUNG_OETK,
+    felder: [],
+  },
+  {
+    id: 'internet-beruflich-tieraerzte',
+    gruppe: 'fortbildung',
+    thema: FORTBILDUNG,
+    titel: 'Wofür nutzen Tierärzte das Internet im Beruf?',
+    kern:
+      '91 Prozent von 200 befragten Tierärzten informieren sich im Beruf online über Krankheitsbilder, mehr als 80 Prozent nutzen Online-Fortbildungen (vetproduction, 2019).',
+    land: 'Deutschland',
+    befragte: '200 Tierärzte',
+    zeitraum: 'veröffentlicht im Juli 2019',
+    werte: [
+      { name: 'suchen online nach Krankheitsbildern', wert: 91 },
+      { name: 'schätzen den schnellen Zugriff', wert: 90 },
+      { name: 'nutzen Online-Fortbildung, mindestens', wert: 80 },
+      { name: 'wünschen mehr digitale Informationen', wert: 70 },
+      { name: 'nutzen regelmäßig Pharma-Websites', wert: 29 },
+    ],
+    hinweis:
+      'Die Befragung stammt von vetproduction, einem Betreiber von Fachportalen für Tierärzte. Wie die Befragten ausgewählt wurden, steht nicht im Bericht. Sie lief vor der Pandemie.',
+    quelle: VETPRODUCTION,
+    felder: [5, 11],
+  },
+  {
+    id: 'infoquellen-neue-produkte',
+    gruppe: 'fortbildung',
+    thema: FORTBILDUNG,
+    titel: 'Wo erfahren Tierärzte von neuen Produkten?',
+    kern:
+      '73 Prozent der befragten Tierärzte und TFA in Deutschland informieren sich über Anzeigen in Fachzeitschriften, 44 Prozent im Internet. An erster Stelle steht der Außendienst der Hersteller (infas quo, 2019).',
+    land: 'Deutschland',
+    befragte: '190 Tierärzte und TFA aus einem Befragungspanel',
+    zeitraum: 'August 2019',
+    weitereQuellen: [INFAS_QUO_MAFO],
+    werte: [
+      { name: 'Anzeigen in Fachzeitschriften', wert: 73 },
+      { name: 'Suche im Internet', wert: 44 },
+    ],
+    hinweis:
+      'Für den Außendienst nennen die Berichte keine Prozentzahl. Den vollständigen Studienbericht haben wir nicht gelesen, die Werte stammen aus dem Branchendienst Health Relations. Neuere Zahlen haben wir nicht gefunden.',
+    quelle: INFAS_QUO,
+    felder: [5],
+  },
+  {
+    id: 'fortbildung-nutztier-oesterreich',
+    gruppe: 'fortbildung',
+    thema: FORTBILDUNG,
+    titel: 'Wozu wünschen sich Nutztierärzte mehr Fortbildung?',
+    kern:
+      '71,5 Prozent der befragten Nutztierärzte in Österreich finden, dass Onlinekurse etwas kosten dürfen, aber weniger als Präsenzveranstaltungen. Mehr als 40 Prozent nutzten Onlinefortbildung schon vor der Pandemie (2020).',
+    land: 'Österreich',
+    befragte: '151 Nutztierärzte, online befragt',
+    zeitraum: 'veröffentlicht im Dezember 2020',
+    werte: [
+      { name: 'Fruchtbarkeitsstörungen', wert: 76.5 },
+      { name: 'Stoffwechselstörungen', wert: 75.7 },
+      { name: 'Fütterung', wert: 74.9 },
+    ],
+    hinweis:
+      'Angeschrieben waren 651 Nutztierärzte. Die Befragung lief vor der Corona-Pandemie. Gelesen haben wir die Zusammenfassung, der ganze Artikel ist nur für Abonnenten zugänglich.',
+    quelle: NUTZTIER_AT,
+    felder: [14],
+  },
+  {
+    id: 'fortbildung-format-grossbritannien',
+    gruppe: 'fortbildung',
+    thema: FORTBILDUNG,
+    titel: 'Welche Form der Fortbildung bevorzugen Praxisteams?',
+    kern:
+      '47 Prozent der befragten Mitglieder von Praxisteams in Großbritannien lernen am liebsten mit Videos auf Abruf, 22 Prozent mit Texten im Internet (Agilio, 2024).',
+    land: 'Großbritannien',
+    befragte: '130 Mitglieder von Praxisteams, darunter Tierärzte, Fachkräfte, Empfang und Leitung',
+    zeitraum: 'veröffentlicht im Mai 2024',
+    werte: [
+      { name: 'Video auf Abruf', wert: 47 },
+      { name: 'Text im Internet', wert: 22 },
+    ],
+    hinweis:
+      'Auftraggeber ist Agilio, ein Anbieter von Online-Fortbildung. Als Hürde nannten 80 Prozent fehlende Zeit und über 70 Prozent die Kosten. Die übrigen Lernformen nennt die Mitteilung nicht.',
+    quelle: AGILIO,
+    felder: [14],
+  },
+  {
+    id: 'fortbildung-format-weltweit',
+    gruppe: 'fortbildung',
+    thema: FORTBILDUNG,
+    titel: 'Welche Fortbildung war Tierärzten vor 15 Jahren am liebsten?',
+    kern:
+      '49,7 Prozent von 6.017 Tierärzten bevorzugten 2010 und 2011 Tages- oder Abendkurse, 23,4 Prozent Kongresse und 8,7 Prozent Onlinekurse (Universität Nottingham, überwiegend Großbritannien).',
+    land: 'weltweit, überwiegend Großbritannien',
+    befragte: '6.017 Antworten auf diese Frage',
+    zeitraum: '2010 und 2011',
+    werte: [
+      { name: 'Tages- oder Abendkurse', wert: 49.7 },
+      { name: 'Kongresse', wert: 23.4 },
+      { name: 'Onlinekurse', wert: 8.7 },
+    ],
+    hinweis:
+      'Die Angaben sind 15 Jahre alt und dienen dem Vergleich. Gefragt war nach der ersten Wahl, die übrigen Antworten verteilen sich auf andere Formen. 72,5 Prozent aller Teilnehmer arbeiteten in Großbritannien.',
+    quelle: NOTTINGHAM,
+    felder: [],
+  },
+  {
     id: 'fortbildungsstunden-europa',
-    gruppe: 'ki',
-    thema: KI_EUROPA,
+    gruppe: 'fortbildung',
+    thema: FORTBILDUNG,
     titel: 'Wie viele Stunden bilden sich Tierärzte im Jahr fort?',
     kern:
       'Tierärzte in Europa bilden sich nach eigener Angabe im Schnitt 47 Stunden im Jahr fort. 2023 waren es 45 Stunden, 2018 waren es 40 (FVE, Anfang 2026).',
@@ -2170,6 +2363,75 @@ export interface Video {
 
 export const THEMEN: Themenseite[] = [
   {
+    slug: FORTBILDUNG,
+    kategorie: 14,
+    kurzTitel: 'Fortbildung für Tierärzte in Zahlen',
+    h1: 'Fortbildung für Tierärzte: online oder vor Ort, in Zahlen',
+    titleTag: 'Tierärzte-Fortbildung in Zahlen: online oder vor Ort',
+    description:
+      'Wie viele Fortbildungen für Tierärzte online stattfinden, wie viele Stunden sie investieren und wo sie sich informieren. Mit Quellen und CSV.',
+    definition:
+      'Im Fortbildungskalender der Österreichischen Tierärztekammer sind 46,6 Prozent der 461 Einträge für 2026 reine Online-Angebote. ' +
+      'Der höchste Wert seit 2020 stammt aus dem Pandemiejahr 2021 mit 58,7 Prozent (eigene Auszählung, Dezember 2026).',
+    lead:
+      'Tierärzte in Europa bilden sich nach eigener Angabe im Schnitt 47 Stunden im Jahr fort. Für das Angebot haben wir drei ' +
+      'Fortbildungskalender aus Deutschland, Österreich und der Schweiz ausgezählt.',
+    statistiken: [
+      'fortbildung-online-oesterreich',
+      'fortbildungskalender-2027',
+      'fortbildungsstunden-europa',
+      'internet-beruflich-tieraerzte',
+      'infoquellen-neue-produkte',
+      'fortbildung-format-grossbritannien',
+      'fortbildung-nutztier-oesterreich',
+      'fortbildung-format-weltweit',
+    ],
+    abschnitte: [
+      {
+        h2: 'Der Online-Anteil sank, weil Präsenztermine zurückkamen',
+        absaetze: [
+          'Im österreichischen Kalender standen 2021 noch 169 Termine vor Ort, 2025 waren es 348. Die Zahl der Online-Angebote blieb ' +
+            'mit 243 und 233 fast gleich.',
+          '2026 gab es weniger Einträge als im Jahr davor, nämlich 461 statt 597. Vor Ort fiel die Zahl von 348 auf 241, ' +
+            'online von 233 auf 215.',
+        ],
+      },
+      {
+        h2: 'Was die Kalender nicht zeigen',
+        absaetze: [
+          'Ein Eintrag kann ein Abendvortrag oder ein Lehrgang über ein ganzes Jahr sein. Beide zählen gleich. Wie viele Tierärzte ' +
+            'teilnehmen, steht in keinem der drei Kalender.',
+          'Eine neuere Umfrage dazu, wie sich Tierärzte in Deutschland informieren, haben wir bei der Suche am 30.12.2026 nicht gefunden. ' +
+            'Die beiden deutschen Befragungen auf dieser Seite sind von 2019.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Wie viele Stunden bilden sich Tierärzte im Jahr fort?',
+        antwort:
+          'Im europäischen Schnitt 47 Stunden nach eigener Angabe (FVE, Anfang 2026). 23 Prozent der Befragten kommen auf höchstens ' +
+          '20 Stunden, 27 Prozent auf mehr als 50.',
+      },
+      {
+        frage: 'Lernen Tierärzte lieber online oder vor Ort?',
+        antwort:
+          'Das hängt von der Umfrage ab. In Großbritannien nannten 2024 47 Prozent Videos auf Abruf, Auftraggeber war aber ein Anbieter ' +
+          'von Online-Kursen. Nutztierärzte in Österreich besuchten Präsenzveranstaltungen häufiger, die Umfrage lief vor der Pandemie.',
+      },
+    ],
+    video: {
+      datei: 'videos/tieraerzte-fortbildung.mp4',
+      hochformat: 'videos/tieraerzte-fortbildung-4x5.mp4',
+      poster: 'videos/tieraerzte-fortbildung.png',
+      titel: 'Fortbildung für Tierärzte in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Online-Anteil im österreichischen Fortbildungskalender 2020 bis 2026, kommende Termine in drei Kalendern, Fortbildungsstunden in Europa, Internetnutzung im Beruf. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
+  {
     slug: SUCHE,
     kategorie: 10,
     kurzTitel: 'Tierarzt-Suche im Internet in Zahlen',
@@ -2467,7 +2729,6 @@ export const THEMEN: Themenseite[] = [
       'ki-sprachmodelle-europa',
       'ki-werkzeuge-europa',
       'digitale-faehigkeiten-europa',
-      'fortbildungsstunden-europa',
     ],
     abschnitte: [
       {

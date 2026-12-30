@@ -13,6 +13,8 @@ Netzwerke anbieten. Grundlage der Statistiken `praxis-websites-*` und `*-dach` i
 8. `formulare.py k.json`: Anmeldeformulare zählen, digital oder als Datei. Lädt die verlinkten Formularseiten nach.
 9. `ki_crawler.py k.json robots.json`: zählen, welche Websites KI-Crawler per `robots.txt` aussperren.
 
+Unabhängig von der Praxisliste: `fortbildung.py <Ordner>` zählt Online- und Präsenztermine in drei Fortbildungskalendern.
+
 Videosprechstunde und Telefonassistent werden per Suchwort gefunden und dann einzeln gelesen (2026: 53 Treffer, 46 gezählt).
 
 Vor einem neuen Land zuerst die Seiten ohne Treffer durchsehen: Jedes Land hat eigene Buchungssysteme, die in `BUCHUNG`

@@ -2,6 +2,16 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 16 (30.12.2026)
+
+- Neue Seite `/tieraerzte-fortbildung-zahlen`: Online-Anteil, Stunden im Jahr, Informationsquellen von Tierärzten
+- Neues Video, 28 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- Eigene Auszählung: 46,6 Prozent der Fortbildungen im österreichischen Kalender 2026 sind online, 2021 waren es 58,7 Prozent
+- Zweite Auszählung: Online-Anteil der kommenden Termine bei VetStage, Österreichischer Tierärztekammer und GST
+- 7 neue Statistiken, 1 vorhandene von der Seite KI in Europa umgezogen
+- Artikel Online-Fortbildung und Branchen-Newsletter mit je einer neuen Frage, Artikel Wissen mit einer neuen Zahl
+- Das Feld Branchen-Newsletter hat jetzt seine ersten Statistiken
+
 ## Durchgang 15 (30.12.2026)
 
 - Neue Seite `/tierarzt-online-suche-zahlen`: wo Tierhalter zuerst nachsehen, KI oder Suchmaschine, Einträge in Online-Karten

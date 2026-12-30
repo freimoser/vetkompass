@@ -624,6 +624,13 @@ export const artikel: Artikel[] = [
           'Fortbildungsordnung der zuständigen Kammer.',
       },
       {
+        frage: 'Wo informieren sich Tierärzte über neue Produkte?',
+        antwort:
+          'An erster Stelle steht der Außendienst der Hersteller. 73 Prozent nennen Anzeigen in ' +
+          'Fachzeitschriften und 44 Prozent das Internet (infas quo, 190 Tierärzte und TFA in ' +
+          'Deutschland, August 2019). Eine neuere Befragung haben wir nicht gefunden.',
+      },
+      {
         frage: 'Wie viele Newsletter sollte ein Praxisteam abonnieren?',
         antwort:
           'So viele, wie tatsächlich gelesen werden. Ein Newsletter, der seit Monaten ungeöffnet ' +
@@ -671,6 +678,19 @@ export const artikel: Artikel[] = [
             'Information und Fortbildung fließend ist, sowie Kundenmagazine von Herstellern und ' +
             'Großhandel. Letztere können nützlich sein, sind aber nicht unabhängig von dem, was ' +
             'der Herausgeber verkauft.',
+        ],
+      },
+      {
+        h2: 'Wie viele Leser die Fachmedien haben',
+        absaetze: [
+          'Auflagen und Abonnentenzahlen sammelt unsere Schwesterseite Tiermedizin in Zahlen. Fast alle ' +
+            'Angaben dort stammen von den Verlagen selbst.',
+        ],
+        verweise: [
+          {
+            text: 'Tiermedizin in Zahlen: Auflagen und Reichweiten der Fachmedien',
+            url: 'https://tiermedizin-in-zahlen.org/beitrag/fachmedien-tiermedizin.html',
+          },
         ],
       },
       {
@@ -1696,6 +1716,13 @@ export const artikel: Artikel[] = [
       },
     ],
     fragen: [
+      {
+        frage: 'Gibt es mehr Fortbildungen online oder vor Ort?',
+        antwort:
+          'Im Kalender der Österreichischen Tierärztekammer waren 2026 46,6 Prozent der Einträge reine ' +
+          'Online-Angebote und 52,3 Prozent Termine vor Ort (eigene Auszählung). Bei VetStage sind ' +
+          '53,2 Prozent der kommenden Termine für Tierärzte online, bei der Schweizer GST 16,5 Prozent.',
+      },
       {
         frage: 'Zählt eine Aufzeichnung genauso wie ein Live-Webinar?',
         antwort:

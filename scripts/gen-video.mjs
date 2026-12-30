@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'tieraerzte-fortbildung-zahlen': [
+    { id: 'fortbildung-online-oesterreich', dauer: 8, titel: 'So viele Fortbildungen sind online', unter: 'Österreich, 3.293 Kalendereinträge', quelle: 'eigene Auszählung, Österreichische Tierärztekammer' },
+    { id: 'fortbildungskalender-2027', dauer: 6, titel: 'Online-Anteil der kommenden Termine', unter: '483 Einträge in drei Kalendern, Dezember 2026', quelle: 'eigene Auszählung', namen: { 'Österreichische Tierärztekammer': 'Tierärztekammer (AT)' } },
+    { id: 'fortbildungsstunden-europa', dauer: 8, titel: 'Fortbildungsstunden im Jahr', unter: 'Europa, 8.372 Antworten, Anfang 2026', quelle: 'FVE' },
+    { id: 'internet-beruflich-tieraerzte', dauer: 6, titel: 'Tierärzte und das Internet im Beruf', unter: 'Deutschland, 200 Tierärzte, 2019', quelle: 'vetproduction, Bericht bei Health Relations', namen: { 'suchen online nach Krankheitsbildern': 'suchen Krankheitsbilder', 'schätzen den schnellen Zugriff': 'mögen schnellen Zugriff', 'nutzen Online-Fortbildung, mindestens': 'lernen online (über 80)', 'wünschen mehr digitale Informationen': 'wünschen mehr Digitales', 'nutzen regelmäßig Pharma-Websites': 'nutzen Pharma-Websites' } },
+  ],
   'tierarzt-online-suche-zahlen': [
     { id: 'erste-anlaufstelle-tierhalter', dauer: 6, titel: 'Wen Tierhalter bei Symptomen zuerst fragen', unter: 'Deutschland, Hunde- und Katzenhalter, 2026', quelle: 'Uelzener Haustier-Studie' },
     { id: 'lokale-suche-wege', dauer: 6, titel: 'Womit Menschen Betriebe in der Nähe suchen', unter: 'Deutschland, alle Branchen, 2026', quelle: 'Yext, Bericht bei t3n' },
