@@ -28,7 +28,7 @@ export interface Quelle {
 
 export interface Statistik {
   id: string;
-  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf' | 'notdienst' | 'telefon';
+  gruppe: 'ki' | 'telemedizin' | 'tierhalter' | 'apps' | 'register' | 'software' | 'termine' | 'websites' | 'forschung' | 'fortbildung' | 'marketing' | 'sicherheit' | 'wissen' | 'tierhalter-ki' | 'bezahlen' | 'onlinekauf' | 'notdienst' | 'telefon' | 'barrierefreiheit';
   /** Überschrift als Aussage oder Frage. */
   titel: string;
   /** Die Kernaussage in einem Satz, zitierfähig mit Land und Jahr. */
@@ -38,7 +38,7 @@ export interface Statistik {
   zeitraum: string;
   werte: StatistikWert[];
   /** Ohne Angabe Prozent. `mindestens`: Stufen wie „100.000+“ im Play Store. */
-  einheit?: 'tiere' | 'mindestens' | 'artikel' | 'videosprechstunden' | 'anrufe';
+  einheit?: 'tiere' | 'mindestens' | 'artikel' | 'videosprechstunden' | 'anrufe' | 'fehler';
   /** Ende der Balkenskala bei Prozentwerten, sonst 100. */
   skala?: number;
   /** Zeitreihe als Liniendiagramm, ein Wert je Monat ab `beginn`. */
@@ -73,6 +73,7 @@ export const GRUPPEN: { id: Statistik['gruppe']; titel: string }[] = [
   { id: 'onlinekauf', titel: 'Onlinekauf und Shops' },
   { id: 'notdienst', titel: 'Notdienst und Notfälle' },
   { id: 'telefon', titel: 'Telefon und Erreichbarkeit' },
+  { id: 'barrierefreiheit', titel: 'Barrierefreiheit' },
 ];
 
 const DIGITAIL = {
@@ -86,6 +87,42 @@ const BVA = {
   geprueft: '2026-12-29',
 };
 const KI = 'ki-tiermedizin-zahlen';
+const BARRIEREN = 'barrierefreie-praxis-website-zahlen';
+const CLIKITI = {
+  titel: 'Clikiti: The State of Independent Vet Clinic Websites 2026, 15.10.2026 (CC BY 4.0)',
+  url: 'https://clikiti.com/research/vet/2026-q4',
+  geprueft: '2026-12-30',
+};
+const WEBAIM_2026 = {
+  titel: 'WebAIM: The WebAIM Million 2026',
+  url: 'https://webaim.org/projects/million/',
+  geprueft: '2026-12-30',
+};
+const AKTION_MENSCH = {
+  titel: 'Aktion Mensch und Google: Online-Shops im Test, dritter Testbericht, Juni 2025',
+  url: 'https://www.aktion-mensch.de/inklusion/studien/studie-barrierefreie-webshops',
+  geprueft: '2026-12-30',
+};
+const AKTION_MENSCH_2024 = {
+  titel: 'Google zum zweiten Testbericht 2024',
+  url: 'https://blog.google/intl/de-de/unternehmen/inside-google/barrierefreies-internet-standard',
+  geprueft: '2026-12-30',
+};
+const AKTION_MENSCH_2023 = {
+  titel: 'Pressemitteilung zum ersten Test 2023, marketing-BÖRSE',
+  url: 'https://marketing-boerse.de/news/details/2326-Digitale-Teilhabe-Drei-Viertel-der-groessten-deutschen-Online-Shops-sind-nicht-barrierefrei/191273',
+  geprueft: '2026-12-30',
+};
+const ACCESSIWAY = {
+  titel: 'AccessiWay: Digitale Barrierefreiheit in Zahlen, Umfrage von Civey, 06.08.2026',
+  url: 'https://www.accessiway.com/de/blog/statistiken-digitale-barrierefreiheit',
+  geprueft: '2026-12-30',
+};
+const DESTATIS_2025 = {
+  titel: 'Statistisches Bundesamt: Pressemitteilung Nr. 246 vom 13.07.2026',
+  url: 'https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/07/PD26_246_227.html',
+  geprueft: '2026-12-30',
+};
 const TELEFON = 'tierarztpraxis-telefon-zahlen';
 const PATIENT_PRISM = {
   titel: 'Nirgudkar (Patient Prism): Clients expect Amazon-level convenience, Veterinary Practice News, 26.11.2026',
@@ -650,6 +687,177 @@ export const STATISTIKEN: Statistik[] = [
       'Die Umfrage ist laut FVE nicht repräsentativ. Mehrere Antworten waren möglich. 2023 und 2026 nahmen teils andere Länder teil.',
     quelle: FVE,
     felder: [14],
+  },
+  {
+    id: 'barrieren-praxis-startseiten',
+    gruppe: 'barrierefreiheit',
+    thema: BARRIEREN,
+    titel: 'Welche Barrieren haben die Websites von Tierarztpraxen?',
+    kern:
+      '51,5 Prozent der Praxis-Websites in Deutschland haben auf der Startseite mindestens einen Link ohne lesbaren Namen. Bei 17,3 Prozent fehlt mindestens einem Bild die Beschreibung im Quelltext (Dezember 2026).',
+    land: 'Deutschland',
+    befragte: AUSZAEHLUNG_BASIS,
+    zeitraum: '30.12.2026',
+    werte: [
+      { name: 'Link ohne Namen', wert: 51.5 },
+      { name: 'Bild ohne Alternativtext', wert: 17.3 },
+      { name: 'Vergrößern gesperrt', wert: 13.6 },
+      { name: 'Sprache nicht angegeben', wert: 7.5 },
+      { name: 'Feld ohne Beschriftung', wert: 7.3 },
+    ],
+    hinweis:
+      'Gezählt ist eine Website, sobald ein Fall vorkommt. Geprüft ist nur der Quelltext der Startseite. Kontraste und die Bedienung mit der Tastatur sieht die Auszählung nicht, unsichtbare Elemente zählt sie mit.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [],
+  },
+  {
+    id: 'barrieren-praxis-startseiten-dach',
+    gruppe: 'barrierefreiheit',
+    thema: BARRIEREN,
+    titel: 'Wie viele Praxis-Websites haben mindestens eine messbare Barriere?',
+    kern:
+      '62,2 Prozent der Praxis-Websites in Deutschland haben auf der Startseite mindestens eine von vier messbaren Barrieren. In der Schweiz sind es 63,0 und in Österreich 61,0 Prozent (Dezember 2026).',
+    land: 'Deutschland, Österreich, Schweiz',
+    befragte: DACH_BASIS,
+    zeitraum: '30.12.2026',
+    werte: [
+      { name: 'Schweiz', wert: 63 },
+      { name: 'Deutschland', wert: 62.2 },
+      { name: 'Österreich', wert: 61 },
+    ],
+    hinweis:
+      'Die vier Merkmale: Link ohne Namen, Bild ohne Alternativtext, Eingabefeld ohne Beschriftung, fehlende Sprachangabe. Eine Website ohne Treffer ist damit nicht automatisch barrierefrei. Die Unterschiede zwischen den Ländern sind zu klein für eine Rangfolge.',
+    quelle: AUSZAEHLUNG_FORMULARE,
+    felder: [],
+  },
+  {
+    id: 'barrieren-tierkliniken-usa',
+    gruppe: 'barrierefreiheit',
+    thema: BARRIEREN,
+    titel: 'Wie gut lesbar sind die Websites von Tierarztpraxen in den USA?',
+    kern:
+      'Bei 78 Prozent von 138 Praxis-Websites in den USA hat Text auf der Startseite zu wenig Kontrast. Bei 20 Prozent fehlt Bildern eine Beschreibung (Clikiti, Oktober 2026).',
+    land: 'USA',
+    befragte: 'keine Befragung, 138 Websites unabhängiger Tierarztpraxen automatisch geprüft',
+    zeitraum: 'Oktober 2026',
+    werte: [
+      { name: 'Text mit zu wenig Kontrast', wert: 78 },
+      { name: 'Bild ohne Beschreibung', wert: 20 },
+    ],
+    hinweis:
+      'Die Praxen sind eine Auswahl und keine Zufallsstichprobe. Clikiti verkauft Werkzeuge, mit denen Agenturen neue Websites anbieten.',
+    quelle: CLIKITI,
+    felder: [],
+  },
+  {
+    id: 'barrieren-startseiten-weltweit',
+    gruppe: 'barrierefreiheit',
+    thema: BARRIEREN,
+    titel: 'Welche Barrieren sind auf Websites weltweit am häufigsten?',
+    kern:
+      '95,9 Prozent von einer Million Startseiten hatten im Februar 2026 mindestens einen automatisch erkennbaren Fehler. Am häufigsten ist Text mit zu wenig Kontrast, mit 83,9 Prozent (WebAIM, 2026).',
+    land: 'weltweit',
+    befragte: 'keine Befragung, eine Million viel besuchte Startseiten automatisch geprüft',
+    zeitraum: 'Februar 2026',
+    werte: [
+      { name: 'Text mit zu wenig Kontrast', wert: 83.9 },
+      { name: 'Bild ohne Alternativtext', wert: 53.1 },
+      { name: 'Feld ohne Beschriftung', wert: 51 },
+      { name: 'Link ohne Namen', wert: 46.3 },
+      { name: 'Knopf ohne Namen', wert: 30.6 },
+      { name: 'Sprache nicht angegeben', wert: 13.5 },
+    ],
+    hinweis:
+      'WebAIM prüft die fertig geladene Seite im Browser. Unsere Auszählung liest nur den Quelltext, die Werte lassen sich deshalb nicht direkt vergleichen.',
+    quelle: WEBAIM_2026,
+    felder: [],
+  },
+  {
+    id: 'fehler-startseite-haustier-websites',
+    gruppe: 'barrierefreiheit',
+    thema: BARRIEREN,
+    titel: 'Wie viele Barrieren hat eine Haustier-Website im Schnitt?',
+    kern:
+      'Auf Startseiten zum Thema Haustier fand WebAIM im Schnitt 61,1 Fehler. Über alle Themen sind es 56,1, auf deutschsprachigen Seiten 46,9 (Februar 2026).',
+    land: 'weltweit',
+    befragte: 'keine Befragung, eine Million viel besuchte Startseiten, davon 5.161 zum Thema Haustier',
+    zeitraum: 'Februar 2026',
+    einheit: 'fehler',
+    werte: [
+      { name: 'Haustiere', wert: 61.1 },
+      { name: 'alle Themen', wert: 56.1 },
+      { name: 'Gesundheit und Fitness', wert: 54.4 },
+      { name: 'deutschsprachige Seiten', wert: 46.9 },
+      { name: 'Behörden', wert: 42.4 },
+    ],
+    hinweis:
+      'Gezählt sind automatisch erkannte Fehler je Startseite. Das Thema einer Seite hat eine KI zugeordnet. Zu den Haustier-Seiten können auch Shops und Portale gehören, Praxen sind nicht getrennt ausgewiesen.',
+    quelle: WEBAIM_2026,
+    felder: [],
+  },
+  {
+    id: 'onlineshops-tastatur-deutschland',
+    gruppe: 'barrierefreiheit',
+    thema: BARRIEREN,
+    titel: 'Wie viele Onlineshops lassen sich ohne Maus bedienen?',
+    kern:
+      '20 von 65 viel besuchten Onlineshops in Deutschland ließen sich 2025 allein mit der Tastatur bedienen, das sind 30,8 Prozent. Im Jahr davor waren es 15 von 71 (Aktion Mensch und Google).',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, meistbesuchte Onlineshops von Menschen mit Behinderung von Hand getestet: 78 (2023), 71 (2024), 65 (2025)',
+    zeitraum: '2023 bis 2025',
+    skala: 50,
+    werte: [
+      { name: '2023', wert: 21.8 },
+      { name: '2024', wert: 21.1 },
+      { name: '2025', wert: 30.8 },
+    ],
+    hinweis:
+      'Die Prozentwerte haben wir aus den Anzahlen berechnet. Getestet wurde jedes Jahr eine etwas andere Gruppe von Shops, der letzte Test erschien im Juni 2025. Die Balken enden bei 50 Prozent.',
+    quelle: AKTION_MENSCH,
+    weitereQuellen: [AKTION_MENSCH_2024, AKTION_MENSCH_2023],
+    felder: [],
+  },
+  {
+    id: 'abbruch-barrieren-alter',
+    gruppe: 'barrierefreiheit',
+    thema: BARRIEREN,
+    titel: 'Wie viele Menschen brechen online ab, weil etwas nicht zugänglich ist?',
+    kern:
+      '80,7 Prozent von 2.500 Befragten in Deutschland haben schon einmal einen Kauf, eine Buchung oder ein Formular abgebrochen, weil etwas nicht zugänglich war. Bei den 50- bis 64-Jährigen sind es 84,3 Prozent (Civey, 2025).',
+    land: 'Deutschland',
+    befragte: '2.500 Menschen ab 18 Jahren, online befragt',
+    zeitraum: '7. und 8. August 2025',
+    werte: [
+      { name: '18 bis 29 Jahre', wert: 79.8 },
+      { name: '30 bis 39 Jahre', wert: 73.7 },
+      { name: '40 bis 49 Jahre', wert: 72.3 },
+      { name: '50 bis 64 Jahre', wert: 84.3 },
+      { name: 'ab 65 Jahre', wert: 83.1 },
+    ],
+    hinweis:
+      'Als Barriere galten auch schwer lesbare Texte und unklare Inhalte. Auftraggeber ist AccessiWay, ein Anbieter für digitale Barrierefreiheit. Um Tierarztpraxen ging es nicht.',
+    quelle: ACCESSIWAY,
+    felder: [],
+  },
+  {
+    id: 'schwerbehinderung-alter-deutschland',
+    gruppe: 'barrierefreiheit',
+    thema: BARRIEREN,
+    titel: 'Wie alt sind Menschen mit schwerer Behinderung?',
+    kern:
+      'Gut 7,8 Millionen Menschen in Deutschland haben eine anerkannte schwere Behinderung, das sind 9,4 Prozent der Bevölkerung. 45 Prozent von ihnen sind 55 bis 74 Jahre alt, 34 Prozent sind älter (Destatis, Ende 2025).',
+    land: 'Deutschland',
+    befragte: 'keine Befragung, amtliche Statistik der schwerbehinderten Menschen',
+    zeitraum: '31.12.2025',
+    werte: [
+      { name: 'unter 55 Jahre', wert: 21 },
+      { name: '55 bis 74 Jahre', wert: 45 },
+      { name: 'ab 75 Jahre', wert: 34 },
+    ],
+    hinweis:
+      'Den Wert für unter 55 Jahre haben wir als Rest berechnet. Bei 4 Prozent liegt Blindheit oder eine Sehbehinderung vor. Wie viele der Menschen ein Tier halten, erfasst die Statistik nicht.',
+    quelle: DESTATIS_2025,
+    felder: [],
   },
   {
     id: 'telefonnummer-antippen-dach',
@@ -3949,6 +4157,104 @@ export interface Video {
 }
 
 export const THEMEN: Themenseite[] = [
+  {
+    slug: BARRIEREN,
+    kategorie: 1,
+    kurzTitel: 'Barrierefreie Praxis-Websites in Zahlen',
+    h1: 'Barrierefreie Praxis-Website: Was sagen die Zahlen?',
+    titleTag: 'Barrierefreie Praxis-Website: Zahlen für Tierarztpraxen',
+    description:
+      'Welche Barrieren Websites von Tierarztpraxen haben und für wen das Barrierefreiheitsgesetz gilt. Acht Statistiken mit Quellen und eigener Auszählung.',
+    definition:
+      '62,2 Prozent der Praxis-Websites in Deutschland haben auf der Startseite mindestens eine messbare Barriere. Am häufigsten ist ein Link ' +
+      'ohne lesbaren Namen, mit 51,5 Prozent (eigene Auszählung von 2.062 Websites, Dezember 2026).',
+    lead:
+      'Wer schlecht sieht oder keine Maus bedienen kann, lässt sich Websites oft vorlesen oder steuert sie mit der Tastatur. Diese Seite zeigt, ' +
+      'was auf Praxis-Websites dabei stört.',
+    statistiken: [
+      'barrieren-praxis-startseiten',
+      'barrieren-praxis-startseiten-dach',
+      'barrieren-tierkliniken-usa',
+      'barrieren-startseiten-weltweit',
+      'fehler-startseite-haustier-websites',
+      'onlineshops-tastatur-deutschland',
+      'abbruch-barrieren-alter',
+      'schwerbehinderung-alter-deutschland',
+    ],
+    abschnitte: [
+      {
+        h2: 'Oft fehlt nur der Name am Logo oder am Symbol',
+        absaetze: [
+          'In unserer Stichprobe waren die Links ohne Namen häufig Logos, Bilder aus einer Galerie oder Symbole für soziale Netzwerke. Ein ' +
+            'Vorleseprogramm sagt dort nur „Link“ oder liest die Adresse vor. Eine kurze Beschreibung am Bild behebt das, zum Beispiel ' +
+            '„Zur Startseite“ oder „Praxis auf Instagram“.',
+          'Von den Praxis-Websites mit Eingabefeldern auf der Startseite haben 19,3 Prozent mindestens ein Feld ohne Beschriftung. Ein grauer ' +
+            'Hinweistext im Feld zählt nicht als Beschriftung, denn er verschwindet beim Tippen.',
+        ],
+      },
+      {
+        h2: 'Für wen das Barrierefreiheitsstärkungsgesetz gilt',
+        absaetze: [
+          'Das Gesetz gilt in Deutschland seit dem 28. Juni 2025. Es erfasst Dienstleistungen, die Verbraucher online in Anspruch nehmen, und die Leitlinien ' +
+            'des Bundes nennen die Buchung von Terminen als Beispiel. Eine Website, die nur informiert, fällt nach Auffassung der ' +
+            'Bundesfachstelle Barrierefreiheit eher nicht darunter.',
+          'Ausgenommen sind Betriebe mit weniger als zehn Beschäftigten, wenn Umsatz oder Bilanzsumme höchstens zwei Millionen Euro im Jahr ' +
+            'betragen. So beschreibt es die Bayerische Landesärztekammer für Arztpraxen. Eine Auskunft eigens für Tierarztpraxen haben wir nicht ' +
+            'gefunden. Kleinstunternehmen berät die Bundesfachstelle kostenlos. Diese Seite ersetzt keine Rechtsberatung.',
+        ],
+      },
+      {
+        h2: 'Nur wenige Praxen verlinken eine Erklärung',
+        absaetze: [
+          '5,3 Prozent der Praxis-Websites in Deutschland verlinken auf der Startseite eine Seite zur Barrierefreiheit. Rund vier von zehn dieser ' +
+            'Links stehen auf Websites einer einzigen Praxisgruppe. In Österreich sind es 4,0 Prozent, in der Schweiz haben wir keinen ' +
+            'solchen Link gefunden.',
+          'Ein Zusatzprogramm, mit dem Besucher etwa die Schrift vergrößern, haben wir bei 1,6 Prozent der deutschen Websites erkannt.',
+        ],
+      },
+      {
+        h2: 'Die eigene Website in fünf Minuten prüfen',
+        absaetze: [
+          'Öffnen Sie die Startseite am Computer und drücken Sie mehrmals die Tabulatortaste. Man sollte immer sehen, wo man gerade ist, und bis zur ' +
+            'Terminbuchung kommen. Vergrößern Sie die Seite danach am Handy mit zwei Fingern. Den Rest zeigt ein kostenloses Prüfwerkzeug wie ' +
+            'WAVE von WebAIM.',
+          'Wir haben unsere eigenen Seiten mit demselben Skript geprüft und keinen der fünf Punkte aus der ersten Statistik gefunden. Ein vollständiger Test ' +
+            'ist das nicht.',
+        ],
+      },
+    ],
+    fragen: [
+      {
+        frage: 'Was ist ein Alternativtext?',
+        antwort:
+          'Eine kurze Beschreibung im Quelltext eines Bildes, die Vorleseprogramme statt des Bildes ausgeben. Auf 17,3 Prozent der ' +
+          'Praxis-Websites in Deutschland fehlt sie bei mindestens einem Bild der Startseite (eigene Auszählung, Dezember 2026). Reine ' +
+          'Schmuckbilder bekommen einen leeren Alternativtext, dann werden sie übersprungen.',
+      },
+      {
+        frage: 'Findet ein automatischer Test alle Barrieren?',
+        antwort:
+          'Nein. WebAIM weist selbst darauf hin, dass eine Seite ohne gefundene Fehler nicht barrierefrei sein muss. Ob die Tastatur ausreicht oder ' +
+          'eine Bildbeschreibung stimmt, muss ein Mensch prüfen.',
+      },
+      {
+        frage: 'Sind Praxis-Websites schlechter als andere?',
+        antwort:
+          'Das lässt sich mit den vorhandenen Zahlen nicht sagen. WebAIM misst anders als wir und trennt Praxen nicht von anderen ' +
+          'Haustier-Seiten. Diese liegen mit 61,1 Fehlern je Startseite etwas über dem Schnitt von 56,1 (Februar 2026).',
+      },
+    ],
+    video: {
+      datei: 'videos/barrierefreie-praxis-website.mp4',
+      hochformat: 'videos/barrierefreie-praxis-website-4x5.mp4',
+      poster: 'videos/barrierefreie-praxis-website.png',
+      titel: 'Barrierefreie Praxis-Websites in Zahlen',
+      beschreibung:
+        'Animierte Balken in vier Szenen: Barrieren auf Praxis-Websites in Deutschland, häufigste Barrieren weltweit, Onlineshops ohne Maus, Abbrüche nach Alter. Ohne Ton.',
+      veroeffentlicht: '2026-12-30',
+      sekunden: 28,
+    },
+  },
   {
     slug: TELEFON,
     kategorie: 2,

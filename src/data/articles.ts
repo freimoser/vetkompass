@@ -144,6 +144,14 @@ export const artikel: Artikel[] = [
           'Version, die Google 2024 abgeschaltet hat. Ein Blick in den eigenen Quelltext lohnt sich.',
       },
       {
+        frage: 'Muss die Website einer Tierarztpraxis barrierefrei sein?',
+        antwort:
+          'Das hängt von Größe und Funktionen ab. Das Barrierefreiheitsstärkungsgesetz kann gelten, wenn Tierhalter online Termine buchen ' +
+          'oder etwas kaufen. Betriebe mit weniger als zehn Beschäftigten sind ausgenommen, wenn Umsatz oder Bilanzsumme höchstens zwei Millionen Euro ' +
+          'betragen. Auf 62,2 Prozent der Praxis-Websites in Deutschland fanden wir auf der Startseite mindestens eine messbare Barriere ' +
+          '(eigene Auszählung, Dezember 2026).',
+      },
+      {
         frage: 'Gehört der Notdienst auf die Startseite der Praxis?',
         antwort:
           'Ja, denn wer nachts sucht, will nicht erst durch Menüs klicken. Drei von vier Praxis-Websites in Deutschland nennen den Notfall ' +
@@ -272,6 +280,13 @@ export const artikel: Artikel[] = [
     frageAnbieter: 'Welche Anbieter gibt es für die Online-Terminbuchung beim Tierarzt?',
     frageBegriff: 'Was ist Online-Terminvereinbarung in der Tierarztpraxis?',
     fragen: [
+      {
+        frage: 'Kommen auch ältere Tierhalter mit der Online-Buchung zurecht?',
+        antwort:
+          'Nicht immer. 83,1 Prozent der Befragten ab 65 Jahren in Deutschland haben schon einmal einen Kauf, eine Buchung oder ein Formular ' +
+          'abgebrochen, weil etwas nicht zugänglich war (Civey für AccessiWay, 2025). Bei den Jüngeren unter 30 waren es 79,8 Prozent. Testen Sie ' +
+          'den Buchungsweg mit großer Schrift und nur mit der Tastatur, und lassen Sie das Telefon als zweiten Weg stehen.',
+      },
       {
         frage: 'Wann ist am Praxistelefon am meisten los?',
         antwort:

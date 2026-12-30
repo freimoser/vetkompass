@@ -127,6 +127,12 @@ function balkenSzenen(szenen, W, HO, sek) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${HO}" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">${g}</svg>`;
 }
 const BALKENVIDEOS = {
+  'barrierefreie-praxis-website-zahlen': [
+    { id: 'barrieren-praxis-startseiten', dauer: 8, titel: 'Barrieren auf Praxis-Websites', unter: '2.062 Startseiten, Deutschland, Dezember 2026', quelle: 'Eigene Auszählung, © OpenStreetMap-Mitwirkende' },
+    { id: 'barrieren-startseiten-weltweit', dauer: 8, titel: 'Häufigste Barrieren weltweit', unter: 'Eine Million Startseiten, Februar 2026', quelle: 'WebAIM Million 2026' },
+    { id: 'onlineshops-tastatur-deutschland', dauer: 5, titel: 'Onlineshops, die ohne Maus gehen', unter: 'Meistbesuchte Shops in Deutschland', quelle: 'Aktion Mensch und Google, 2023 bis 2025' },
+    { id: 'abbruch-barrieren-alter', dauer: 7, titel: 'Schon einmal wegen Barrieren abgebrochen', unter: '2.500 Befragte, Deutschland, August 2025', quelle: 'Civey im Auftrag von AccessiWay' },
+  ],
   'tierarztpraxis-telefon-zahlen': [
     { id: 'anrufgruende-tierarztpraxis-usa', dauer: 8, titel: 'Warum Tierhalter in der Praxis anrufen', unter: 'Anrufe zu den Sprechzeiten, USA, 2026', quelle: 'PupPilot Research, 2026 (CC BY 4.0)' },
     { id: 'anrufe-termin-ergebnis-usa', dauer: 6, titel: 'Was aus 100 Anrufen wird', unter: '568.309 Anrufe bei Tierarztpraxen, USA, 2025', quelle: 'Patient Prism, Veterinary Practice News, 2026' },

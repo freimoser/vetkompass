@@ -2,6 +2,14 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## Durchgang 25 (30.12.2026)
+
+- Neue Seite `/barrierefreie-praxis-website-zahlen`: Welche Barrieren Praxis-Websites haben und für wen das Barrierefreiheitsgesetz gilt
+- Neues Video, 28 Sekunden, 4 Szenen, quer (16:9) und hochkant (4:5)
+- 8 neue Statistiken, neue Gruppe „Barrierefreiheit“ in der Übersicht
+- Eigene Auszählung: messbare Barrieren auf 2.488 Praxis-Websites aus Deutschland, Österreich und der Schweiz
+- Artikel Digitale Sichtbarkeit und Online-Terminvereinbarung mit je einer neuen Frage
+
 ## Durchgang 24 (30.12.2026)
 
 - Neue Seite `/tierarztpraxis-telefon-zahlen`: Warum Tierhalter anrufen, wann niemand abnimmt und wie verbreitet KI am Telefon ist
