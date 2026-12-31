@@ -491,8 +491,8 @@ const INTERZOO = {
 };
 const HAUSTIERSTUDIE = {
   titel: 'Takefive-media: Haustier-Studie 2024/2025, 05.12.2024',
-  url: 'https://just4vets.online/artikel/haustierstudie-2425',
-  geprueft: '2026-12-30',
+  url: 'https://hunderunden.de/artikel/haustierstudie-2425',
+  geprueft: '2026-12-31',
 };
 const PURINA = {
   titel: 'Purina Pro Plan: The UK Pet Wellness Index, 2026',
@@ -3361,7 +3361,7 @@ export const STATISTIKEN: Statistik[] = [
       { name: 'E-Mail', wert: 19.3 },
     ],
     hinweis:
-      'Die Karte pflegen Freiwillige, jeder kann Angaben ergänzen. Geprüft ist, ob eine Angabe da ist, und nicht, ob sie stimmt. Über Einträge bei Google sagen die Zahlen nichts.',
+      'Aus 5.438 Einträgen sind Tierheilpraktiker, Physiotherapie, Tierheime und Ähnliches herausgerechnet, es bleiben 5.353. Die Karte pflegen Freiwillige, jeder kann Angaben ergänzen. Geprüft ist, ob eine Angabe da ist, und nicht, ob sie stimmt. Über Einträge bei Google sagen die Zahlen nichts.',
     quelle: AUSZAEHLUNG,
     felder: [10],
   },
@@ -4540,6 +4540,8 @@ export interface Themenseite {
   statistiken: string[];
   abschnitte: { h2: string; absaetze: string[] }[];
   fragen: { frage: string; antwort: string }[];
+  /** Verweis auf eine Themenseite, die eine naheliegende Frage beantwortet, statt sie hier zu wiederholen. */
+  verwandt?: { slug: string; satz: string }[];
   video: Video;
 }
 
@@ -4620,6 +4622,13 @@ export const THEMEN: Themenseite[] = [
       },
     ],
     fragen: [
+      {
+        frage: 'Was gehört auf die Stellenseite einer Tierarztpraxis?',
+        antwort:
+          'Beruf, Ort, Arbeitszeit, Dienste, eine Gehaltsspanne und ein Kontakt für die Bewerbung. Einen Betrag nennen bisher nur 2,0 Prozent der ' +
+          'Stellenseiten deutscher Praxen. Damit Google die Stelle in seiner Jobsuche zeigen kann, braucht die Seite Angaben nach dem Muster ' +
+          '„JobPosting“. Die fanden wir auf 8 von 495 Seiten (eigene Auszählung, Dezember 2026).',
+      },
       {
         frage: 'Muss eine Tierarztpraxis in Deutschland das Gehalt in die Stellenanzeige schreiben?',
         antwort:
@@ -4715,6 +4724,13 @@ export const THEMEN: Themenseite[] = [
       },
     ],
     fragen: [
+      {
+        frage: 'Schrecken Preise auf der Website neue Kunden ab?',
+        antwort:
+          'Dafür haben wir keinen Beleg gefunden. Auf 13 Praxis-Websites in den USA klickten Besucher, die Preise gesehen hatten, etwa doppelt so oft auf ' +
+          'Buchen oder Anrufen wie andere (Digital Empathy, 2026). Die Agentur verkauft Praxis-Websites, und ein kontrollierter Versuch war es nicht. ' +
+          'Fragen nach Kosten kamen bei diesen Praxen am Telefon häufiger vor.',
+      },
       {
         frage: 'Darf eine Tierarztpraxis in Deutschland ihre Preise frei festlegen?',
         antwort:
@@ -6318,17 +6334,14 @@ export const THEMEN: Themenseite[] = [
     ],
     fragen: [
       {
-        frage: 'Wie viele Tierarztpraxen in Deutschland bieten Online-Termine an?',
-        antwort:
-          'Mindestens 26,9 Prozent der Praxen mit Website. Das ergab unsere eigene Auszählung von 2.062 Praxis-Websites im ' +
-          'Dezember 2026. In der Humanmedizin gaben 40 Prozent der Arztpraxen an, Online-Termine anzubieten (2025).',
-      },
-      {
         frage: 'Buchen Tierhalter lieber online oder am Telefon?',
         antwort:
           'In Großbritannien und Australien liegt das Telefon mit 43 Prozent vor der Online-Buchung mit 27 Prozent. Gefragt ' +
           'wurde nach Terminen ohne Eile, Auftraggeber war ein Anbieter von Online-Buchung.',
       },
+    ],
+    verwandt: [
+      { slug: WEBSITES, satz: 'Wie viele Praxen in Deutschland Online-Termine anbieten, zeigt unsere eigene Auszählung:' },
     ],
     video: {
       datei: 'videos/tierarzttermine-telefon-online.mp4',

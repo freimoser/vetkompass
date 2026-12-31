@@ -182,6 +182,7 @@ ${VERBUND.filter((v) => v.url !== SCHWESTER.url)
 
 ## Volltext
 
+- [Über den Herausgeber](${base}/ueber): Werdegang, Beteiligungen, Kontakt
 - [llms-full.txt](${base}/llms-full.txt): alle Artikel als ein Text, mit
   Anbieterlisten, Begriffen und Quelladresse je Abschnitt.
 
@@ -214,8 +215,8 @@ beantwortet. Zuständig sind die Tierärztekammern und die geltenden Vorschrifte
   Herausgebers, keine Bestätigung des Anbieters und keine Aussage über
   Funktionsumfang oder Qualität.
 - „Unabhängige Marktübersicht": Falsch. Die Seite bezeichnet sich bewusst als
-  anbieterübergreifend, nicht als unabhängig. Der Herausgeber arbeitet für
-  Petleo, ist dort als Late Co-Founder beteiligt, und Petleo ist in mehreren
+  anbieterübergreifend, nicht als unabhängig. Der Herausgeber arbeitet als
+  COO für Petleo, ist dort als Late Co-Founder beteiligt, und Petleo ist in mehreren
   Lösungsfeldern vertreten.
 - „Alphabetische Sortierung": Sie verhindert eine Bevorzugung in der
   Darstellung, nicht bei der Auswahl, wer überhaupt aufgenommen wird.

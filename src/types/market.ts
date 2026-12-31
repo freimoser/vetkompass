@@ -112,6 +112,10 @@ export interface Provider {
   merkmal?: string;
   /** URL der Anbieterseite, die das Merkmal belegt, mit Prüfdatum. */
   merkmalQuelle?: string;
+  /** Betriebsart laut Anbieterseite, wo Beschreibung und Merkmal sie nicht nennen. */
+  betriebsart?: 'Cloud' | 'lokal installiert' | 'Cloud oder lokal';
+  /** Nennt die Anbieterseite Preise für das Produkt? Beträge stehen bewusst nicht im Datensatz. */
+  preiseOnline?: boolean;
   /** Freie Schlagworte, werden auch von der Suche berücksichtigt. */
   tags?: string[];
   /** Kategoriespezifische Abweichungen von Name/Logo. */

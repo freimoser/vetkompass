@@ -154,7 +154,7 @@ function page({ title, intro, body, basis }) {
   </head>
   <body>
 ${kopfleisteHtml()}
-    <main>
+    <main id="inhalt">
       <h1>${esc(title)}</h1>
 ${intro ? `      <div class="lead">\n${intro}\n      </div>` : ''}
 ${body}

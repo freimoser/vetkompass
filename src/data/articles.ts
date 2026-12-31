@@ -123,6 +123,14 @@ export const artikel: Artikel[] = [
           'bevor sie am Empfang ankommen.',
       },
       {
+        frage: 'Warum fehlen hier Apps wie Agria, felmo, FirstVet oder PetsApp?',
+        antwort:
+          'Agria, felmo, FirstVet und PetsApp erreichen die Größe, erfüllen aber die andere Bedingung nicht: Bei den ' +
+          'ersten drei wenden sich Tierhalter an das tierärztliche Angebot des Unternehmens selbst, PetsApp verbindet sie ' +
+          'mit einer Praxis, die sie schon kennen. Grundlage sind die Beschreibungen der Anbieter und die Downloadstufen ' +
+          'vom 29.12.2026.',
+      },
+      {
         frage: 'Worüber beschweren sich Tierhalter im Internet?',
         antwort:
           'Vor allem über die Kosten. In Österreich nannten 64,1 Prozent der betroffenen Tierärzte die ' +
@@ -135,20 +143,6 @@ export const artikel: Artikel[] = [
           'Sachlich, kurz und ohne Behandlungsdetails. Schon die Bestätigung, dass ein Tier in der ' +
           'Praxis war, kann die Verschwiegenheit berühren; besser ist das Angebot, die Sache im ' +
           'direkten Gespräch zu klären.',
-      },
-      {
-        frage: 'Wie viele Praxis-Websites nutzen Google Analytics?',
-        antwort:
-          '15,4 Prozent in Deutschland, 29,8 Prozent in Österreich und 39,0 Prozent in der Schweiz (eigene ' +
-          'Auszählung, Dezember 2026). 60 der 318 deutschen Websites tragen nur noch die Kennung einer ' +
-          'Version, die Google 2024 abgeschaltet hat. Ein Blick in den eigenen Quelltext lohnt sich.',
-      },
-      {
-        frage: 'Was gehört auf die Stellenseite einer Tierarztpraxis?',
-        antwort:
-          'Beruf, Ort, Arbeitszeit, Dienste, eine Gehaltsspanne und ein Kontakt für die Bewerbung. Einen Betrag nennen bisher nur 2,0 Prozent der ' +
-          'Stellenseiten deutscher Praxen. Damit Google die Stelle in seiner Jobsuche zeigen kann, braucht die Seite Angaben nach dem Muster ' +
-          '„JobPosting“. Die fanden wir auf 8 von 495 Seiten (eigene Auszählung, Dezember 2026).',
       },
       {
         frage: 'Sollte eine Tierarztpraxis Preise auf ihre Website stellen?',
@@ -172,12 +166,6 @@ export const artikel: Artikel[] = [
           'Ja, denn wer nachts sucht, will nicht erst durch Menüs klicken. Drei von vier Praxis-Websites in Deutschland nennen den Notfall ' +
           'auf der Startseite, 12,0 Prozent verlinken dort direkt einen Notdienst, eine Kammer oder eine andere Klinik (eigene ' +
           'Auszählung, Dezember 2026).',
-      },
-      {
-        frage: 'Sollten Zahlungswege auf der Praxis-Website stehen?',
-        antwort:
-          'Ja, das spart Rückfragen am Empfang. Bisher nennen 22,8 Prozent der Praxis-Websites in Deutschland Karte oder ' +
-          'Bargeld, 3,6 Prozent Raten oder eine Finanzierung (eigene Auszählung von 2.062 Websites, Dezember 2026).',
       },
       {
         frage: 'Kann ChatGPT die Website einer Tierarztpraxis lesen?',
@@ -283,8 +271,8 @@ export const artikel: Artikel[] = [
     ],
     begriffe: ['patientenportal', 'recall'],
     grenzen:
-      'Dieser Artikel nennt keine Preise, keine Reichweitenzahlen und keine Empfehlung, welcher ' +
-      'Kanal sich für eine bestimmte Praxis lohnt. Reichweite hängt von Ort, Tierarten und ' +
+      'Dieser Artikel nennt keine Preise und empfiehlt keinen Kanal für eine bestimmte Praxis. Die Downloadzahlen ' +
+      'der Apps sagen nicht, wie viele Tierhalter eine Praxis dort erreicht. Das hängt von Ort, Tierarten und ' +
       'Wettbewerbsdichte ab und lässt sich aus der Ferne nicht beurteilen.',
   },
 
@@ -377,9 +365,10 @@ export const artikel: Artikel[] = [
       {
         h2: 'Nicht erschienene Termine',
         absaetze: [
-          'Der messbare Nutzen einer Online-Buchung liegt meist weniger in der Neugewinnung als ' +
-            'in weniger Ausfällen: Erinnerungen per E-Mail oder Nachricht, ein Weg zum Absagen, ' +
-            'der keinen Anruf verlangt, und eine Warteliste, die frei gewordene Zeiten nachbesetzt.',
+          'Gegen Ausfälle helfen können Erinnerungen per E-Mail oder Nachricht, ein Weg zum Absagen, ' +
+            'der keinen Anruf verlangt, und eine Warteliste, die frei gewordene Zeiten nachbesetzt. ' +
+            'Ob die Online-Buchung selbst Ausfälle verringert, ist damit nicht gesagt: Ein Drittel der Arztpraxen ' +
+            'in Deutschland rechnet dadurch mit mehr versäumten Terminen (2025).',
           'Ob eine Praxis Ausfallhonorare erhebt, ist eine vertragliche Frage. Wer sie berechnen ' +
             'will, braucht eine nachweisbare Vereinbarung und sollte klären, ob das gewählte ' +
             'System diesen Nachweis überhaupt erzeugt.',
@@ -1667,6 +1656,20 @@ export const artikel: Artikel[] = [
     ],
     abschnitte: [
       {
+        h2: 'Womit eine Praxis anfängt',
+        absaetze: [
+          'Zuerst müssen die Angaben stimmen: Öffnungszeiten, Telefonnummer, Leistungen und Notdienst, auf der ' +
+            'Website und im Kartendienst gleich. 48 Prozent der Tierhalter in Großbritannien und Australien würden ' +
+            'eine Praxis-Website verlassen, wenn solche Angaben fehlen (Oktober 2025).',
+          'Danach kommt der Weg zum Termin: eine Telefonnummer, die sich am Handy antippen lässt, oder eine ' +
+            'Online-Buchung. Der dritte Schritt sind Bewertungen. Bitten Sie alle Tierhalter darum, nicht nur die ' +
+            'zufriedenen, und antworten Sie sachlich.',
+          'Wer Personal sucht, nimmt sich als Nächstes die Stellenseite vor. Social Media und Anzeigen lohnen sich ' +
+            'erst, wenn jemand im Team sie dauerhaft betreut. Die Reihenfolge ist eine Einschätzung des ' +
+            'Herausgebers, gemessen ist sie nicht.',
+        ],
+      },
+      {
         h2: 'Was in diesem Lösungsfeld zusammengefasst ist',
         absaetze: [
           'Dienstleister, die Tierarztpraxen bei Positionierung, Erscheinungsbild, Website, Social ' +
@@ -1737,19 +1740,6 @@ export const artikel: Artikel[] = [
           'Sie kann dafür sorgen, dass mehr Menschen die Anzeige lesen. In einer britischen Umfrage lasen 61,5 Prozent der Tierärzte Anzeigen mit ' +
           'Gehalt zuerst, 21,9 Prozent beachteten Anzeigen ohne Gehalt gar nicht (VetSurgeon.org, 2019, Betreiber einer Stellenbörse). ' +
           'Eine deutsche Umfrage dazu haben wir nicht gefunden.',
-      },
-      {
-        frage: 'Schrecken Preise auf der Website neue Kunden ab?',
-        antwort:
-          'Dafür haben wir keinen Beleg gefunden. Auf 13 Praxis-Websites in den USA klickten Besucher, die Preise gesehen hatten, etwa doppelt so oft auf ' +
-          'Buchen oder Anrufen wie andere (Digital Empathy, 2026). Die Agentur verkauft Praxis-Websites, und ein kontrollierter Versuch war es nicht. ' +
-          'Fragen nach Kosten kamen bei diesen Praxen am Telefon häufiger vor.',
-      },
-      {
-        frage: 'Haben andere Tierarztpraxen einen Onlineshop?',
-        antwort:
-          'Wenige. 5,8 Prozent der Praxis-Websites in Deutschland verlinken auf der Startseite einen Shop, meist den eines Händlers ' +
-          'oder Futterherstellers. In der Schweiz sind es 22,7 Prozent (eigene Auszählung, Dezember 2026).',
       },
       {
         frage: 'Wem sollten Social-Media-Konten und Domain gehören?',

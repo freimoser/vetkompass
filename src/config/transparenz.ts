@@ -11,7 +11,7 @@
 export const TRANSPARENZ = {
   heading: 'Zur Transparenz',
   affiliation:
-    'Thomas Freimoser arbeitet für die Petleo GmbH und ist als Late Co-Founder an ihr beteiligt. Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv.',
+    'Thomas Freimoser arbeitet als COO für die Petleo GmbH und ist als Late Co-Founder an ihr beteiligt. Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv.',
   limitation:
     'Petleo ist in mehreren Lösungsfeldern dieser Übersicht vertreten. Eine im strengen Sinne neutrale Marktübersicht kann sie deshalb nicht sein. Das sollte man beim Lesen wissen.',
   safeguards:

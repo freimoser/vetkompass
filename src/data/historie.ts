@@ -247,6 +247,16 @@ export const MEILENSTEINE: Meilenstein[] = [
       'Online-Terminvereinbarung und Intake. VET7.well steht jetzt auch bei Online-Terminvereinbarung, Intake und ' +
       'KI-Assistenten. Dazu kommen Statistiken zur Technik von Praxis-Websites und zur KI-Forschung in der Tiermedizin.',
   },
+  {
+    datum: '2026-12-31',
+    anbieter: 92,
+    kategorien: 14,
+    titel: 'Praxissoftware mit Kosten und Märkten, Statistiken neu geordnet',
+    text:
+      'Die Tabelle der Praxissoftware zeigt jetzt, wer Preise auf seiner Website nennt, und für mehr Anbieter Betriebsart ' +
+      'und Märkte. Das Kriterium für das Feld Sichtbarkeit erklärt beide Bedingungen. Die Statistikseite ist ein ' +
+      'Verzeichnis mit einer Kernzahl je Thema.',
+  },
 ];
 
 /**

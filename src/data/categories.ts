@@ -29,9 +29,9 @@ export const categories: Category[] = [
     // Kriterium seit 26.11.2026: öffentlich nachprüfbar statt Eigenangaben (MAU,
     // Profile). Geprüft 25.11.2026 bei Google Play: DOGORAMA 500.000+, PetLEO 100.000+.
     aufnahme:
-      'Hier stehen Plattformen mit eigener Reichweite bei Tierhaltern: Über sie erreicht eine Praxis ' +
-      'Menschen, die sie noch nicht kennt, und gewinnt neue Patienten. Mindestgröße: eine App für ' +
-      'Tierhalter mit mindestens 100.000 Downloads bei Google Play. Diese Zahl kann jeder im Store ' +
+      'Zwei Bedingungen gelten zusammen. Erstens finden Tierhalter in der App Tierarztpraxen, die sie noch ' +
+      'nicht kennen, und Praxen können dort vertreten sein. Zweitens hat die App mindestens 100.000 Downloads ' +
+      'bei Google Play. Diese Zahl kann jeder im Store ' +
       'nachprüfen. Lösungen, mit denen eine Praxis über eigene Kanäle sichtbar wird, etwa ' +
       'Terminbuchung, Messenger oder praxiseigene App, stehen in dem Feld, das ihre Funktion beschreibt.',
     phase: 'vor',

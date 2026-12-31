@@ -47,8 +47,8 @@ export const ratgeber: Ratgeber[] = [
     h1: 'Die Gebührenordnung für Tierärzte (GOT) in der Praxissoftware',
     titleTag: 'GOT in der Praxissoftware: was die Abrechnung können muss',
     description:
-      'Was die Gebührenordnung für Tierärzte (GOT) für die Rechnung vorschreibt, was 2026 ' +
-      'evaluiert wird und was eine Praxis ihre Software fragen sollte.',
+      'Was die Gebührenordnung für Tierärzte (GOT) für die Rechnung vorschreibt, was die ' +
+      'Evaluierung ändern kann und was eine Praxis ihre Software fragen sollte.',
     definition:
       'Die Gebührenordnung für Tierärztinnen und Tierärzte (GOT) ist die bundesweit geltende ' +
       'Verordnung, nach der Tierarztpraxen in Deutschland ihre Leistungen abrechnen. Sie gilt in ' +
@@ -58,7 +58,8 @@ export const ratgeber: Ratgeber[] = [
         'einen Rahmen bis zum dreifachen Satz. Die Praxissoftware setzt das im Alltag um: Sie ' +
         'kennt das Gebührenverzeichnis, rechnet den gewählten Satz und schreibt die Rechnung so, ' +
         'wie § 7 GOT es verlangt.',
-      'Für Ende 2026 erwartet das Bundesministerium die Ergebnisse einer Evaluierung der GOT. ' +
+      'Das Bundesministerium lässt die GOT gerade evaluieren. Ergebnisse waren für Ende 2026 angekündigt, am ' +
+        '31. Dezember 2026 haben wir noch keine Veröffentlichung gefunden. ' +
         'Ändert sich danach das Gebührenverzeichnis, muss jede Praxissoftware die neue Fassung ' +
         'übernehmen.',
     ],
@@ -109,9 +110,12 @@ export const ratgeber: Ratgeber[] = [
         h2: 'Die Evaluierung 2026',
         absaetze: [
           'Bei der Novellierung 2022 wurde vorgesehen, sie vier Jahre später umfassend zu ' +
-            'evaluieren. Das Ministerium hat die Evaluierung Mitte 2025 angestoßen; Ergebnisse ' +
-            'werden für Ende 2026 erwartet. Geprüft werden der Leistungskatalog und die Höhe der ' +
+            'evaluieren. Das Ministerium hat die Evaluierung Mitte 2025 angestoßen und ' +
+            'Ergebnisse für Ende 2026 angekündigt. Geprüft werden der Leistungskatalog und die Höhe der ' +
             'Gebühren.',
+          'Laut Bundesverband Praktizierender Tierärzte liegt das Gutachten dem Bund seit November 2026 vor. ' +
+            'Veröffentlicht war es am 31. Dezember 2026 nach unserer Suche nicht. Welche Empfehlungen umgesetzt ' +
+            'werden, soll im ersten Halbjahr 2027 entschieden werden (Abendzeitung, Dezember 2026).',
           'Ob und wann sich daraus eine neue Fassung ergibt, ist offen. Für die Praxis lohnt ' +
             'die Frage an den Softwareanbieter schon jetzt: Wie schnell kommt ein geändertes ' +
             'Gebührenverzeichnis in das System, und was kostet das Update?',
@@ -150,8 +154,8 @@ export const ratgeber: Ratgeber[] = [
       {
         frage: 'Wird die GOT wieder geändert?',
         antwort:
-          'Das Bundesministerium evaluiert die Fassung von 2022; Ergebnisse werden für Ende 2026 ' +
-          'erwartet. Ob und wann sich daraus Änderungen ergeben, ist offen.',
+          'Das Bundesministerium evaluiert die Fassung von 2022. Das Gutachten war am ' +
+          '31. Dezember 2026 nicht veröffentlicht, entschieden werden soll im ersten Halbjahr 2027. Ob und wann sich daraus Änderungen ergeben, ist offen.',
       },
     ],
     grenzen:
@@ -169,7 +173,12 @@ export const ratgeber: Ratgeber[] = [
       {
         titel: 'Bundesministerium für Landwirtschaft, Ernährung und Heimat: Gebührenordnung für Tierärztinnen und Tierärzte (GOT), Abschnitt Evaluierung',
         url: 'https://www.bmleh.de/DE/themen/tiere/got.html',
-        abgerufen: '2026-10-26',
+        abgerufen: '2026-12-31',
+      },
+      {
+        titel: 'Abendzeitung München: Bericht zu Tierarztkosten mit Stand der GOT-Überprüfung, Dezember 2026',
+        url: 'https://www.abendzeitung-muenchen.de/bayern/hund-frisst-ein-paar-toffifee-danach-kommt-ploetzlich-eine-rechnung-ueber-1400-euro-art-1181888',
+        abgerufen: '2026-12-31',
       },
       {
         titel: 'Bundestierärztekammer: Gebührenordnung (GOT)',

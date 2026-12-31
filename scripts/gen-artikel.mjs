@@ -31,7 +31,7 @@ import { HAUPTARTIKEL_DEFINITION } from '../src/data/articles.ts';
 import { ZAHLEN_BRUECKE } from '../src/data/zahlenBruecke.ts';
 import { ALLE_ARTIKEL, ARTIKEL_NACH_KATEGORIE, ENTWICKLUNG, HAUPTARTIKEL, METHODIK, RATGEBER_SEITEN, THEMEN_SEITEN, UEBER, ZAHLEN, meilensteinAnker } from './seiten.mjs';
 import { AUS_HINWEISEN, BETEILIGUNG, FASSUNGEN, MEILENSTEINE } from '../src/data/historie.ts';
-import { GRUPPEN, STATISTIKEN, VIDEO } from '../src/data/statistiken.ts';
+import { STATISTIKEN, VIDEO } from '../src/data/statistiken.ts';
 import { zahlwort } from '../src/lib/zahlwort.ts';
 import { HERAUSGEBER, MARKE, SCHWESTER, VERBUND } from '../src/config/verbund.ts';
 import { EDITION } from '../src/config/edition.ts';
@@ -95,7 +95,7 @@ const VERBUNDENE_ANGEBOTE = [
     name: 'Petleo',
     url: 'https://www.petleo.net',
     beschreibung:
-      'Anbieter digitaler Lösungen für Tierarztpraxen. Der Herausgeber arbeitet für ' +
+      'Anbieter digitaler Lösungen für Tierarztpraxen. Der Herausgeber arbeitet als COO für ' +
       'das Unternehmen und ist als Late Co-Founder an ihm beteiligt.',
   },
 ];
@@ -148,6 +148,7 @@ const quelltext = (p) =>
     .join(' ')
     .toLowerCase();
 function betrieb(p) {
+  if (p.betriebsart) return p.betriebsart;
   const t = quelltext(p);
   const cloud = /cloud|browser|web-anwendung|webbasiert/.test(t);
   const lokal = /windows|installation vor ort|einzelplatz|netzbetrieb|eigenem server|client\/server|praxisrechner/.test(t);
@@ -178,7 +179,10 @@ function format(p) {
 }
 const VERGLEICH = {
   4: [{ titel: 'Daten verarbeitet in', wert: datenort }],
-  6: [{ titel: 'Betrieb', wert: betrieb }],
+  6: [
+    { titel: 'Betrieb', wert: betrieb },
+    { titel: 'Preise online', wert: (p) => (p.preiseOnline ? 'ja' : '–') },
+  ],
   14: [
     { titel: 'Anerkennung', wert: anerkennung },
     { titel: 'Format', wert: format },
@@ -203,7 +207,7 @@ function zeile(p, id, mitMaerkten) {
     .map((sp) => `\n          <td class="nowrap"><span class="nur-mobil">${esc(sp.titel)}: </span>${esc(sp.wert(p))}</td>`)
     .join('');
   return `        <tr>
-          <th scope="row">${name}</th>
+          <th scope="row">${name}${vonPetleo(p) ? '<br><a class="merkmal" href="#offenlegung-titel">Offenlegung</a>' : ''}</th>
           <td>${esc(beschreibung(p, id))}${merkmalVon(p, id) ? `<br><span class="merkmal">${esc(merkmalVon(p, id))}</span>` : ''}</td>${extra}${
             mitMaerkten ? `\n          <td class="nowrap"><span class="nur-mobil">Märkte: </span>${esc(markt)}</td>` : ''
           }
@@ -215,7 +219,7 @@ function tabelle(liste, id) {
   const spalten = VERGLEICH[id] ?? [];
   const hinweise = [];
   if (spalten.length) hinweise.push(`${spalten.map((sp) => sp.titel).join(' und ')}: nach Angaben auf der Seite des Anbieters; – heißt, dort nicht angegeben.`);
-  if (mitMaerkten && liste.some((p) => !p.countries.length)) hinweise.push('Märkte: – heißt noch nicht geprüft. Eingetragen ist nur, was auf der Seite des Anbieters steht.');
+  if (mitMaerkten && liste.some((p) => !p.countries.length)) hinweise.push('Märkte: – heißt noch nicht geprüft. Eingetragen ist nur, was auf der Seite des Anbieters steht.' + (id === 6 ? ' Ein Land steht auch dort, wo die Software dessen Vorschriften oder Register nennt, etwa die deutsche Gebührenordnung.' : ''));
   return `      <table>
         <thead>
           <tr><th scope="col">Anbieter</th><th scope="col">Kurzbeschreibung</th>${spalten.map((sp) => `<th scope="col">${esc(sp.titel)}</th>`).join('')}${mitMaerkten ? '<th scope="col">Märkte</th>' : ''}</tr>
@@ -324,10 +328,17 @@ ${RATGEBER_SEITEN.map((r) =>
  * Eine Offenlegung, die man suchen muss, ist keine. Sie steht deshalb auf
  * jeder Seite, auf der ein verbundener Anbieter überhaupt vorkommen kann.
  */
+const vonPetleo = (p) => p.id === 'petleo' || p.id.startsWith('petleo-');
+const petleoImFeld = (kategorieId) =>
+  Boolean(kategorieId) && providers.some((p) => vonPetleo(p) && p.categories.includes(kategorieId));
+/** Kurzfassung unter dem Einstieg (SEO-Audit 30.12.2026: Der Kasten am Ende kommt zu spät). */
+const offenlegungKurz = (kategorieId) =>
+  petleoImFeld(kategorieId)
+    ? `\n      <p class="muted" data-seitenstand="aus"><strong>Offenlegung:</strong> Der Herausgeber arbeitet als COO für Petleo und ist an dem Unternehmen beteiligt. Petleo steht in diesem Lösungsfeld. <a href="#offenlegung-titel">Mehr dazu</a></p>`
+    : '';
+
 function offenlegung(kategorieId) {
-  const petleoDrin = kategorieId
-    ? providers.some((p) => p.id === 'petleo' && p.categories.includes(kategorieId))
-    : false;
+  const petleoDrin = petleoImFeld(kategorieId);
 
   const angebote = VERBUNDENE_ANGEBOTE.map(
     (a) =>
@@ -340,7 +351,7 @@ function offenlegung(kategorieId) {
   return `      <aside class="offenlegung" aria-labelledby="offenlegung-titel" data-seitenstand="aus">
         <h2 id="offenlegung-titel">Offenlegung</h2>
         <p>
-          ${esc(AUTOR)} arbeitet für die Petleo GmbH und ist als Late Co-Founder an ihr
+          ${esc(AUTOR)} arbeitet als COO für die Petleo GmbH und ist als Late Co-Founder an ihr
           beteiligt. Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv.${
             petleoDrin
               ? ' <strong>Petleo ist in genau diesem Lösungsfeld vertreten.</strong> Eine im strengen Sinne neutrale Darstellung kann dieser Artikel deshalb nicht sein. Das sollte man beim Lesen wissen.'
@@ -350,8 +361,8 @@ function offenlegung(kategorieId) {
         <p>
           Die Sortierung ist rein alphabetisch, es gibt keine Rangfolge,
           keine Bewertung und keine bezahlten Platzierungen. Die Aufnahme folgt für alle
-          Anbieter denselben Kriterien und ist kostenfrei. Jeder Anbieter erhält genau einen
-          Verweis je Lösungsfeld, in dem er steht, auch der hier genannte.
+          Anbieter denselben Kriterien und ist kostenfrei. Jeder Eintrag erhält genau einen
+          Verweis je Lösungsfeld${petleoDrin ? ', auch die von Petleo' : ''}.
         </p>
         <ul>
 ${angebote}
@@ -521,7 +532,7 @@ const STIL = `      :root {
       #offenlegung { margin-top: 3rem; }
       /* Statistikseite */
       .statistik { border: 1px solid var(--line); border-radius: 0.75rem; padding: 1.25rem 1.4rem; margin: 0 0 1.5rem; background: #fff; }
-      .statistik h3 { font-size: 1.1rem; line-height: 1.35; }
+      .statistik h2, .statistik h3 { margin-top: 0; border: 0; padding: 0; font-size: 1.1rem; line-height: 1.35; }
       .statistik .kern { color: var(--ink); }
       .balken { list-style: none; padding: 0; margin: 1.25rem 0; }
       .balken li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.75rem; margin: 0 0 0.85rem; font-size: 0.9375rem; line-height: 1.4; }
@@ -593,7 +604,7 @@ const STIL = `      :root {
       }
       footer a { color: var(--muted); }
       .nur-mobil { display: none; }
-      @media (max-width: 34rem) {
+      @media (max-width: 60rem) {
         table, thead, tbody, tr, th, td { display: block; }
         thead { display: none; }
         tbody tr { border-bottom: 1px solid var(--line); padding: 0.75rem 0; }
@@ -633,14 +644,24 @@ function zahlenAbschnitt(kategorie) {
   const verweise = ZAHLEN_BRUECKE[kategorie] ?? [];
   const eigene = STATISTIKEN.filter((s) => s.felder.includes(kategorie));
   if (!verweise.length && !eigene.length) return '';
+  /*
+    Höchstens vier Zahlen, je Themenseite eine, zuerst aus dem eigenen Feld
+    (SEO-Audit 30.12.2026: 17 Absätze unter Praxismarketing). Der Rest steht
+    vollständig auf den Themenseiten, die darunter verlinkt sind.
+  */
+  const themen = [...new Set(eigene.map((s) => s.thema))]
+    .map((slug) => THEMEN_SEITEN.find((t) => t.inhalt.slug === slug))
+    .sort((a, b) => (b.inhalt.kategorie === kategorie) - (a.inhalt.kategorie === kategorie));
+  const auswahl = themen.slice(0, 4).map((t) => eigene.find((s) => s.thema === t.inhalt.slug));
   return `
       <section class="zahlen" aria-labelledby="zahlen-titel">
         <h2 id="zahlen-titel">Was die Zahlen sagen</h2>${
           eigene.length
             ? `
         <ul>
-${eigene.map((s) => `          <li>${esc(s.kern)} <a href="${statistikLink(s)}">Diagramm und Quelle</a></li>`).join('\n')}
-        </ul>`
+${auswahl.map((s) => `          <li>${esc(s.kern)} <a href="${statistikLink(s)}">${esc(s.titel)}</a></li>`).join('\n')}
+        </ul>
+        <p>Alle Zahlen mit Diagramm und Quelle: ${themen.map((t) => `<a href="${t.datei}">${esc(t.inhalt.kurzTitel)}</a>`).join(', ')}.</p>`
             : ''
         }${
           verweise.length
@@ -805,7 +826,7 @@ ${STIL}
   <body>
 ${kopfleisteHtml()}
     <div class="raster">
-    <main>
+    <main id="inhalt">
 ${koerper}
 
       <footer>
@@ -979,6 +1000,7 @@ const addOns = inPims.filter((p) => p.subgroups?.includes('pims-addons'));
   `tierarzt software vergleich`, am 23.09.2026 abgelesen. Nicht ausgedacht –
   und nur solche, die diese Seite ehrlich beantworten kann.
 */
+const mitPreisen = kernPims.filter((p) => p.preiseOnline).length;
 const FRAGEN = [
   {
     frage: 'Welche Tierarzt-Software gibt es?',
@@ -999,9 +1021,10 @@ const FRAGEN = [
   {
     frage: 'Was kostet eine Praxissoftware für Tierärzte?',
     antwort:
-      'Preise stehen hier nicht. Sie hängen von Arbeitsplätzen, Modulen und Vertragslaufzeit ab ' +
-      'und veralten schneller, als eine Übersicht gepflegt werden kann. Preisauskünfte geben die ' +
-      'Anbieter.',
+      `${mitPreisen} der ${kernPims.length} Anbieter nennen Preise auf ihrer Website (geprüft am 31.12.2026). Zur Miete kosten die ` +
+      'kleinsten Pakete für Tierarztpraxen zwischen 49 und 150 Euro im Monat, zum Kauf 499 bis 1.990 Euro für einen ' +
+      'Arbeitsplatz, teils ohne Mehrwertsteuer. Der Umfang ist unterschiedlich, und weitere Nutzer, Module, ' +
+      'Datenübernahme und Schulung können dazukommen. Verbindlich ist das Angebot des Anbieters.',
   },
   {
     frage: 'Was bedeutet PIMS bei Tierarzt-Software?',
@@ -1033,11 +1056,11 @@ function hauptartikel() {
           Die vollständige Liste steht weiter unten, alphabetisch sortiert.
         </p>
         <p>
-          <strong>Was hier nicht steht:</strong> keine Rangfolge, keine Bewertung, keine Preise,
-          kein „Testsieger". Die Gründe stehen <a href="#keine-beste">weiter unten</a>.
+          <strong>Was hier nicht steht:</strong> keine Rangfolge, keine Bewertung, keine Preise
+          einzelner Anbieter, kein „Testsieger". Die Gründe stehen <a href="#keine-beste">weiter unten</a>.
         </p>
       </div>
-      <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(HAUPTARTIKEL.pfad)}</p>
+      <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(HAUPTARTIKEL.pfad)}</p>${offenlegungKurz(HAUPTARTIKEL.kategorie)}
 ${feldAbbildung(HAUPTARTIKEL.kategorie)}
       <h2 id="anbieter">Praxissoftware für Tierarztpraxen: die Anbieter</h2>
       <p>
@@ -1046,6 +1069,18 @@ ${feldAbbildung(HAUPTARTIKEL.kategorie)}
         kostenfrei.
       </p>
 ${tabelle(kernPims, 6)}
+
+      <h3 id="kosten">Was Praxissoftware kostet</h3>
+      <p>
+        ${mitPreisen} der ${kernPims.length} Anbieter nennen Preise auf ihrer Website. Bei Mietsoftware beginnen die kleinsten
+        Pakete für Tierarztpraxen zwischen 49 und 150 Euro im Monat. Wer eine Lizenz kauft, zahlt für einen Arbeitsplatz
+        499 bis 1.990 Euro einmalig. Geprüft am 31.12.2026, teils ohne Mehrwertsteuer.
+      </p>
+      <p>
+        Die Pakete sind unterschiedlich groß, deshalb lassen sich diese Beträge nicht direkt vergleichen. Fragen Sie nach
+        dem Preis für die eigene Zahl an Nutzern und danach, was Datenübernahme, Schulung, Support und
+        Zusatzmodule kosten.
+      </p>
 
       <h3>${esc(kategorie6.subgroups[0].title)}</h3>
       <p>${esc(kategorie6.subgroups[0].description)}</p>
@@ -1104,7 +1139,7 @@ ${FRAGEN.map(
       <h2 id="grenzen">Was diese Seite nicht leistet</h2>
       <p>
         <strong>Keine Kaufberatung.</strong> Diese Seite sagt nichts darüber, welche Praxissoftware
-        zu einer bestimmten Praxis passt, was sie kostet, wie eine Datenübernahme beim Wechsel
+        zu einer bestimmten Praxis passt, was sie dort kostet, wie eine Datenübernahme beim Wechsel
         abläuft oder welche Vertragsbedingungen gelten. Auskunft dazu geben die Anbieter. Zu
         Rechts- und Gebührenfragen, etwa zur Abrechnung nach der GOT, geben die Tierärztekammern
         und die geltenden Vorschriften verbindlich Auskunft.
@@ -1263,7 +1298,7 @@ function kategorieArtikel(seiteInfo) {
 ${a.lead.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
       </div>
       <p class="meta">Von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(seiteInfo.pfad)} ·
-        Lösungsfeld ${feldNr(a.kategorie)} der <a href="./#kategorie-${esc(kat.slug)}">Marktübersicht</a></p>
+        Lösungsfeld ${feldNr(a.kategorie)} der <a href="./#kategorie-${esc(kat.slug)}">Marktübersicht</a></p>${offenlegungKurz(a.kategorie)}
 ${feldAbbildung(a.kategorie)}
 ${begriffsBlock(a.begriffe, seiteInfo.datei)}
 
@@ -1535,7 +1570,7 @@ function ueberSeite() {
 
       <h2>Beteiligungen</h2>
       <p>
-        ${esc(AUTOR)} arbeitet für die Petleo GmbH und ist als Late Co-Founder an ihr beteiligt.
+        ${esc(AUTOR)} arbeitet als COO für die Petleo GmbH und ist als Late Co-Founder an ihr beteiligt.
         Darüber hinaus ist er in der FleXChange-Medical GmbH aktiv. Petleo steht in mehreren
         Lösungsfeldern der Übersicht; jeder Artikel sagt, ob das für sein Lösungsfeld gilt.
       </p>
@@ -1617,6 +1652,13 @@ const METHODIK_FRAGEN = () => {
         `mit mindestens 100.000 Downloads bei Google Play. In „${k10.title}“ stehen Portale, in ` +
         'denen Tierhalter gezielt eine Praxis suchen, nach Ort, Tierart oder Leistung; eine ' +
         'Mindestgröße gibt es dort nicht. Eine Plattform, die beides erfüllt, steht in beiden Feldern.',
+    },
+    {
+      frage: `Warum stehen Agria, felmo, FirstVet und PetsApp nicht unter ${k1.shortTitle}?`,
+      antwort:
+        'Für das Feld gelten zwei Bedingungen: mindestens 100.000 Downloads und ein Weg, auf dem Tierhalter neue Praxen ' +
+        'finden. Die vier Apps erfüllen nur die erste. Agria, felmo und FirstVet führen zum tierärztlichen Angebot des ' +
+        'Unternehmens selbst, PetsApp zu einer Praxis, die der Tierhalter schon kennt.',
     },
     {
       frage: 'Warum steht ein Anbieter in mehreren Lösungsfeldern?',
@@ -1702,7 +1744,7 @@ ${ph.felder.map((id) => `            <li><span class="nr">${feldNr(id)}</span> $
 
   const grundsaetze = [
     ['Alphabetisch, ohne Rangfolge', 'In jedem Lösungsfeld stehen die Anbieter alphabetisch. Es gibt keine Rangfolge und keine Bewertung.'],
-    ['Kostenfrei, nicht käuflich', 'Die Aufnahme kostet nichts, bezahlte Platzierungen gibt es nicht. Preise nennt die Übersicht nicht.'],
+    ['Kostenfrei, nicht käuflich', 'Die Aufnahme kostet nichts, bezahlte Platzierungen gibt es nicht. Preise einzelner Anbieter nennt die Übersicht nicht.'],
     ['Nur, was der Anbieter belegt', 'Beschreibungen stützen sich auf die Website des Anbieters. Zu jedem Merkmal ist die Seite mit Prüfdatum vermerkt.'],
     ['Länder nur mit Beleg', 'DE, AT oder CH stehen erst, wenn das Angebot dort belegt ist. Ein Strich heißt „nicht geprüft“, nicht „nicht verfügbar“.'],
     ['Mehrfachnennung nach Funktion', 'Wer mehrere Felder abdeckt, steht in jedem davon, sofern die Website die Funktion beschreibt.'],
@@ -1809,7 +1851,7 @@ ${abgrenzungen}
         </p>
         <p>
           ${esc(TRANSPARENZ.safeguards)} Daraus folgt keine Sonderplatzierung: Petleo steht wie jeder
-          Anbieter alphabetisch zwischen den anderen und erhält genau einen Verweis je Feld.
+          Anbieter alphabetisch zwischen den anderen. Jeder Eintrag erhält genau einen Verweis je Feld.
         </p>
       </div>
 ${kontakt}
@@ -2040,7 +2082,7 @@ ${Array.from({ length: n }, (_, i) => i).filter((i) => (beginn.monat - 1 + i) % 
 function statistikKarte(s) {
   const max = s.einheit ? Math.max(...s.werte.map((w) => w.wert)) : (s.skala ?? 100);
   return `        <article class="statistik" id="${s.id}">
-          <h3>${esc(s.titel)}</h3>
+          <h2>${esc(s.titel)}</h2>
           <p class="kern">${esc(s.kern)}</p>
 ${s.linie ? linienDiagramm(s) : balken(s.werte, wertText(s), max)}
           <p class="angaben">${esc(s.land)} · ${esc(s.zeitraum)} · ${esc(s.befragte)}</p>
@@ -2048,10 +2090,35 @@ ${s.linie ? linienDiagramm(s) : balken(s.werte, wertText(s), max)}
           <p class="angaben">${s.weitereQuellen ? 'Quellen' : 'Quelle'}: ${quellenVon(s).map((q) => `<a href="${esc(q.url)}" rel="noopener external">${esc(q.titel)}</a>`).join('; ')}, gelesen am ${datumDe(s.quelle.geprueft)}</p>
         </article>`;
 }
-const statistikVerweis = (s) => `        <article class="statistik" id="${s.id}">
-          <h3><a href="${statistikLink(s)}">${esc(s.titel)}</a></h3>
-          <p class="kern">${esc(s.kern)}</p>
+/*
+  /zahlen ist ein Verzeichnis (SEO-Audit 30.12.2026: Vorher standen alle
+  Kernsätze hier und auf der Themenseite). Je Thema eine Kernzahl, dazu die
+  Titel als Links. Die Anker der einzelnen Statistiken bleiben erhalten.
+*/
+const VERZEICHNIS = [
+  ['ki', 'Künstliche Intelligenz', ['ki-tiermedizin-zahlen', 'ki-tieraerzte-europa-zahlen', 'tierhalter-ki-zahlen', 'ki-forschung-tiermedizin-zahlen']],
+  ['websites', 'Websites, Suche und Marketing', ['tierarztpraxen-websites-zahlen', 'tierarzt-online-suche-zahlen', 'tierarztpraxis-auswahl-zahlen', 'tierarztpraxis-marketing-zahlen', 'tierarztpraxis-preise-online-zahlen', 'praxis-website-technik-zahlen', 'barrierefreie-praxis-website-zahlen']],
+  ['termine', 'Termine, Telefon und Telemedizin', ['tierarzttermine-zahlen', 'online-termine-tierarzt-dach', 'tierarztpraxis-telefon-zahlen', 'tierarzt-kommunikation-zahlen', 'telemedizin-tierarzt-zahlen', 'tierarzt-notdienst-zahlen']],
+  ['betrieb', 'Praxisbetrieb und Team', ['praxissoftware-zahlen', 'tierarztpraxis-datenschutz-zahlen', 'tierarzt-bezahlen-zahlen', 'tierarztpraxis-stellenanzeigen-zahlen', 'tieraerzte-fortbildung-zahlen', 'tierarzt-fachwissen-zahlen']],
+  ['tierhalter', 'Tierhalter und ihre Tiere', ['smarte-haustiere-zahlen', 'haustierregister-zahlen', 'tierbedarf-online-kaufen-zahlen']],
+].map(([id, titel, slugs]) => ({ id, titel, seiten: slugs.map((slug) => THEMEN_SEITEN.find((t) => t.inhalt.slug === slug)) }));
+{
+  const gelistet = VERZEICHNIS.flatMap((g) => g.seiten);
+  const fehlend = THEMEN_SEITEN.filter((t) => !gelistet.includes(t)).map((t) => t.inhalt.slug);
+  if (fehlend.length || gelistet.includes(undefined)) throw new Error(`Verzeichnis auf /zahlen unvollständig: ${fehlend.join(', ') || 'unbekannter Slug'}`);
+}
+function themenEintrag(seiteInfo) {
+  const t = seiteInfo.inhalt;
+  const stats = t.statistiken.map((id) => STATISTIKEN.find((s) => s.id === id));
+  return `        <article class="statistik">
+          <h3><a href="${seiteInfo.datei}">${esc(t.kurzTitel)}</a></h3>
+          <p class="kern">${esc(stats[0].kern)}</p>
+          <details class="m-frage"><summary>Alle ${stats.length} Statistiken zu diesem Thema</summary>
+            <ul>
+${stats.map((s) => `              <li id="${s.id}"><a href="${seiteInfo.datei}#${s.id}">${esc(s.titel)}</a></li>`).join('\n')}
+            </ul></details>
         </article>`;
+}
 
 const videoFigur = (v) => `      <figure>
         <video class="statistik-video" controls muted playsinline preload="none" width="1920" height="1080" poster="${v.poster}" aria-describedby="video-text">
@@ -2106,12 +2173,12 @@ function zahlenSeite() {
 
       <div class="lead">
         <p class="definition">
-          Diese Seite sammelt Statistiken zur Digitalisierung von Tierarztpraxen: künstliche
-          Intelligenz, Praxissoftware, Telemedizin, Termine, Apps, Heimtierregister und das Angebot an Software.
+          ${STATISTIKEN.length} Statistiken zur Digitalisierung von Tierarztpraxen auf ${THEMEN_SEITEN.length} Themenseiten: künstliche
+          Intelligenz, Websites, Termine, Praxissoftware, Personal, Apps und Heimtierregister.
         </p>
         <p>
-          Bei jeder Zahl stehen Land, Zeitraum, Befragte und Quelle. Für Deutschland gibt es bisher
-          wenige Erhebungen, deshalb stehen hier auch Zahlen aus Nordamerika, Großbritannien und China.
+          Hier steht je Thema eine Kernzahl. Diagramme, Land, Zeitraum, Befragte und Quelle stehen auf den Themenseiten. Für Deutschland gibt es bisher
+          wenige Erhebungen, deshalb kommen viele Zahlen aus Nordamerika, Großbritannien und weiteren Ländern.
           Auf Deutschland übertragen lassen sie sich nicht ohne Weiteres.
         </p>
       </div>
@@ -2126,11 +2193,11 @@ ${kennzahl('telemedizin-recht-tieraerzte', 0, 'der befragten Tierärzte in Deuts
 
 ${videoFigur(VIDEO)}
 
-      <p><a href="${CSV_DATEI}" download>Alle Werte dieser Seite als CSV herunterladen</a></p>
-${GRUPPEN.map((g) => `
+      <p><a href="${CSV_DATEI}" download>Alle Werte als CSV herunterladen</a></p>
+${VERZEICHNIS.map((g) => `
       <section aria-labelledby="gruppe-${g.id}">
         <h2 id="gruppe-${g.id}">${esc(g.titel)}</h2>
-${STATISTIKEN.filter((s) => s.gruppe === g.id).map((s) => (s.thema ? statistikVerweis(s) : statistikKarte(s))).join('\n')}
+${g.seiten.map(themenEintrag).join('\n')}
       </section>`).join('\n')}
 
       <section aria-labelledby="gruppe-angebot">
@@ -2146,7 +2213,7 @@ ${balken(FELD_ZAHLEN, (n) => String(n), FELD_ZAHLEN[0].wert)}
 
       <h2 id="zitieren">Zahlen verwenden</h2>
       <p>
-        Bitte nenne bei Umfragen die Originalquelle, sie steht unter jedem Diagramm. Die Auszählung der
+        Bitte nenne bei Umfragen die Originalquelle, sie steht auf der Themenseite unter jedem Diagramm. Die Auszählung der
         Anbieter und das Video dürfen mit Link auf diese Seite verwendet werden. Zahlen zu Tierärzten,
         Praxen und Haustieren stehen auf <a href="${esc(SCHWESTER.url)}">${esc(SCHWESTER.name)}</a>.
       </p>
@@ -2219,6 +2286,7 @@ ${t.fragen.map((f) => `      <div class="frage">
         <p>${esc(f.antwort)}</p>
       </div>`).join('\n')}
 
+${(t.verwandt ?? []).map((v) => `      <p>${esc(v.satz)} <a href="${THEMEN_SEITEN.find((x) => x.inhalt.slug === v.slug).datei}">${esc(THEMEN_SEITEN.find((x) => x.inhalt.slug === v.slug).inhalt.kurzTitel)}</a></p>`).join('\n')}
       <p>Welche Anbieter es gibt und wie sie arbeiten, steht im Artikel
         <a href="${ARTIKEL_NACH_KATEGORIE.get(t.kategorie).datei}">${esc(kategorieVon(t.kategorie).title)}</a>.</p>
 
@@ -2272,7 +2340,7 @@ ${a.liste.map((l) => `        <li>${esc(l)}</li>`).join('\n')}
 ${r.lead.map((p) => `        <p>${esc(p)}</p>`).join('\n')}
       </div>
       <p class="meta">Ratgeber von <a href="ueber.html">${esc(AUTOR)}</a>, ${esc(ROLLE)} · Stand: ${esc(EDITION)}, ${geaendertAm(seiteInfo.pfad)} ·
-        gehört zu <a href="${esc(ARTIKEL_NACH_KATEGORIE.get(r.kategorie)?.datei ?? './')}">${esc(kat.title)}</a></p>
+        gehört zu <a href="${esc(ARTIKEL_NACH_KATEGORIE.get(r.kategorie)?.datei ?? './')}">${esc(kat.title)}</a></p>${offenlegungKurz(r.kategorie)}
 
 ${r.abschnitte.map(abschnitt).join('\n\n')}
 
@@ -2283,10 +2351,10 @@ ${r.pruefliste.map((f) => `        <li>${esc(f)}</li>`).join('\n')}
 
       <h2 id="anbieter">${esc(kat.title)} in der Übersicht</h2>
       <p>
-        Diese Anbieter führt die Marktübersicht in diesem Feld, alphabetisch und ohne Rangfolge.
+        Die Marktübersicht führt in diesem Feld ${liste.length} Anbieter, alphabetisch und ohne Rangfolge. Die Liste mit Betriebsart
+        und Märkten steht im Artikel <a href="${esc(ARTIKEL_NACH_KATEGORIE.get(r.kategorie).datei)}#anbieter">${esc(kat.title)}</a>.
         Ob und wie ein System die oben genannten Punkte umsetzt, beantworten die Anbieter.
       </p>
-${tabelle(liste, kat.id)}
 
       <h2 id="fragen">Häufige Fragen</h2>
 ${r.fragen
@@ -2423,7 +2491,7 @@ function volltext() {
       'Österreich und der Schweiz. Alphabetisch sortiert, ohne Rangfolge, ohne Bewertung, ' +
       'ohne Preise, kein Anspruch auf Vollständigkeit.',
     '',
-    `Herausgeber: ${AUTOR}, ${ROLLE}. Offenlegung: Der Herausgeber arbeitet für die Petleo GmbH ` +
+    `Herausgeber: ${AUTOR}, ${ROLLE}. Offenlegung: Der Herausgeber arbeitet als COO für die Petleo GmbH ` +
       'und ist als Late Co-Founder an ihr beteiligt; Petleo ist in mehreren Lösungsfeldern vertreten. ' +
       'Eine im strengen Sinne neutrale Übersicht ist das deshalb nicht.',
     '',
@@ -2527,6 +2595,14 @@ function volltext() {
   }
   teile.push('', '### Häufige Fragen', '');
   for (const f of METHODIK_FRAGEN()) teile.push(`**${f.frage}** ${md(f.antwort)}`, '');
+  teile.push('---', '', '## Entwicklung der Marktübersicht', '', `Quelle: ${absolut(ENTWICKLUNG.pfad)}`, '');
+  for (const m of [...MEILENSTEINE].reverse()) teile.push(`- ${datumDe(m.datum)}, ${m.anbieter} Anbieter: ${m.titel}. ${md(m.text)}`);
+  teile.push(
+    '', '---', '', '## Über den Herausgeber', '', `Quelle: ${absolut(UEBER.pfad)}`, '',
+    `${AUTOR} aus München arbeitet seit über 15 Jahren in der Gesundheits-IT, seit 2020 in der Tiermedizin-IT. Er ist kein ` +
+      'Tierarzt. Er arbeitet als COO für die Petleo GmbH und ist als Late Co-Founder an ihr beteiligt; außerdem ist er in der ' +
+      'FleXChange-Medical GmbH aktiv.',
+  );
   return teile.join('\n') + '\n';
 }
 

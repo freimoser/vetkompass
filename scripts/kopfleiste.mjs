@@ -11,6 +11,8 @@ const STETHOSKOP =
 
 export const KOPFLEISTE_CSS = `
       html { scroll-padding-top: 4.5rem; }
+      .sprunglink { position: fixed; left: 1rem; top: -6rem; z-index: 50; padding: 0.5rem 1rem; border-radius: 0.5rem; background: #1a6fa3; color: #fff; font-weight: 600; text-decoration: none; }
+      .sprunglink:focus { top: 1rem; }
       /*
         Gleiche Maße wie TopBar.tsx auf der Startseite: volle Breite, Inhalt
         auf 1560px zentriert, Rand 1rem bzw. 1.5rem ab 640px, Höhe 3.5rem,
@@ -39,7 +41,8 @@ export const KOPFLEISTE_CSS = `
       @media (max-width: 39.99rem) { .kopfleiste .weg-mobil { display: none; } }
       @media print { .kopfleiste { display: none; } }`;
 
-export const kopfleisteHtml = () => `    <header class="kopfleiste" data-seitenstand="aus"><div class="innen">
+export const kopfleisteHtml = () => `    <a class="sprunglink" href="#inhalt" data-seitenstand="aus">Zum Inhalt springen</a>
+    <header class="kopfleiste" data-seitenstand="aus"><div class="innen">
         <a class="marke" href="./">${STETHOSKOP}${MARKE}</a>
         <nav aria-label="Hauptnavigation">
           <a class="weg-mobil" href="./#marktuebersicht">Marktübersicht</a>

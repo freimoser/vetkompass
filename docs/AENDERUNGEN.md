@@ -2,6 +2,17 @@
 
 Ziel: die Statistikquelle für digitale Tiermedizin. Neueste Runde oben.
 
+## SEO-Audit umgesetzt (31.12.2026)
+
+- `/zahlen` ist ein Verzeichnis: je Thema eine Kernzahl und Links, vorher standen alle Kernsätze doppelt
+- `/tierarzt-software`: Spalte „Preise online“, Abschnitt zu Kosten, mehr Angaben zu Betriebsart und Märkten (Quellen in `providers.ts`)
+- Feld Sichtbarkeit: beide Bedingungen erklärt, dazu warum Agria, felmo, FirstVet und PetsApp dort nicht stehen
+- Offenlegung zusätzlich oben im Artikel und in der Tabellenzeile, mit Funktion COO
+- `/praxismarketing`: neuer Abschnitt „Womit eine Praxis anfängt“, höchstens vier Zahlen je Artikel
+- Ratgeber ohne wiederholte Anbietertabelle, doppelte Frage zu Online-Terminen entfernt
+- GOT-Evaluierung auf Stand 31.12.2026, toter Quellenlink ersetzt, OpenStreetMap-Zahlen erklärt
+- Technik: Überschriftenebenen, Sprunglink auf Unterseiten, kleine WebP-Logos für die Karte
+
 ## Durchgang 27 (30.12.2026)
 
 - Neue Seite `/tierarztpraxis-stellenanzeigen-zahlen`: Wie viele Praxen ein Gehalt nennen, womit sie werben und worauf Bewerber achten

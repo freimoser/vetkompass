@@ -71,7 +71,8 @@ export const providers: Provider[] = [
     name: 'ANIDATA',
     logo: 'logos/anidata.png',
     website: 'https://www.anidata.de',
-    countries: [],
+    // Länder: anidata.de nennt Barkasse mit TSE und Barsoi-Liste (geprüft 31.12.2026)
+    countries: ['DE'],
     merkmal: 'Apothekenverwaltung mit Import der Barsoi-Liste; Einstiegsversion ANIDATA-LITE.',
     merkmalQuelle: 'https://anidata.de/ (geprüft 28.11.2026)',
     categories: [6],
@@ -108,6 +109,8 @@ export const providers: Provider[] = [
     name: 'CoVet',
     logo: 'logos/covet.svg',
     website: 'https://www.co.vet/de',
+    // Preise: https://co.vet/de/pricing/ (geprüft 31.12.2026)
+    preiseOnline: true,
     countries: [],
     merkmal: 'Schnittstellen u. a. zu ezyVet, Animana, Provet Cloud und Cornerstone; Protokolle gehen zurück in die Praxissoftware.',
     merkmalQuelle: 'https://co.vet/de/integrations/ (geprüft 25.11.2026)',
@@ -122,7 +125,10 @@ export const providers: Provider[] = [
     name: 'debevet',
     logo: 'logos/debevet.svg',
     website: 'https://www.debevet.de',
-    countries: [],
+    // Länder: https://www.debevet.de, Rechnungen nach GOT (geprüft 31.12.2026)
+    // Preise: https://www.debevet.de/kosten (geprüft 31.12.2026)
+    preiseOnline: true,
+    countries: ['DE'],
     merkmal: 'Für Klein-, Nutztier- und Pferdepraxen, mit Anbindung an HI-Tier und QS-Vetproof.',
     merkmalQuelle: 'https://www.debevet.de (geprüft 25.11.2026)',
     categories: [6],
@@ -139,7 +145,8 @@ export const providers: Provider[] = [
     name: 'Diana Software',
     logo: 'logos/diana.png',
     website: 'https://diana.ch',
-    countries: [],
+    // Länder: diana.ch, Schnittstellen zu Amicus und Anis (geprüft 31.12.2026)
+    countries: ['CH'],
     merkmal: 'Schnittstellen zu den Schweizer Registern Amicus und Anis.',
     merkmalQuelle: 'https://diana.ch/de/default.aspx (geprüft 29.12.2026)',
     categories: [2, 3, 6],
@@ -228,7 +235,10 @@ export const providers: Provider[] = [
     name: 'easyVET',
     logo: 'logos/easyvet.png',
     website: 'https://www.vetz.de',
-    countries: [],
+    // Länder: https://www.vetz.de/unternehmen/ (geprüft 31.12.2026)
+    // Betriebsart: https://www.vetz.de/easyvet-praxismanagementsoftware-tiermedizin/ (geprüft 31.12.2026)
+    betriebsart: 'Cloud oder lokal',
+    countries: ['DE', 'AT', 'CH'],
     merkmal: 'Bestellschnittstellen zu heiland.com und zum WDT-Marktplatz; Bildverwaltung easyIMAGE in derselben Produktfamilie.',
     merkmalQuelle: 'https://www.vetz.de (geprüft 25.11.2026)',
     categories: [6],
@@ -340,6 +350,8 @@ export const providers: Provider[] = [
     logo: 'logos/inbehandlung.png',
     website: 'https://www.inbehandlung.de',
     // Märkte geprüft 25.11.2026: https://www.inbehandlung.de/funktionen/partner-und-schnittstellen/ – „Digitale Registrierkasse für Österreich“, Schweizer Schnittstelle IS ABV, HI-Tier (DE)
+    // Preise: https://www.inbehandlung.de/leistungen-preise/ (geprüft 31.12.2026)
+    preiseOnline: true,
     countries: ['DE', 'AT', 'CH'],
     merkmal: 'Cloud-Software mit Servern in Deutschland; Schnittstellen u. a. zu HI-Tier, Barsoi, fiskaly und IS ABV.',
     merkmalQuelle: 'https://www.inbehandlung.de/funktionen/partner-und-schnittstellen/ (geprüft 25.11.2026)',
@@ -643,7 +655,8 @@ export const providers: Provider[] = [
     name: 'TPV-Systeme',
     logo: 'logos/tpv-systeme.png',
     website: 'https://www.tpv-systeme.de',
-    countries: [],
+    // Länder: https://www.tpv-systeme.de, GoBD und TÄHAV (geprüft 31.12.2026)
+    countries: ['DE'],
     merkmal: 'Windows-Software, seit 1997 entwickelt; GoBD-konform, mit EC-Cash-Schnittstelle.',
     merkmalQuelle: 'https://www.tpv-systeme.de/ (geprüft 25.11.2026)',
     categories: [6],
@@ -657,6 +670,8 @@ export const providers: Provider[] = [
     logo: 'logos/vemed.png',
     // Eigene Seite: „Vemed – Software für den Tierarzt“ (geprüft 22.10.2026).
     website: 'https://www.vemed.net',
+    // Preise: https://www.vemed.net/preisliste.html (geprüft 31.12.2026)
+    preiseOnline: true,
     countries: [],
     merkmal: 'Für Kleintier-, Misch- und Großtierpraxen; Einsatz im Netzwerk oder als Einzelplatz.',
     merkmalQuelle: 'https://www.vemed.net/ (geprüft 25.11.2026)',
@@ -692,6 +707,8 @@ export const providers: Provider[] = [
     // Länder laut vet7.net (geprüft 26.10.2026): „über 300 zufriedene Kunden aus
     // Österreich, Deutschland und der Schweiz“.
     // Märkte geprüft 25.11.2026: https://www.vet7.net/preise/ – „für Tierärzte in Österreich, Deutschland und der Schweiz verfügbar“
+    // Betriebsart: https://www.vet7.net/, Daten im Rechenzentrum (geprüft 31.12.2026)
+    betriebsart: 'Cloud',
     countries: ['DE', 'AT', 'CH'],
     merkmal: 'Varianten für Kleintier-, Groß- und Nutztier- sowie Pferdepraxen, Tierphysiotherapie und -homöopathie.',
     merkmalQuelle: 'https://www.vet7.net/ (geprüft 25.11.2026)',
@@ -727,7 +744,10 @@ export const providers: Provider[] = [
     name: 'vet@work',
     logo: 'logos/vetat-work.png',
     website: 'https://vetat.work',
-    countries: [],
+    // Länder: https://vetatwork.wdt.de/funktionen/, GOT und HI-Tier (geprüft 31.12.2026)
+    // Preise: https://vetatwork.wdt.de/ (geprüft 31.12.2026)
+    preiseOnline: true,
+    countries: ['DE'],
     merkmal: 'Cloudbasiert; Daten in der WDT-Cloud mit Sitz in Deutschland.',
     merkmalQuelle: 'https://vetatwork.wdt.de/ueber-vetatwork/ (geprüft 25.11.2026)',
     categories: [6],
@@ -766,6 +786,8 @@ export const providers: Provider[] = [
     // Länder laut vetera.net (geprüft 26.10.2026): „Softwareanbieter für die
     // Tiermedizin in der DACH-Region“.
     // Märkte geprüft 25.11.2026: https://www.vetera.net/ – „Softwareanbieter für die Tiermedizin in der DACH-Region“
+    // Betriebsart: https://www.vetera.net/fuer-wen/filialsysteme/ (geprüft 31.12.2026)
+    betriebsart: 'Cloud oder lokal',
     countries: ['DE', 'AT', 'CH'],
     merkmal: 'Schnittstellen, u. a. zu internen und externen Laboren, ohne Aufpreis aktivierbar.',
     merkmalQuelle: 'https://www.vetera.net/ (geprüft 25.11.2026)',
@@ -834,7 +856,10 @@ export const providers: Provider[] = [
     name: 'VETOffice Plus',
     logo: 'logos/vetoffice-plus.png',
     website: 'https://www.vetoffice.de',
-    countries: [],
+    // Länder: https://www.vetoffice.de/, Abrechnung nach GOT (geprüft 31.12.2026)
+    // Betriebsart: https://www.vetoffice.de/ (geprüft 31.12.2026)
+    betriebsart: 'lokal installiert',
+    countries: ['DE'],
     merkmal: 'Optionale Online-Terminvergabe für Tierhalter; Schnittstellen für Röntgenbilder und Befunde.',
     merkmalQuelle: 'https://www.vetoffice.de/ (geprüft 25.11.2026)',
     categories: [6],
@@ -847,7 +872,8 @@ export const providers: Provider[] = [
     name: 'vetpraxis.de',
     logo: 'logos/vetpraxis-de.png',
     website: 'https://www.vetpraxis.de',
-    countries: [],
+    // Länder: https://www.vetpraxis.de/, GOT-Katalog (geprüft 31.12.2026)
+    countries: ['DE'],
     merkmal: 'Cloud-Software, auch auf Smartphone und Tablet; Tierhalter-App MeineTiere.app mit Online-Terminbuchung.',
     merkmalQuelle: 'https://www.vetpraxis.de/ (geprüft 28.11.2026)',
     categories: [6],
@@ -887,7 +913,8 @@ export const providers: Provider[] = [
     name: 'VetStar',
     logo: 'logos/vetstar.png',
     website: 'https://www.vetstar.de',
-    countries: [],
+    // Länder: https://www.vetstar.de/vetstar-details.html, GOT (geprüft 31.12.2026)
+    countries: ['DE'],
     merkmal: 'Modular aufgebaut, für Einzelplatz- oder Netzbetrieb.',
     merkmalQuelle: 'https://www.vetstar.de/ (geprüft 25.11.2026)',
     categories: [6],
@@ -1183,6 +1210,8 @@ export const providers: Provider[] = [
     name: 'Lupa',
     logo: 'logos/lupa.png',
     website: 'https://lupapets.com/de/',
+    // Preise: https://lupapets.com/de/pricing/ (geprüft 31.12.2026)
+    preiseOnline: true,
     countries: [],
     merkmal: 'Integrationen u. a. mit IDEXX, Heiland und DATEV.',
     merkmalQuelle: 'https://lupapets.com/de/pricing/ (geprüft 25.11.2026)',
@@ -1207,7 +1236,10 @@ export const providers: Provider[] = [
     name: 'Petflare',
     logo: 'logos/petflare.svg',
     website: 'https://petflare.io',
-    countries: [],
+    // Länder: https://petflare.io/branchen/tieraerzte, GOT-Katalog (geprüft 31.12.2026)
+    // Preise: https://petflare.io/preise (geprüft 31.12.2026)
+    preiseOnline: true,
+    countries: ['DE'],
     merkmal: 'Browserbasiert mit GOT-Abrechnung; Hosting in Deutschland (BSI-C5-testierte Infrastruktur).',
     merkmalQuelle: 'https://petflare.io/preise (geprüft 25.11.2026)',
     categories: [6],
@@ -1273,6 +1305,8 @@ export const providers: Provider[] = [
     aufgenommen: '2026-11-04',
     name: 'VetSet',
     website: 'https://www.vetset.de',
+    // Preise: https://www.vetset.de/seiten/main_daten.html (geprüft 31.12.2026)
+    preiseOnline: true,
     countries: ['DE', 'AT'],
     merkmal: 'Liest Medikamentenpreislisten für Deutschland und Österreich ein; für Kleintier-, Pferde- und Großtierpraxis.',
     merkmalQuelle: 'https://www.vetset.de (geprüft 25.11.2026)',
@@ -1293,7 +1327,8 @@ export const providers: Provider[] = [
     name: 'VetNative',
     logo: 'logos/vetnative.png',
     website: 'https://www.vetnative.com',
-    countries: [],
+    // Länder: https://www.vetnative.com/elovet, Registrierkasse für Österreich und Deutschland (geprüft 31.12.2026)
+    countries: ['DE', 'AT'],
     merkmal: 'Bestellabwicklung und Lieferung im eltiga-Shop übernimmt Richter Pharma.',
     merkmalQuelle: 'https://www.vetnative.com (geprüft 25.11.2026)',
     categories: [2, 6, 9],
